@@ -3,7 +3,7 @@
    GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano
    (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).
    · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json ('aprox' si no está en esa lista).
-   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector; salvo las entradas con ej_py_corr / py_corr (correcciones declaradas: 地 «dì» → «de», 血 «xuè» → «xiě»).
+   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector; salvo las entradas con ej_py_corr / py_corr (correcciones declaradas: 地 «dì» → «de», 血 «xuè» → «xiě», 得 «dé» → «de»).
    · Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión (docs/revision-chengyu.md).
    · Se suma a window.CLASSIC_TEXTS / window.CLASSIC_T (classics.js, cargado antes), agrega window.CLASSIC_FICHA (la lee classics-reader.js)
      y EMBEDDED_MODULE_DATA['Clasicos-Chengyu'] (data-embedded.js, cargado antes: la práctica de Hoy sale de ahí, no de data/classics/*.json).
@@ -559,7 +559,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "ej": {
    "zh": "她美得沉鱼落雁，大家都看呆了。",
    "zhT": "她美得沉魚落雁，大家都看呆了。",
-   "py": "tā měi dé chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
+   "py": "tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
    "es": "Era de una belleza deslumbrante y todos se quedaron mirándola."
   },
   "tanda": 3,
@@ -573,10 +573,10 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
   "equivalente": null,
   "ej": {
-   "zh": "一点小火苗，就能星火燎原。",
-   "zhT": "一點小火苗，就能星火燎原。",
-   "py": "yì diǎn xiǎo huǒ miáo ， jiù néng xīng huǒ liáo yuán 。",
-   "es": "Una pequeña llama puede convertirse en un gran incendio."
+   "zh": "这个小小的环保活动后来星火燎原，传遍了全国。",
+   "zhT": "這個小小的環保活動後來星火燎原，傳遍了全國。",
+   "py": "zhè ge xiǎo xiǎo de huán bǎo huó dòng hòu lái xīng huǒ liáo yuán ， chuán biàn le quán guó 。",
+   "es": "Esta pequeña campaña ambiental se fue extendiendo hasta llegar a todo el país."
   },
   "tanda": 3,
   "revision": "pendiente"
@@ -586,7 +586,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "nivel": "aprox",
   "literal": "si él camina, camino; si él trota, troto",
   "significado": "copiar a alguien en todo",
-  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a su maestro que cuando él camina, él camina, y cuando él trota, él trota.",
+  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: \"cuando el maestro camina, yo camino; cuando trota, yo troto\".",
   "equivalente": null,
   "ej": {
    "zh": "他做什么都模仿老师，亦步亦趋。",
@@ -1124,26 +1124,26 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_full": "她美得沉魚落雁，大家都看呆了。",
   "chinese_trad_cloze": "她美得___，大家都看呆了。",
   "chinese_trad_answer": "沉魚落雁",
-  "pinyin": "tā měi dé chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
+  "pinyin": "tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
   "id": "chengyu_25"
  },
  {
   "level": 0,
   "module": "Clasicos-Chengyu",
-  "spanish_full": "Una pequeña llama puede convertirse en un gran incendio.",
-  "spanish_cloze": "Una pequeña llama puede ___.",
-  "spanish_answer": "convertirse en un gran incendio",
+  "spanish_full": "Esta pequeña campaña ambiental se fue extendiendo hasta llegar a todo el país.",
+  "spanish_cloze": "Esta pequeña campaña ambiental ___ hasta llegar a todo el país.",
+  "spanish_answer": "se fue extendiendo",
   "spanish_alternatives": [
-   "prender un gran fuego",
-   "incendiar toda la llanura"
+   "se propagó",
+   "creció como un incendio"
   ],
-  "chinese_simp_full": "一点小火苗，就能星火燎原。",
-  "chinese_simp_cloze": "一点小火苗，就能___。",
+  "chinese_simp_full": "这个小小的环保活动后来星火燎原，传遍了全国。",
+  "chinese_simp_cloze": "这个小小的环保活动后来___，传遍了全国。",
   "chinese_simp_answer": "星火燎原",
-  "chinese_trad_full": "一點小火苗，就能星火燎原。",
-  "chinese_trad_cloze": "一點小火苗，就能___。",
+  "chinese_trad_full": "這個小小的環保活動後來星火燎原，傳遍了全國。",
+  "chinese_trad_cloze": "這個小小的環保活動後來___，傳遍了全國。",
   "chinese_trad_answer": "星火燎原",
-  "pinyin": "yì diǎn xiǎo huǒ miáo ， jiù néng xīng huǒ liáo yuán 。",
+  "pinyin": "zhè ge xiǎo xiǎo de huán bǎo huó dòng hòu lái xīng huǒ liáo yuán ， chuán biàn le quán guó 。",
   "id": "chengyu_26"
  },
  {
