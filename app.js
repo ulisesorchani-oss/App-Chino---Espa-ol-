@@ -89,7 +89,8 @@ const MODULE_LABELS = {
     'Clasicos-Xiaojing': 'Piedad Filial 孝经',
     'Clasicos-Daodejing': 'Tao Te King 道德经',
     'Clasicos-Xinjing': 'Sutra del Corazón 心经',
-    'Clasicos-Jingangjing': 'Sutra del Diamante 金刚经'
+    'Clasicos-Jingangjing': 'Sutra del Diamante 金刚经',
+    'Clasicos-Chengyu': 'Chengyu 成语' // módulo de chengyu (classics-chengyu.js); sin ruta en DATA_SOURCES: viaja embebido
 };
 
 // Módulos diarios (filtran el lote de práctica) y módulos clásicos
@@ -105,7 +106,7 @@ const DAILY_MODULES = ['todas', 'Saludos', 'Migraciones', 'Supermercado',
 const DAILY_INTERLEAVE_RATIO = 0.2;
 const CLASSICS_MODULES = ['Clasicos-Daxue', 'Clasicos-Lunyu', 'Clasicos-Zhongyong',
     'Clasicos-Mengzi', 'Clasicos-Sanzijing', 'Clasicos-Xiaojing',
-    'Clasicos-Daodejing', 'Clasicos-Xinjing', 'Clasicos-Jingangjing'];
+    'Clasicos-Daodejing', 'Clasicos-Xinjing', 'Clasicos-Jingangjing', 'Clasicos-Chengyu'];
 
 // Datos de los 9 clásicos para el dropdown: nombres en simplificado (zh) y
 // tradicional (zhT) — el switch 简/繁 los actualiza en vivo (v7.0)
@@ -118,7 +119,8 @@ const CLASSICS_INFO = {
     'Clasicos-Xiaojing':    { zh: '孝经',   zhT: '孝經',   py: 'Xiàojīng',    es: 'Piedad Filial' },
     'Clasicos-Daodejing':   { zh: '道德经', zhT: '道德經', py: 'Dàodéjīng',   es: 'Tao Te King' },
     'Clasicos-Xinjing':     { zh: '心经',   zhT: '心經',   py: 'Xīnjīng',     es: 'Sutra del Corazón' },
-    'Clasicos-Jingangjing': { zh: '金刚经', zhT: '金剛經', py: 'Jīngāngjīng', es: 'Sutra del Diamante' }
+    'Clasicos-Jingangjing': { zh: '金刚经', zhT: '金剛經', py: 'Jīngāngjīng', es: 'Sutra del Diamante' },
+    'Clasicos-Chengyu':     { zh: '成语',   zhT: '成語',   py: 'chéngyǔ',     es: 'Chengyu' }
 };
 
 // Info de los exámenes DELE para el dropdown (v7.4): badge del botón

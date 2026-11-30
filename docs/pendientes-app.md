@@ -144,6 +144,22 @@ La revisión informativa de Gemini en #166 dejó dos observaciones menores (no b
 - **«Escuchar todo» en TOCFL con texto largo** que se parte en dos renglones: el resaltado de la línea activa se ve con rayas verticales oscuras y un bloque suelto al inicio del segundo renglón. Detalle y lo que falta (Fase 1 de solo lectura): ver «“Escuchar todo” (lecciones TOCFL)…», arriba. Visto en el celular (Android, Brave); no probado en otro navegador.
 - **Fuente monoespaciada en el título de la tarjeta, en Windows** (reportado por el usuario). **A confirmar en Chrome y en Edge** (qué pantalla y qué título exactos, y con qué fuente se dibuja). **Sin investigar.** Dato de lectura (no la causa): un `grep` de `monospace`/`Consolas`/`Courier` en todos los `*.css`, `*.js` y `*.html` del repo (sin `tests/`) solo da `diag-voz.html` (una página de diagnóstico) y la librería `jspdf`; ni `style.css` ni el CSS inyectado desde JS lo declaran. Antes de cambiar nada: Fase 1 de solo lectura con captura en Windows.
 
+## Clásicos: el quiz del lector (`cqOptions`) saca siempre los mismos distractores
+
+- **Dónde:** `classics-reader.js`, `cqOptions(items, idx)`. Ordena los candidatos por la diferencia de largo con la respuesta correcta (`Math.abs(largo − largo)`) y se queda con los 2 primeros que no repiten.
+- **Qué pasa:** cuando todas las respuestas miden lo mismo (los 10 chengyu de 成语 miden 4 caracteres), el orden por largo queda **estable** y los 2 distractores son siempre los **primeros ítems del módulo** (los dos primeros que no sean la correcta), pregunta tras pregunta y partida tras partida. Con los otros 9 clásicos pasa en menor grado (varios ítems comparten largo). Se encontró leyendo el código al planear 成语; **no se midió** con partidas repetidas.
+- **Qué falta:** elegir los distractores de entre los candidatos de largo parecido **al azar** (por ejemplo, de los 8 más cercanos, como hace `listenOptions` en `app.js`), sin tocar la mezcla de posiciones (Fisher-Yates) que ya hay.
+- **Prueba a agregar:** una en `tools/test-classics-cq.js` (o una nueva) que juegue el quiz varias veces y compruebe que los distractores no son siempre los mismos, y que la correcta nunca queda repetida entre las opciones.
+- **Estado:** pendiente. **Va en su propia rama, después de `feat/chengyu`**; no entra en ese PR.
+
+## Lector de Clásicos: el pie se sale 5 px a 320 px de ancho
+
+- **Dónde:** `classics-reader.js` (`renderBlock`), pie `.lq-story-foot`: los botones 🇪🇸, 🔤, ⚡, ✨ y 🎯 en fila.
+- **Cuánto (medido el 2026-11-30, 320 × 800, Chromium de Playwright):** el botón «✨ Karaoke» (`#cr-kara`) va de x = 244 a x = **325**, 5 px fuera de la pantalla. Es igual en 大學, 论语, 心经 y 成语 (mismos números). La página **no** se desplaza (`scrollWidth` = 320): el borde del botón queda recortado, no hay scroll horizontal. A 360 px entra.
+- **Cómo se encontró:** al escribir `tests/clasico-chengyu.test.js`, cuyo chequeo «sin desborde» marcó ese botón. La prueba nueva mira solo la página y las líneas con su ficha (el área de este módulo); el pie queda fuera a propósito, por no ser de este PR.
+- **Qué falta:** que el pie pase a dos filas (o que los botones se achiquen) por debajo de ~330 px; `style.css`, sin tocar el lector.
+- **Estado:** pendiente. No se corrigió.
+
 ## Diferido (nada de esto está aprobado todavía)
 
 Cada punto empieza con una Fase 1 de solo lectura y el OK del usuario antes de implementar.

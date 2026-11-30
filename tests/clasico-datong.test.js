@@ -1,5 +1,5 @@
 // tests/clasico-datong.test.js — el clásico 禮運大同篇 en el lector de clásicos (classics-datong.js + classics-reader.js).
-//   · aparece en la lista de Clásicos (10.º) y NO en la hoja de módulos de Hoy (siguen 9)
+//   · aparece en la lista de Clásicos (10.º; el 11.º es Chengyu) y NO en la hoja de módulos de Hoy (siguen los 9 de antes + Chengyu = 10)
 //   · arranca en tradicional; con 简 elegido para «HSK y el resto», simplificado; con 繁 elegido, tradicional
 //   · cada carácter muestra el zhuyin GUARDADO (el del PDF); el botón Pinyin muestra el pinyin guardado (長 zhǎng, 惡 wù, 分 fèn),
 //     nunca el de pinyin-pro (cháng, è, fēn), también si el pinyin ya estaba ON al abrir y tras re-dibujar
@@ -63,13 +63,13 @@ const K = 'Clasicos-Datong';
     {
         const { ctx, p, errs } = await abrir();
         const L = await p.evaluate(() => ({ cards: [...document.querySelectorAll('#cread-list .cr-card')].map(c => c.dataset.mod), mods: CR_DEBUG.mods, enHoy: CLASSICS_MODULES.includes('Clasicos-Datong') }));
-        ok(L.cards.length === 10 && L.cards[9] === K && L.mods === 10, 'lista de Clásicos: 10 tarjetas, la nueva al final ' + L.cards.slice(-1));
+        ok(L.cards.length === 11 && L.cards[9] === K && L.cards[10] === 'Clasicos-Chengyu' && L.mods === 11, 'lista de Clásicos: 11 tarjetas, Datong 10.º y Chengyu al final ' + L.cards.slice(-2));
         const card = await p.evaluate((K) => { const c = document.querySelector('#cread-list .cr-card[data-mod="' + K + '"]'); return [c.querySelector('.cr-es').textContent, (c.querySelector('.cr-sub') || {}).textContent, document.querySelectorAll('#cread-list .cr-sub').length]; }, K);
         ok(card[0] === 'Texto de la Gran Armonía' && card[1] === 'Del capítulo Liyun (禮運) del Libro de los Ritos (禮記)' && card[2] === 1, 'tarjeta: título y línea del capítulo, solo en este clásico ' + JSON.stringify(card));
         ok(!L.enHoy, 'no entra en Hoy (CLASSICS_MODULES)');
         await p.click('#cr-close'); await p.evaluate(() => showView('hoy')); await p.click('#mod-btn'); await p.waitForTimeout(300);
         const cls = await p.evaluate(() => document.querySelectorAll('.ms-sec[data-sec="classics"] .ms-item').length);
-        ok(cls === 9, 'hoja de módulos de Hoy: siguen 9 clásicos (' + cls + ')');
+        ok(cls === 10, 'hoja de módulos de Hoy: 10 clásicos (los 9 de antes + Chengyu; Datong no) (' + cls + ')');
         ok(!errs.length, 'lista sin errores JS ' + errs.join('/'));
         await ctx.close();
     }
