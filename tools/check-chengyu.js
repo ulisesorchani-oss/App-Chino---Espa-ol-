@@ -80,33 +80,28 @@ if (cp.spawnSync(PY, ['-c', 'import opencc'], { encoding: 'utf8' }).status !== 0
 // ── pinyin ──
 const malPy = E.filter(e => e.py !== g.d.pyFor(e.zh)).map(e => e.zh + ': guardado «' + e.py + '», pinyinFor «' + g.d.pyFor(e.zh) + '»');
 ok(!malPy.length, 'py = pinyinFor(zh, \'hsk\') (la convención del lector), en los ' + E.length + ' chengyu' + (malPy.length ? ': ' + malPy.join(' | ') : ''));
-ok(E.every(e => e.pyEj === (e.ej_py_corr != null ? e.ej_py_corr : g.d.pyFor(e.ejemplo_zh))), 'el pinyin de cada ejemplo = pinyinFor(ejemplo_zh, \'hsk\'), salvo las entradas con ej_py_corr (declaradas)');
-// ej_py_corr / py_corr: ÚNICAS correcciones permitidas = la tabla CORRECCIONES del build (地 dì→de, 血 xuè→xiě, 得 dé→de), un token por carácter; pinyinFor NO se toca
-const TAB = B.CORRECCIONES;
-const desvios = (auto, corr, texto) => { const a = auto.split(' '), b = corr.split(' '), ch = Array.from(texto);
-    return a.length !== b.length || a.length !== ch.length || !b.some((t, k) => t !== a[k]) || b.some((t, k) => t !== a[k] && !(TAB[ch[k]] && a[k] === TAB[ch[k]][0] && t === TAB[ch[k]][1])); };
-ok(JSON.stringify(TAB) === JSON.stringify({ '地': ['dì', 'de'], '血': ['xuè', 'xiě'], '得': ['dé', 'de'] }), 'tabla de correcciones declaradas (literal, independiente del build): 地 dì→de, 血 xuè→xiě y 得 dé→de; nada más');
-const CORR = E.filter(e => e.ej_py_corr != null);
-const malCorr = CORR.filter(e => desvios(g.d.pyFor(e.ejemplo_zh), e.ej_py_corr, e.ejemplo_zh)).map(e => e.zh);
-ok(!malCorr.length && CORR.length > 0, 'ej_py_corr solo cambia lo declarado (un token por carácter) y corrige algo, en ' + CORR.length + ' frases' + (malCorr.length ? ' · MAL: ' + malCorr.join(' ') : ''));
-const PYC = E.filter(e => e.py_corr != null);
-const malPyC = PYC.filter(e => e.py !== g.d.pyFor(e.zh) || desvios(g.d.pyFor(e.zh), e.py_corr, e.zh)).map(e => e.zh);
-ok(!malPyC.length && JSON.stringify(PYC.map(e => e.zh)) === JSON.stringify(['一针见血']), 'py_corr (el chengyu): solo 一针见血, y solo cambia «xuè» → «xiě»; py sigue siendo lo que da pinyinFor' + (malPyC.length ? ' · MAL: ' + malPyC.join(' ') : ''));
-const CON_CORR = ['不以为然', '废寝忘食', '一本正经', '迫不及待', '全心全意', '理直气壮', '小心翼翼', '依依不舍', '沉鱼落雁', '一针见血', '狼吞虎咽']; // lista INDEPENDIENTE de lo que genera el build: 地 adverbial (9) + 得 de complemento (1: 美得) + 血 (1)
-// 得 NO se puede exigir por carácter: 赢得 (frase 13) lleva «dé» y está bien; por eso la cobertura es la lista de arriba, y 地 / 血 sí se exigen siempre
-ok(E.every(e => CON_CORR.includes(e.zh) === (e.ej_py_corr != null)) && CORR.length === CON_CORR.length && E.every(e => !/[地血]/.test(e.ejemplo_zh) || e.ej_py_corr != null) && E.find(e => e.zh === '轻而易举').ej_py_corr == null && /赢得/.test(E.find(e => e.zh === '轻而易举').ejemplo_zh),
-    'toda frase con 地 adverbial, con 血 o con el 得 de complemento lleva la corrección y solo ellas (' + CON_CORR.length + ': ' + CON_CORR.join(' ') + '); 赢得 (dé, correcto) no se toca');
-ok(CORR.every(e => Array.from(e.ejemplo_zh).every((h, k) => !(TAB[h] && e.pyEj.split(' ')[k] === TAB[h][0]))) && PYC.every(e => Array.from(e.zh).every((h, k) => !(TAB[h] && e.pyShown.split(' ')[k] === TAB[h][0]))),
-    'lo corregido se ve corregido: ni un «dì» ni un «xuè» suelto donde hay una corrección declarada');
-{ // la hoja marca «corregido a mano» en la fila de cada frase corregida y en ninguna otra
-    // filas de la tabla de frases de ejemplo: 7 columnas (la de los chengyu tiene 10)
-    const filas = md.split('\n').filter(l => /^\| \d\d \| /.test(l) && l.split(' | ').length === 7);
-    const marcadas = filas.filter(l => l.includes('corregido a mano')).map(l => l.slice(2, 4));
-    ok(JSON.stringify(marcadas) === JSON.stringify(CORR.map(e => e.id.slice(-2))) && filas.length === E.length && md.includes('## Pinyin corregido a mano'), 'la hoja de revisión marca «corregido a mano» solo en las filas de ejemplo ' + marcadas.join(', ') + ' y tiene la sección con el antes y el después');
-    const filasZh = md.split('\n').filter(l => /^\| \d\d \| /.test(l) && l.split(' | ').length === 10);
-    ok(filasZh.length === E.length && JSON.stringify(filasZh.filter(l => l.includes('corregido a mano')).map(l => l.slice(2, 4))) === JSON.stringify(PYC.map(e => e.id.slice(-2))), 'la hoja marca «corregido a mano» en la fila del chengyu de py_corr (' + PYC.map(e => e.zh).join(' ') + ') y en ninguna otra de la tabla de chengyu');
+// Desde fix/pinyin-particulas pinyinFor da bien 地 y 得 de partícula, 著 y 血 de 一针见血: la fuente NO lleva correcciones manuales. El mecanismo (ej_py_corr / py_corr + la tabla CORRECCIONES del build)
+// se conserva con la tabla VACÍA para un caso futuro que pinyinFor no resuelva: mientras esté vacía, cualquier corrección es un error de build.
+ok(E.every(e => e.pyEj === g.d.pyFor(e.ejemplo_zh) && e.pyShown === e.py), 'el pinyin de cada ejemplo = pinyinFor(ejemplo_zh, \'hsk\') y el de cada chengyu = py: sin correcciones manuales');
+ok(JSON.stringify(B.CORRECCIONES) === '{}', 'la tabla de correcciones declaradas está VACÍA (literal, independiente del build): pinyinFor ya da bien 地, 得, 著 y 血');
+ok(E.every(e => e.ej_py_corr == null && e.py_corr == null), 'ninguna entrada lleva ej_py_corr ni py_corr (con la tabla vacía el build las rechazaría)');
+// valores esperados LITERALES de lo que antes se corregía a mano (las 11 frases y el chengyu 一针见血), más la frase de 赢得 («dé», correcto: no se toca)
+const GOLD_EJ = {
+    '不以为然': 'tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。', '废寝忘食': 'wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。',
+    '一本正经': 'tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。', '迫不及待': 'tā pò bù jí dài de dǎ kāi le lǐ wù 。',
+    '全心全意': 'tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。', '理直气壮': 'tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。',
+    '小心翼翼': 'tā xiǎo xīn yì yì de zǒu zài bīng shàng 。', '依依不舍': 'lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。',
+    '沉鱼落雁': 'tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。', '一针见血': 'tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。',
+    '狼吞虎咽': 'tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。',
+    '轻而易举': 'duì tā lái shuō ， yíng dé zhè chǎng bǐ sài qīng ér yì jǔ 。'   // 赢得: «dé»
+};
+const malGold = Object.keys(GOLD_EJ).filter(z => E.find(e => e.zh === z).pyEj !== GOLD_EJ[z]).map(z => z + ': «' + E.find(e => e.zh === z).pyEj + '»');
+ok(!malGold.length && Object.keys(GOLD_EJ).length === 12, 'valores literales: las 11 frases que se corregían a mano (地 adverbial ×9, 美得, 一针见血) y la de 赢得 dan el pinyin esperado' + (malGold.length ? ' · MAL: ' + malGold.join(' | ') : ''));
+ok(E.find(e => e.zh === '一针见血').pyShown === 'yì zhēn jiàn xiě' && E.find(e => e.zh === '一针见血').py === 'yì zhēn jiàn xiě', 'valor literal: el chengyu 一针见血 se muestra «yì zhēn jiàn xiě» (lo da pinyinFor)');
+ok(E.every(e => !/地/.test(e.ejemplo_zh) || /(^| )de( |$)/.test(e.pyEj)) && E.every(e => !/(^| )dì( |$)/.test(e.pyEj)), 'ninguna frase tiene un «dì» suelto: 地 adverbial sale «de»');
+{ // la hoja: ninguna fila marcada «corregido a mano» y la sección lo dice
+    ok(!md.includes('⚠ corregido a mano') && /\*\*Ninguno\.\*\*/.test(md) && md.includes('## Pinyin corregido a mano'), 'la hoja de revisión no marca ninguna fila «corregido a mano» y su sección dice «Ninguno»');
 }
-ok(/pinyin-familias\.js/.test(rd('docs/pendientes-app.md')) && !/ej_py_corr|py_corr/.test(rd('pinyin-familias.js')), 'pinyinFor no se tocó (pinyin-familias.js no menciona ej_py_corr ni py_corr; la corrección vive en la fuente)');
 const malDic = E.filter(e => {
     if (!e.py_diccionario) return false;
     const a = e.pyShown.split(' '), b = e.py_diccionario.split(' '), h = han(e.zh);

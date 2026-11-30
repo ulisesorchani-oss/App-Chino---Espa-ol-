@@ -14,6 +14,16 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 const K = 'Clasicos-Chengyu';
 const E = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'chengyu', 'fuente.json'), 'utf8')).entradas;
 const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
+// Valores esperados LITERALES del pinyin de las frases que 成语 corregía a mano antes de fix/pinyin-particulas (地 adverbial → «de», 美得 → «de», 一针见血 → «xiě») y de la de 赢得
+// («dé», correcto: no se toca). Ya no hay correcciones en la fuente: los da pinyinFor SOLA.
+const GOLD = {
+    '不以为然': 'tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。', '废寝忘食': 'wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。',
+    '一本正经': 'tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。', '迫不及待': 'tā pò bù jí dài de dǎ kāi le lǐ wù 。',
+    '全心全意': 'tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。', '理直气壮': 'tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。',
+    '小心翼翼': 'tā xiǎo xīn yì yì de zǒu zài bīng shàng 。', '依依不舍': 'lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。',
+    '沉鱼落雁': 'tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。', '一针见血': 'tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。',
+    '狼吞虎咽': 'tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。', '轻而易举': 'duì tā lái shuō ， yíng dé zhè chǎng bǐ sài qīng ér yì jǔ 。'
+};
 (async () => {
     const b = await chromium.launch({ ...LAUNCH });
     let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL ' + m); } };
@@ -122,17 +132,15 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         // pinyinFor en vivo sobre el SIMPLIFICADO (de ahí sale el pinyin guardado, igual en las dos escrituras). No sobre el texto que se ve: con 繁,
         // pinyinFor lee 著 como «zhù» en 愛著 / 望著 (debe ser «zhe»; límite de pinyinFor anotado en docs/pendientes-app.md, no un error de los datos).
         const gen = await p.evaluate((L) => L.map(([z, ej]) => ({ l: pinyinFor(z, 'hsk'), e: pinyinFor(ej, 'hsk') })), Eb.map(e => [e.zh, e.ejemplo_zh]));
-        const TAB = { '地': ['dì', 'de'], '血': ['xuè', 'xiě'], '得': ['dé', 'de'] }; // correcciones declaradas (literal, independiente del build)
-        // se aparta de lo que da pinyinFor en vivo SOLO en un carácter de la tabla (dì→de, xuè→xiě, dé→de); pinyinFor no se tocó
-        const soloTabla = (chars, shown, live) => { const a = shown.split(' '), b = live.split(' '); return a.length === b.length && a.length === Array.from(chars).length && a.every((t, k) => t === b[k] || (TAB[Array.from(chars)[k]] && b[k] === TAB[Array.from(chars)[k]][0] && t === TAB[Array.from(chars)[k]][1])); };
-        ok(JSON.stringify(r.py) === JSON.stringify(Eb.map(e => e.py_corr != null ? e.py_corr : e.py)) && Eb.every((e, i) => e.py === gen[i].l && (e.py_corr != null ? (r.py[i] !== gen[i].l && soloTabla(e.zh, r.py[i], gen[i].l)) : r.py[i] === gen[i].l)),
-            tag + ' Pinyin ON: la línea muestra la fuente (py_corr si la hay) y pinyinFor en vivo da lo de siempre; ' + Eb.filter(e => e.py_corr != null).length + ' con corrección declarada (' + r.py[0] + ' …)');
-        const espEj = Eb.map((e, i) => e.ej_py_corr != null ? e.ej_py_corr : gen[i].e);
-        ok(JSON.stringify(r.ej.map(x => x.py)) === JSON.stringify(espEj) && r.ej.every(x => x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado (= pinyinFor, salvo ej_py_corr)');
-        // 地 adverbial (dì→de) y 血 (xuè→xiě): se ve corregido (en la fuente) y pinyinFor, que NO se tocó, sigue dando lo de antes en vivo
-        const iC = Eb.map((e, i) => e.ej_py_corr != null ? i : -1).filter(i => i >= 0);
-        ok(iC.length === [3, 5, 3][bi] && iC.every(k => soloTabla(Eb[k].ejemplo_zh, r.ej[k].py, gen[k].e) && r.ej[k].py !== gen[k].e && !Array.from(Eb[k].ejemplo_zh).some((h, m) => TAB[h] && r.ej[k].py.split(' ')[m] === TAB[h][0])), tag + ' ' + iC.length + ' frases corregidas (' + iC.map(k => Eb[k].zh).join(' ') + '): se ven «de» / «xiě»; pinyinFor en vivo sigue dando «dì» / «xuè» / «dé» (no se tocó en este PR)');
-        ok(r.ej.every((x, i) => iC.includes(i) || x.py === gen[i].e), tag + ' las otras ' + (10 - iC.length) + ' frases siguen siendo exactamente pinyinFor');
+        // Sin correcciones manuales: lo que se ve en la línea y en el ejemplo es EXACTAMENTE lo que da pinyinFor en vivo
+        ok(JSON.stringify(r.py) === JSON.stringify(Eb.map(e => e.py)) && Eb.every((e, i) => r.py[i] === gen[i].l), tag + ' Pinyin ON: la línea de cada chengyu = pinyinFor en vivo (' + r.py[0] + ' …)');
+        ok(r.ej.every((x, i) => x.py === gen[i].e && x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado = pinyinFor en vivo (sin correcciones manuales)');
+        // valores LITERALES de lo que antes se corregía a mano; 赢得 (轻而易举) sigue «dé»
+        const iG = Eb.map((e, i) => GOLD[e.zh] !== undefined ? i : -1).filter(i => i >= 0);
+        ok(iG.length === [3, 6, 3][bi] && iG.every(k => r.ej[k].py === GOLD[Eb[k].zh]), tag + ' ' + iG.length + ' frases con valor literal (' + iG.map(k => Eb[k].zh).join(' ') + '): 地 adverbial «de», 美得 «de», 一针见血 «xiě», 赢得 «dé»');
+        const k1 = Eb.findIndex(e => e.zh === '一针见血');
+        if (k1 >= 0) ok(r.py[k1] === 'yì zhēn jiàn xiě', tag + ' el chengyu 一针见血 se muestra «yì zhēn jiàn xiě» (lo da pinyinFor)');
+        ok(r.ej.every((x) => !/(^| )(dì|xuè)( |$)/.test(x.py)), tag + ' ninguna frase muestra «dì» ni «xuè» sueltos');
         if (bi === 0) ok(r.py[7] === 'bú yì ér fēi' && r.py[8] === 'yì běn zhèng jīng', tag + ' 不翼而飞 = bú yì ér fēi y 一本正经 = yì běn zhèng jīng (decidido: igual que la línea del lector; la forma de diccionario va en la hoja)');
         await p.click('#cr-py'); await p.waitForTimeout(100); r = await leer(p);
         ok(r.pyHidden.every(Boolean) && r.ejPyOculto.every(Boolean), tag + ' Pinyin OFF oculta el de la línea y el del ejemplo');
@@ -201,10 +209,10 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
             let r = await resp(ids[i], e.zh);
             ok(r.res === 'correct' && r.shown.includes('___') && !r.shown.includes(e.zh), 'zh · ' + e.zh + ': el hueco es el chengyu entero y se acepta en simplificado (' + r.res + ') · «' + r.shown + '»');
             r = await resp(ids[i], e.zhT); ok(r.res === 'correct', 'zh · ' + e.zh + ': y en tradicional «' + e.zhT + '» (' + r.res + ')');
-            // el pinyin de la tarjeta (#pinyin-display) es el guardado: con ej_py_corr, «de» y no «dì»
+            // el pinyin de la tarjeta (#pinyin-display) es el guardado: el literal de GOLD («de» y no «dì»)
             const pd = await p.evaluate((id) => { state.showPinyin = true; const f = getFiltered(); state.currentIndex = f.findIndex(s => s.id === id); renderCurrentSentence();
                 const el = document.getElementById('pinyin-display'); return { txt: el.textContent, oculto: el.classList.contains('hidden'), stored: f[state.currentIndex].pinyin }; }, ids[i]);
-            ok(!pd.oculto && pd.txt === pd.stored && !/(^| )(dì|xuè)( |$)/.test(pd.txt) && (e.ej_py_corr == null || pd.txt === e.ej_py_corr), 'zh · ' + e.zh + ': #pinyin-display = el pinyin guardado' + (e.ej_py_corr != null ? ' (corregido: «de» / «xiě», sin «dì» ni «xuè»)' : ''));
+            ok(!pd.oculto && pd.txt === pd.stored && !/(^| )(dì|xuè)( |$)/.test(pd.txt) && (GOLD[e.zh] === undefined || pd.txt === GOLD[e.zh]), 'zh · ' + e.zh + ': #pinyin-display = el pinyin guardado' + (GOLD[e.zh] !== undefined ? ' (= el valor literal, sin «dì» ni «xuè»)' : ''));
         }
         ok(!errs.length, 'Hoy (chino) sin errores JS ' + errs.join('/'));
         await ctx.close();

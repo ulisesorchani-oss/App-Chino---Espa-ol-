@@ -100,7 +100,36 @@ las ve Ulises antes de tocar código de la app.
 - **Con 了 y 什么 después de una entrada con 为** se deja la lectura de pinyin-pro: «變為了現實» (biànwéi le) sale «biàn wèi le».
 - **Sin mutación propia:** la regla «coincidencia más larga primero» (no hay claves que se contengan entre sí hoy).
 
-## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) y lee 地 partícula como «dì», 得 de complemento como «dé» (y 血 de 一针见血 como «xuè»)
+## Pinyin: 地, 得, 著 y 血 — CORREGIDOS en `fix/pinyin-particulas` (lo medido, cómo y los límites)
+
+- **Qué se corrigió** (todo dentro de `pinyinFor`, capa «C» de `pinyin-familias.js`; `pinyinPro` y sus otros llamadores no cambian): 地 adverbial «dì» → «de» (慢慢地); 得 de complemento «dé» → «de» (说得对, 美得沉鱼落雁, 看得见); 著 en tradicional «zhù» → «zhe» / «zháo» / «zhuó» (拿著, 著急, 著手); 血 de 一针见血 «xuè» → «xiě»; 非得 y 总得 «děi»; y las neutras 舍不得 / 怪不得 / 恨不得 / 看得出 / 受得了.
+- **Cómo:** «por defecto + excepciones», porque `pinyinFor` recibe texto libre. Las listas son **estáticas** (no dependen del orden de carga ni de que el vocabulario esté): 148 palabras con «dì» (77 del vocabulario + 71 comunes que no están en los datos); 83 con «dé» (40 del vocabulario + 43 comunes: 不得不, 得到, 取得, 难得, 心得, 得意, 得罪, 得分, 了不得, 不得已, 适得其反…); y 30 con «zhù» (5 del vocabulario + 25, con variantes tradicionales: 著名, 著作, 显著, 巨著…). `tests/pinyin-particulas.test.js` comprueba contra el vocabulario HSK/TOCFL que cada palabra siga leyéndose así.
+- **Medido el 2026-11-30 sobre 28 145 cadenas de chino de la app** (antes = `pinyinFor` de `main`, después = el nuevo): 200 cambian. 得 «dé» → «de»: 103 · 著 «zhù» → «zhe»: 60, → «zháo»: 12, → «zhuó»: 9 · 地 «dì» → «de»: 28 · 血: 0 (一针见血 solo está en el módulo 成语). Cambios en OTROS caracteres (colaterales, todos intencionales y correctos): 舍不得 «shè bù» → «shě bu», 怪不得 / 恨不得 «bù» → «bu» (neutro), 受得了 «le» → «liǎo», y el 不 de 睡不著 / 用不著 pasa de «bú» a «bù» porque 著 dejó de ser de 4.º tono.
+- **Qué NO cambia (con prueba):** 地 como sustantivo (这块地, 一片地, 地 al final de la frase, 土地, 地方, 当地, 地铁, 天长地久), 得 con «dé» (不得不, 得到, 取得, 难得, 心得, 得意, 得罪, 得分, 了不得, 不得已, 适得其反, 获得, 赢得, 值得, 任何人不得入内) y 我得了病 («dé le»), 著 en 著名 / 著作 / 顯著 / 巨著, 血 suelto y 流血.
+- **Límites conocidos (sin resolver; van a «Para el docente (pinyin)»):**
+  - **«děi» con sujeto** (我得 + verbo): 我星期一得交作业 (`data-embedded.js:648`), 人们过河得绕很远的路 (`lessons.js:4378`), 我得一天吃三次这个药 (`data-embedded.js:630`, y `data/sentences.json`, staging). Antes salían «dé», ahora «de»: **los dos mal** (deben ser «děi»); sin saber la clase de palabra no se distingue de un complemento.
+  - **V + 得到 / 得出 / 得了 potenciales** (看得到, 做得到, 吃得了): siguen «dé» (como antes); 受得了 y 看得出, que están en el vocabulario, van por palabra.
+  - **著 «zháo» de 睡不著 / 用不著** sale «zhe» (pinyin-pro lo lee así también en simplificado); mejora respecto de «zhù», pero no es «zháo».
+  - **«帶著名片» / «拿著作業»** contienen 著名 / 著作 y se leen «zhù» (debe ser «zhe»): más raro que 著名 / 著作 como palabra.
+- **Datos del vocabulario que contradicen al diccionario (se dejaron como estaban):** 不见得, 巴不得, 顾不得 y 落得 figuran con «dé» en el vocabulario HSK; el diccionario las trata como neutras. 值得 es «zhídé» en HSK y «zhíde» en TOCFL.
+- **成语:** ya no lleva correcciones manuales (`ej_py_corr` / `py_corr`); `pinyinFor` da las 12 lecturas y el diff de **datos** de `classics-chengyu.js` quedó vacío. El mecanismo de corrección declarada se conserva con la tabla `CORRECCIONES` **vacía** (`tools/build-chengyu.js`).
+- **Estado:** corregido. Lo que sigue **pendiente** de la sección de abajo es el tono neutro de 子 / 拾 (rama `fix/pinyin-neutro`) y los colores de tono de Hoy (sección siguiente).
+
+## Colores de tono de Hoy: usan `pinyinPro` directo, no `pinyinFor` (127 de 670 oraciones cambiarían) — rama aparte
+
+- **Dónde:** `app.js`, dos lugares: `renderWordHanzi` (~2123, tarjetas de palabra) y `renderSentenceText` (~2160, oraciones), con los colores de tono activados (apagados por defecto, `showToneColors`): `pinyinPro.pinyin(texto, { type: 'all' })`, no `pinyinItemsFor`.
+- **Qué pasa:** el color sale del tono que da pinyin-pro SOLO: sin las correcciones de `pinyinFor` y, en tradicional, sin la conversión a simplificado.
+- **Medido el 2026-11-30:** de las 670 oraciones distintas de Hoy (`chinese_simp_full` y `chinese_trad_full` de `data-embedded.js`), el color de tono cambiaría en **127** (19 %) con `pinyinItemsFor`, en 149 de 5 401 caracteres. Casi todo es texto tradicional leído por pinyin-pro: 嗎 «má» → «ma» (37), 們 «mén» → «men» (20), 於 «wū» → «yú» (14), 個 «gè» → «ge» (13), 為 «wéi» → «wèi» (10), 間 «jiàn» → «jiān» (8), 麼 «mó» → «me» (6), 幾 «jī» → «jǐ» (5), 應 «yīng» → «yìng» (4)… y algunas por la convención TOCFL (行李 «xíngli» → «xíng lǐ», 便宜 «piányi» → «pián yí»). Con esta rama, además, 地 / 得 / 著 de partícula se pintarían bien.
+- **Qué falta:** que ambos lugares usen `pinyinItemsFor(texto, 'hsk' | 'tocfl')` (con `pinyinPro` de respaldo cuando devuelve `null`); es un cambio visible de Hoy, con su prueba. **Va en una rama aparte**: decidido al planear `fix/pinyin-particulas`.
+- **Estado:** pendiente.
+
+## `fix/pinyin-neutro` (rama siguiente): tono neutro de 子, 拾… que `pinyinFor` marca pleno
+
+- **Alcance:** 子 en 虫子 y 小伙子, 拾 en 收拾 y el patrón (sílabas neutras que pinyin-pro no marca). **Estaban en el alcance de `fix/pinyin-particulas`**, pero se dejaron para esta rama porque aquella ya era grande.
+- **Lo medido y las listas de dónde aparecen están en la sección de abajo** («Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro»): 虫子 / 小伙子 «zǐ» y 收拾 «shí» en la familia HSK; en TOCFL, 虫子 y 小伙子 salen bien por la tabla `PINYIN_TOCFL` y 收拾 no. **Alcance real sin medir**: la forma de medirlo es comparar `pinyinFor` de cada palabra HSK/TOCFL con su pinyin de diccionario (que sí trae el neutro) y listar las diferencias solo de tono.
+- **Estado:** pendiente.
+
+## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) — pendiente en `fix/pinyin-neutro`; el historial de 地, 得, 著 y 血 quedó CORREGIDO en `fix/pinyin-particulas` (ver arriba)
 
 - **Dónde:** `pinyinFor` / `pinyinArrayFor` (`pinyin-familias.js`), que parte de `pinyinPro.pinyin(texto, { type: 'array' })`. pinyin-pro lee la sílaba final de estas palabras con tono pleno; en la familia TOCFL hay además una tabla por palabra (`window.PINYIN_TOCFL`, `pinyin-tocfl.js`) que las corrige solo si la palabra está en ella.
 - **Qué sale (medido el 2026-11-30 con pinyin-pro, `pinyin-familias.js`, `familyOf` de `app.js` y `pinyin-tocfl.js` cargados; `pinyinPro.pinyin` solo da lo mismo que la familia «HSK y el resto»):**
@@ -129,11 +158,11 @@ las ve Ulises antes de tocar código de la app.
   - **No cuentan (en estos «dì» es correcto):** 天长地久 y 天经地义 (`data-embedded.js`), 翻天覆地 (`hsk5.json`), 於地 (`classics-datong.js`) y 分地之利 / 因地之利 (`classics.js`).
   - **Cobertura:** es un piso, no un total: no mira textos que el alumno escribe o pega, ni 地 al inicio de un tramo, y puede mezclar algún sustantivo que no estaba en la lista de compuestos.
   - **Dónde se ve en pantalla** (`pinyinFor` en vivo): el Lector (`reader.js`, `pinyinItemsFor`), las lecciones (`lessons-graduated.js`), la práctica tipo examen (`exam-practice.js`) y «Pronunciación libre» (`free-talk.js`). **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy (`app.js` ~2160, `pinyinPro.pinyin(displayText, { type: 'all' })`, apagados por defecto) pintan 地 con el color del 4.º tono en lugar del neutro.
-  - **En 成语 está resuelto a mano, sin tocar `pinyinFor`:** el campo opcional `ej_py_corr` de `tools/chengyu/fuente.json` reemplaza el pinyin del ejemplo en 11 frases (9 con 地 adverbial: 05, 07, 09, 12, 14, 16, 17, 19 y 30; la 25 con 得 de complemento «美得»; la 29 con 血), `check-chengyu.js` lo limita a una tabla de correcciones declaradas (地 dì→de, 血 xuè→xiě, 得 dé→de) y la hoja lo marca «corregido a mano». Los **colores de tono de Hoy** siguen dando el 4.º tono en 地 en esas frases.
+  - **(Historial) En 成语 estaba resuelto a mano** con `ej_py_corr` / `py_corr`; **ya no**: `pinyinFor` lo da bien desde `fix/pinyin-particulas`.
   - **Para arreglarlo (rama aparte):** una regla en `pinyin-familias.js` para 地 tras adverbio/adjetivo y delante de un verbo (o una tabla por palabra, como `PINYIN_TOCFL`), y que los colores de tono de Hoy usen `pinyinItemsFor` en vez de `pinyinPro` directo. Con su prueba en `tests/pinyin-correcciones.test.js`. Cuando esté, `ej_py_corr` deja de hacer falta (el validador avisa si «no corrige nada»).
 - **Mismo defecto, tercer carácter: 血 en 一针见血 sale «xuè» y debe ser «xiě»** (lo confirmó el pedido de la tanda 3). `pinyinFor` y pinyin-pro dan «xuè» siempre: `血` suelto, 流血, 吐血 y `一针见血` (`yì zhēn jiàn xuè`, medido el 2026-11-30). 血 tiene dos lecturas, «xuè» (lengua escrita) y «xiě» (habla); cuál va depende de la palabra y **no medí qué otras palabras de la app pedirían «xiě»**.
   - **Dónde aparece en los datos actuales:** 一针见血 solo está en `tools/chengyu/fuente.json` (tanda 3, `chengyu_29`); no figura en `data-embedded.js`, `lessons*.js`, `readings*.js` ni en `data/*.json`.
-  - **En 成语 está resuelto a mano:** `py_corr` (el chengyu: `yì zhēn jiàn xiě`) y `ej_py_corr` (la frase), declarados en la hoja de revisión; `pinyinFor` no se tocó. La forma de diccionario (`yī zhēn jiàn xiě`) también está anotada.
+  - **(Historial) En 成语 estaba resuelto a mano** (`py_corr` / `ej_py_corr`); **ya no**: `pinyinFor` da «xiě».
   - **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy pintan 血 con el color del 4.º tono (el de «xuè»); «xiě» es 3.º.
   - **Para arreglarlo (rama aparte, junto con 地):** una tabla por palabra o regla en `pinyin-familias.js` (一针见血, 吐血…) y que los colores de tono usen `pinyinItemsFor`. Cuando esté, `py_corr` y `ej_py_corr` dejan de hacer falta (el validador avisa si «no corrige nada»).
 - **Mismo defecto, cuarto carácter: 得 como complemento (V/A + 得 + grado) sale «dé» y debe ser «de»** (她美得沉鱼落雁 → «měi dé», no «měi de»). Es **mucho más común que los otros**: pinyin-pro y `pinyinFor` leen «dé» en casi todo 得 de complemento, también con línea completa (medido el 2026-11-30: 你说得对 → «nǐ shuō dé duì», 他跑得很快 → «tā pǎo dé hěn kuài», 我们玩得很开心 → «wán dé hěn kāi xīn»). 觉得 y 记得 salen bien («jué de», «jì de») con línea completa.
@@ -148,7 +177,7 @@ las ve Ulises antes de tocar código de la app.
   - **En 成语 no se ve en pantalla:** la ficha y Hoy muestran el pinyin **guardado** (calculado desde el simplificado, «zhe» en las dos escrituras). Solo la prueba de Playwright lo notó, porque comparaba contra `pinyinFor` en vivo sobre el texto que se ve; ahora compara contra el simplificado.
   - **Para arreglarlo (rama aparte, con lo de 地 y 血):** una regla por palabra o por contexto en `pinyin-familias.js` (著 como sufijo de verbo → «zhe»), cuidando que 著名 y 著作 sigan en «zhù», con su prueba en `tests/pinyin-correcciones.test.js`.
 - **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
-- **Estado:** pendiente. **No se corrige en `feat/chengyu`**: va en su propia rama (arreglo en `pinyin-familias.js` o en la tabla, con su prueba en `tests/pinyin-correcciones.test.js`).
+- **Estado:** 子 / 拾 (tono neutro): pendiente, va en `fix/pinyin-neutro`. 地, 得, 著 y 血: **corregidos** en `fix/pinyin-particulas` (ver la sección de arriba).
 
 ## Para el docente (pinyin): lista de preguntas
 
@@ -160,6 +189,12 @@ Todo esto sale de `fix/pinyin-correcciones` (#164); el detalle y los ejemplos es
 4. **處在:** «chǔ zài» en 處在困境, pero 好處在於 y 到處在找 se leen distinto (¿se puede decidir por contexto?).
 5. **定為:** «wèi» (por, para) en 一定為你 / 決定為你 / 肯定為你, y «wéi» (como) en 被定為國家公園, 被認定為英雄, 設定為預設. Con la palabra sola no se distingue; hoy sale «wèi» siempre y los «wéi» siguen mal. ¿Hay una regla simple (qué sigue a 為)?
 6. **髮 en TOCFL: «fǎ» frente a «fà».** Hoy TOCFL usa «fǎ» (lista TOCFL y estándar de Taiwán) y HSK «fà»; cambia 理髮, 千鈞一髮 y 銀髮族 en TOCFL. Si el docente prefiere «fà» también en TOCFL, hay que sacar `'髮': 'fǎ'` de `PINYIN_CARACTERES_TRAD.tocfl` y el «lǐ fǎ» de 理发 (los dos tienen mutación en `tests/pinyin-correcciones.test.js`).
+7. **«děi» con sujeto (`fix/pinyin-particulas`):** 我星期一得交作业 (`data-embedded.js:648`), 人们过河得绕很远的路 (`lessons.js:4378`) y 我得一天吃三次这个药 (`data-embedded.js:630`) deben ser «děi» (deber); hoy salen «de» (antes «dé»: igual de mal). ¿Alguna regla simple para el docente (sujeto + 得 + verbo)? Sin saber la clase de palabra no se distingue de 说得对.
+8. **不见得 / 巴不得 / 顾不得 / 落得:** el vocabulario HSK las trae con «dé» («bùjiàndé», «bābudé»); el diccionario las trata como neutras («bùjiànde», «bābude», «gùbude», «luòde»). Se dejaron como estaban. ¿Cuál es la lectura que quieren los alumnos?
+9. **值得:** «zhídé» en HSK, «zhíde» (neutro) en TOCFL. Hoy la familia HSK da «dé» y la TOCFL «de».
+10. **V + 得到 / 得出 / 得了 potenciales** (看得到, 做得到, 吃得了): quedan «dé» porque se confunden con 得到 / 得出 («obtener», «concluir»). ¿Se puede decidir por contexto?
+11. **著 «zháo» de 睡不著 / 用不著:** salen «zhe»; pinyin-pro los lee así también en simplificado. ¿Los quieren «zháo»?
+12. **«帶著名片» / «拿著作業»** se leen «zhù» por contener 著名 / 著作. ¿Aceptable, o conviene sacar 著作 / 著名 de la lista y vivir con «著名 = zhe» donde 著 es sufijo?
 
 ## Observaciones de Gemini en #166 (muestra de voz) y su veredicto
 

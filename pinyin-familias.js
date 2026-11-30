@@ -138,17 +138,73 @@ const PINYIN_PALABRAS = [
     ['理发', 'lǐ fà', null, 'lǐ fǎ'], ['心脏', 'xīn zàng'], ['肝脏', 'gān zàng'], ['说干就干', 'shuō gàn jiù gàn'], ['干嘛', 'gàn ma'], ['干吗', 'gàn ma'],
     ['变为', 'biàn wéi', PINYIN_NO_WEI], ['列为', 'liè wéi', PINYIN_NO_WEI], ['视为', 'shì wéi', PINYIN_NO_WEI],
     ['尤为', 'yóu wéi', PINYIN_NO_WEI], ['身为', 'shēn wéi', PINYIN_NO_WEI],
-    ['还款', 'huán kuǎn'], ['载体', 'zài tǐ'], ['卷入', 'juǎn rù'], ['钻空子', 'zuān kòng zi']
+    ['还款', 'huán kuǎn'], ['载体', 'zài tǐ'], ['卷入', 'juǎn rù'], ['钻空子', 'zuān kòng zi'],
+    // 血 de 一针见血 es «xiě» (habla), no «xuè»; 非得 y 总得 son «děi» («deber»). (我得 + verbo queda afuera: 我得了病 es «dé le»; ver C.)
+    ['一针见血', 'yì zhēn jiàn xiě'], ['非得', 'fēi děi'], ['总得', 'zǒng děi'],
+    // 受得了 (potencial, del vocabulario): «shòu de liǎo»; la guardia de C (得 + 了 queda como estaba, por 我得了病) la dejaría «dé le»
+    ['受得了', 'shòu de liǎo'],
+    // V + 不得 / 得出 potencial, neutras en el vocabulario (舍不得 «shěbude», 怪不得, 恨不得, 看得出): las cubren 不得 / 得出 de la lista de «dé» de C (不得入内, 得出结论), así que van por palabra.
+    // 不得 suelto sigue «bù dé» (任何人不得入内); otros V + 不得 (看不得, 吃不得) quedan como pinyin-pro, igual que antes.
+    ['舍不得', 'shě bu de'], ['怪不得', 'guài bu de'], ['恨不得', 'hèn bu de'], ['看得出', 'kàn de chū']
 ];
 const _pinyinPalabrasMax = PINYIN_PALABRAS.reduce((m, e) => Math.max(m, Array.from(e[0]).length), 0);
 const _pinyinPalabrasMapa = new Map(PINYIN_PALABRAS.map((e) => [e[0], e]));
+
+// C. por CONTEXTO: las partículas 地 (adverbial) y 得 (complemento) y el 著 sufijo. pinyin-pro lee «dì» / «dé» / «zhù» casi siempre; medido sobre los datos de la app
+//    (723 cadenas con 地, 得, 著 o 血): 地 («慢慢地走») y 得 («说得对», «美得沉鱼落雁») salen «dì» / «dé» y deben ser «de»; 著 en texto tradicional («拿著», «著急») sale «zhù»
+//    y debe ser «zhe» / «zháo» / «zhuó». Como pinyinFor recibe TEXTO LIBRE (Pronunciación libre, textos personales), las reglas son por defecto + EXCEPCIONES explícitas:
+//    · 地 → «de» si está entre dos caracteres chinos, NO es parte de una palabra con «dì» (PINYIN_DI_PALABRAS), no sigue a un clasificador de tierra (这块地, 一片地) y no
+//      precede a 的 (这块地的价格). 地 al principio o al final de la frase, o suelto como sustantivo, sigue «dì».
+//    · 得 → «de» si está entre dos caracteres chinos, NO es parte de una palabra con «dé» (PINYIN_DE_PALABRAS: 不得不, 得到, 取得, 难得, 心得, 得意, 得罪, 得分, 了不得,
+//      不得已, 适得其反…) y no va seguido de 了 (我得了病 es «dé le»). 非得 / 总得 son «děi» (tabla B). 我得 + verbo («děi») NO se resuelve: sin saber la clase de palabra
+//      no se distingue de un complemento (sale «de», como el 得 de complemento; antes salía «dé»: igual de mal).
+//    · 著 → 着 solo para la lectura (el texto que se ve no cambia), salvo las palabras con «zhù» (PINYIN_ZHU_PALABRAS: 著名, 著作, 显著…): pinyin-pro lee 着 «zhe» / «zháo» /
+//      «zhuó» según el contexto (拿着, 着急, 着手).
+//    Las listas salen del vocabulario HSK/TOCFL de la app (tests/pinyin-particulas.test.js comprueba que cada palabra del vocabulario con «dì» / «dé» / «zhù» siga leyéndose así)
+//    más palabras comunes que no están en los datos. Estáticas a propósito: el resultado no depende del orden de carga ni de que el vocabulario esté presente.
+//    Quedan como pinyin-pro (sin cambio): 不见得 / 巴不得 / 顾不得 / 落得 (el vocabulario las trae con «dé»; el diccionario las trata como neutras) y 看得到 (no se distingue de 得到).
+const PINYIN_DI_PALABRAS = ('产地 余地 内地 原地 发源地 各地 园地 土地 地上 地下 地下室 地下水 地主 地位 地势 地区 地名 地图 地址 地域 地带 地形 地摊 地方 地板 地步 地段 地毯 地点 地狱 地球 ' +
+    '地理 地表 地质 地道 地铁 地铁站 地震 地面 场地 基地 境地 墓地 外地 大地 天地 天经地义 天长地久 实地 就地 山地 工地 开天辟地 当地 惊天动地 房地产 暗地里 本地 死心塌地 殖民地 ' +
+    '特地 田地 盆地 目的地 空地 绿地 翻天覆地 耕地 胜地 草地 营地 落地 质地 遍地 道地 陆地 随时随地 ' +
+    // no están en los datos: tierra y lugares
+    '种地 菜地 荒地 平地 低地 高地 谷地 湿地 沙地 林地 旱地 水地 宅地 用地 洼地 坡地 占地 圈地 买地 卖地 租地 拿地 地皮 地雷 地瓜 地沟 地窖 地契 地租 地标 地壳 地核 地心 地利 地头 ' +
+    '地宫 地保 地支 地貌 地府 地中海 地里 厚地 福地 生地 死地 绝地 属地 聚居地 根据地 栖息地 避难地 旅游胜地 阵地 领地 故地 之地 出生地 所在地 居住地 ' +
+    // idiomas con 天…地
+    '地动山摇 天昏地暗 铺天盖地 因地制宜 地大物博 天南地北 天翻地覆 天崩地裂 欢天喜地 地久天长 顶天立地').split(' ');
+const PINYIN_DE_PALABRAS = ('不得 不得不 不得了 不得已 不得而知 不见得 值得 取得 只得 哭笑不得 多劳多得 巴不得 得不偿失 得了 得以 得体 得出 得分 得到 得力 得天独厚 得失 得奖 得当 得意 得意扬扬 得手 ' +
+    '得益于 得知 得罪 心安理得 心得 怡然自得 所得 获得 落得 赢得 难得 难得一见 顾不得 ' +
+    // no están en los datos
+    '了不得 适得其反 得病 得宠 得志 得空 得便 得逞 得闲 得名 得益 得人 得法 得济 得救 得胜 洋洋得意 扬扬得意 得意洋洋 得意忘形 志得意满 求之不得 求而不得 不可得 得不到 ' +
+    '得而复失 相得益彰 相得 习得 博得 求得 换得 享得 赚得 得寸进尺 得过且过 得心应手 自得其乐 自得 不得人心 不得志 偶得 得鱼忘筌').split(' ');
+// Solo palabras donde 著 NO puede ser el sufijo del verbo. Quedan afuera a propósito 著书 / 著有 / 著者 (拿著书, 看著有人, 看著者: contienen la palabra pero 著 es «zhe»);
+// 著名 y 著作 se mantienen aunque «帶著名片» o «拿著作業» las contengan (más raro que 著名 / 著作 como palabra).
+const PINYIN_ZHU_PALABRAS = ('显著 著名 著作 名著 专著 著称 著述 著录 著书立说 卓著 昭著 巨著 论著 译著 编著 合著 遗著 原著 新著 拙著 大著 ' +
+    '著稱 著錄 著書立說 論著 譯著 編著 遺著 專著 顯著').split(' ');
+const PINYIN_DI_MEDIDAS = '块片亩座处带';   // clasificadores: 这块地, 一片地, 一亩地 (地 es el sustantivo)
+const _pySet = (a) => ({ set: new Set(a), max: a.reduce((m, w) => Math.max(m, Array.from(w).length), 0) });
+const _pyDI = _pySet(PINYIN_DI_PALABRAS), _pyDE = _pySet(PINYIN_DE_PALABRAS), _pyZHU = _pySet(PINYIN_ZHU_PALABRAS);
+const _PY_HAN = /[㐀-鿿豈-﫿]/;
+// ¿el carácter i está dentro de alguna palabra de la lista?
+function _pyCubierto(chars, i, L) {
+    for (let n = Math.min(L.max, chars.length); n >= 2; n--) {
+        for (let a = Math.max(0, i - n + 1); a <= i && a + n <= chars.length; a++) if (L.set.has(chars.slice(a, a + n).join(''))) return true;
+    }
+    return false;
+}
+// 著 → 着 (solo para pinyin-pro), salvo las palabras con «zhù»
+function _pyZhuAZhe(src) {
+    if (src.indexOf('著') === -1) return src;
+    const ch = Array.from(src);
+    ch.forEach((c, i) => { if (c === '著' && !_pyCubierto(ch, i, _pyZHU)) ch[i] = '着'; });
+    return ch.join('');
+}
 
 // Sílabas 1:1 con los caracteres de `text` (mismo formato que
 // pinyinPro.pinyin(text, {type:'array'})), en la convención de la familia
 // de `ref` (lección, id de módulo, 'tocfl' o 'hsk'; ver familyOf en app.js).
 function pinyinArrayFor(text, ref) {
     if (typeof pinyinPro === 'undefined') return [];
-    const src = simpForPinyin(text);
+    const src = _pyZhuAZhe(simpForPinyin(text));   // C: 著 → 着 salvo compuestos con «zhù» (misma cantidad de caracteres)
     let arr;
     try { arr = pinyinPro.pinyin(src, { type: 'array' }); } catch (e) { return []; }
     const fam = (typeof familyOf === 'function') ? familyOf(ref) : 'hsk';
@@ -177,6 +233,15 @@ function pinyinArrayFor(text, ref) {
                 break;
             }
             i += hit || 1;
+        }
+        // C. por contexto: 地 adverbial y 得 de complemento → «de» (ver el comentario de PINYIN_DI_PALABRAS)
+        for (let i = 1; i < chars.length - 1; i++) {
+            const c = chars[i];
+            if (c === '地' && arr[i] === 'dì') {
+                if (_PY_HAN.test(chars[i - 1]) && _PY_HAN.test(chars[i + 1]) && chars[i + 1] !== '的' && PINYIN_DI_MEDIDAS.indexOf(chars[i - 1]) === -1 && !_pyCubierto(chars, i, _pyDI)) arr[i] = 'de';
+            } else if (c === '得' && arr[i] === 'dé') {
+                if (_PY_HAN.test(chars[i - 1]) && _PY_HAN.test(chars[i + 1]) && chars[i + 1] !== '了' && !_pyCubierto(chars, i, _pyDE)) arr[i] = 'de';
+            }
         }
     }
     if (T && arr.length === chars.length) {
