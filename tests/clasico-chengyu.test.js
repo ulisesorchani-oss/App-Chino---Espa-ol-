@@ -119,7 +119,9 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         ok(!r.desb && !r.fuera.length, tag + ' sin desborde horizontal (página y las 10 líneas con su ficha abierta; el pie del lector, aparte) ' + JSON.stringify(r.fuera));
         // pinyin ON: el guardado, el mismo que pinyinFor, también en el ejemplo
         await p.click('#cr-py'); await p.waitForTimeout(150); r = await leer(p);
-        const gen = await p.evaluate(() => [...document.querySelectorAll('.cr-chengyu')].map(i => ({ l: pinyinFor(i.querySelector('.lq-line > .lq-line-say').dataset.zh, 'hsk'), e: pinyinFor(i.querySelector('.cr-ej .lq-line-say').dataset.zh, 'hsk') })));
+        // pinyinFor en vivo sobre el SIMPLIFICADO (de ahí sale el pinyin guardado, igual en las dos escrituras). No sobre el texto que se ve: con 繁,
+        // pinyinFor lee 著 como «zhù» en 愛著 / 望著 (debe ser «zhe»; límite de pinyinFor anotado en docs/pendientes-app.md, no un error de los datos).
+        const gen = await p.evaluate((L) => L.map(([z, ej]) => ({ l: pinyinFor(z, 'hsk'), e: pinyinFor(ej, 'hsk') })), Eb.map(e => [e.zh, e.ejemplo_zh]));
         const TAB = { '地': ['dì', 'de'], '血': ['xuè', 'xiě'] }; // correcciones declaradas (literal, independiente del build)
         // se aparta de lo que da pinyinFor en vivo SOLO en un carácter de la tabla (dì→de, xuè→xiě); pinyinFor no se tocó
         const soloTabla = (chars, shown, live) => { const a = shown.split(' '), b = live.split(' '); return a.length === b.length && a.length === Array.from(chars).length && a.every((t, k) => t === b[k] || (TAB[Array.from(chars)[k]] && b[k] === TAB[Array.from(chars)[k]][0] && t === TAB[Array.from(chars)[k]][1])); };

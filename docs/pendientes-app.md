@@ -136,6 +136,11 @@ las ve Ulises antes de tocar código de la app.
   - **En 成语 está resuelto a mano:** `py_corr` (el chengyu: `yì zhēn jiàn xiě`) y `ej_py_corr` (la frase), declarados en la hoja de revisión; `pinyinFor` no se tocó. La forma de diccionario (`yī zhēn jiàn xiě`) también está anotada.
   - **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy pintan 血 con el color del 4.º tono (el de «xuè»); «xiě» es 3.º.
   - **Para arreglarlo (rama aparte, junto con 地):** una tabla por palabra o regla en `pinyin-familias.js` (一针见血, 吐血…) y que los colores de tono usen `pinyinItemsFor`. Cuando esté, `py_corr` y `ej_py_corr` dejan de hacer falta (el validador avisa si «no corrige nada»).
+- **`pinyinFor` sobre texto TRADICIONAL: 著 sale «zhù» donde debe ser «zhe»** (爱着 / 望着 → 愛著 / 望著). Medido el 2026-11-30 en la página real con las 30 frases de ejemplo de 成语 (simplificado → tradicional): solo difieren 2, las dos por 着/著 («zhe» → «zhù»): 她全心全意地爱着自己的家人 (`chengyu_14`) y 临走时，她依依不舍地望着老同学 (`chengyu_19`).
+  - **Por qué:** `pinyinFor` pasa cada carácter a simplificado solo para el pinyin (`simpForPinyin`), con los pares de las palabras de la app; 著 no está mapeado a 着, así que pinyin-pro lo lee como «zhù».
+  - **Alcance:** afecta a todo lo que llama a `pinyinFor` con texto tradicional (el Lector y las lecciones con 繁, la práctica tipo examen y «Pronunciación libre», que transcribe en tradicional). **No medí cuántas palabras más** hay con este problema; el hallazgo sale de solo 30 frases.
+  - **En 成语 no se ve en pantalla:** la ficha y Hoy muestran el pinyin **guardado** (calculado desde el simplificado, «zhe» en las dos escrituras). Solo la prueba de Playwright lo notó, porque comparaba contra `pinyinFor` en vivo sobre el texto que se ve; ahora compara contra el simplificado.
+  - **Para arreglarlo (rama aparte, con lo de 地 y 血):** una regla por palabra o por contexto en `pinyin-familias.js` (著 como sufijo de verbo → «zhe»), cuidando que 著名 y 著作 sigan en «zhù», con su prueba en `tests/pinyin-correcciones.test.js`.
 - **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
 - **Estado:** pendiente. **No se corrige en `feat/chengyu`**: va en su propia rama (arreglo en `pinyin-familias.js` o en la tabla, con su prueba en `tests/pinyin-correcciones.test.js`).
 
