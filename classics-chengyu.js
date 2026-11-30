@@ -115,9 +115,9 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "origen": null,
   "equivalente": "patas para arriba",
   "ej": {
-   "zh": "你看，房间里乱七八糟的，快收拾一下！",
-   "zhT": "你看，房間裡亂七八糟的，快收拾一下！",
-   "py": "nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài shōu shí yí xià ！",
+   "zh": "你看，房间里乱七八糟的，快整理一下！",
+   "zhT": "你看，房間裡亂七八糟的，快整理一下！",
+   "py": "nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài zhěng lǐ yí xià ！",
    "es": "¡Mirá cómo está el cuarto, todo revuelto! Ordenalo ya."
   },
   "tanda": 1,
@@ -131,9 +131,9 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "origen": null,
   "equivalente": "hacer una tormenta en un vaso de agua",
   "ej": {
-   "zh": "不过是一只小虫子，没必要大惊小怪。",
-   "zhT": "不過是一隻小蟲子，沒必要大驚小怪。",
-   "py": "bú guò shì yì zhī xiǎo chóng zǐ ， méi bì yào dà jīng xiǎo guài 。",
+   "zh": "不过是一只小虫，没必要大惊小怪。",
+   "zhT": "不過是一隻小蟲，沒必要大驚小怪。",
+   "py": "bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。",
    "es": "Es solo un bichito, no hace falta asustarse por nada."
   },
   "tanda": 1,
@@ -163,10 +163,10 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "origen": "Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn».",
   "equivalente": null,
   "ej": {
-   "zh": "这个小伙子彬彬有礼，大家都喜欢他。",
-   "zhT": "這個小夥子彬彬有禮，大家都喜歡他。",
-   "py": "zhè ge xiǎo huǒ zǐ bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。",
-   "es": "Este chico es educado y a todos les cae bien."
+   "zh": "这个年轻人彬彬有礼，大家都喜欢他。",
+   "zhT": "這個年輕人彬彬有禮，大家都喜歡他。",
+   "py": "zhè ge nián qīng rén bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。",
+   "es": "Este joven es educado y a todos les cae bien."
   },
   "tanda": 1,
   "revision": "pendiente"
@@ -286,13 +286,13 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
    "hecho un desastre",
    "desordenado"
   ],
-  "chinese_simp_full": "你看，房间里乱七八糟的，快收拾一下！",
-  "chinese_simp_cloze": "你看，房间里___的，快收拾一下！",
+  "chinese_simp_full": "你看，房间里乱七八糟的，快整理一下！",
+  "chinese_simp_cloze": "你看，房间里___的，快整理一下！",
   "chinese_simp_answer": "乱七八糟",
-  "chinese_trad_full": "你看，房間裡亂七八糟的，快收拾一下！",
-  "chinese_trad_cloze": "你看，房間裡___的，快收拾一下！",
+  "chinese_trad_full": "你看，房間裡亂七八糟的，快整理一下！",
+  "chinese_trad_cloze": "你看，房間裡___的，快整理一下！",
   "chinese_trad_answer": "亂七八糟",
-  "pinyin": "nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài shōu shí yí xià ！",
+  "pinyin": "nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài zhěng lǐ yí xià ！",
   "id": "chengyu_03"
  },
  {
@@ -305,13 +305,13 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
    "hacer una tormenta en un vaso de agua",
    "exagerar"
   ],
-  "chinese_simp_full": "不过是一只小虫子，没必要大惊小怪。",
-  "chinese_simp_cloze": "不过是一只小虫子，没必要___。",
+  "chinese_simp_full": "不过是一只小虫，没必要大惊小怪。",
+  "chinese_simp_cloze": "不过是一只小虫，没必要___。",
   "chinese_simp_answer": "大惊小怪",
-  "chinese_trad_full": "不過是一隻小蟲子，沒必要大驚小怪。",
-  "chinese_trad_cloze": "不過是一隻小蟲子，沒必要___。",
+  "chinese_trad_full": "不過是一隻小蟲，沒必要大驚小怪。",
+  "chinese_trad_cloze": "不過是一隻小蟲，沒必要___。",
   "chinese_trad_answer": "大驚小怪",
-  "pinyin": "bú guò shì yì zhī xiǎo chóng zǐ ， méi bì yào dà jīng xiǎo guài 。",
+  "pinyin": "bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。",
   "id": "chengyu_04"
  },
  {
@@ -337,21 +337,21 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
  {
   "level": 7,
   "module": "Clasicos-Chengyu",
-  "spanish_full": "Este chico es educado y a todos les cae bien.",
-  "spanish_cloze": "Este chico es ___ y a todos les cae bien.",
+  "spanish_full": "Este joven es educado y a todos les cae bien.",
+  "spanish_cloze": "Este joven es ___ y a todos les cae bien.",
   "spanish_answer": "educado",
   "spanish_alternatives": [
    "cortés",
    "amable",
    "de buenos modales"
   ],
-  "chinese_simp_full": "这个小伙子彬彬有礼，大家都喜欢他。",
-  "chinese_simp_cloze": "这个小伙子___，大家都喜欢他。",
+  "chinese_simp_full": "这个年轻人彬彬有礼，大家都喜欢他。",
+  "chinese_simp_cloze": "这个年轻人___，大家都喜欢他。",
   "chinese_simp_answer": "彬彬有礼",
-  "chinese_trad_full": "這個小夥子彬彬有禮，大家都喜歡他。",
-  "chinese_trad_cloze": "這個小夥子___，大家都喜歡他。",
+  "chinese_trad_full": "這個年輕人彬彬有禮，大家都喜歡他。",
+  "chinese_trad_cloze": "這個年輕人___，大家都喜歡他。",
   "chinese_trad_answer": "彬彬有禮",
-  "pinyin": "zhè ge xiǎo huǒ zǐ bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。",
+  "pinyin": "zhè ge nián qīng rén bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。",
   "id": "chengyu_06"
  },
  {
