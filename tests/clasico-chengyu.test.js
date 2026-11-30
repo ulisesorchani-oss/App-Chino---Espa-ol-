@@ -1,12 +1,12 @@
 // tests/clasico-chengyu.test.js — el módulo «成语 Chengyu» de Aprender → 📜 Clásicos (classics-chengyu.js + classics-reader.js + app.js).
 // Los valores esperados salen de tools/chengyu/fuente.json (no del archivo generado): lo que se ve tiene que ser lo que dice la fuente.
-//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 20 tarjetas (2 tandas)
+//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 30 tarjetas (3 tandas)
 //   · lista de Clásicos: tarjeta 🧩 con su propio rótulo; las otras no cambian (mismo rótulo y «N bloques · M líneas»)
 //   · lector: un bloque por tanda (2), 10 líneas cada uno, una ficha por chengyu (cerrada al abrir): nivel o «nivel aproximado», literal, significado,
 //     origen y equivalente solo si hay, y un ejemplo con 🔊; pinyin ON/OFF con el pinyin GUARDADO (el de pinyinFor); 简/繁
 //   · los otros clásicos no dibujan ninguna ficha (regresión de 大學)
 //   · Hoy: en español el hueco es hueco_es (y sus alternativas); en chino, el chengyu entero (simplificado o tradicional); level 7/8/0
-//   · «Leer lección» (CR_open con la oración) salta a la línea del chengyu; el quiz del lector usa los 20 chengyu como opciones
+//   · «Leer lección» (CR_open con la oración) salta a la línea del chengyu; el quiz del lector usa los 30 chengyu como opciones
 //   · sin desborde a 320/360 px en los tres temas; sin errores JS
 const fs = require('fs'), path = require('path');
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
@@ -63,7 +63,7 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         await p.evaluate(() => showView('aprender')); await p.click('#tab-classics'); await p.waitForTimeout(250);
         const cards = await p.evaluate(() => [...document.querySelectorAll('#cread-list .cr-card')].map(c => ({ mod: c.dataset.mod, emoji: c.querySelector('.cr-emoji').textContent, zh: c.querySelector('.cr-zh').textContent, badge: c.querySelector('.cr-badge').textContent, es: c.querySelector('.cr-es').textContent, meta: c.querySelector('.cr-meta').textContent })));
         const c = cards[cards.length - 1];
-        ok(cards.length === 11 && c.mod === K && c.emoji === '🧩' && c.zh === '成语' && c.es === 'Chengyu' && c.badge === 'chengyu' && c.meta === '2 tandas · 20 chengyu', 'tarjeta de la lista: 🧩 成语 Chengyu · chengyu · «2 tandas · 20 chengyu» ' + JSON.stringify(c));
+        ok(cards.length === 11 && c.mod === K && c.emoji === '🧩' && c.zh === '成语' && c.es === 'Chengyu' && c.badge === 'chengyu' && c.meta === '3 tandas · 30 chengyu', 'tarjeta de la lista: 🧩 成语 Chengyu · chengyu · «3 tandas · 30 chengyu» ' + JSON.stringify(c));
         const otras = cards.filter(x => x.mod !== K);
         ok(otras.length === 10 && otras.every(x => /^\d+ bloques · \d+ líneas$/.test(x.meta) && (x.badge === '✓ completo' || x.badge === 'selección')), 'las otras 10 tarjetas conservan su rótulo («N bloques · M líneas», «✓ completo» / «selección»)');
         ok(!errs.length, 'lista sin errores JS ' + errs.join('/'));
@@ -90,18 +90,18 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
             fuera: [...body.querySelectorAll('.cr-chengyu *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 0.5; }).map(e => e.className).slice(0, 3)
         };
     });
-    for (const [th, sc, w] of [['light', '', 320], ['dark', 'simp', 320], ['paper', 'trad', 360], ['light', 'simp', 360]]) for (const bi of [0, 1]) {
+    for (const [th, sc, w] of [['light', '', 320], ['dark', 'simp', 320], ['paper', 'trad', 360], ['light', 'simp', 360]]) for (const bi of [0, 1, 2]) {
         const { ctx, p, errs, tts } = await pagina({ th, sc, w });
         const tag = th + '/' + (sc || 'sin elegir') + '/' + w + '/tanda ' + (bi + 1);
         const trad = sc === 'trad';
         const Eb = E.filter(e => e.tanda === bi + 1); // los chengyu de este bloque
         await abrirLector(p);
-        if (bi === 1) { await p.click('#cr-chips .cr-chip[data-b="1"]'); await p.waitForTimeout(250); }
+        if (bi > 0) { await p.click('#cr-chips .cr-chip[data-b="' + bi + '"]'); await p.waitForTimeout(250); }
         let r = await leer(p);
         ok(r.n === 10 && r.fichas === 10 && r.abiertas === 0, tag + ' 10 chengyu, 10 fichas, todas cerradas al abrir (el bloque de la tanda ' + (bi + 1) + ')');
         ok(JSON.stringify(r.zh) === JSON.stringify(Eb.map(e => trad ? e.zhT : e.zh)), tag + ' los chengyu en ' + (trad ? 'tradicional' : 'simplificado') + ', en el orden de la fuente');
         ok(r.titulo === (trad ? '成語' : '成语') && r.es0 === 'Chengyu · expresiones de cuatro caracteres', tag + ' cabecera: «' + r.titulo + '» · «' + r.es0 + '»');
-        ok(r.chips.length === 2 && r.chips[0] === (trad ? '第一組 · Tanda 1' : '第一组 · Tanda 1') && r.chips[1] === (trad ? '第二組 · Tanda 2' : '第二组 · Tanda 2') && r.prog === (bi + 1) + '/2', tag + ' un bloque por tanda: ' + r.chips.join('|') + ' ' + r.prog);
+        ok(r.chips.length === 3 && r.chips[0] === (trad ? '第一組 · Tanda 1' : '第一组 · Tanda 1') && r.chips[1] === (trad ? '第二組 · Tanda 2' : '第二组 · Tanda 2') && r.chips[2] === (trad ? '第三組 · Tanda 3' : '第三组 · Tanda 3') && r.prog === (bi + 1) + '/3', tag + ' un bloque por tanda: ' + r.chips.join('|') + ' ' + r.prog);
         ok(/^Un chengyu es una expresión fija/.test(r.intro) && /Abrí la ficha/.test(r.intro), tag + ' presentación con voseo');
         ok(r.pract && r.kara && !r.zyBtn && !r.nivelCab && !r.fuente, tag + ' con «Practicar» y karaoke; sin zhuyin, sin «Nivel:» de cabecera ni «Fuente:»');
         ok(JSON.stringify(r.es) === JSON.stringify(Eb.map(e => e.significado)) && r.esOculto.every(Boolean), tag + ' el significado está en la línea, oculto hasta tocar 🇪🇸');
@@ -120,12 +120,16 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         // pinyin ON: el guardado, el mismo que pinyinFor, también en el ejemplo
         await p.click('#cr-py'); await p.waitForTimeout(150); r = await leer(p);
         const gen = await p.evaluate(() => [...document.querySelectorAll('.cr-chengyu')].map(i => ({ l: pinyinFor(i.querySelector('.lq-line > .lq-line-say').dataset.zh, 'hsk'), e: pinyinFor(i.querySelector('.cr-ej .lq-line-say').dataset.zh, 'hsk') })));
-        ok(JSON.stringify(r.py) === JSON.stringify(Eb.map(e => e.py)) && JSON.stringify(r.py) === JSON.stringify(gen.map(x => x.l)), tag + ' Pinyin ON: el de la fuente = pinyinFor (' + r.py[0] + ' …)');
+        const TAB = { '地': ['dì', 'de'], '血': ['xuè', 'xiě'] }; // correcciones declaradas (literal, independiente del build)
+        // se aparta de lo que da pinyinFor en vivo SOLO en un carácter de la tabla (dì→de, xuè→xiě); pinyinFor no se tocó
+        const soloTabla = (chars, shown, live) => { const a = shown.split(' '), b = live.split(' '); return a.length === b.length && a.length === Array.from(chars).length && a.every((t, k) => t === b[k] || (TAB[Array.from(chars)[k]] && b[k] === TAB[Array.from(chars)[k]][0] && t === TAB[Array.from(chars)[k]][1])); };
+        ok(JSON.stringify(r.py) === JSON.stringify(Eb.map(e => e.py_corr != null ? e.py_corr : e.py)) && Eb.every((e, i) => e.py === gen[i].l && (e.py_corr != null ? (r.py[i] !== gen[i].l && soloTabla(e.zh, r.py[i], gen[i].l)) : r.py[i] === gen[i].l)),
+            tag + ' Pinyin ON: la línea muestra la fuente (py_corr si la hay) y pinyinFor en vivo da lo de siempre; ' + Eb.filter(e => e.py_corr != null).length + ' con corrección declarada (' + r.py[0] + ' …)');
         const espEj = Eb.map((e, i) => e.ej_py_corr != null ? e.ej_py_corr : gen[i].e);
         ok(JSON.stringify(r.ej.map(x => x.py)) === JSON.stringify(espEj) && r.ej.every(x => x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado (= pinyinFor, salvo ej_py_corr)');
-        // 地 adverbial: se ve «de» (corregido en la fuente) y pinyinFor, que NO se tocó, sigue dando «dì» en vivo
+        // 地 adverbial (dì→de) y 血 (xuè→xiě): se ve corregido (en la fuente) y pinyinFor, que NO se tocó, sigue dando lo de antes en vivo
         const iC = Eb.map((e, i) => e.ej_py_corr != null ? i : -1).filter(i => i >= 0);
-        ok(iC.length === [3, 5][bi] && iC.every(i => / de /.test(' ' + r.ej[i].py + ' ') && !/(^| )dì( |$)/.test(r.ej[i].py) && /(^| )dì( |$)/.test(gen[i].e)), tag + ' ' + iC.length + ' frases con 地 (' + iC.map(i => Eb[i].zh).join(' ') + '): 地 se ve «de»; pinyinFor en vivo sigue dando «dì» (no se tocó en este PR)');
+        ok(iC.length === [3, 5, 2][bi] && iC.every(k => soloTabla(Eb[k].ejemplo_zh, r.ej[k].py, gen[k].e) && r.ej[k].py !== gen[k].e && !Array.from(Eb[k].ejemplo_zh).some((h, m) => TAB[h] && r.ej[k].py.split(' ')[m] === TAB[h][0])), tag + ' ' + iC.length + ' frases corregidas (' + iC.map(k => Eb[k].zh).join(' ') + '): se ven «de» / «xiě»; pinyinFor en vivo sigue dando «dì» / «xuè» (no se tocó en este PR)');
         ok(r.ej.every((x, i) => iC.includes(i) || x.py === gen[i].e), tag + ' las otras ' + (10 - iC.length) + ' frases siguen siendo exactamente pinyinFor');
         if (bi === 0) ok(r.py[7] === 'bú yì ér fēi' && r.py[8] === 'yì běn zhèng jīng', tag + ' 不翼而飞 = bú yì ér fēi y 一本正经 = yì běn zhèng jīng (decidido: igual que la línea del lector; la forma de diccionario va en la hoja)');
         await p.click('#cr-py'); await p.waitForTimeout(100); r = await leer(p);
@@ -198,7 +202,7 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
             // el pinyin de la tarjeta (#pinyin-display) es el guardado: con ej_py_corr, «de» y no «dì»
             const pd = await p.evaluate((id) => { state.showPinyin = true; const f = getFiltered(); state.currentIndex = f.findIndex(s => s.id === id); renderCurrentSentence();
                 const el = document.getElementById('pinyin-display'); return { txt: el.textContent, oculto: el.classList.contains('hidden'), stored: f[state.currentIndex].pinyin }; }, ids[i]);
-            ok(!pd.oculto && pd.txt === pd.stored && !/(^| )dì( |$)/.test(pd.txt) && (e.ej_py_corr == null || pd.txt === e.ej_py_corr), 'zh · ' + e.zh + ': #pinyin-display = el pinyin guardado' + (e.ej_py_corr != null ? ' (corregido: «de», sin «dì»)' : ''));
+            ok(!pd.oculto && pd.txt === pd.stored && !/(^| )(dì|xuè)( |$)/.test(pd.txt) && (e.ej_py_corr == null || pd.txt === e.ej_py_corr), 'zh · ' + e.zh + ': #pinyin-display = el pinyin guardado' + (e.ej_py_corr != null ? ' (corregido: «de» / «xiě», sin «dì» ni «xuè»)' : ''));
         }
         ok(!errs.length, 'Hoy (chino) sin errores JS ' + errs.join('/'));
         await ctx.close();

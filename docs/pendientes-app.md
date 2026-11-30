@@ -100,7 +100,7 @@ las ve Ulises antes de tocar código de la app.
 - **Con 了 y 什么 después de una entrada con 为** se deja la lectura de pinyin-pro: «變為了現實» (biànwéi le) sale «biàn wèi le».
 - **Sin mutación propia:** la regla «coincidencia más larga primero» (no hay claves que se contengan entre sí hoy).
 
-## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) y lee 地 partícula como «dì»
+## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) y lee 地 partícula como «dì» (y 血 de 一针见血 como «xuè»)
 
 - **Dónde:** `pinyinFor` / `pinyinArrayFor` (`pinyin-familias.js`), que parte de `pinyinPro.pinyin(texto, { type: 'array' })`. pinyin-pro lee la sílaba final de estas palabras con tono pleno; en la familia TOCFL hay además una tabla por palabra (`window.PINYIN_TOCFL`, `pinyin-tocfl.js`) que las corrige solo si la palabra está en ella.
 - **Qué sale (medido el 2026-11-30 con pinyin-pro, `pinyin-familias.js`, `familyOf` de `app.js` y `pinyin-tocfl.js` cargados; `pinyinPro.pinyin` solo da lo mismo que la familia «HSK y el resto»):**
@@ -129,8 +129,13 @@ las ve Ulises antes de tocar código de la app.
   - **No cuentan (en estos «dì» es correcto):** 天长地久 y 天经地义 (`data-embedded.js`), 翻天覆地 (`hsk5.json`), 於地 (`classics-datong.js`) y 分地之利 / 因地之利 (`classics.js`).
   - **Cobertura:** es un piso, no un total: no mira textos que el alumno escribe o pega, ni 地 al inicio de un tramo, y puede mezclar algún sustantivo que no estaba en la lista de compuestos.
   - **Dónde se ve en pantalla** (`pinyinFor` en vivo): el Lector (`reader.js`, `pinyinItemsFor`), las lecciones (`lessons-graduated.js`), la práctica tipo examen (`exam-practice.js`) y «Pronunciación libre» (`free-talk.js`). **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy (`app.js` ~2160, `pinyinPro.pinyin(displayText, { type: 'all' })`, apagados por defecto) pintan 地 con el color del 4.º tono en lugar del neutro.
-  - **En 成语 (PR de `feat/chengyu`) está resuelto a mano, sin tocar `pinyinFor`:** el campo opcional `ej_py_corr` de `tools/chengyu/fuente.json` (frases 05, 07 y 09) reemplaza el pinyin del ejemplo, `check-chengyu.js` lo limita a «地 dì → de» y la hoja lo marca «corregido a mano». Los **colores de tono de Hoy** siguen dando el 4.º tono en 地 en esas tres frases.
+  - **En 成语 está resuelto a mano, sin tocar `pinyinFor`:** el campo opcional `ej_py_corr` de `tools/chengyu/fuente.json` reemplaza el pinyin del ejemplo en las 9 frases con 地 adverbial (05, 07, 09, 12, 14, 16, 17, 19 y 30), `check-chengyu.js` lo limita a una tabla de correcciones declaradas (地 dì→de, 血 xuè→xiě) y la hoja lo marca «corregido a mano». Los **colores de tono de Hoy** siguen dando el 4.º tono en 地 en esas frases.
   - **Para arreglarlo (rama aparte):** una regla en `pinyin-familias.js` para 地 tras adverbio/adjetivo y delante de un verbo (o una tabla por palabra, como `PINYIN_TOCFL`), y que los colores de tono de Hoy usen `pinyinItemsFor` en vez de `pinyinPro` directo. Con su prueba en `tests/pinyin-correcciones.test.js`. Cuando esté, `ej_py_corr` deja de hacer falta (el validador avisa si «no corrige nada»).
+- **Mismo defecto, tercer carácter: 血 en 一针见血 sale «xuè» y debe ser «xiě»** (lo confirmó el pedido de la tanda 3). `pinyinFor` y pinyin-pro dan «xuè» siempre: `血` suelto, 流血, 吐血 y `一针见血` (`yì zhēn jiàn xuè`, medido el 2026-11-30). 血 tiene dos lecturas, «xuè» (lengua escrita) y «xiě» (habla); cuál va depende de la palabra y **no medí qué otras palabras de la app pedirían «xiě»**.
+  - **Dónde aparece en los datos actuales:** 一针见血 solo está en `tools/chengyu/fuente.json` (tanda 3, `chengyu_29`); no figura en `data-embedded.js`, `lessons*.js`, `readings*.js` ni en `data/*.json`.
+  - **En 成语 está resuelto a mano:** `py_corr` (el chengyu: `yì zhēn jiàn xiě`) y `ej_py_corr` (la frase), declarados en la hoja de revisión; `pinyinFor` no se tocó. La forma de diccionario (`yī zhēn jiàn xiě`) también está anotada.
+  - **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy pintan 血 con el color del 4.º tono (el de «xuè»); «xiě» es 3.º.
+  - **Para arreglarlo (rama aparte, junto con 地):** una tabla por palabra o regla en `pinyin-familias.js` (一针见血, 吐血…) y que los colores de tono usen `pinyinItemsFor`. Cuando esté, `py_corr` y `ej_py_corr` dejan de hacer falta (el validador avisa si «no corrige nada»).
 - **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
 - **Estado:** pendiente. **No se corrige en `feat/chengyu`**: va en su propia rama (arreglo en `pinyin-familias.js` o en la tabla, con su prueba en `tests/pinyin-correcciones.test.js`).
 
@@ -192,6 +197,14 @@ La revisión informativa de Gemini en #166 dejó dos observaciones menores (no b
 - **Cuánto (medido el 2026-11-30, 320 × 800, Chromium de Playwright):** el botón «✨ Karaoke» (`#cr-kara`) va de x = 244 a x = **325**, 5 px fuera de la pantalla. Es igual en 大學, 论语, 心经 y 成语 (mismos números). La página **no** se desplaza (`scrollWidth` = 320): el borde del botón queda recortado, no hay scroll horizontal. A 360 px entra.
 - **Cómo se encontró:** al escribir `tests/clasico-chengyu.test.js`, cuyo chequeo «sin desborde» marcó ese botón. La prueba nueva mira solo la página y las líneas con su ficha (el área de este módulo); el pie queda fuera a propósito, por no ser de este PR.
 - **Qué falta:** que el pie pase a dos filas (o que los botones se achiquen) por debajo de ~330 px; `style.css`, sin tocar el lector.
+- **Estado:** pendiente. No se corrigió.
+
+## Staging: `data/exams/hsk2.json` tiene «彆著急» (debería ser «別著急»)
+
+- **Dónde:** `data/exams/hsk2.json`, línea 249, `chinese_trad_full`: «彆著急，還有半個小時才開車呢，我們先喝杯咖啡吧。». Es el **único** «彆著急» de todo el repo (búsqueda el 2026-11-30).
+- **Qué está mal:** «彆» es «incómodo, torpe» (彆扭); «don't» es «別». Es el mismo defecto que encontramos al armar la tanda 2 de 成语: OpenCC `s2tw` convierte «别着» en «彆著» (se lo trata como el verbo «prender, sujetar»). **No verifiqué** que este archivo salga de OpenCC; es una sospecha por el parecido.
+- **La app no lo lee:** `HSK2` viaja embebido (`EMBEDDED_MODULE_DATA['HSK2']` en `data-embedded.js`; `DATA_SOURCES` solo lo usaría como respaldo si faltara) y `data/README.md` declara esa carpeta «staging histórico». Por eso no se ve en pantalla.
+- **Qué falta:** corregir la línea 249 a «別著急…» (y revisar si otros textos tradicionales de staging tienen conversiones de OpenCC por frase). Sin urgencia.
 - **Estado:** pendiente. No se corrigió.
 
 ## Diferido (nada de esto está aprobado todavía)
