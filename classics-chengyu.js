@@ -18,7 +18,7 @@ C["Clasicos-Chengyu"] = {
  "badge": "chengyu",
  "badgeTxt": "expresiones de cuatro caracteres",
  "badgeCard": "chengyu",
- "meta": "1 tanda · 10 chengyu",
+ "meta": "2 tandas · 20 chengyu",
  "intro": "Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Hoy.",
  "zh": "成语",
  "zhT": "成語",
@@ -68,11 +68,56 @@ C["Clasicos-Chengyu"] = {
      "decir disparates"
     ]
    ]
+  },
+  {
+   "n": "第二组 · Tanda 2",
+   "l": [
+    [
+     "力不从心",
+     "las fuerzas no alcanzan para lo que uno quiere"
+    ],
+    [
+     "迫不及待",
+     "no poder esperar"
+    ],
+    [
+     "轻而易举",
+     "facilísimo"
+    ],
+    [
+     "全心全意",
+     "de todo corazón"
+    ],
+    [
+     "如愿以偿",
+     "ver cumplido un deseo"
+    ],
+    [
+     "理直气壮",
+     "con la seguridad de quien tiene razón"
+    ],
+    [
+     "小心翼翼",
+     "con muchísimo cuidado"
+    ],
+    [
+     "顺其自然",
+     "dejar que las cosas sigan su curso"
+    ],
+    [
+     "依依不舍",
+     "no querer separarse"
+    ],
+    [
+     "与众不同",
+     "distinto a los demás"
+    ]
+   ]
   }
  ]
 };
-T.line["Clasicos-Chengyu"] = ["獨一無二","成千上萬","亂七八糟","大驚小怪","不以為然","彬彬有禮","廢寢忘食","不翼而飛","一本正經","胡說八道"];
-T.label["Clasicos-Chengyu"] = ["第一組 · Tanda 1"];
+T.line["Clasicos-Chengyu"] = ["獨一無二","成千上萬","亂七八糟","大驚小怪","不以為然","彬彬有禮","廢寢忘食","不翼而飛","一本正經","胡說八道","力不從心","迫不及待","輕而易舉","全心全意","如願以償","理直氣壯","小心翼翼","順其自然","依依不捨","與眾不同"];
+T.label["Clasicos-Chengyu"] = ["第一組 · Tanda 1","第二組 · Tanda 2"];
 window.CLASSIC_FICHA = window.CLASSIC_FICHA || {};
 window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
  {
@@ -234,6 +279,166 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   },
   "tanda": 1,
   "revision": "pendiente"
+ },
+ {
+  "py": "lì bù cóng xīn",
+  "nivel": "HSK 8",
+  "literal": "la fuerza no sigue al deseo",
+  "significado": "las fuerzas no alcanzan para lo que uno quiere",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "年纪大了，有很多事想做，却力不从心。",
+   "zhT": "年紀大了，有很多事想做，卻力不從心。",
+   "py": "nián jì dà le ， yǒu hěn duō shì xiǎng zuò ， què lì bù cóng xīn 。",
+   "es": "Con la edad, hay muchas cosas que uno quiere hacer, pero las fuerzas no alcanzan."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "pò bù jí dài",
+  "nivel": "HSK 8",
+  "literal": "apremiado, no alcanza a esperar",
+  "significado": "no poder esperar",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他迫不及待地打开了礼物。",
+   "zhT": "他迫不及待地打開了禮物。",
+   "py": "tā pò bù jí dài de dǎ kāi le lǐ wù 。",
+   "es": "Abrió el regalo sin poder esperar."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "qīng ér yì jǔ",
+  "nivel": "HSK 8",
+  "literal": "ligero y fácil de levantar",
+  "significado": "facilísimo",
+  "origen": null,
+  "equivalente": "pan comido",
+  "ej": {
+   "zh": "对她来说，赢得这场比赛轻而易举。",
+   "zhT": "對她來說，贏得這場比賽輕而易舉。",
+   "py": "duì tā lái shuō ， yíng dé zhè chǎng bǐ sài qīng ér yì jǔ 。",
+   "es": "Para ella, ganar este partido fue facilísimo."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "quán xīn quán yì",
+  "nivel": "HSK 8",
+  "literal": "todo el corazón, toda la intención",
+  "significado": "de todo corazón",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "她全心全意地爱着自己的家人。",
+   "zhT": "她全心全意地愛著自己的家人。",
+   "py": "tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。",
+   "es": "Ama a su familia de todo corazón."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "rú yuàn yǐ cháng",
+  "nivel": "HSK 8",
+  "literal": "conforme al deseo, quedar compensado",
+  "significado": "ver cumplido un deseo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "经过三年努力，他终于如愿以偿，考上了大学。",
+   "zhT": "經過三年努力，他終於如願以償，考上了大學。",
+   "py": "jīng guò sān nián nǔ lì ， tā zhōng yú rú yuàn yǐ cháng ， kǎo shàng le dà xué 。",
+   "es": "Tras tres años de esfuerzo, por fin vio cumplido su deseo y entró a la universidad."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "lǐ zhí qì zhuàng",
+  "nivel": "HSK 8",
+  "literal": "razón recta, ánimo fuerte",
+  "significado": "con la seguridad de quien tiene razón",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他理直气壮地说，这不是他的错。",
+   "zhT": "他理直氣壯地說，這不是他的錯。",
+   "py": "tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。",
+   "es": "Dijo, muy seguro de tener razón, que no era culpa suya."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xiǎo xīn yì yì",
+  "nivel": "HSK 9",
+  "literal": "cuidado, cauteloso y reverente",
+  "significado": "con muchísimo cuidado",
+  "origen": "Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso.",
+  "equivalente": "con pies de plomo",
+  "ej": {
+   "zh": "她小心翼翼地走在冰上。",
+   "zhT": "她小心翼翼地走在冰上。",
+   "py": "tā xiǎo xīn yì yì de zǒu zài bīng shàng 。",
+   "es": "Caminó sobre el hielo con muchísimo cuidado."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "shùn qí zì rán",
+  "nivel": "HSK 9",
+  "literal": "seguir su propia naturaleza",
+  "significado": "dejar que las cosas sigan su curso",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "别担心，一切顺其自然吧。",
+   "zhT": "別擔心，一切順其自然吧。",
+   "py": "bié dān xīn ， yí qiè shùn qí zì rán ba 。",
+   "es": "No te preocupes, dejá que todo fluya."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yī yī bù shě",
+  "nivel": "HSK 9",
+  "literal": "apegado, apegado, sin poder soltar",
+  "significado": "no querer separarse",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "临走时，她依依不舍地望着老同学。",
+   "zhT": "臨走時，她依依不捨地望著老同學。",
+   "py": "lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。",
+   "es": "Al irse, miró a sus viejos compañeros sin querer separarse."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yǔ zhòng bù tóng",
+  "nivel": "HSK 9",
+  "literal": "no igual a la multitud",
+  "significado": "distinto a los demás",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他的想法与众不同，大家都很吃惊。",
+   "zhT": "他的想法與眾不同，大家都很吃驚。",
+   "py": "tā de xiǎng fǎ yǔ zhòng bù tóng ， dà jiā dōu hěn chī jīng 。",
+   "es": "Su idea es distinta a las demás y todos se sorprendieron."
+  },
+  "tanda": 2,
+  "revision": "pendiente"
  }
 ];
 if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-Chengyu"] = [
@@ -302,8 +507,8 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "spanish_cloze": "Es solo un bichito, ___.",
   "spanish_answer": "no es para tanto",
   "spanish_alternatives": [
-   "hacer una tormenta en un vaso de agua",
-   "exagerar"
+   "no hay que exagerar",
+   "es una exageración"
   ],
   "chinese_simp_full": "不过是一只小虫，没必要大惊小怪。",
   "chinese_simp_cloze": "不过是一只小虫，没必要___。",
@@ -430,6 +635,197 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_answer": "胡說八道",
   "pinyin": "bié tīng tā de ， tā shì zài hú shuō bā dào 。",
   "id": "chengyu_10"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Con la edad, hay muchas cosas que uno quiere hacer, pero las fuerzas no alcanzan.",
+  "spanish_cloze": "Con la edad, hay muchas cosas que uno quiere hacer, pero ___.",
+  "spanish_answer": "las fuerzas no alcanzan",
+  "spanish_alternatives": [
+   "no le dan las fuerzas",
+   "no puede con ello"
+  ],
+  "chinese_simp_full": "年纪大了，有很多事想做，却力不从心。",
+  "chinese_simp_cloze": "年纪大了，有很多事想做，却___。",
+  "chinese_simp_answer": "力不从心",
+  "chinese_trad_full": "年紀大了，有很多事想做，卻力不從心。",
+  "chinese_trad_cloze": "年紀大了，有很多事想做，卻___。",
+  "chinese_trad_answer": "力不從心",
+  "pinyin": "nián jì dà le ， yǒu hěn duō shì xiǎng zuò ， què lì bù cóng xīn 。",
+  "id": "chengyu_11"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Abrió el regalo sin poder esperar.",
+  "spanish_cloze": "Abrió el regalo ___.",
+  "spanish_answer": "sin poder esperar",
+  "spanish_alternatives": [
+   "impaciente",
+   "sin aguantar la espera"
+  ],
+  "chinese_simp_full": "他迫不及待地打开了礼物。",
+  "chinese_simp_cloze": "他___地打开了礼物。",
+  "chinese_simp_answer": "迫不及待",
+  "chinese_trad_full": "他迫不及待地打開了禮物。",
+  "chinese_trad_cloze": "他___地打開了禮物。",
+  "chinese_trad_answer": "迫不及待",
+  "pinyin": "tā pò bù jí dài de dǎ kāi le lǐ wù 。",
+  "id": "chengyu_12"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Para ella, ganar este partido fue facilísimo.",
+  "spanish_cloze": "Para ella, ganar este partido fue ___.",
+  "spanish_answer": "facilísimo",
+  "spanish_alternatives": [
+   "pan comido",
+   "muy fácil"
+  ],
+  "chinese_simp_full": "对她来说，赢得这场比赛轻而易举。",
+  "chinese_simp_cloze": "对她来说，赢得这场比赛___。",
+  "chinese_simp_answer": "轻而易举",
+  "chinese_trad_full": "對她來說，贏得這場比賽輕而易舉。",
+  "chinese_trad_cloze": "對她來說，贏得這場比賽___。",
+  "chinese_trad_answer": "輕而易舉",
+  "pinyin": "duì tā lái shuō ， yíng dé zhè chǎng bǐ sài qīng ér yì jǔ 。",
+  "id": "chengyu_13"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Ama a su familia de todo corazón.",
+  "spanish_cloze": "Ama a su familia ___.",
+  "spanish_answer": "de todo corazón",
+  "spanish_alternatives": [
+   "con todo su corazón",
+   "con entrega total"
+  ],
+  "chinese_simp_full": "她全心全意地爱着自己的家人。",
+  "chinese_simp_cloze": "她___地爱着自己的家人。",
+  "chinese_simp_answer": "全心全意",
+  "chinese_trad_full": "她全心全意地愛著自己的家人。",
+  "chinese_trad_cloze": "她___地愛著自己的家人。",
+  "chinese_trad_answer": "全心全意",
+  "pinyin": "tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。",
+  "id": "chengyu_14"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Tras tres años de esfuerzo, por fin vio cumplido su deseo y entró a la universidad.",
+  "spanish_cloze": "Tras tres años de esfuerzo, por fin ___ y entró a la universidad.",
+  "spanish_answer": "vio cumplido su deseo",
+  "spanish_alternatives": [
+   "se le cumplió el deseo",
+   "logró lo que quería"
+  ],
+  "chinese_simp_full": "经过三年努力，他终于如愿以偿，考上了大学。",
+  "chinese_simp_cloze": "经过三年努力，他终于___，考上了大学。",
+  "chinese_simp_answer": "如愿以偿",
+  "chinese_trad_full": "經過三年努力，他終於如願以償，考上了大學。",
+  "chinese_trad_cloze": "經過三年努力，他終於___，考上了大學。",
+  "chinese_trad_answer": "如願以償",
+  "pinyin": "jīng guò sān nián nǔ lì ， tā zhōng yú rú yuàn yǐ cháng ， kǎo shàng le dà xué 。",
+  "id": "chengyu_15"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Dijo, muy seguro de tener razón, que no era culpa suya.",
+  "spanish_cloze": "Dijo, ___, que no era culpa suya.",
+  "spanish_answer": "muy seguro de tener razón",
+  "spanish_alternatives": [
+   "con la frente en alto",
+   "sin dudar",
+   "con firmeza"
+  ],
+  "chinese_simp_full": "他理直气壮地说，这不是他的错。",
+  "chinese_simp_cloze": "他___地说，这不是他的错。",
+  "chinese_simp_answer": "理直气壮",
+  "chinese_trad_full": "他理直氣壯地說，這不是他的錯。",
+  "chinese_trad_cloze": "他___地說，這不是他的錯。",
+  "chinese_trad_answer": "理直氣壯",
+  "pinyin": "tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。",
+  "id": "chengyu_16"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Caminó sobre el hielo con muchísimo cuidado.",
+  "spanish_cloze": "Caminó sobre el hielo ___.",
+  "spanish_answer": "con muchísimo cuidado",
+  "spanish_alternatives": [
+   "con pies de plomo",
+   "con mucho cuidado"
+  ],
+  "chinese_simp_full": "她小心翼翼地走在冰上。",
+  "chinese_simp_cloze": "她___地走在冰上。",
+  "chinese_simp_answer": "小心翼翼",
+  "chinese_trad_full": "她小心翼翼地走在冰上。",
+  "chinese_trad_cloze": "她___地走在冰上。",
+  "chinese_trad_answer": "小心翼翼",
+  "pinyin": "tā xiǎo xīn yì yì de zǒu zài bīng shàng 。",
+  "id": "chengyu_17"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "No te preocupes, dejá que todo fluya.",
+  "spanish_cloze": "No te preocupes, ___.",
+  "spanish_answer": "dejá que todo fluya",
+  "spanish_alternatives": [
+   "dejá que todo siga su curso",
+   "dejá que las cosas sigan su curso"
+  ],
+  "chinese_simp_full": "别担心，一切顺其自然吧。",
+  "chinese_simp_cloze": "别担心，一切___吧。",
+  "chinese_simp_answer": "顺其自然",
+  "chinese_trad_full": "別擔心，一切順其自然吧。",
+  "chinese_trad_cloze": "別擔心，一切___吧。",
+  "chinese_trad_answer": "順其自然",
+  "pinyin": "bié dān xīn ， yí qiè shùn qí zì rán ba 。",
+  "id": "chengyu_18"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Al irse, miró a sus viejos compañeros sin querer separarse.",
+  "spanish_cloze": "Al irse, miró a sus viejos compañeros ___.",
+  "spanish_answer": "sin querer separarse",
+  "spanish_alternatives": [
+   "sin ganas de irse",
+   "con pena de despedirse"
+  ],
+  "chinese_simp_full": "临走时，她依依不舍地望着老同学。",
+  "chinese_simp_cloze": "临走时，她___地望着老同学。",
+  "chinese_simp_answer": "依依不舍",
+  "chinese_trad_full": "臨走時，她依依不捨地望著老同學。",
+  "chinese_trad_cloze": "臨走時，她___地望著老同學。",
+  "chinese_trad_answer": "依依不捨",
+  "pinyin": "lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。",
+  "id": "chengyu_19"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Su idea es distinta a las demás y todos se sorprendieron.",
+  "spanish_cloze": "Su idea es ___ y todos se sorprendieron.",
+  "spanish_answer": "distinta a las demás",
+  "spanish_alternatives": [
+   "diferente de las otras",
+   "poco común"
+  ],
+  "chinese_simp_full": "他的想法与众不同，大家都很吃惊。",
+  "chinese_simp_cloze": "他的想法___，大家都很吃惊。",
+  "chinese_simp_answer": "与众不同",
+  "chinese_trad_full": "他的想法與眾不同，大家都很吃驚。",
+  "chinese_trad_cloze": "他的想法___，大家都很吃驚。",
+  "chinese_trad_answer": "與眾不同",
+  "pinyin": "tā de xiǎng fǎ yǔ zhòng bù tóng ， dà jiā dōu hěn chī jīng 。",
+  "id": "chengyu_20"
  }
 ];
 })();

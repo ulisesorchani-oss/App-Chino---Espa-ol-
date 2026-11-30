@@ -1,5 +1,5 @@
 {
- "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1 (10), 2 y 3 en ramas aparte.",
+ "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1 y 2 (10 cada una); la 3 va en rama aparte.",
  "entradas": [
   {
    "zh": "独一无二",
@@ -76,8 +76,8 @@
    "ejemplo_es": "Es solo un bichito, no es para tanto.",
    "hueco_es": "no es para tanto",
    "alternativas_es": [
-    "hacer una tormenta en un vaso de agua",
-    "exagerar"
+    "no hay que exagerar",
+    "es una exageración"
    ],
    "tanda": 1,
    "revision": "pendiente"
@@ -208,6 +208,212 @@
     "diciendo tonterías"
    ],
    "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "力不从心",
+   "zhT": "力不從心",
+   "py": "lì bù cóng xīn",
+   "nivel": "HSK 8",
+   "literal": "la fuerza no sigue al deseo",
+   "significado": "las fuerzas no alcanzan para lo que uno quiere",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "年纪大了，有很多事想做，却力不从心。",
+   "ejemplo_zhT": "年紀大了，有很多事想做，卻力不從心。",
+   "ejemplo_es": "Con la edad, hay muchas cosas que uno quiere hacer, pero las fuerzas no alcanzan.",
+   "hueco_es": "las fuerzas no alcanzan",
+   "alternativas_es": [
+    "no le dan las fuerzas",
+    "no puede con ello"
+   ],
+   "tanda": 2,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "迫不及待",
+   "zhT": "迫不及待",
+   "py": "pò bù jí dài",
+   "nivel": "HSK 8",
+   "literal": "apremiado, no alcanza a esperar",
+   "significado": "no poder esperar",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他迫不及待地打开了礼物。",
+   "ejemplo_zhT": "他迫不及待地打開了禮物。",
+   "ejemplo_es": "Abrió el regalo sin poder esperar.",
+   "hueco_es": "sin poder esperar",
+   "alternativas_es": [
+    "impaciente",
+    "sin aguantar la espera"
+   ],
+   "tanda": 2,
+   "revision": "pendiente",
+   "ej_py_corr": "tā pò bù jí dài de dǎ kāi le lǐ wù 。"
+  },
+  {
+   "zh": "轻而易举",
+   "zhT": "輕而易舉",
+   "py": "qīng ér yì jǔ",
+   "nivel": "HSK 8",
+   "literal": "ligero y fácil de levantar",
+   "significado": "facilísimo",
+   "origen": null,
+   "equivalente": "pan comido",
+   "ejemplo_zh": "对她来说，赢得这场比赛轻而易举。",
+   "ejemplo_zhT": "對她來說，贏得這場比賽輕而易舉。",
+   "ejemplo_es": "Para ella, ganar este partido fue facilísimo.",
+   "hueco_es": "facilísimo",
+   "alternativas_es": [
+    "pan comido",
+    "muy fácil"
+   ],
+   "tanda": 2,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "全心全意",
+   "zhT": "全心全意",
+   "py": "quán xīn quán yì",
+   "nivel": "HSK 8",
+   "literal": "todo el corazón, toda la intención",
+   "significado": "de todo corazón",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "她全心全意地爱着自己的家人。",
+   "ejemplo_zhT": "她全心全意地愛著自己的家人。",
+   "ejemplo_es": "Ama a su familia de todo corazón.",
+   "hueco_es": "de todo corazón",
+   "alternativas_es": [
+    "con todo su corazón",
+    "con entrega total"
+   ],
+   "tanda": 2,
+   "revision": "pendiente",
+   "ej_py_corr": "tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。"
+  },
+  {
+   "zh": "如愿以偿",
+   "zhT": "如願以償",
+   "py": "rú yuàn yǐ cháng",
+   "nivel": "HSK 8",
+   "literal": "conforme al deseo, quedar compensado",
+   "significado": "ver cumplido un deseo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "经过三年努力，他终于如愿以偿，考上了大学。",
+   "ejemplo_zhT": "經過三年努力，他終於如願以償，考上了大學。",
+   "ejemplo_es": "Tras tres años de esfuerzo, por fin vio cumplido su deseo y entró a la universidad.",
+   "hueco_es": "vio cumplido su deseo",
+   "alternativas_es": [
+    "se le cumplió el deseo",
+    "logró lo que quería"
+   ],
+   "tanda": 2,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "理直气壮",
+   "zhT": "理直氣壯",
+   "py": "lǐ zhí qì zhuàng",
+   "nivel": "HSK 8",
+   "literal": "razón recta, ánimo fuerte",
+   "significado": "con la seguridad de quien tiene razón",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他理直气壮地说，这不是他的错。",
+   "ejemplo_zhT": "他理直氣壯地說，這不是他的錯。",
+   "ejemplo_es": "Dijo, muy seguro de tener razón, que no era culpa suya.",
+   "hueco_es": "muy seguro de tener razón",
+   "alternativas_es": [
+    "con la frente en alto",
+    "sin dudar",
+    "con firmeza"
+   ],
+   "tanda": 2,
+   "revision": "pendiente",
+   "ej_py_corr": "tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。"
+  },
+  {
+   "zh": "小心翼翼",
+   "zhT": "小心翼翼",
+   "py": "xiǎo xīn yì yì",
+   "nivel": "HSK 9",
+   "literal": "cuidado, cauteloso y reverente",
+   "significado": "con muchísimo cuidado",
+   "origen": "Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso.",
+   "equivalente": "con pies de plomo",
+   "ejemplo_zh": "她小心翼翼地走在冰上。",
+   "ejemplo_zhT": "她小心翼翼地走在冰上。",
+   "ejemplo_es": "Caminó sobre el hielo con muchísimo cuidado.",
+   "hueco_es": "con muchísimo cuidado",
+   "alternativas_es": [
+    "con pies de plomo",
+    "con mucho cuidado"
+   ],
+   "tanda": 2,
+   "revision": "pendiente",
+   "ej_py_corr": "tā xiǎo xīn yì yì de zǒu zài bīng shàng 。"
+  },
+  {
+   "zh": "顺其自然",
+   "zhT": "順其自然",
+   "py": "shùn qí zì rán",
+   "nivel": "HSK 9",
+   "literal": "seguir su propia naturaleza",
+   "significado": "dejar que las cosas sigan su curso",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "别担心，一切顺其自然吧。",
+   "ejemplo_zhT": "別擔心，一切順其自然吧。",
+   "ejemplo_es": "No te preocupes, dejá que todo fluya.",
+   "hueco_es": "dejá que todo fluya",
+   "alternativas_es": [
+    "dejá que todo siga su curso",
+    "dejá que las cosas sigan su curso"
+   ],
+   "tanda": 2,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "依依不舍",
+   "zhT": "依依不捨",
+   "py": "yī yī bù shě",
+   "nivel": "HSK 9",
+   "literal": "apegado, apegado, sin poder soltar",
+   "significado": "no querer separarse",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "临走时，她依依不舍地望着老同学。",
+   "ejemplo_zhT": "臨走時，她依依不捨地望著老同學。",
+   "ejemplo_es": "Al irse, miró a sus viejos compañeros sin querer separarse.",
+   "hueco_es": "sin querer separarse",
+   "alternativas_es": [
+    "sin ganas de irse",
+    "con pena de despedirse"
+   ],
+   "tanda": 2,
+   "revision": "pendiente",
+   "ej_py_corr": "lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。"
+  },
+  {
+   "zh": "与众不同",
+   "zhT": "與眾不同",
+   "py": "yǔ zhòng bù tóng",
+   "nivel": "HSK 9",
+   "literal": "no igual a la multitud",
+   "significado": "distinto a los demás",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他的想法与众不同，大家都很吃惊。",
+   "ejemplo_zhT": "他的想法與眾不同，大家都很吃驚。",
+   "ejemplo_es": "Su idea es distinta a las demás y todos se sorprendieron.",
+   "hueco_es": "distinta a las demás",
+   "alternativas_es": [
+    "diferente de las otras",
+    "poco común"
+   ],
+   "tanda": 2,
    "revision": "pendiente"
   }
  ]
