@@ -122,8 +122,8 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         // pinyinFor en vivo sobre el SIMPLIFICADO (de ahí sale el pinyin guardado, igual en las dos escrituras). No sobre el texto que se ve: con 繁,
         // pinyinFor lee 著 como «zhù» en 愛著 / 望著 (debe ser «zhe»; límite de pinyinFor anotado en docs/pendientes-app.md, no un error de los datos).
         const gen = await p.evaluate((L) => L.map(([z, ej]) => ({ l: pinyinFor(z, 'hsk'), e: pinyinFor(ej, 'hsk') })), Eb.map(e => [e.zh, e.ejemplo_zh]));
-        const TAB = { '地': ['dì', 'de'], '血': ['xuè', 'xiě'] }; // correcciones declaradas (literal, independiente del build)
-        // se aparta de lo que da pinyinFor en vivo SOLO en un carácter de la tabla (dì→de, xuè→xiě); pinyinFor no se tocó
+        const TAB = { '地': ['dì', 'de'], '血': ['xuè', 'xiě'], '得': ['dé', 'de'] }; // correcciones declaradas (literal, independiente del build)
+        // se aparta de lo que da pinyinFor en vivo SOLO en un carácter de la tabla (dì→de, xuè→xiě, dé→de); pinyinFor no se tocó
         const soloTabla = (chars, shown, live) => { const a = shown.split(' '), b = live.split(' '); return a.length === b.length && a.length === Array.from(chars).length && a.every((t, k) => t === b[k] || (TAB[Array.from(chars)[k]] && b[k] === TAB[Array.from(chars)[k]][0] && t === TAB[Array.from(chars)[k]][1])); };
         ok(JSON.stringify(r.py) === JSON.stringify(Eb.map(e => e.py_corr != null ? e.py_corr : e.py)) && Eb.every((e, i) => e.py === gen[i].l && (e.py_corr != null ? (r.py[i] !== gen[i].l && soloTabla(e.zh, r.py[i], gen[i].l)) : r.py[i] === gen[i].l)),
             tag + ' Pinyin ON: la línea muestra la fuente (py_corr si la hay) y pinyinFor en vivo da lo de siempre; ' + Eb.filter(e => e.py_corr != null).length + ' con corrección declarada (' + r.py[0] + ' …)');
@@ -131,7 +131,7 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         ok(JSON.stringify(r.ej.map(x => x.py)) === JSON.stringify(espEj) && r.ej.every(x => x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado (= pinyinFor, salvo ej_py_corr)');
         // 地 adverbial (dì→de) y 血 (xuè→xiě): se ve corregido (en la fuente) y pinyinFor, que NO se tocó, sigue dando lo de antes en vivo
         const iC = Eb.map((e, i) => e.ej_py_corr != null ? i : -1).filter(i => i >= 0);
-        ok(iC.length === [3, 5, 2][bi] && iC.every(k => soloTabla(Eb[k].ejemplo_zh, r.ej[k].py, gen[k].e) && r.ej[k].py !== gen[k].e && !Array.from(Eb[k].ejemplo_zh).some((h, m) => TAB[h] && r.ej[k].py.split(' ')[m] === TAB[h][0])), tag + ' ' + iC.length + ' frases corregidas (' + iC.map(k => Eb[k].zh).join(' ') + '): se ven «de» / «xiě»; pinyinFor en vivo sigue dando «dì» / «xuè» (no se tocó en este PR)');
+        ok(iC.length === [3, 5, 3][bi] && iC.every(k => soloTabla(Eb[k].ejemplo_zh, r.ej[k].py, gen[k].e) && r.ej[k].py !== gen[k].e && !Array.from(Eb[k].ejemplo_zh).some((h, m) => TAB[h] && r.ej[k].py.split(' ')[m] === TAB[h][0])), tag + ' ' + iC.length + ' frases corregidas (' + iC.map(k => Eb[k].zh).join(' ') + '): se ven «de» / «xiě»; pinyinFor en vivo sigue dando «dì» / «xuè» / «dé» (no se tocó en este PR)');
         ok(r.ej.every((x, i) => iC.includes(i) || x.py === gen[i].e), tag + ' las otras ' + (10 - iC.length) + ' frases siguen siendo exactamente pinyinFor');
         if (bi === 0) ok(r.py[7] === 'bú yì ér fēi' && r.py[8] === 'yì běn zhèng jīng', tag + ' 不翼而飞 = bú yì ér fēi y 一本正经 = yì běn zhèng jīng (decidido: igual que la línea del lector; la forma de diccionario va en la hoja)');
         await p.click('#cr-py'); await p.waitForTimeout(100); r = await leer(p);

@@ -1,5 +1,5 @@
 {
- "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1, 2 y 3 (10 cada una; la lista de 30 queda completa). py_corr (opcional) reemplaza el pinyin del chengyu cuando pinyinFor se equivoca (hoy solo 血 «xuè» → «xiě» en 一针见血); py sigue siendo lo que da pinyinFor. ej_py_corr admite «地 dì → de» y «血 xuè → xiě». origen_nota (opcional) es solo para la hoja de revisión: lo que se cita del origen y lo que hay que confirmar; la ficha solo muestra origen.",
+ "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1, 2 y 3 (10 cada una; la lista de 30 queda completa). py_corr (opcional) reemplaza el pinyin del chengyu cuando pinyinFor se equivoca (hoy solo 血 «xuè» → «xiě» en 一针见血); py sigue siendo lo que da pinyinFor. ej_py_corr admite «地 dì → de», «得 dé → de» (complemento) y «血 xuè → xiě». origen_nota (opcional) es solo para la hoja de revisión: lo que se cita del origen y lo que hay que confirmar; la ficha solo muestra origen.",
  "entradas": [
   {
    "zh": "独一无二",
@@ -519,7 +519,8 @@
     "hermosura sin igual"
    ],
    "tanda": 3,
-   "revision": "pendiente"
+   "revision": "pendiente",
+   "ej_py_corr": "tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。"
   },
   {
    "zh": "星火燎原",
@@ -531,13 +532,13 @@
    "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
    "origen_nota": "Tu nota: 尚书·盘庚. La forma de cuatro caracteres es posterior; a confirmar.",
    "equivalente": null,
-   "ejemplo_zh": "一点小火苗，就能星火燎原。",
-   "ejemplo_zhT": "一點小火苗，就能星火燎原。",
-   "ejemplo_es": "Una pequeña llama puede convertirse en un gran incendio.",
-   "hueco_es": "convertirse en un gran incendio",
+   "ejemplo_zh": "这个小小的环保活动后来星火燎原，传遍了全国。",
+   "ejemplo_zhT": "這個小小的環保活動後來星火燎原，傳遍了全國。",
+   "ejemplo_es": "Esta pequeña campaña ambiental se fue extendiendo hasta llegar a todo el país.",
+   "hueco_es": "se fue extendiendo",
    "alternativas_es": [
-    "prender un gran fuego",
-    "incendiar toda la llanura"
+    "se propagó",
+    "creció como un incendio"
    ],
    "tanda": 3,
    "revision": "pendiente"
@@ -549,8 +550,8 @@
    "nivel": "aprox",
    "literal": "si él camina, camino; si él trota, troto",
    "significado": "copiar a alguien en todo",
-   "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a su maestro que cuando él camina, él camina, y cuando él trota, él trota.",
-   "origen_nota": "Tu nota: 庄子·田子方. Agregué quién habla (颜回); a confirmar.",
+   "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: \"cuando el maestro camina, yo camino; cuando trota, yo troto\".",
+   "origen_nota": "Tu nota: 庄子·田子方. Texto de la ficha según tu corrección (Yan Hui le dice a Confucio); a confirmar.",
    "equivalente": null,
    "ejemplo_zh": "他做什么都模仿老师，亦步亦趋。",
    "ejemplo_zhT": "他做什麼都模仿老師，亦步亦趨。",

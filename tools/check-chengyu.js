@@ -81,20 +81,21 @@ if (cp.spawnSync(PY, ['-c', 'import opencc'], { encoding: 'utf8' }).status !== 0
 const malPy = E.filter(e => e.py !== g.d.pyFor(e.zh)).map(e => e.zh + ': guardado «' + e.py + '», pinyinFor «' + g.d.pyFor(e.zh) + '»');
 ok(!malPy.length, 'py = pinyinFor(zh, \'hsk\') (la convención del lector), en los ' + E.length + ' chengyu' + (malPy.length ? ': ' + malPy.join(' | ') : ''));
 ok(E.every(e => e.pyEj === (e.ej_py_corr != null ? e.ej_py_corr : g.d.pyFor(e.ejemplo_zh))), 'el pinyin de cada ejemplo = pinyinFor(ejemplo_zh, \'hsk\'), salvo las entradas con ej_py_corr (declaradas)');
-// ej_py_corr / py_corr: ÚNICAS correcciones permitidas = la tabla CORRECCIONES del build (地 dì→de, 血 xuè→xiě), un token por carácter; pinyinFor NO se toca
+// ej_py_corr / py_corr: ÚNICAS correcciones permitidas = la tabla CORRECCIONES del build (地 dì→de, 血 xuè→xiě, 得 dé→de), un token por carácter; pinyinFor NO se toca
 const TAB = B.CORRECCIONES;
 const desvios = (auto, corr, texto) => { const a = auto.split(' '), b = corr.split(' '), ch = Array.from(texto);
     return a.length !== b.length || a.length !== ch.length || !b.some((t, k) => t !== a[k]) || b.some((t, k) => t !== a[k] && !(TAB[ch[k]] && a[k] === TAB[ch[k]][0] && t === TAB[ch[k]][1])); };
-ok(JSON.stringify(TAB) === JSON.stringify({ '地': ['dì', 'de'], '血': ['xuè', 'xiě'] }), 'tabla de correcciones declaradas (literal, independiente del build): 地 dì→de y 血 xuè→xiě; nada más');
+ok(JSON.stringify(TAB) === JSON.stringify({ '地': ['dì', 'de'], '血': ['xuè', 'xiě'], '得': ['dé', 'de'] }), 'tabla de correcciones declaradas (literal, independiente del build): 地 dì→de, 血 xuè→xiě y 得 dé→de; nada más');
 const CORR = E.filter(e => e.ej_py_corr != null);
 const malCorr = CORR.filter(e => desvios(g.d.pyFor(e.ejemplo_zh), e.ej_py_corr, e.ejemplo_zh)).map(e => e.zh);
 ok(!malCorr.length && CORR.length > 0, 'ej_py_corr solo cambia lo declarado (un token por carácter) y corrige algo, en ' + CORR.length + ' frases' + (malCorr.length ? ' · MAL: ' + malCorr.join(' ') : ''));
 const PYC = E.filter(e => e.py_corr != null);
 const malPyC = PYC.filter(e => e.py !== g.d.pyFor(e.zh) || desvios(g.d.pyFor(e.zh), e.py_corr, e.zh)).map(e => e.zh);
 ok(!malPyC.length && JSON.stringify(PYC.map(e => e.zh)) === JSON.stringify(['一针见血']), 'py_corr (el chengyu): solo 一针见血, y solo cambia «xuè» → «xiě»; py sigue siendo lo que da pinyinFor' + (malPyC.length ? ' · MAL: ' + malPyC.join(' ') : ''));
-const CON_CORR = ['不以为然', '废寝忘食', '一本正经', '迫不及待', '全心全意', '理直气壮', '小心翼翼', '依依不舍', '一针见血', '狼吞虎咽']; // lista INDEPENDIENTE de lo que genera el build: 地 adverbial (9) + 血 (1)
-ok(E.every(e => /[地血]/.test(e.ejemplo_zh) === (e.ej_py_corr != null)) && CORR.length === CON_CORR.length && CON_CORR.every(z => CORR.some(e => e.zh === z)),
-    'toda frase con 地 adverbial o con 血 lleva la corrección y solo ellas (' + CON_CORR.length + ': ' + CON_CORR.join(' ') + ')');
+const CON_CORR = ['不以为然', '废寝忘食', '一本正经', '迫不及待', '全心全意', '理直气壮', '小心翼翼', '依依不舍', '沉鱼落雁', '一针见血', '狼吞虎咽']; // lista INDEPENDIENTE de lo que genera el build: 地 adverbial (9) + 得 de complemento (1: 美得) + 血 (1)
+// 得 NO se puede exigir por carácter: 赢得 (frase 13) lleva «dé» y está bien; por eso la cobertura es la lista de arriba, y 地 / 血 sí se exigen siempre
+ok(E.every(e => CON_CORR.includes(e.zh) === (e.ej_py_corr != null)) && CORR.length === CON_CORR.length && E.every(e => !/[地血]/.test(e.ejemplo_zh) || e.ej_py_corr != null) && E.find(e => e.zh === '轻而易举').ej_py_corr == null && /赢得/.test(E.find(e => e.zh === '轻而易举').ejemplo_zh),
+    'toda frase con 地 adverbial, con 血 o con el 得 de complemento lleva la corrección y solo ellas (' + CON_CORR.length + ': ' + CON_CORR.join(' ') + '); 赢得 (dé, correcto) no se toca');
 ok(CORR.every(e => Array.from(e.ejemplo_zh).every((h, k) => !(TAB[h] && e.pyEj.split(' ')[k] === TAB[h][0]))) && PYC.every(e => Array.from(e.zh).every((h, k) => !(TAB[h] && e.pyShown.split(' ')[k] === TAB[h][0]))),
     'lo corregido se ve corregido: ni un «dì» ni un «xuè» suelto donde hay una corrección declarada');
 { // la hoja marca «corregido a mano» en la fila de cada frase corregida y en ninguna otra
