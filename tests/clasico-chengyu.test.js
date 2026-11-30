@@ -119,7 +119,12 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
         await p.click('#cr-py'); await p.waitForTimeout(150); r = await leer(p);
         const gen = await p.evaluate(() => [...document.querySelectorAll('.cr-chengyu')].map(i => ({ l: pinyinFor(i.querySelector('.lq-line > .lq-line-say').dataset.zh, 'hsk'), e: pinyinFor(i.querySelector('.cr-ej .lq-line-say').dataset.zh, 'hsk') })));
         ok(JSON.stringify(r.py) === JSON.stringify(E.map(e => e.py)) && JSON.stringify(r.py) === JSON.stringify(gen.map(x => x.l)), tag + ' Pinyin ON: el de la fuente = pinyinFor (' + r.py[7] + ' · ' + r.py[8] + ')');
-        ok(JSON.stringify(r.ej.map(x => x.py)) === JSON.stringify(gen.map(x => x.e)) && r.ej.every(x => x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado (= pinyinFor)');
+        const espEj = E.map((e, i) => e.ej_py_corr != null ? e.ej_py_corr : gen[i].e);
+        ok(JSON.stringify(r.ej.map(x => x.py)) === JSON.stringify(espEj) && r.ej.every(x => x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado (= pinyinFor, salvo ej_py_corr)');
+        // 地 adverbial: se ve «de» (corregido en la fuente) y pinyinFor, que NO se tocó, sigue dando «dì» en vivo
+        const iC = E.map((e, i) => e.ej_py_corr != null ? i : -1).filter(i => i >= 0);
+        ok(iC.length === 3 && iC.every(i => / de /.test(' ' + r.ej[i].py + ' ') && !/(^| )dì( |$)/.test(r.ej[i].py) && /(^| )dì( |$)/.test(gen[i].e)), tag + ' frases ' + iC.map(i => '0' + (i + 1)).join(', ') + ': 地 se ve «de»; pinyinFor en vivo sigue dando «dì» (no se tocó en este PR)');
+        ok(r.ej.every((x, i) => iC.includes(i) || x.py === gen[i].e), tag + ' las otras 7 frases siguen siendo exactamente pinyinFor');
         ok(r.py[7] === 'bú yì ér fēi' && r.py[8] === 'yì běn zhèng jīng', tag + ' 不翼而飞 = bú yì ér fēi y 一本正经 = yì běn zhèng jīng (decidido: igual que la línea del lector; la forma de diccionario va en la hoja)');
         await p.click('#cr-py'); await p.waitForTimeout(100); r = await leer(p);
         ok(r.pyHidden.every(Boolean) && r.ejPyOculto.every(Boolean), tag + ' Pinyin OFF oculta el de la línea y el del ejemplo');
@@ -188,6 +193,10 @@ const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
             let r = await resp(ids[i], e.zh);
             ok(r.res === 'correct' && r.shown.includes('___') && !r.shown.includes(e.zh), 'zh · ' + e.zh + ': el hueco es el chengyu entero y se acepta en simplificado (' + r.res + ') · «' + r.shown + '»');
             r = await resp(ids[i], e.zhT); ok(r.res === 'correct', 'zh · ' + e.zh + ': y en tradicional «' + e.zhT + '» (' + r.res + ')');
+            // el pinyin de la tarjeta (#pinyin-display) es el guardado: con ej_py_corr, «de» y no «dì»
+            const pd = await p.evaluate((id) => { state.showPinyin = true; const f = getFiltered(); state.currentIndex = f.findIndex(s => s.id === id); renderCurrentSentence();
+                const el = document.getElementById('pinyin-display'); return { txt: el.textContent, oculto: el.classList.contains('hidden'), stored: f[state.currentIndex].pinyin }; }, ids[i]);
+            ok(!pd.oculto && pd.txt === pd.stored && !/(^| )dì( |$)/.test(pd.txt) && (e.ej_py_corr == null || pd.txt === e.ej_py_corr), 'zh · ' + e.zh + ': #pinyin-display = el pinyin guardado' + (e.ej_py_corr != null ? ' (corregido: «de», sin «dì»)' : ''));
         }
         ok(!errs.length, 'Hoy (chino) sin errores JS ' + errs.join('/'));
         await ctx.close();

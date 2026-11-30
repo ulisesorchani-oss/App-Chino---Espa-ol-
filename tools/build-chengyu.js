@@ -4,7 +4,8 @@
 //   node tools/build-chengyu.js        → reescribe los dos archivos
 //   node tools/build-chengyu.js --dry  → solo el resumen
 // Solo Node (sin Python): el tradicional va guardado en la fuente (salió de OpenCC s2tw) y tools/check-chengyu.js lo vuelve a verificar.
-// El pinyin de los ejemplos sale de pinyinFor(texto, 'hsk') (pinyin-familias.js, la convención del lector), nunca escrito a mano.
+// El pinyin de los ejemplos sale de pinyinFor(texto, 'hsk') (pinyin-familias.js, la convención del lector), nunca escrito a mano,
+// salvo las entradas con `ej_py_corr` (corrección declarada: hoy solo 地 adverbial, «dì» → «de»; pinyinFor NO se toca): la hoja las marca «corregido a mano».
 // La hoja conserva tal cual el bloque «Constancia de revisión» (lo completa Ulises). Sin fechas de reloj: la salida depende solo de las entradas.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -45,7 +46,20 @@ function derivar() {
         if (cz == null) errores.push(e.zh + ': el ejemplo no contiene el chengyu');
         if (ct == null) errores.push(e.zh + ': el ejemplo en tradicional no contiene el chengyu en tradicional');
         if (ce == null) errores.push(e.zh + ': hueco_es «' + e.hueco_es + '» no está en ejemplo_es');
-        return Object.assign({}, e, { id, level: NIVELES[e.nivel] || 0, pyEj: pyFor(e.ejemplo_zh), clozeZh: cz, clozeZhT: ct, clozeEs: ce });
+        const pyAuto = pyFor(e.ejemplo_zh);
+        let pyEj = pyAuto;
+        if (e.ej_py_corr != null) {
+            // única corrección permitida: 地 (partícula) «dì» → «de», un token por carácter; cualquier otra diferencia es un error
+            const a = pyAuto.split(' '), b = String(e.ej_py_corr).split(' '), ch = Array.from(e.ejemplo_zh);
+            if (a.length !== b.length || a.length !== ch.length) errores.push(e.zh + ': ej_py_corr no tiene un token por carácter');
+            else {
+                const malos = b.map((t, k) => t !== a[k] && !(ch[k] === '地' && a[k] === 'dì' && t === 'de') ? k : -1).filter(k => k >= 0);
+                if (malos.length) errores.push(e.zh + ': ej_py_corr difiere de pinyinFor fuera de «地 dì → de» (posiciones ' + malos.join(',') + ')');
+                if (a.every((t, k) => t === b[k])) errores.push(e.zh + ': ej_py_corr no corrige nada (igual a pinyinFor)');
+                pyEj = e.ej_py_corr;
+            }
+        }
+        return Object.assign({}, e, { id, level: NIVELES[e.nivel] || 0, pyEj, pyAuto, corregido: e.ej_py_corr != null, clozeZh: cz, clozeZhT: ct, clozeEs: ce });
     });
     const tandas = [...new Set(E.map(e => e.tanda))].sort((a, b) => a - b);
     tandas.forEach(t => { if (!TANDA_ZH[t]) errores.push('tanda ' + t + ' sin rótulo'); });
@@ -83,7 +97,7 @@ function textoJs(d) {
         '   GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano',
         '   (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).',
         '   · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json (\'aprox\' si no está en esa lista).',
-        '   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, \'hsk\'), la convención del lector.',
+        '   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, \'hsk\'), la convención del lector; salvo las entradas con ej_py_corr (corregidas a mano: 地 adverbial «dì» → «de»).',
         '   · Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión (docs/revision-chengyu.md).',
         '   · Se suma a window.CLASSIC_TEXTS / window.CLASSIC_T (classics.js, cargado antes), agrega window.CLASSIC_FICHA (la lee classics-reader.js)',
         '     y EMBEDDED_MODULE_DATA[\'' + MOD + '\'] (data-embedded.js, cargado antes: la práctica de Hoy sale de ahí, no de data/classics/*.json).',
@@ -122,7 +136,7 @@ function textoHoja(d, constancia) {
     L.push('- **Alcance:** solo chengyu de 4 caracteres, en 3 tandas de 10 (lista aprobada). Esta hoja cubre ' + tandas.map(t => 'la tanda ' + t).join(' y ') + '. Los 谚语 quedan para una etapa posterior.');
     L.push('- **Nivel:** sale de `data/hsk7.json`, `hsk8.json` y `hsk9.json` (`HSK 7`, `HSK 8`, `HSK 9`). Si el chengyu no está en esa lista, `aprox` («nivel aproximado», visible en la ficha). El validador no deja que el nivel difiera de esos archivos.');
     L.push('- **Tradicional:** OpenCC `s2tw`, del chengyu y de la frase de ejemplo (el validador lo repite).');
-    L.push('- **Pinyin:** `pinyinFor(texto, \'hsk\')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»).');
+    L.push('- **Pinyin:** `pinyinFor(texto, \'hsk\')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»). Solo el pinyin de las frases con 地 adverbial está **corregido a mano** (`ej_py_corr`; sección «Pinyin del ejemplo corregido a mano»).');
     L.push('- **Hoy (práctica de huecos):** en chino el hueco es el chengyu entero dentro de la frase de ejemplo; en español, el fragmento de la frase que lo traduce (`hueco_es`), con sus alternativas. El equivalente en español entra como alternativa solo cuando encaja en esa frase.');
     L.push('- **Escrito por nosotros (a revisar):** las frases de ejemplo y su traducción, el «literal» de cada ficha, los rótulos de bloque (' + tandas.map(t => TANDA_ZH[t][0]).join(', ') + '), la presentación y los textos de la ficha. `origen` solo está donde se pudo dar con seguridad.', '');
     tandas.forEach(t => {
@@ -133,10 +147,15 @@ function textoHoja(d, constancia) {
             esc(e.literal) + ' | ' + esc(e.significado) + ' | ' + esc(e.origen || '—') + ' | ' + esc(e.equivalente || '—') + ' | ' + e.revision + ' |'));
         L.push('', '## Tanda ' + t + ' · frases de ejemplo y huecos', '');
         L.push('| # | Frase (simp. / trad.) | Pinyin (pinyinFor) | Traducción | Hueco en español | Alternativas | Revisión |', '|---|---|---|---|---|---|---|');
-        ET.forEach(e => L.push('| ' + e.id.slice(-2) + ' | ' + esc(e.ejemplo_zh) + ' / ' + esc(e.ejemplo_zhT) + ' | ' + esc(e.pyEj) + ' | ' + esc(e.ejemplo_es) + ' | ' + esc(e.hueco_es) + ' | ' + esc(e.alternativas_es.join(' · ')) + ' | ' + e.revision + ' |'));
+        ET.forEach(e => L.push('| ' + e.id.slice(-2) + ' | ' + esc(e.ejemplo_zh) + ' / ' + esc(e.ejemplo_zhT) + ' | ' + esc(e.pyEj) + (e.corregido ? ' **⚠ corregido a mano** (pinyinFor daba `' + esc(e.pyAuto) + '`)' : '') + ' | ' + esc(e.ejemplo_es) + ' | ' + esc(e.hueco_es) + ' | ' + esc(e.alternativas_es.join(' · ')) + ' | ' + e.revision + ' |'));
         L.push('');
     });
-    L.push('## Pinyin: dónde el que se muestra difiere de la forma de diccionario', '');
+    L.push('## Pinyin del ejemplo corregido a mano (地 adverbial)', '');
+    L.push('`pinyinFor` lee 地 como «dì» también cuando es la partícula que une un adverbio con el verbo; debe ser «de». **No se corrigió `pinyinFor`** (va aparte; ver `docs/pendientes-app.md`): estas frases llevan `ej_py_corr` en `tools/chengyu/fuente.json`, que `build-chengyu.js` usa en lugar de `pinyinFor` y `check-chengyu.js` limita a «地 dì → de».', '');
+    const corr = E.filter(e => e.corregido);
+    corr.forEach(e => L.push('- **' + e.id.slice(-2) + ' · ' + e.zh + '** — `' + e.ejemplo_zh + '`: pinyinFor `' + e.pyAuto + '` → se muestra `' + e.pyEj + '`.'));
+    if (!corr.length) L.push('- Ninguno.');
+    L.push('', '## Pinyin: dónde el que se muestra difiere de la forma de diccionario', '');
     const dif = E.filter(e => e.py_diccionario);
     dif.forEach(e => L.push('- **' + e.zh + '**: se muestra `' + e.py + '` (lo que da `pinyinFor`, igual que la línea del lector); forma de diccionario `' + e.py_diccionario + '`. Solo cambia el tono de ' + han(e.zh).filter((c, i) => e.py.split(' ')[i] !== e.py_diccionario.split(' ')[i]).join(', ') + ' (cambio de tono, no un error).'));
     if (!dif.length) L.push('- Ninguno.');

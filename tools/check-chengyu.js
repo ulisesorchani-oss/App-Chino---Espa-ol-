@@ -77,7 +77,22 @@ if (cp.spawnSync(PY, ['-c', 'import opencc'], { encoding: 'utf8' }).status !== 0
 // ── pinyin ──
 const malPy = E.filter(e => e.py !== g.d.pyFor(e.zh)).map(e => e.zh + ': guardado «' + e.py + '», pinyinFor «' + g.d.pyFor(e.zh) + '»');
 ok(!malPy.length, 'py = pinyinFor(zh, \'hsk\') (la convención del lector), en los ' + E.length + ' chengyu' + (malPy.length ? ': ' + malPy.join(' | ') : ''));
-ok(E.every(e => e.pyEj === g.d.pyFor(e.ejemplo_zh)), 'el pinyin de cada ejemplo = pinyinFor(ejemplo_zh, \'hsk\')');
+ok(E.every(e => e.pyEj === (e.ej_py_corr != null ? e.ej_py_corr : g.d.pyFor(e.ejemplo_zh))), 'el pinyin de cada ejemplo = pinyinFor(ejemplo_zh, \'hsk\'), salvo las entradas con ej_py_corr (declaradas)');
+// ej_py_corr: única corrección permitida = 地 (partícula) «dì» → «de», un token por carácter; pinyinFor NO se toca (pinyin-familias.js sin cambios en este PR)
+const CORR = E.filter(e => e.ej_py_corr != null);
+const malCorr = CORR.filter(e => { const a = g.d.pyFor(e.ejemplo_zh).split(' '), b = e.ej_py_corr.split(' '), ch = Array.from(e.ejemplo_zh);
+    return a.length !== b.length || a.length !== ch.length || !b.some((t, k) => t !== a[k]) || b.some((t, k) => t !== a[k] && !(ch[k] === '地' && a[k] === 'dì' && t === 'de')); }).map(e => e.zh);
+ok(!malCorr.length && CORR.length > 0, 'ej_py_corr solo cambia «dì» → «de» en un 地 (un token por carácter) y corrige algo: ' + CORR.map(e => e.zh).join(' ') + (malCorr.length ? ' · MAL: ' + malCorr.join(' ') : ''));
+ok(E.every(e => e.ejemplo_zh.includes('地') === (e.ej_py_corr != null)) && CORR.length === 3 && ['不以为然', '废寝忘食', '一本正经'].every(z => CORR.some(e => e.zh === z)),
+    'toda frase con 地 adverbial lleva la corrección y solo ellas (05 不以为然地, 07 废寝忘食地, 09 一本正经地)');
+ok(CORR.every(e => / de /.test(' ' + e.pyEj + ' ') && !/(^| )dì( |$)/.test(e.pyEj)), 'las frases corregidas muestran «de» y ningún «dì» suelto');
+{ // la hoja marca «corregido a mano» en la fila de cada frase corregida y en ninguna otra
+    // filas de la tabla de frases de ejemplo: 7 columnas (la de los chengyu tiene 10)
+    const filas = md.split('\n').filter(l => /^\| \d\d \| /.test(l) && l.split(' | ').length === 7);
+    const marcadas = filas.filter(l => l.includes('corregido a mano')).map(l => l.slice(2, 4));
+    ok(JSON.stringify(marcadas) === JSON.stringify(CORR.map(e => e.id.slice(-2))) && filas.length === E.length && md.includes('## Pinyin del ejemplo corregido a mano'), 'la hoja de revisión marca «corregido a mano» solo en las filas ' + marcadas.join(', ') + ' y tiene la sección con el antes y el después');
+}
+ok(/pinyin-familias\.js/.test(rd('docs/pendientes-app.md')) && !/ej_py_corr/.test(rd('pinyin-familias.js')), 'pinyinFor no se tocó (pinyin-familias.js no menciona ej_py_corr; la corrección vive en la fuente)');
 const malDic = E.filter(e => {
     if (!e.py_diccionario) return false;
     const a = e.py.split(' '), b = e.py_diccionario.split(' '), h = han(e.zh);

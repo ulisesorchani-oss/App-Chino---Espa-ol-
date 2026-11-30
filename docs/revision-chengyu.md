@@ -17,7 +17,7 @@ Una fila por entrada. **Todo el chino, el pinyin, las frases de ejemplo y sus tr
 - **Alcance:** solo chengyu de 4 caracteres, en 3 tandas de 10 (lista aprobada). Esta hoja cubre la tanda 1. Los 谚语 quedan para una etapa posterior.
 - **Nivel:** sale de `data/hsk7.json`, `hsk8.json` y `hsk9.json` (`HSK 7`, `HSK 8`, `HSK 9`). Si el chengyu no está en esa lista, `aprox` («nivel aproximado», visible en la ficha). El validador no deja que el nivel difiera de esos archivos.
 - **Tradicional:** OpenCC `s2tw`, del chengyu y de la frase de ejemplo (el validador lo repite).
-- **Pinyin:** `pinyinFor(texto, 'hsk')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»).
+- **Pinyin:** `pinyinFor(texto, 'hsk')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»). Solo el pinyin de las frases con 地 adverbial está **corregido a mano** (`ej_py_corr`; sección «Pinyin del ejemplo corregido a mano»).
 - **Hoy (práctica de huecos):** en chino el hueco es el chengyu entero dentro de la frase de ejemplo; en español, el fragmento de la frase que lo traduce (`hueco_es`), con sus alternativas. El equivalente en español entra como alternativa solo cuando encaja en esa frase.
 - **Escrito por nosotros (a revisar):** las frases de ejemplo y su traducción, el «literal» de cada ficha, los rótulos de bloque (第一组), la presentación y los textos de la ficha. `origen` solo está donde se pudo dar con seguridad.
 
@@ -40,16 +40,24 @@ Una fila por entrada. **Todo el chino, el pinyin, las frases de ejemplo y sus tr
 
 | # | Frase (simp. / trad.) | Pinyin (pinyinFor) | Traducción | Hueco en español | Alternativas | Revisión |
 |---|---|---|---|---|---|---|
-| 01 | 这幅画独一无二，世界上只有一张。 / 這幅畫獨一無二，世界上只有一張。 | zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu yì zhāng 。 | Este cuadro es único: en el mundo hay uno solo. | único | sin igual · incomparable | pendiente |
+| 01 | 这幅画独一无二，世界上只有这一幅。 / 這幅畫獨一無二，世界上只有這一幅。 | zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu zhè yì fú 。 | Este cuadro es único: en el mundo hay uno solo. | único | sin igual · incomparable | pendiente |
 | 02 | 每年有成千上万的游客来这里看海。 / 每年有成千上萬的遊客來這裡看海。 | měi nián yǒu chéng qiān shàng wàn de yóu kè lái zhè lǐ kàn hǎi 。 | Todos los años vienen miles y miles de turistas a ver el mar. | miles y miles | miles · millares | pendiente |
 | 03 | 你看，房间里乱七八糟的，快整理一下！ / 你看，房間裡亂七八糟的，快整理一下！ | nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài zhěng lǐ yí xià ！ | ¡Mirá cómo está el cuarto, todo revuelto! Ordenalo ya. | todo revuelto | patas para arriba · hecho un desastre · desordenado | pendiente |
-| 04 | 不过是一只小虫，没必要大惊小怪。 / 不過是一隻小蟲，沒必要大驚小怪。 | bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。 | Es solo un bichito, no hace falta asustarse por nada. | asustarse por nada | hacer una tormenta en un vaso de agua · exagerar | pendiente |
-| 05 | 听了他的建议，经理不以为然地摇了摇头。 / 聽了他的建議，經理不以為然地搖了搖頭。 | tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán dì yáo le yáo tóu 。 | Al oír su propuesta, el gerente negó con la cabeza, en desacuerdo. | en desacuerdo | sin darle valor · sin estar de acuerdo · con desaprobación | pendiente |
+| 04 | 不过是一只小虫，没必要大惊小怪。 / 不過是一隻小蟲，沒必要大驚小怪。 | bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。 | Es solo un bichito, no es para tanto. | no es para tanto | hacer una tormenta en un vaso de agua · exagerar | pendiente |
+| 05 | 听了他的建议，经理不以为然地摇了摇头。 / 聽了他的建議，經理不以為然地搖了搖頭。 | tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。 **⚠ corregido a mano** (pinyinFor daba `tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán dì yáo le yáo tóu 。`) | Al oír su propuesta, el gerente negó con la cabeza, en desacuerdo. | en desacuerdo | sin darle valor · sin estar de acuerdo · con desaprobación | pendiente |
 | 06 | 这个年轻人彬彬有礼，大家都喜欢他。 / 這個年輕人彬彬有禮，大家都喜歡他。 | zhè ge nián qīng rén bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。 | Este joven es educado y a todos les cae bien. | educado | cortés · amable · de buenos modales | pendiente |
-| 07 | 为了准备考试，他废寝忘食地复习。 / 為了準備考試，他廢寢忘食地複習。 | wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí dì fù xí 。 | Para preparar el examen, estudia olvidándose de comer y dormir. | olvidándose de comer y dormir | sin comer ni dormir · olvidándose de comer y de dormir | pendiente |
+| 07 | 为了准备考试，他废寝忘食地复习。 / 為了準備考試，他廢寢忘食地複習。 | wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。 **⚠ corregido a mano** (pinyinFor daba `wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí dì fù xí 。`) | Para preparar el examen, estudia olvidándose de comer y dormir. | olvidándose de comer y dormir | sin comer ni dormir · olvidándose de comer y de dormir | pendiente |
 | 08 | 我放在桌上的钱包不翼而飞了！ / 我放在桌上的錢包不翼而飛了！ | wǒ fàng zài zhuō shàng de qián bāo bú yì ér fēi le ！ | ¡La billetera que dejé en la mesa desapareció sin dejar rastro! | desapareció sin dejar rastro | se la tragó la tierra · se esfumó | pendiente |
-| 09 | 他一本正经地说自己是外星人，大家都笑了。 / 他一本正經地說自己是外星人，大家都笑了。 | tā yì běn zhèng jīng dì shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。 | Dijo con toda seriedad que era un extraterrestre, y todos se rieron. | con toda seriedad | con total seriedad · con cara seria · muy serio | pendiente |
+| 09 | 他一本正经地说自己是外星人，大家都笑了。 / 他一本正經地說自己是外星人，大家都笑了。 | tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。 **⚠ corregido a mano** (pinyinFor daba `tā yì běn zhèng jīng dì shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。`) | Dijo con toda seriedad que era un extraterrestre, y todos se rieron. | con toda seriedad | con total seriedad · con cara seria · muy serio | pendiente |
 | 10 | 别听他的，他是在胡说八道。 / 別聽他的，他是在胡說八道。 | bié tīng tā de ， tā shì zài hú shuō bā dào 。 | No le hagas caso: está diciendo disparates. | diciendo disparates | diciendo pavadas · diciendo tonterías | pendiente |
+
+## Pinyin del ejemplo corregido a mano (地 adverbial)
+
+`pinyinFor` lee 地 como «dì» también cuando es la partícula que une un adverbio con el verbo; debe ser «de». **No se corrigió `pinyinFor`** (va aparte; ver `docs/pendientes-app.md`): estas frases llevan `ej_py_corr` en `tools/chengyu/fuente.json`, que `build-chengyu.js` usa en lugar de `pinyinFor` y `check-chengyu.js` limita a «地 dì → de».
+
+- **05 · 不以为然** — `听了他的建议，经理不以为然地摇了摇头。`: pinyinFor `tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán dì yáo le yáo tóu 。` → se muestra `tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。`.
+- **07 · 废寝忘食** — `为了准备考试，他废寝忘食地复习。`: pinyinFor `wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí dì fù xí 。` → se muestra `wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。`.
+- **09 · 一本正经** — `他一本正经地说自己是外星人，大家都笑了。`: pinyinFor `tā yì běn zhèng jīng dì shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。` → se muestra `tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。`.
 
 ## Pinyin: dónde el que se muestra difiere de la forma de diccionario
 

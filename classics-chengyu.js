@@ -3,7 +3,7 @@
    GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano
    (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).
    · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json ('aprox' si no está en esa lista).
-   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector.
+   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector; salvo las entradas con ej_py_corr (corregidas a mano: 地 adverbial «dì» → «de»).
    · Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión (docs/revision-chengyu.md).
    · Se suma a window.CLASSIC_TEXTS / window.CLASSIC_T (classics.js, cargado antes), agrega window.CLASSIC_FICHA (la lee classics-reader.js)
      y EMBEDDED_MODULE_DATA['Clasicos-Chengyu'] (data-embedded.js, cargado antes: la práctica de Hoy sale de ahí, no de data/classics/*.json).
@@ -83,9 +83,9 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "origen": null,
   "equivalente": null,
   "ej": {
-   "zh": "这幅画独一无二，世界上只有一张。",
-   "zhT": "這幅畫獨一無二，世界上只有一張。",
-   "py": "zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu yì zhāng 。",
+   "zh": "这幅画独一无二，世界上只有这一幅。",
+   "zhT": "這幅畫獨一無二，世界上只有這一幅。",
+   "py": "zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu zhè yì fú 。",
    "es": "Este cuadro es único: en el mundo hay uno solo."
   },
   "tanda": 1,
@@ -134,7 +134,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "zh": "不过是一只小虫，没必要大惊小怪。",
    "zhT": "不過是一隻小蟲，沒必要大驚小怪。",
    "py": "bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。",
-   "es": "Es solo un bichito, no hace falta asustarse por nada."
+   "es": "Es solo un bichito, no es para tanto."
   },
   "tanda": 1,
   "revision": "pendiente"
@@ -149,7 +149,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "ej": {
    "zh": "听了他的建议，经理不以为然地摇了摇头。",
    "zhT": "聽了他的建議，經理不以為然地搖了搖頭。",
-   "py": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán dì yáo le yáo tóu 。",
+   "py": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。",
    "es": "Al oír su propuesta, el gerente negó con la cabeza, en desacuerdo."
   },
   "tanda": 1,
@@ -181,7 +181,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "ej": {
    "zh": "为了准备考试，他废寝忘食地复习。",
    "zhT": "為了準備考試，他廢寢忘食地複習。",
-   "py": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí dì fù xí 。",
+   "py": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。",
    "es": "Para preparar el examen, estudia olvidándose de comer y dormir."
   },
   "tanda": 1,
@@ -213,7 +213,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "ej": {
    "zh": "他一本正经地说自己是外星人，大家都笑了。",
    "zhT": "他一本正經地說自己是外星人，大家都笑了。",
-   "py": "tā yì běn zhèng jīng dì shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。",
+   "py": "tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。",
    "es": "Dijo con toda seriedad que era un extraterrestre, y todos se rieron."
   },
   "tanda": 1,
@@ -247,13 +247,13 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
    "sin igual",
    "incomparable"
   ],
-  "chinese_simp_full": "这幅画独一无二，世界上只有一张。",
-  "chinese_simp_cloze": "这幅画___，世界上只有一张。",
+  "chinese_simp_full": "这幅画独一无二，世界上只有这一幅。",
+  "chinese_simp_cloze": "这幅画___，世界上只有这一幅。",
   "chinese_simp_answer": "独一无二",
-  "chinese_trad_full": "這幅畫獨一無二，世界上只有一張。",
-  "chinese_trad_cloze": "這幅畫___，世界上只有一張。",
+  "chinese_trad_full": "這幅畫獨一無二，世界上只有這一幅。",
+  "chinese_trad_cloze": "這幅畫___，世界上只有這一幅。",
   "chinese_trad_answer": "獨一無二",
-  "pinyin": "zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu yì zhāng 。",
+  "pinyin": "zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu zhè yì fú 。",
   "id": "chengyu_01"
  },
  {
@@ -298,9 +298,9 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
  {
   "level": 7,
   "module": "Clasicos-Chengyu",
-  "spanish_full": "Es solo un bichito, no hace falta asustarse por nada.",
-  "spanish_cloze": "Es solo un bichito, no hace falta ___.",
-  "spanish_answer": "asustarse por nada",
+  "spanish_full": "Es solo un bichito, no es para tanto.",
+  "spanish_cloze": "Es solo un bichito, ___.",
+  "spanish_answer": "no es para tanto",
   "spanish_alternatives": [
    "hacer una tormenta en un vaso de agua",
    "exagerar"
@@ -331,7 +331,7 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_full": "聽了他的建議，經理不以為然地搖了搖頭。",
   "chinese_trad_cloze": "聽了他的建議，經理___地搖了搖頭。",
   "chinese_trad_answer": "不以為然",
-  "pinyin": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán dì yáo le yáo tóu 。",
+  "pinyin": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。",
   "id": "chengyu_05"
  },
  {
@@ -370,7 +370,7 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_full": "為了準備考試，他廢寢忘食地複習。",
   "chinese_trad_cloze": "為了準備考試，他___地複習。",
   "chinese_trad_answer": "廢寢忘食",
-  "pinyin": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí dì fù xí 。",
+  "pinyin": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。",
   "id": "chengyu_07"
  },
  {
@@ -409,7 +409,7 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_full": "他一本正經地說自己是外星人，大家都笑了。",
   "chinese_trad_cloze": "他___地說自己是外星人，大家都笑了。",
   "chinese_trad_answer": "一本正經",
-  "pinyin": "tā yì běn zhèng jīng dì shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。",
+  "pinyin": "tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。",
   "id": "chengyu_09"
  },
  {
