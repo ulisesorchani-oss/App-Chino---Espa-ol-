@@ -7190,6 +7190,25 @@ body.paper-mode .cr-zy { color: #1d4ed8; }
 body.paper-mode .cr-nivel { color: #92400e; }
 body.paper-mode .cr-fuente { color: #6b5b40; }
 
+/* ── Ficha de un chengyu (classics-chengyu.js → window.CLASSIC_FICHA; classics-reader.js · fichaHtml). Solo la dibujan los clásicos que traen ficha. ── */
+.cr-chengyu { display: flex; flex-direction: column; gap: 4px; }
+.cr-ficha { border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; padding: 0 10px; }
+.cr-ficha > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-size: 0.82rem; font-weight: 700; color: #4338ca; }
+.cr-ficha-body { display: flex; flex-direction: column; gap: 5px; padding: 2px 0 10px; font-size: 0.86rem; line-height: 1.4; color: #334155; }
+.cr-ficha-row b { color: #475569; }
+.cr-ficha-aprox { font-size: 0.74rem; font-weight: 700; color: #92400e; }
+.cr-ficha .cr-ej { margin-top: 4px; }
+body.dark-mode .cr-ficha { background: #1e293b; border-color: #334155; }
+body.dark-mode .cr-ficha > summary { color: #c7d2fe; }
+body.dark-mode .cr-ficha-body { color: #e2e8f0; }
+body.dark-mode .cr-ficha-row b { color: #cbd5e1; }
+body.dark-mode .cr-ficha-aprox { color: #fcd34d; }
+body.paper-mode .cr-ficha { background: #fffdf6; border-color: #e6dabf; }
+body.paper-mode .cr-ficha > summary { color: #92400e; }
+body.paper-mode .cr-ficha-body { color: #3d3327; }
+body.paper-mode .cr-ficha-row b { color: #6b5b40; }
+body.paper-mode .cr-ficha-aprox { color: #92400e; }
+
 /* ===== Cartel del service worker (sw-aviso.js): «Hay una versión nueva · Actualizar» ===== */
 .sw-aviso {
     position: fixed;

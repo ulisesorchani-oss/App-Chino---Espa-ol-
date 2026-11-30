@@ -50,6 +50,10 @@
     // DERIVADO de ese zhuyin (nunca pinyin-pro), sin fichas al tocar ni karaoke, sin práctica. Los demás clásicos no cambian.
     const ZY = (typeof window.CLASSIC_ZY !== 'undefined') ? window.CLASSIC_ZY : {};
     const zyOf = (mod) => ZY[mod] || null;
+    // Clásicos con una FICHA por línea (classics-chengyu.js → window.CLASSIC_FICHA[mod][índice de línea]): nivel, literal, significado, origen,
+    // equivalente y un ejemplo con 🔊. Los demás clásicos no tienen entrada y se dibujan exactamente igual que antes.
+    const FICHA = (typeof window.CLASSIC_FICHA !== 'undefined') ? window.CLASSIC_FICHA : {};
+    const fichaOf = (mod) => FICHA[mod] || null;
     const ZY_KEY = 'ac_cr_zy';
     let zyOn = true;
     try { zyOn = localStorage.getItem(ZY_KEY) !== '0'; } catch (e) { /* sin storage: zhuyin a la vista */ }
@@ -95,6 +99,23 @@
                 '<span class="cr-h" lang="zh">' + escHtml(ch) + '</span>' +
                 '<span class="cr-zy' + (zyOn ? '' : ' hidden') + '" lang="zh-Bopo">' + zyStackHtml(c.zy) + '</span></span>';
         }).join('');
+    }
+    // ficha de un chengyu: <details> cerrado bajo la línea. El ejemplo es un .lq-line más (mismo 🔊, mismo pinyin ON/OFF, mismo español ON/OFF,
+    // caracteres tocables); su pinyin viene guardado (data-py: pinyinFor al generar), nunca de pinyin-pro.
+    function fichaHtml(f, trad) {
+        const fila = (k, v) => v ? '<div class="cr-ficha-row"><b>' + k + '</b> ' + escHtml(v) + '</div>' : '';
+        const aprox = f.nivel === 'aprox';
+        const ez = trad ? (f.ej.zhT || f.ej.zh) : f.ej.zh;
+        const pyCls = CR.pinyin ? 'lq-line-py' : 'lq-line-py hidden';
+        return '<details class="cr-ficha"><summary>Ficha · ' + (aprox ? 'nivel aproximado' : escHtml(f.nivel)) + '</summary><div class="cr-ficha-body">' +
+            (aprox ? '<div class="cr-ficha-aprox">Nivel aproximado · no oficial</div>' : '') +
+            fila('Literal:', f.literal) + fila('Significa:', f.significado) + fila('Origen:', f.origen) + fila('Equivalente en español:', f.equivalente) +
+            '<div class="lq-line cr-ej">' +
+            '<div class="lq-line-zh" lang="zh">' + zhCharsHtml(ez) + '</div>' +
+            '<button type="button" class="lq-line-say" data-zh="' + escHtml(ez) + '" aria-label="Escuchar el ejemplo">🔊</button>' +
+            '<div class="' + pyCls + '" data-zh="' + escHtml(ez) + '" data-py="' + escHtml(f.ej.py) + '">' + (CR.pinyin ? escHtml(f.ej.py) : '') + '</div>' +
+            '<div class="lq-line-es' + (esPref() ? '' : ' hidden') + '">' + escHtml(f.ej.es) + '</div></div>' +
+            '</div></details>';
     }
     function speedLabel() {
         return '⚡ ' + ((typeof playbackSpeed === 'number') ? playbackSpeed : 1) + 'x';
@@ -284,7 +305,7 @@
     function renderBlock(hitLine) {
         const mod = CR.mod, info = DATA[mod];
         const k = zhKeyFor(mod), trad = (k === 'trad');
-        const zd = zyOf(mod);
+        const zd = zyOf(mod), fd = fichaOf(mod);
         const blocks = info.blocks, b = CR.block, blk = blocks[b];
         const cinfo = (typeof CLASSICS_INFO !== 'undefined') ? CLASSICS_INFO[mod] : null;
         const titleZh = cinfo ? (trad ? cinfo.zhT : cinfo.zh) : info.zhT ? (trad ? info.zhT : info.zh) : (trad ? (T.label[mod] || '') : '');
@@ -310,19 +331,22 @@
                     '<div class="lq-line-es' + (esPref() ? '' : ' hidden') + '">' + escHtml(pair[1]) + '</div>' +
                     (nota ? '<div class="lq-line-es cr-nota' + (esPref() ? '' : ' hidden') + '">' + escHtml(nota) + '</div>' : '') + '</div>';
             }
-            return '<div class="lq-line' + (i === hitLine ? ' cr-flash' : '') + '" data-i="' + i + '"' +
+            const fi = fd ? fd[flatBase + i] : null; // ficha de esta línea (solo chengyu)
+            const lineHtml = '<div class="lq-line' + (i === hitLine ? ' cr-flash' : '') + '" data-i="' + i + '"' +
                 (i === hitLine ? ' id="cr-hit"' : '') + ' role="button" tabindex="0" title="Tocá un carácter para verlo · 🔊 para escuchar la línea">' +
                 '<div class="lq-line-zh">' + zhCharsHtml(zh) + '</div>' +
                 '<button type="button" class="lq-line-say" data-zh="' + escHtml(zh) + '" aria-label="Escuchar la línea">🔊</button>' +
-                '<div class="' + pyCls + '" data-zh="' + escHtml(zh) + '">' + (CR.pinyin ? escHtml(pyLine(zh)) : '') + '</div>' +
+                '<div class="' + pyCls + '" data-zh="' + escHtml(zh) + '"' + (fi ? ' data-py="' + escHtml(fi.py) + '"' : '') + '>' +
+                (CR.pinyin ? escHtml(fi ? fi.py : pyLine(zh)) : '') + '</div>' +
                 '<div class="lq-line-es' + (esPref() ? '' : ' hidden') + '">' + escHtml(pair[1]) + '</div></div>';
+            return fi ? '<div class="cr-chengyu">' + lineHtml + fichaHtml(fi, trad) + '</div>' : lineHtml;
         }).join('');
 
         const chips = blocks.map((x, i) =>
             '<button type="button" class="cr-chip' + (i === b ? ' active' : '') + '" data-b="' + i + '">' +
             escHtml(trad ? (tlabels[i] || x.n) : x.n) + '</button>').join('');
 
-        const badgeTxt = info.badge === 'completo' ? 'texto completo' : 'selección de capítulos';
+        const badgeTxt = info.badgeTxt || (info.badge === 'completo' ? 'texto completo' : 'selección de capítulos');
         body.innerHTML =
             '<div class="lq-story-head"><span class="lq-story-emoji">' + info.emoji + '</span>' +
             '<div><div class="lq-story-zh">' + escHtml(titleZh) + '</div>' +
@@ -659,10 +683,10 @@
                 '<div class="cr-card-top"><span class="cr-emoji" aria-hidden="true">' + info.emoji + '</span>' +
                 '<span class="cr-zh">' + escHtml(zh) + '</span>' +
                 '<span class="cr-badge' + (info.badge === 'completo' ? ' full' : '') + '">' +
-                (info.badge === 'completo' ? '✓ completo' : 'selección') + '</span></div>' +
+                escHtml(info.badgeCard || (info.badge === 'completo' ? '✓ completo' : 'selección')) + '</span></div>' +
                 '<div class="cr-es">' + escHtml(info.es) + '</div>' +
                 (info.subtitulo ? '<div class="cr-sub">' + escHtml(info.subtitulo) + '</div>' : '') +
-                '<div class="cr-meta">' + info.blocks.length + ' bloques · ' + nLines + ' líneas</div>' +
+                '<div class="cr-meta">' + escHtml(info.meta || (info.blocks.length + ' bloques · ' + nLines + ' líneas')) + '</div>' +
                 '<div class="cr-cta">📖 Leer el original</div>';
             wrap.appendChild(card);
         });

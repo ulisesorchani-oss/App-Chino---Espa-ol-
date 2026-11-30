@@ -100,6 +100,40 @@ las ve Ulises antes de tocar código de la app.
 - **Con 了 y 什么 después de una entrada con 为** se deja la lectura de pinyin-pro: «變為了現實» (biànwéi le) sale «biàn wèi le».
 - **Sin mutación propia:** la regla «coincidencia más larga primero» (no hay claves que se contengan entre sí hoy).
 
+## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) y lee 地 partícula como «dì»
+
+- **Dónde:** `pinyinFor` / `pinyinArrayFor` (`pinyin-familias.js`), que parte de `pinyinPro.pinyin(texto, { type: 'array' })`. pinyin-pro lee la sílaba final de estas palabras con tono pleno; en la familia TOCFL hay además una tabla por palabra (`window.PINYIN_TOCFL`, `pinyin-tocfl.js`) que las corrige solo si la palabra está en ella.
+- **Qué sale (medido el 2026-11-30 con pinyin-pro, `pinyin-familias.js`, `familyOf` de `app.js` y `pinyin-tocfl.js` cargados; `pinyinPro.pinyin` solo da lo mismo que la familia «HSK y el resto»):**
+
+| Palabra | Diccionario (datos de la app) | `pinyinFor` familia HSK | `pinyinFor` familia TOCFL |
+|---|---|---|---|
+| 虫子 / 蟲子 | chóngzi | chóng **zǐ** | chóng zi (la tabla, `pinyin-tocfl.js:54`) |
+| 小伙子 | xiǎohuǒzi | xiǎo huǒ **zǐ** | xiǎo huǒ zi (la tabla, `pinyin-tocfl.js:278`) |
+| 收拾 | shōushi (HSK 5) · shōushí (TOCFL B2) | shōu **shí** | shōu **shí** (no está en la tabla) |
+
+- **Dónde aparecen estas palabras en los datos actuales (grep, solo lectura):**
+  - `data-embedded.js`, tarjetas de vocabulario con su **propio** pinyin (con tono neutro, bien): HSK4 línea 634 (虫子 *chóngzi*, 小伙子 *xiǎohuǒzi*); HSK5 línea 635 (收拾 *shōushi*); TOCFL-B3 línea 643 (虫子 *chóngzi*); TOCFL-B4 línea 644 (收拾 *shōushí*, con tono pleno en el dato); TOCFL-C línea 645 (小伙子 *xiǎohuǒzi*).
+  - `data/hsk4.json` (虫子, 小伙子) y `data/hsk5.json` (收拾): lo mismo, de donde sale lo anterior.
+  - `pinyin-tocfl.js`: 虫子 y 小伙子 (líneas 54 y 278). `pinyin-pro.min.js` trae solo 不可收拾 («bù kě shōu shi»), no 收拾 suelto.
+  - **Ningún texto que se dibuje con `pinyinFor`** (lecciones, lecturas, clásicos, Diaria, práctica tipo examen) contiene hoy estas palabras: el defecto **no se ve en pantalla hoy**. Se vio al redactar las frases de ejemplo de 成语 (虫子, 小伙子 y 收拾 salían con tono pleno); se cambiaron por 小虫, 年轻人 y 整理 en `feat/chengyu` en vez de tocar `pinyinFor`.
+  - Aparecería en lo que el alumno escribe o pega y se lee con `pinyinFor` («Pronunciación libre», textos personales del Lector).
+- **Alcance real: sin medir.** Es un patrón (sufijo 子 y otras sílabas neutras que pinyin-pro no marca), no solo estas tres palabras. Para medirlo: comparar `pinyinFor(palabra)` con el pinyin de cada tarjeta HSK/TOCFL de `data-embedded.js` (que sí trae el neutro) y listar las diferencias solo de tono.
+- **Mismo defecto, otro carácter: 地 como partícula adverbial sale «dì» y debe ser «de»** (慢慢地, 勇敢地, 不以为然地). `pinyinFor` y pinyin-pro dan «dì» siempre, también en la familia TOCFL (`PINYIN_TOCFL` no tiene una regla para 地). Medido el 2026-11-30 con `pinyinFor`.
+  - **Dónde aparece en los datos actuales** (búsqueda por heurística, no semántica: tramos de chino con 地 entre otros caracteres, quitando ~150 compuestos como 地方, 土地, 当地, y mirando solo dónde `pinyinFor` da «dì»). 20 contextos distintos con 地 partícula (las variantes simplificado/tradicional cuentan una vez):
+    - `data-embedded.js`: línea 647 (老师慢慢地讲解课…).
+    - `lessons.js`: líneas 2693 (很高兴地出发), 3121 (轻轻地拍了拍), 3136 (很小心地说), 4003 (慢慢地读了), 4018 (小心地把信收…).
+    - `lessons-extra.js`: líneas 312 (一分一分地过去), 851 (慢慢地品尝), 1434 (意犹未尽地交流着).
+    - `lessons-dele.js`: líneas 422 (自由地生活), 584 (一只羊…地来 y 一根线…地纺: dos), 813 (自然地邀请).
+    - `readings-tocfl.js`: línea 502 (不好意思地笑一笑).
+    - `data/exams/hsk4.json` (líneas 441, 531) y `data/exams/hsk5.json` (líneas 171, 366, 576, 801): son **staging**, la app no los lee (todo viaja embebido; `data/README.md`).
+  - **No cuentan (en estos «dì» es correcto):** 天长地久 y 天经地义 (`data-embedded.js`), 翻天覆地 (`hsk5.json`), 於地 (`classics-datong.js`) y 分地之利 / 因地之利 (`classics.js`).
+  - **Cobertura:** es un piso, no un total: no mira textos que el alumno escribe o pega, ni 地 al inicio de un tramo, y puede mezclar algún sustantivo que no estaba en la lista de compuestos.
+  - **Dónde se ve en pantalla** (`pinyinFor` en vivo): el Lector (`reader.js`, `pinyinItemsFor`), las lecciones (`lessons-graduated.js`), la práctica tipo examen (`exam-practice.js`) y «Pronunciación libre» (`free-talk.js`). **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy (`app.js` ~2160, `pinyinPro.pinyin(displayText, { type: 'all' })`, apagados por defecto) pintan 地 con el color del 4.º tono en lugar del neutro.
+  - **En 成语 (PR de `feat/chengyu`) está resuelto a mano, sin tocar `pinyinFor`:** el campo opcional `ej_py_corr` de `tools/chengyu/fuente.json` (frases 05, 07 y 09) reemplaza el pinyin del ejemplo, `check-chengyu.js` lo limita a «地 dì → de» y la hoja lo marca «corregido a mano». Los **colores de tono de Hoy** siguen dando el 4.º tono en 地 en esas tres frases.
+  - **Para arreglarlo (rama aparte):** una regla en `pinyin-familias.js` para 地 tras adverbio/adjetivo y delante de un verbo (o una tabla por palabra, como `PINYIN_TOCFL`), y que los colores de tono de Hoy usen `pinyinItemsFor` en vez de `pinyinPro` directo. Con su prueba en `tests/pinyin-correcciones.test.js`. Cuando esté, `ej_py_corr` deja de hacer falta (el validador avisa si «no corrige nada»).
+- **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
+- **Estado:** pendiente. **No se corrige en `feat/chengyu`**: va en su propia rama (arreglo en `pinyin-familias.js` o en la tabla, con su prueba en `tests/pinyin-correcciones.test.js`).
+
 ## Para el docente (pinyin): lista de preguntas
 
 Todo esto sale de `fix/pinyin-correcciones` (#164); el detalle y los ejemplos están arriba, en «Pinyin: lo que `fix/pinyin-correcciones` NO corrige». Ninguna de estas palabras está en la tabla (leen como pinyin-pro) salvo la nota de 髮:
@@ -143,6 +177,22 @@ La revisión informativa de Gemini en #166 dejó dos observaciones menores (no b
 
 - **«Escuchar todo» en TOCFL con texto largo** que se parte en dos renglones: el resaltado de la línea activa se ve con rayas verticales oscuras y un bloque suelto al inicio del segundo renglón. Detalle y lo que falta (Fase 1 de solo lectura): ver «“Escuchar todo” (lecciones TOCFL)…», arriba. Visto en el celular (Android, Brave); no probado en otro navegador.
 - **Fuente monoespaciada en el título de la tarjeta, en Windows** (reportado por el usuario). **A confirmar en Chrome y en Edge** (qué pantalla y qué título exactos, y con qué fuente se dibuja). **Sin investigar.** Dato de lectura (no la causa): un `grep` de `monospace`/`Consolas`/`Courier` en todos los `*.css`, `*.js` y `*.html` del repo (sin `tests/`) solo da `diag-voz.html` (una página de diagnóstico) y la librería `jspdf`; ni `style.css` ni el CSS inyectado desde JS lo declaran. Antes de cambiar nada: Fase 1 de solo lectura con captura en Windows.
+
+## Clásicos: el quiz del lector (`cqOptions`) saca siempre los mismos distractores
+
+- **Dónde:** `classics-reader.js`, `cqOptions(items, idx)`. Ordena los candidatos por la diferencia de largo con la respuesta correcta (`Math.abs(largo − largo)`) y se queda con los 2 primeros que no repiten.
+- **Qué pasa:** cuando todas las respuestas miden lo mismo (los 10 chengyu de 成语 miden 4 caracteres), el orden por largo queda **estable** y los 2 distractores son siempre los **primeros ítems del módulo** (los dos primeros que no sean la correcta), pregunta tras pregunta y partida tras partida. Con los otros 9 clásicos pasa en menor grado (varios ítems comparten largo). Se encontró leyendo el código al planear 成语; **no se midió** con partidas repetidas.
+- **Qué falta:** elegir los distractores de entre los candidatos de largo parecido **al azar** (por ejemplo, de los 8 más cercanos, como hace `listenOptions` en `app.js`), sin tocar la mezcla de posiciones (Fisher-Yates) que ya hay.
+- **Prueba a agregar:** una en `tools/test-classics-cq.js` (o una nueva) que juegue el quiz varias veces y compruebe que los distractores no son siempre los mismos, y que la correcta nunca queda repetida entre las opciones.
+- **Estado:** pendiente. **Va en su propia rama, después de `feat/chengyu`**; no entra en ese PR.
+
+## Lector de Clásicos: el pie se sale 5 px a 320 px de ancho
+
+- **Dónde:** `classics-reader.js` (`renderBlock`), pie `.lq-story-foot`: los botones 🇪🇸, 🔤, ⚡, ✨ y 🎯 en fila.
+- **Cuánto (medido el 2026-11-30, 320 × 800, Chromium de Playwright):** el botón «✨ Karaoke» (`#cr-kara`) va de x = 244 a x = **325**, 5 px fuera de la pantalla. Es igual en 大學, 论语, 心经 y 成语 (mismos números). La página **no** se desplaza (`scrollWidth` = 320): el borde del botón queda recortado, no hay scroll horizontal. A 360 px entra.
+- **Cómo se encontró:** al escribir `tests/clasico-chengyu.test.js`, cuyo chequeo «sin desborde» marcó ese botón. La prueba nueva mira solo la página y las líneas con su ficha (el área de este módulo); el pie queda fuera a propósito, por no ser de este PR.
+- **Qué falta:** que el pie pase a dos filas (o que los botones se achiquen) por debajo de ~330 px; `style.css`, sin tocar el lector.
+- **Estado:** pendiente. No se corrigió.
 
 ## Diferido (nada de esto está aprobado todavía)
 

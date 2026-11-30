@@ -1,0 +1,214 @@
+{
+ "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1 (10), 2 y 3 en ramas aparte.",
+ "entradas": [
+  {
+   "zh": "独一无二",
+   "zhT": "獨一無二",
+   "py": "dú yī wú èr",
+   "nivel": "HSK 7",
+   "literal": "uno solo, no hay un segundo",
+   "significado": "único, sin igual",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "这幅画独一无二，世界上只有这一幅。",
+   "ejemplo_zhT": "這幅畫獨一無二，世界上只有這一幅。",
+   "ejemplo_es": "Este cuadro es único: en el mundo hay uno solo.",
+   "hueco_es": "único",
+   "alternativas_es": [
+    "sin igual",
+    "incomparable"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "成千上万",
+   "zhT": "成千上萬",
+   "py": "chéng qiān shàng wàn",
+   "nivel": "HSK 7",
+   "literal": "llegar a miles, subir a decenas de miles",
+   "significado": "miles y miles",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "每年有成千上万的游客来这里看海。",
+   "ejemplo_zhT": "每年有成千上萬的遊客來這裡看海。",
+   "ejemplo_es": "Todos los años vienen miles y miles de turistas a ver el mar.",
+   "hueco_es": "miles y miles",
+   "alternativas_es": [
+    "miles",
+    "millares"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "乱七八糟",
+   "zhT": "亂七八糟",
+   "py": "luàn qī bā zāo",
+   "nivel": "HSK 8",
+   "literal": "desorden, siete, ocho, echado a perder",
+   "significado": "todo revuelto, un desastre",
+   "origen": null,
+   "equivalente": "patas para arriba",
+   "ejemplo_zh": "你看，房间里乱七八糟的，快整理一下！",
+   "ejemplo_zhT": "你看，房間裡亂七八糟的，快整理一下！",
+   "ejemplo_es": "¡Mirá cómo está el cuarto, todo revuelto! Ordenalo ya.",
+   "hueco_es": "todo revuelto",
+   "alternativas_es": [
+    "patas para arriba",
+    "hecho un desastre",
+    "desordenado"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "大惊小怪",
+   "zhT": "大驚小怪",
+   "py": "dà jīng xiǎo guài",
+   "nivel": "HSK 7",
+   "literal": "sobresaltarse mucho, extrañarse por poco",
+   "significado": "asustarse por nada",
+   "origen": null,
+   "equivalente": "hacer una tormenta en un vaso de agua",
+   "ejemplo_zh": "不过是一只小虫，没必要大惊小怪。",
+   "ejemplo_zhT": "不過是一隻小蟲，沒必要大驚小怪。",
+   "ejemplo_es": "Es solo un bichito, no es para tanto.",
+   "hueco_es": "no es para tanto",
+   "alternativas_es": [
+    "hacer una tormenta en un vaso de agua",
+    "exagerar"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "不以为然",
+   "zhT": "不以為然",
+   "py": "bù yǐ wéi rán",
+   "nivel": "HSK 7",
+   "literal": "no considerarlo correcto",
+   "significado": "no estar de acuerdo, no darle valor",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "听了他的建议，经理不以为然地摇了摇头。",
+   "ejemplo_zhT": "聽了他的建議，經理不以為然地搖了搖頭。",
+   "ejemplo_es": "Al oír su propuesta, el gerente negó con la cabeza, en desacuerdo.",
+   "hueco_es": "en desacuerdo",
+   "alternativas_es": [
+    "sin darle valor",
+    "sin estar de acuerdo",
+    "con desaprobación"
+   ],
+   "tanda": 1,
+   "revision": "pendiente",
+   "ej_py_corr": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。"
+  },
+  {
+   "zh": "彬彬有礼",
+   "zhT": "彬彬有禮",
+   "py": "bīn bīn yǒu lǐ",
+   "nivel": "HSK 7",
+   "literal": "refinado, con cortesía",
+   "significado": "educado, cortés",
+   "origen": "Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn».",
+   "equivalente": null,
+   "ejemplo_zh": "这个年轻人彬彬有礼，大家都喜欢他。",
+   "ejemplo_zhT": "這個年輕人彬彬有禮，大家都喜歡他。",
+   "ejemplo_es": "Este joven es educado y a todos les cae bien.",
+   "hueco_es": "educado",
+   "alternativas_es": [
+    "cortés",
+    "amable",
+    "de buenos modales"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "废寝忘食",
+   "zhT": "廢寢忘食",
+   "py": "fèi qǐn wàng shí",
+   "nivel": "HSK 7",
+   "literal": "dejar el dormir, olvidar el comer",
+   "significado": "olvidarse de comer y dormir por algo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "为了准备考试，他废寝忘食地复习。",
+   "ejemplo_zhT": "為了準備考試，他廢寢忘食地複習。",
+   "ejemplo_es": "Para preparar el examen, estudia olvidándose de comer y dormir.",
+   "hueco_es": "olvidándose de comer y dormir",
+   "alternativas_es": [
+    "sin comer ni dormir",
+    "olvidándose de comer y de dormir"
+   ],
+   "tanda": 1,
+   "revision": "pendiente",
+   "ej_py_corr": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。"
+  },
+  {
+   "zh": "不翼而飞",
+   "zhT": "不翼而飛",
+   "py": "bú yì ér fēi",
+   "py_diccionario": "bù yì ér fēi",
+   "nivel": "HSK 7",
+   "literal": "no tener alas y volar",
+   "significado": "desaparecer sin dejar rastro",
+   "origen": null,
+   "equivalente": "se lo tragó la tierra",
+   "ejemplo_zh": "我放在桌上的钱包不翼而飞了！",
+   "ejemplo_zhT": "我放在桌上的錢包不翼而飛了！",
+   "ejemplo_es": "¡La billetera que dejé en la mesa desapareció sin dejar rastro!",
+   "hueco_es": "desapareció sin dejar rastro",
+   "alternativas_es": [
+    "se la tragó la tierra",
+    "se esfumó"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "一本正经",
+   "zhT": "一本正經",
+   "py": "yì běn zhèng jīng",
+   "py_diccionario": "yī běn zhèng jīng",
+   "nivel": "aprox",
+   "literal": "uno, base, recto, formal",
+   "significado": "con toda seriedad (a veces irónico)",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他一本正经地说自己是外星人，大家都笑了。",
+   "ejemplo_zhT": "他一本正經地說自己是外星人，大家都笑了。",
+   "ejemplo_es": "Dijo con toda seriedad que era un extraterrestre, y todos se rieron.",
+   "hueco_es": "con toda seriedad",
+   "alternativas_es": [
+    "con total seriedad",
+    "con cara seria",
+    "muy serio"
+   ],
+   "tanda": 1,
+   "revision": "pendiente",
+   "ej_py_corr": "tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。"
+  },
+  {
+   "zh": "胡说八道",
+   "zhT": "胡說八道",
+   "py": "hú shuō bā dào",
+   "nivel": "aprox",
+   "literal": "hablar al azar, ocho caminos",
+   "significado": "decir disparates",
+   "origen": null,
+   "equivalente": "decir pavadas",
+   "ejemplo_zh": "别听他的，他是在胡说八道。",
+   "ejemplo_zhT": "別聽他的，他是在胡說八道。",
+   "ejemplo_es": "No le hagas caso: está diciendo disparates.",
+   "hueco_es": "diciendo disparates",
+   "alternativas_es": [
+    "diciendo pavadas",
+    "diciendo tonterías"
+   ],
+   "tanda": 1,
+   "revision": "pendiente"
+  }
+ ]
+}

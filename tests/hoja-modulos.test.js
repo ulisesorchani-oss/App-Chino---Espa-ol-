@@ -51,7 +51,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  ok(sh.groups.length===4&&/Fuera de los niveles/.test(sh.groups[3]),tag+' grupos TOCFL');
  ok(sh.hsk[0]==='1 Elemental 497 palabras'&&sh.hsk[1]==='2 Elemental 1.244 palabras'&&sh.hsk[8]==='7-9 Avanzado 3/3 10.944 palabras',tag+' HSK acumulado '+sh.hsk.join('|'));
  ok(/10\.944/.test(sh.note||''),tag+' nota HSK');
- ok(sh.daily===12&&sh.cls===9,tag+' Diaria 12 y Clásicos 9');
+ ok(sh.daily===12&&sh.cls===10,tag+' Diaria 12 y Clásicos 10 (9 + Chengyu)');
  ok(sh.focus,tag+' foco en el activo');ok(sh.bodyLock==='hidden',tag+' scroll de fondo bloqueado');
  ok(sh.cutItems.length===0,tag+' ítems sin cortes '+sh.cutItems);
  await p.screenshot({path:OUT+`hoja-es-${w}-${th}.png`});
