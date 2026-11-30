@@ -100,6 +100,27 @@ las ve Ulises antes de tocar código de la app.
 - **Con 了 y 什么 después de una entrada con 为** se deja la lectura de pinyin-pro: «變為了現實» (biànwéi le) sale «biàn wèi le».
 - **Sin mutación propia:** la regla «coincidencia más larga primero» (no hay claves que se contengan entre sí hoy).
 
+## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾)
+
+- **Dónde:** `pinyinFor` / `pinyinArrayFor` (`pinyin-familias.js`), que parte de `pinyinPro.pinyin(texto, { type: 'array' })`. pinyin-pro lee la sílaba final de estas palabras con tono pleno; en la familia TOCFL hay además una tabla por palabra (`window.PINYIN_TOCFL`, `pinyin-tocfl.js`) que las corrige solo si la palabra está en ella.
+- **Qué sale (medido el 2026-11-30 con pinyin-pro, `pinyin-familias.js`, `familyOf` de `app.js` y `pinyin-tocfl.js` cargados; `pinyinPro.pinyin` solo da lo mismo que la familia «HSK y el resto»):**
+
+| Palabra | Diccionario (datos de la app) | `pinyinFor` familia HSK | `pinyinFor` familia TOCFL |
+|---|---|---|---|
+| 虫子 / 蟲子 | chóngzi | chóng **zǐ** | chóng zi (la tabla, `pinyin-tocfl.js:54`) |
+| 小伙子 | xiǎohuǒzi | xiǎo huǒ **zǐ** | xiǎo huǒ zi (la tabla, `pinyin-tocfl.js:278`) |
+| 收拾 | shōushi (HSK 5) · shōushí (TOCFL B2) | shōu **shí** | shōu **shí** (no está en la tabla) |
+
+- **Dónde aparecen estas palabras en los datos actuales (grep, solo lectura):**
+  - `data-embedded.js`, tarjetas de vocabulario con su **propio** pinyin (con tono neutro, bien): HSK4 línea 634 (虫子 *chóngzi*, 小伙子 *xiǎohuǒzi*); HSK5 línea 635 (收拾 *shōushi*); TOCFL-B3 línea 643 (虫子 *chóngzi*); TOCFL-B4 línea 644 (收拾 *shōushí*, con tono pleno en el dato); TOCFL-C línea 645 (小伙子 *xiǎohuǒzi*).
+  - `data/hsk4.json` (虫子, 小伙子) y `data/hsk5.json` (收拾): lo mismo, de donde sale lo anterior.
+  - `pinyin-tocfl.js`: 虫子 y 小伙子 (líneas 54 y 278). `pinyin-pro.min.js` trae solo 不可收拾 («bù kě shōu shi»), no 收拾 suelto.
+  - **Ningún texto que se dibuje con `pinyinFor`** (lecciones, lecturas, clásicos, Diaria, práctica tipo examen) contiene hoy estas palabras: el defecto **no se ve en pantalla hoy**. Se vio al redactar las frases de ejemplo de 成语 (虫子, 小伙子 y 收拾 salían con tono pleno); se cambiaron por 小虫, 年轻人 y 整理 en `feat/chengyu` en vez de tocar `pinyinFor`.
+  - Aparecería en lo que el alumno escribe o pega y se lee con `pinyinFor` («Pronunciación libre», textos personales del Lector).
+- **Alcance real: sin medir.** Es un patrón (sufijo 子 y otras sílabas neutras que pinyin-pro no marca), no solo estas tres palabras. Para medirlo: comparar `pinyinFor(palabra)` con el pinyin de cada tarjeta HSK/TOCFL de `data-embedded.js` (que sí trae el neutro) y listar las diferencias solo de tono.
+- **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
+- **Estado:** pendiente. **No se corrige en `feat/chengyu`**: va en su propia rama (arreglo en `pinyin-familias.js` o en la tabla, con su prueba en `tests/pinyin-correcciones.test.js`).
+
 ## Para el docente (pinyin): lista de preguntas
 
 Todo esto sale de `fix/pinyin-correcciones` (#164); el detalle y los ejemplos están arriba, en «Pinyin: lo que `fix/pinyin-correcciones` NO corrige». Ninguna de estas palabras está en la tabla (leen como pinyin-pro) salvo la nota de 髮:
