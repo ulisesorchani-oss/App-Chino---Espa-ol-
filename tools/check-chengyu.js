@@ -37,7 +37,10 @@ ok(!dup(E.map(e => e.zh)).length && !dup(E.map(e => e.zhT)).length, 'sin chengyu
 ok(!dup(E.map(e => e.ejemplo_zh)).length && !dup(E.map(e => e.ejemplo_es)).length && !dup(E.map(e => e.id)).length, 'sin ejemplos ni ids duplicados');
 ok(E.every(e => e.revision === 'pendiente') && !/"(revisado|nativo)"|revisor/.test(js), 'revision: todo «pendiente» (ningún «revisado» ni «nativo» en los datos)');
 ok(/todo el chino[^.]*pendiente|`pendiente`/i.test(md) && md.includes('<!-- constancia') && md.includes('<!-- /constancia -->'), 'la hoja declara todo pendiente y tiene el bloque de constancia');
-ok(E.every(e => [1, 2, 3].includes(e.tanda)) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length <= 10) && E.filter(e => e.tanda === 1).length === 10, 'tandas 1..3 de a lo sumo 10; la tanda 1 tiene los 10');
+ok(E.every(e => [1, 2, 3].includes(e.tanda)) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length <= 10) && [1, 2].every(t => E.filter(e => e.tanda === t).length === 10), 'tandas 1..3 de a lo sumo 10; las tandas 1 y 2 tienen los 10 (la 3 todavía no existe: ' + E.filter(e => e.tanda === 3).length + ')');
+ok(E.length === 20 && E.every((e, i) => e.id === 'chengyu_' + String(i + 1).padStart(2, '0') && e.tanda === (i < 10 ? 1 : 2)), 'las tandas van en orden y los ids de la tanda 1 no cambiaron (chengyu_01..10 = tanda 1; chengyu_11..20 = tanda 2): el progreso guardado sigue valiendo');
+// OpenCC s2tw convierte «别着» (別著) en «彆著»: en estas frases es un error de chino (別著急 = «no te apures»); se evita escribiendo otra frase
+ok(!/彆/.test(JSON.stringify(E.map(e => [e.zhT, e.ejemplo_zhT]))), 'ninguna frase en tradicional contiene «彆» (conversión equivocada de OpenCC para 别着/別)');
 ok(!/谚语|諺語/.test(JSON.stringify(F.entradas)) && !/谚语|諺語/.test(js), 'sin 谚语 (quedan para una etapa posterior)');
 
 // ── nivel contra data/hsk7-9.json ──
@@ -83,8 +86,9 @@ const CORR = E.filter(e => e.ej_py_corr != null);
 const malCorr = CORR.filter(e => { const a = g.d.pyFor(e.ejemplo_zh).split(' '), b = e.ej_py_corr.split(' '), ch = Array.from(e.ejemplo_zh);
     return a.length !== b.length || a.length !== ch.length || !b.some((t, k) => t !== a[k]) || b.some((t, k) => t !== a[k] && !(ch[k] === '地' && a[k] === 'dì' && t === 'de')); }).map(e => e.zh);
 ok(!malCorr.length && CORR.length > 0, 'ej_py_corr solo cambia «dì» → «de» en un 地 (un token por carácter) y corrige algo: ' + CORR.map(e => e.zh).join(' ') + (malCorr.length ? ' · MAL: ' + malCorr.join(' ') : ''));
-ok(E.every(e => e.ejemplo_zh.includes('地') === (e.ej_py_corr != null)) && CORR.length === 3 && ['不以为然', '废寝忘食', '一本正经'].every(z => CORR.some(e => e.zh === z)),
-    'toda frase con 地 adverbial lleva la corrección y solo ellas (05 不以为然地, 07 废寝忘食地, 09 一本正经地)');
+const CON_DI = ['不以为然', '废寝忘食', '一本正经', '迫不及待', '全心全意', '理直气壮', '小心翼翼', '依依不舍']; // lista INDEPENDIENTE de lo que genera el build: las frases con 地 adverbial
+ok(E.every(e => e.ejemplo_zh.includes('地') === (e.ej_py_corr != null)) && CORR.length === CON_DI.length && CON_DI.every(z => CORR.some(e => e.zh === z)),
+    'toda frase con 地 adverbial lleva la corrección y solo ellas (' + CON_DI.length + ': ' + CON_DI.join(' ') + ')');
 ok(CORR.every(e => / de /.test(' ' + e.pyEj + ' ') && !/(^| )dì( |$)/.test(e.pyEj)), 'las frases corregidas muestran «de» y ningún «dì» suelto');
 { // la hoja marca «corregido a mano» en la fila de cada frase corregida y en ninguna otra
     // filas de la tabla de frases de ejemplo: 7 columnas (la de los chengyu tiene 10)
