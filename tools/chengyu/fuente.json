@@ -1,5 +1,5 @@
 {
- "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1 y 2 (10 cada una); la 3 va en rama aparte.",
+ "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1, 2 y 3 (10 cada una; la lista de 30 queda completa). py_corr (opcional) reemplaza el pinyin del chengyu cuando pinyinFor se equivoca (hoy solo 血 «xuè» → «xiě» en 一针见血); py sigue siendo lo que da pinyinFor. ej_py_corr admite «地 dì → de» y «血 xuè → xiě». origen_nota (opcional) es solo para la hoja de revisión: lo que se cita del origen y lo que hay que confirmar; la ficha solo muestra origen.",
  "entradas": [
   {
    "zh": "独一无二",
@@ -241,11 +241,11 @@
    "equivalente": null,
    "ejemplo_zh": "他迫不及待地打开了礼物。",
    "ejemplo_zhT": "他迫不及待地打開了禮物。",
-   "ejemplo_es": "Abrió el regalo sin poder esperar.",
-   "hueco_es": "sin poder esperar",
+   "ejemplo_es": "No pudo esperar y abrió el regalo enseguida.",
+   "hueco_es": "no pudo esperar",
    "alternativas_es": [
-    "impaciente",
-    "sin aguantar la espera"
+    "no aguantó",
+    "impaciente"
    ],
    "tanda": 2,
    "revision": "pendiente",
@@ -407,14 +407,225 @@
    "equivalente": null,
    "ejemplo_zh": "他的想法与众不同，大家都很吃惊。",
    "ejemplo_zhT": "他的想法與眾不同，大家都很吃驚。",
-   "ejemplo_es": "Su idea es distinta a las demás y todos se sorprendieron.",
-   "hueco_es": "distinta a las demás",
+   "ejemplo_es": "Piensa distinto que todos, y eso sorprendió a la gente.",
+   "hueco_es": "distinto que todos",
    "alternativas_es": [
-    "diferente de las otras",
-    "poco común"
+    "diferente a todos",
+    "distinto a los demás"
    ],
    "tanda": 2,
    "revision": "pendiente"
+  },
+  {
+   "zh": "塞翁失马",
+   "zhT": "塞翁失馬",
+   "py": "sài wēng shī mǎ",
+   "nivel": "aprox",
+   "literal": "el viejo de la frontera pierde un caballo",
+   "significado": "una desgracia puede traer algo bueno (la frase sigue 焉知非福)",
+   "origen": "Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno.",
+   "origen_nota": "Tu nota: 淮南子. Agregué el capítulo (人间训) y la historia del caballo; a confirmar.",
+   "equivalente": "no hay mal que por bien no venga",
+   "ejemplo_zh": "他丢了工作，却找到了更好的，真是塞翁失马。",
+   "ejemplo_zhT": "他丟了工作，卻找到了更好的，真是塞翁失馬。",
+   "ejemplo_es": "Perdió el empleo, pero encontró uno mejor: un mal trae un bien.",
+   "hueco_es": "un mal trae un bien",
+   "alternativas_es": [
+    "no hay mal que por bien no venga",
+    "a veces el mal trae algo bueno"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "对牛弹琴",
+   "zhT": "對牛彈琴",
+   "py": "duì niú tán qín",
+   "nivel": "aprox",
+   "literal": "tocar la cítara ante una vaca",
+   "significado": "hablarle a quien no puede entender",
+   "origen": "Viene del Lihuolun, atribuido a Mou Rong: Gongming Yi tocaba una melodía clásica ante una vaca, y la vaca siguió comiendo como si nada.",
+   "origen_nota": "Tu nota: 牟融《理惑论》. Agregué la anécdota de Gongming Yi (公明仪); a confirmar.",
+   "equivalente": "predicar en el desierto",
+   "ejemplo_zh": "跟他说这些话，简直是对牛弹琴。",
+   "ejemplo_zhT": "跟他說這些話，簡直是對牛彈琴。",
+   "ejemplo_es": "Decirle estas cosas es como predicar en el desierto.",
+   "hueco_es": "predicar en el desierto",
+   "alternativas_es": [
+    "hablarle a quien no entiende",
+    "hablar para las paredes"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "缘木求鱼",
+   "zhT": "緣木求魚",
+   "py": "yuán mù qiú yú",
+   "nivel": "aprox",
+   "literal": "trepar a un árbol para buscar peces",
+   "significado": "buscar algo por el camino equivocado",
+   "origen": "Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces.",
+   "origen_nota": "Tu nota: 孟子·梁惠王上. Esa línea no está en el Mencio de la app (solo 3 líneas de 梁惠王上); a confirmar.",
+   "equivalente": "pedirle peras al olmo",
+   "ejemplo_zh": "不努力就想成功，等于缘木求鱼。",
+   "ejemplo_zhT": "不努力就想成功，等於緣木求魚。",
+   "ejemplo_es": "Querer triunfar sin esforzarse es pedirle peras al olmo.",
+   "hueco_es": "pedirle peras al olmo",
+   "alternativas_es": [
+    "buscar por el camino equivocado",
+    "buscar peces en un árbol"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "囫囵吞枣",
+   "zhT": "囫圇吞棗",
+   "py": "hú lún tūn zǎo",
+   "nivel": "aprox",
+   "literal": "tragar el dátil entero",
+   "significado": "tragar sin masticar: aprender sin entender",
+   "origen": null,
+   "origen_nota": "Tu nota: 白珽《湛渊静语》. No estoy seguro de que la expresión aparezca ahí (también se citan el 碧岩录 y el 朱子语类), por eso la ficha NO trae origen. A confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "学习不能囫囵吞枣，要弄懂内容。",
+   "ejemplo_zhT": "學習不能囫圇吞棗，要弄懂內容。",
+   "ejemplo_es": "Al estudiar no hay que tragar sin masticar: hay que entender el contenido.",
+   "hueco_es": "tragar sin masticar",
+   "alternativas_es": [
+    "aprender sin entender",
+    "estudiar de memoria"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "沉鱼落雁",
+   "zhT": "沉魚落雁",
+   "py": "chén yú luò yàn",
+   "nivel": "aprox",
+   "literal": "los peces se hunden y los gansos caen",
+   "significado": "belleza deslumbrante (de una mujer)",
+   "origen": "La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer.",
+   "origen_nota": "Tu nota: 庄子·齐物论. Agregué el matiz del texto original; a confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "她美得沉鱼落雁，大家都看呆了。",
+   "ejemplo_zhT": "她美得沉魚落雁，大家都看呆了。",
+   "ejemplo_es": "Era de una belleza deslumbrante y todos se quedaron mirándola.",
+   "hueco_es": "belleza deslumbrante",
+   "alternativas_es": [
+    "belleza arrebatadora",
+    "hermosura sin igual"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "星火燎原",
+   "zhT": "星火燎原",
+   "py": "xīng huǒ liáo yuán",
+   "nivel": "aprox",
+   "literal": "una chispa quema la llanura",
+   "significado": "de una chispa nace un gran incendio",
+   "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
+   "origen_nota": "Tu nota: 尚书·盘庚. La forma de cuatro caracteres es posterior; a confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "一点小火苗，就能星火燎原。",
+   "ejemplo_zhT": "一點小火苗，就能星火燎原。",
+   "ejemplo_es": "Una pequeña llama puede convertirse en un gran incendio.",
+   "hueco_es": "convertirse en un gran incendio",
+   "alternativas_es": [
+    "prender un gran fuego",
+    "incendiar toda la llanura"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "亦步亦趋",
+   "zhT": "亦步亦趨",
+   "py": "yì bù yì qū",
+   "nivel": "aprox",
+   "literal": "si él camina, camino; si él trota, troto",
+   "significado": "copiar a alguien en todo",
+   "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a su maestro que cuando él camina, él camina, y cuando él trota, él trota.",
+   "origen_nota": "Tu nota: 庄子·田子方. Agregué quién habla (颜回); a confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "他做什么都模仿老师，亦步亦趋。",
+   "ejemplo_zhT": "他做什麼都模仿老師，亦步亦趨。",
+   "ejemplo_es": "Imita al maestro en todo, siguiéndole los pasos.",
+   "hueco_es": "siguiéndole los pasos",
+   "alternativas_es": [
+    "copiándolo en todo",
+    "sin pensar por sí mismo"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "雪上加霜",
+   "zhT": "雪上加霜",
+   "py": "xuě shàng jiā shuāng",
+   "nivel": "HSK 9",
+   "literal": "escarcha sobre la nieve",
+   "significado": "una desgracia sobre otra",
+   "origen": null,
+   "equivalente": "sobre llovido, mojado",
+   "ejemplo_zh": "他刚失恋，又生了病，真是雪上加霜。",
+   "ejemplo_zhT": "他剛失戀，又生了病，真是雪上加霜。",
+   "ejemplo_es": "Acababa de terminar con su pareja y se enfermó: una desgracia sobre otra.",
+   "hueco_es": "una desgracia sobre otra",
+   "alternativas_es": [
+    "sobre llovido, mojado",
+    "para colmo de males"
+   ],
+   "tanda": 3,
+   "revision": "pendiente"
+  },
+  {
+   "zh": "一针见血",
+   "zhT": "一針見血",
+   "py": "yì zhēn jiàn xuè",
+   "py_corr": "yì zhēn jiàn xiě",
+   "py_diccionario": "yī zhēn jiàn xiě",
+   "nivel": "aprox",
+   "literal": "una aguja y se ve la sangre",
+   "significado": "ir directo al punto",
+   "origen": null,
+   "equivalente": "dar en el clavo",
+   "ejemplo_zh": "他的评论一针见血，大家都沉默了。",
+   "ejemplo_zhT": "他的評論一針見血，大家都沉默了。",
+   "ejemplo_es": "Su comentario dio en el clavo y todos se quedaron callados.",
+   "hueco_es": "dio en el clavo",
+   "alternativas_es": [
+    "fue directo al punto",
+    "fue muy certero"
+   ],
+   "tanda": 3,
+   "revision": "pendiente",
+   "ej_py_corr": "tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。"
+  },
+  {
+   "zh": "狼吞虎咽",
+   "zhT": "狼吞虎嚥",
+   "py": "láng tūn hǔ yàn",
+   "nivel": "aprox",
+   "literal": "el lobo traga, el tigre engulle",
+   "significado": "comer con voracidad",
+   "origen": null,
+   "equivalente": "comer como un desaforado",
+   "ejemplo_zh": "他饿坏了，狼吞虎咽地吃了三碗饭。",
+   "ejemplo_zhT": "他餓壞了，狼吞虎嚥地吃了三碗飯。",
+   "ejemplo_es": "Estaba muerto de hambre y se comió tres tazones de arroz como un desaforado.",
+   "hueco_es": "como un desaforado",
+   "alternativas_es": [
+    "con voracidad",
+    "como un lobo hambriento"
+   ],
+   "tanda": 3,
+   "revision": "pendiente",
+   "ej_py_corr": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。"
   }
  ]
 }

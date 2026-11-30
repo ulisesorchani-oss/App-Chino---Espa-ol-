@@ -3,7 +3,7 @@
    GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano
    (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).
    · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json ('aprox' si no está en esa lista).
-   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector; salvo las entradas con ej_py_corr (corregidas a mano: 地 adverbial «dì» → «de»).
+   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector; salvo las entradas con ej_py_corr / py_corr (correcciones declaradas: 地 «dì» → «de», 血 «xuè» → «xiě»).
    · Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión (docs/revision-chengyu.md).
    · Se suma a window.CLASSIC_TEXTS / window.CLASSIC_T (classics.js, cargado antes), agrega window.CLASSIC_FICHA (la lee classics-reader.js)
      y EMBEDDED_MODULE_DATA['Clasicos-Chengyu'] (data-embedded.js, cargado antes: la práctica de Hoy sale de ahí, no de data/classics/*.json).
@@ -18,7 +18,7 @@ C["Clasicos-Chengyu"] = {
  "badge": "chengyu",
  "badgeTxt": "expresiones de cuatro caracteres",
  "badgeCard": "chengyu",
- "meta": "2 tandas · 20 chengyu",
+ "meta": "3 tandas · 30 chengyu",
  "intro": "Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Hoy.",
  "zh": "成语",
  "zhT": "成語",
@@ -113,11 +113,56 @@ C["Clasicos-Chengyu"] = {
      "distinto a los demás"
     ]
    ]
+  },
+  {
+   "n": "第三组 · Tanda 3",
+   "l": [
+    [
+     "塞翁失马",
+     "una desgracia puede traer algo bueno (la frase sigue 焉知非福)"
+    ],
+    [
+     "对牛弹琴",
+     "hablarle a quien no puede entender"
+    ],
+    [
+     "缘木求鱼",
+     "buscar algo por el camino equivocado"
+    ],
+    [
+     "囫囵吞枣",
+     "tragar sin masticar: aprender sin entender"
+    ],
+    [
+     "沉鱼落雁",
+     "belleza deslumbrante (de una mujer)"
+    ],
+    [
+     "星火燎原",
+     "de una chispa nace un gran incendio"
+    ],
+    [
+     "亦步亦趋",
+     "copiar a alguien en todo"
+    ],
+    [
+     "雪上加霜",
+     "una desgracia sobre otra"
+    ],
+    [
+     "一针见血",
+     "ir directo al punto"
+    ],
+    [
+     "狼吞虎咽",
+     "comer con voracidad"
+    ]
+   ]
   }
  ]
 };
-T.line["Clasicos-Chengyu"] = ["獨一無二","成千上萬","亂七八糟","大驚小怪","不以為然","彬彬有禮","廢寢忘食","不翼而飛","一本正經","胡說八道","力不從心","迫不及待","輕而易舉","全心全意","如願以償","理直氣壯","小心翼翼","順其自然","依依不捨","與眾不同"];
-T.label["Clasicos-Chengyu"] = ["第一組 · Tanda 1","第二組 · Tanda 2"];
+T.line["Clasicos-Chengyu"] = ["獨一無二","成千上萬","亂七八糟","大驚小怪","不以為然","彬彬有禮","廢寢忘食","不翼而飛","一本正經","胡說八道","力不從心","迫不及待","輕而易舉","全心全意","如願以償","理直氣壯","小心翼翼","順其自然","依依不捨","與眾不同","塞翁失馬","對牛彈琴","緣木求魚","囫圇吞棗","沉魚落雁","星火燎原","亦步亦趨","雪上加霜","一針見血","狼吞虎嚥"];
+T.label["Clasicos-Chengyu"] = ["第一組 · Tanda 1","第二組 · Tanda 2","第三組 · Tanda 3"];
 window.CLASSIC_FICHA = window.CLASSIC_FICHA || {};
 window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
  {
@@ -307,7 +352,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "zh": "他迫不及待地打开了礼物。",
    "zhT": "他迫不及待地打開了禮物。",
    "py": "tā pò bù jí dài de dǎ kāi le lǐ wù 。",
-   "es": "Abrió el regalo sin poder esperar."
+   "es": "No pudo esperar y abrió el regalo enseguida."
   },
   "tanda": 2,
   "revision": "pendiente"
@@ -435,9 +480,169 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "zh": "他的想法与众不同，大家都很吃惊。",
    "zhT": "他的想法與眾不同，大家都很吃驚。",
    "py": "tā de xiǎng fǎ yǔ zhòng bù tóng ， dà jiā dōu hěn chī jīng 。",
-   "es": "Su idea es distinta a las demás y todos se sorprendieron."
+   "es": "Piensa distinto que todos, y eso sorprendió a la gente."
   },
   "tanda": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "sài wēng shī mǎ",
+  "nivel": "aprox",
+  "literal": "el viejo de la frontera pierde un caballo",
+  "significado": "una desgracia puede traer algo bueno (la frase sigue 焉知非福)",
+  "origen": "Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno.",
+  "equivalente": "no hay mal que por bien no venga",
+  "ej": {
+   "zh": "他丢了工作，却找到了更好的，真是塞翁失马。",
+   "zhT": "他丟了工作，卻找到了更好的，真是塞翁失馬。",
+   "py": "tā diū le gōng zuò ， què zhǎo dào le gèng hǎo de ， zhēn shì sài wēng shī mǎ 。",
+   "es": "Perdió el empleo, pero encontró uno mejor: un mal trae un bien."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "duì niú tán qín",
+  "nivel": "aprox",
+  "literal": "tocar la cítara ante una vaca",
+  "significado": "hablarle a quien no puede entender",
+  "origen": "Viene del Lihuolun, atribuido a Mou Rong: Gongming Yi tocaba una melodía clásica ante una vaca, y la vaca siguió comiendo como si nada.",
+  "equivalente": "predicar en el desierto",
+  "ej": {
+   "zh": "跟他说这些话，简直是对牛弹琴。",
+   "zhT": "跟他說這些話，簡直是對牛彈琴。",
+   "py": "gēn tā shuō zhè xiē huà ， jiǎn zhí shì duì niú tán qín 。",
+   "es": "Decirle estas cosas es como predicar en el desierto."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yuán mù qiú yú",
+  "nivel": "aprox",
+  "literal": "trepar a un árbol para buscar peces",
+  "significado": "buscar algo por el camino equivocado",
+  "origen": "Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces.",
+  "equivalente": "pedirle peras al olmo",
+  "ej": {
+   "zh": "不努力就想成功，等于缘木求鱼。",
+   "zhT": "不努力就想成功，等於緣木求魚。",
+   "py": "bù nǔ lì jiù xiǎng chéng gōng ， děng yú yuán mù qiú yú 。",
+   "es": "Querer triunfar sin esforzarse es pedirle peras al olmo."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "hú lún tūn zǎo",
+  "nivel": "aprox",
+  "literal": "tragar el dátil entero",
+  "significado": "tragar sin masticar: aprender sin entender",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "学习不能囫囵吞枣，要弄懂内容。",
+   "zhT": "學習不能囫圇吞棗，要弄懂內容。",
+   "py": "xué xí bù néng hú lún tūn zǎo ， yào nòng dǒng nèi róng 。",
+   "es": "Al estudiar no hay que tragar sin masticar: hay que entender el contenido."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "chén yú luò yàn",
+  "nivel": "aprox",
+  "literal": "los peces se hunden y los gansos caen",
+  "significado": "belleza deslumbrante (de una mujer)",
+  "origen": "La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer.",
+  "equivalente": null,
+  "ej": {
+   "zh": "她美得沉鱼落雁，大家都看呆了。",
+   "zhT": "她美得沉魚落雁，大家都看呆了。",
+   "py": "tā měi dé chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
+   "es": "Era de una belleza deslumbrante y todos se quedaron mirándola."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xīng huǒ liáo yuán",
+  "nivel": "aprox",
+  "literal": "una chispa quema la llanura",
+  "significado": "de una chispa nace un gran incendio",
+  "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
+  "equivalente": null,
+  "ej": {
+   "zh": "一点小火苗，就能星火燎原。",
+   "zhT": "一點小火苗，就能星火燎原。",
+   "py": "yì diǎn xiǎo huǒ miáo ， jiù néng xīng huǒ liáo yuán 。",
+   "es": "Una pequeña llama puede convertirse en un gran incendio."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yì bù yì qū",
+  "nivel": "aprox",
+  "literal": "si él camina, camino; si él trota, troto",
+  "significado": "copiar a alguien en todo",
+  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a su maestro que cuando él camina, él camina, y cuando él trota, él trota.",
+  "equivalente": null,
+  "ej": {
+   "zh": "他做什么都模仿老师，亦步亦趋。",
+   "zhT": "他做什麼都模仿老師，亦步亦趨。",
+   "py": "tā zuò shén me dōu mó fǎng lǎo shī ， yì bù yì qū 。",
+   "es": "Imita al maestro en todo, siguiéndole los pasos."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xuě shàng jiā shuāng",
+  "nivel": "HSK 9",
+  "literal": "escarcha sobre la nieve",
+  "significado": "una desgracia sobre otra",
+  "origen": null,
+  "equivalente": "sobre llovido, mojado",
+  "ej": {
+   "zh": "他刚失恋，又生了病，真是雪上加霜。",
+   "zhT": "他剛失戀，又生了病，真是雪上加霜。",
+   "py": "tā gāng shī liàn ， yòu shēng le bìng ， zhēn shì xuě shàng jiā shuāng 。",
+   "es": "Acababa de terminar con su pareja y se enfermó: una desgracia sobre otra."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yì zhēn jiàn xiě",
+  "nivel": "aprox",
+  "literal": "una aguja y se ve la sangre",
+  "significado": "ir directo al punto",
+  "origen": null,
+  "equivalente": "dar en el clavo",
+  "ej": {
+   "zh": "他的评论一针见血，大家都沉默了。",
+   "zhT": "他的評論一針見血，大家都沉默了。",
+   "py": "tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。",
+   "es": "Su comentario dio en el clavo y todos se quedaron callados."
+  },
+  "tanda": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "láng tūn hǔ yàn",
+  "nivel": "aprox",
+  "literal": "el lobo traga, el tigre engulle",
+  "significado": "comer con voracidad",
+  "origen": null,
+  "equivalente": "comer como un desaforado",
+  "ej": {
+   "zh": "他饿坏了，狼吞虎咽地吃了三碗饭。",
+   "zhT": "他餓壞了，狼吞虎嚥地吃了三碗飯。",
+   "py": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。",
+   "es": "Estaba muerto de hambre y se comió tres tazones de arroz como un desaforado."
+  },
+  "tanda": 3,
   "revision": "pendiente"
  }
 ];
@@ -658,12 +863,12 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
  {
   "level": 8,
   "module": "Clasicos-Chengyu",
-  "spanish_full": "Abrió el regalo sin poder esperar.",
-  "spanish_cloze": "Abrió el regalo ___.",
-  "spanish_answer": "sin poder esperar",
+  "spanish_full": "No pudo esperar y abrió el regalo enseguida.",
+  "spanish_cloze": "___ y abrió el regalo enseguida.",
+  "spanish_answer": "no pudo esperar",
   "spanish_alternatives": [
-   "impaciente",
-   "sin aguantar la espera"
+   "no aguantó",
+   "impaciente"
   ],
   "chinese_simp_full": "他迫不及待地打开了礼物。",
   "chinese_simp_cloze": "他___地打开了礼物。",
@@ -811,12 +1016,12 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
  {
   "level": 9,
   "module": "Clasicos-Chengyu",
-  "spanish_full": "Su idea es distinta a las demás y todos se sorprendieron.",
-  "spanish_cloze": "Su idea es ___ y todos se sorprendieron.",
-  "spanish_answer": "distinta a las demás",
+  "spanish_full": "Piensa distinto que todos, y eso sorprendió a la gente.",
+  "spanish_cloze": "Piensa ___, y eso sorprendió a la gente.",
+  "spanish_answer": "distinto que todos",
   "spanish_alternatives": [
-   "diferente de las otras",
-   "poco común"
+   "diferente a todos",
+   "distinto a los demás"
   ],
   "chinese_simp_full": "他的想法与众不同，大家都很吃惊。",
   "chinese_simp_cloze": "他的想法___，大家都很吃惊。",
@@ -826,6 +1031,196 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_answer": "與眾不同",
   "pinyin": "tā de xiǎng fǎ yǔ zhòng bù tóng ， dà jiā dōu hěn chī jīng 。",
   "id": "chengyu_20"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Perdió el empleo, pero encontró uno mejor: un mal trae un bien.",
+  "spanish_cloze": "Perdió el empleo, pero encontró uno mejor: ___.",
+  "spanish_answer": "un mal trae un bien",
+  "spanish_alternatives": [
+   "no hay mal que por bien no venga",
+   "a veces el mal trae algo bueno"
+  ],
+  "chinese_simp_full": "他丢了工作，却找到了更好的，真是塞翁失马。",
+  "chinese_simp_cloze": "他丢了工作，却找到了更好的，真是___。",
+  "chinese_simp_answer": "塞翁失马",
+  "chinese_trad_full": "他丟了工作，卻找到了更好的，真是塞翁失馬。",
+  "chinese_trad_cloze": "他丟了工作，卻找到了更好的，真是___。",
+  "chinese_trad_answer": "塞翁失馬",
+  "pinyin": "tā diū le gōng zuò ， què zhǎo dào le gèng hǎo de ， zhēn shì sài wēng shī mǎ 。",
+  "id": "chengyu_21"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Decirle estas cosas es como predicar en el desierto.",
+  "spanish_cloze": "Decirle estas cosas es como ___.",
+  "spanish_answer": "predicar en el desierto",
+  "spanish_alternatives": [
+   "hablarle a quien no entiende",
+   "hablar para las paredes"
+  ],
+  "chinese_simp_full": "跟他说这些话，简直是对牛弹琴。",
+  "chinese_simp_cloze": "跟他说这些话，简直是___。",
+  "chinese_simp_answer": "对牛弹琴",
+  "chinese_trad_full": "跟他說這些話，簡直是對牛彈琴。",
+  "chinese_trad_cloze": "跟他說這些話，簡直是___。",
+  "chinese_trad_answer": "對牛彈琴",
+  "pinyin": "gēn tā shuō zhè xiē huà ， jiǎn zhí shì duì niú tán qín 。",
+  "id": "chengyu_22"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Querer triunfar sin esforzarse es pedirle peras al olmo.",
+  "spanish_cloze": "Querer triunfar sin esforzarse es ___.",
+  "spanish_answer": "pedirle peras al olmo",
+  "spanish_alternatives": [
+   "buscar por el camino equivocado",
+   "buscar peces en un árbol"
+  ],
+  "chinese_simp_full": "不努力就想成功，等于缘木求鱼。",
+  "chinese_simp_cloze": "不努力就想成功，等于___。",
+  "chinese_simp_answer": "缘木求鱼",
+  "chinese_trad_full": "不努力就想成功，等於緣木求魚。",
+  "chinese_trad_cloze": "不努力就想成功，等於___。",
+  "chinese_trad_answer": "緣木求魚",
+  "pinyin": "bù nǔ lì jiù xiǎng chéng gōng ， děng yú yuán mù qiú yú 。",
+  "id": "chengyu_23"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Al estudiar no hay que tragar sin masticar: hay que entender el contenido.",
+  "spanish_cloze": "Al estudiar no hay que ___: hay que entender el contenido.",
+  "spanish_answer": "tragar sin masticar",
+  "spanish_alternatives": [
+   "aprender sin entender",
+   "estudiar de memoria"
+  ],
+  "chinese_simp_full": "学习不能囫囵吞枣，要弄懂内容。",
+  "chinese_simp_cloze": "学习不能___，要弄懂内容。",
+  "chinese_simp_answer": "囫囵吞枣",
+  "chinese_trad_full": "學習不能囫圇吞棗，要弄懂內容。",
+  "chinese_trad_cloze": "學習不能___，要弄懂內容。",
+  "chinese_trad_answer": "囫圇吞棗",
+  "pinyin": "xué xí bù néng hú lún tūn zǎo ， yào nòng dǒng nèi róng 。",
+  "id": "chengyu_24"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Era de una belleza deslumbrante y todos se quedaron mirándola.",
+  "spanish_cloze": "Era de una ___ y todos se quedaron mirándola.",
+  "spanish_answer": "belleza deslumbrante",
+  "spanish_alternatives": [
+   "belleza arrebatadora",
+   "hermosura sin igual"
+  ],
+  "chinese_simp_full": "她美得沉鱼落雁，大家都看呆了。",
+  "chinese_simp_cloze": "她美得___，大家都看呆了。",
+  "chinese_simp_answer": "沉鱼落雁",
+  "chinese_trad_full": "她美得沉魚落雁，大家都看呆了。",
+  "chinese_trad_cloze": "她美得___，大家都看呆了。",
+  "chinese_trad_answer": "沉魚落雁",
+  "pinyin": "tā měi dé chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
+  "id": "chengyu_25"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Una pequeña llama puede convertirse en un gran incendio.",
+  "spanish_cloze": "Una pequeña llama puede ___.",
+  "spanish_answer": "convertirse en un gran incendio",
+  "spanish_alternatives": [
+   "prender un gran fuego",
+   "incendiar toda la llanura"
+  ],
+  "chinese_simp_full": "一点小火苗，就能星火燎原。",
+  "chinese_simp_cloze": "一点小火苗，就能___。",
+  "chinese_simp_answer": "星火燎原",
+  "chinese_trad_full": "一點小火苗，就能星火燎原。",
+  "chinese_trad_cloze": "一點小火苗，就能___。",
+  "chinese_trad_answer": "星火燎原",
+  "pinyin": "yì diǎn xiǎo huǒ miáo ， jiù néng xīng huǒ liáo yuán 。",
+  "id": "chengyu_26"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Imita al maestro en todo, siguiéndole los pasos.",
+  "spanish_cloze": "Imita al maestro en todo, ___.",
+  "spanish_answer": "siguiéndole los pasos",
+  "spanish_alternatives": [
+   "copiándolo en todo",
+   "sin pensar por sí mismo"
+  ],
+  "chinese_simp_full": "他做什么都模仿老师，亦步亦趋。",
+  "chinese_simp_cloze": "他做什么都模仿老师，___。",
+  "chinese_simp_answer": "亦步亦趋",
+  "chinese_trad_full": "他做什麼都模仿老師，亦步亦趨。",
+  "chinese_trad_cloze": "他做什麼都模仿老師，___。",
+  "chinese_trad_answer": "亦步亦趨",
+  "pinyin": "tā zuò shén me dōu mó fǎng lǎo shī ， yì bù yì qū 。",
+  "id": "chengyu_27"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Acababa de terminar con su pareja y se enfermó: una desgracia sobre otra.",
+  "spanish_cloze": "Acababa de terminar con su pareja y se enfermó: ___.",
+  "spanish_answer": "una desgracia sobre otra",
+  "spanish_alternatives": [
+   "sobre llovido, mojado",
+   "para colmo de males"
+  ],
+  "chinese_simp_full": "他刚失恋，又生了病，真是雪上加霜。",
+  "chinese_simp_cloze": "他刚失恋，又生了病，真是___。",
+  "chinese_simp_answer": "雪上加霜",
+  "chinese_trad_full": "他剛失戀，又生了病，真是雪上加霜。",
+  "chinese_trad_cloze": "他剛失戀，又生了病，真是___。",
+  "chinese_trad_answer": "雪上加霜",
+  "pinyin": "tā gāng shī liàn ， yòu shēng le bìng ， zhēn shì xuě shàng jiā shuāng 。",
+  "id": "chengyu_28"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Su comentario dio en el clavo y todos se quedaron callados.",
+  "spanish_cloze": "Su comentario ___ y todos se quedaron callados.",
+  "spanish_answer": "dio en el clavo",
+  "spanish_alternatives": [
+   "fue directo al punto",
+   "fue muy certero"
+  ],
+  "chinese_simp_full": "他的评论一针见血，大家都沉默了。",
+  "chinese_simp_cloze": "他的评论___，大家都沉默了。",
+  "chinese_simp_answer": "一针见血",
+  "chinese_trad_full": "他的評論一針見血，大家都沉默了。",
+  "chinese_trad_cloze": "他的評論___，大家都沉默了。",
+  "chinese_trad_answer": "一針見血",
+  "pinyin": "tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。",
+  "id": "chengyu_29"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Estaba muerto de hambre y se comió tres tazones de arroz como un desaforado.",
+  "spanish_cloze": "Estaba muerto de hambre y se comió tres tazones de arroz ___.",
+  "spanish_answer": "como un desaforado",
+  "spanish_alternatives": [
+   "con voracidad",
+   "como un lobo hambriento"
+  ],
+  "chinese_simp_full": "他饿坏了，狼吞虎咽地吃了三碗饭。",
+  "chinese_simp_cloze": "他饿坏了，___地吃了三碗饭。",
+  "chinese_simp_answer": "狼吞虎咽",
+  "chinese_trad_full": "他餓壞了，狼吞虎嚥地吃了三碗飯。",
+  "chinese_trad_cloze": "他餓壞了，___地吃了三碗飯。",
+  "chinese_trad_answer": "狼吞虎嚥",
+  "pinyin": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。",
+  "id": "chengyu_30"
  }
 ];
 })();

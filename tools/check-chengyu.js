@@ -5,7 +5,7 @@
 //   · el nivel coincide con data/hsk7.json, hsk8.json y hsk9.json (si está en la lista, ese nivel; si no, 'aprox'; ninguno está en HSK 1-6)
 //   · el tradicional es OpenCC s2tw del simplificado (chengyu y ejemplo); sin OpenCC: «PARCIAL: …», nunca verde
 //   · el ejemplo contiene el chengyu (una sola vez y ningún otro chengyu de la lista); hueco_es aparece una sola vez en ejemplo_es
-//   · el pinyin guardado es el de pinyinFor(zh, 'hsk'); py_diccionario solo difiere en el cambio de tono de 一 / 不
+//   · el pinyin guardado es el de pinyinFor(zh, 'hsk'); solo se aparta de él con correcciones DECLARADAS (py_corr / ej_py_corr: 地 dì→de, 血 xuè→xiě); py_diccionario solo difiere en el cambio de tono de 一 / 不
 //   · revision: todo 'pendiente' (sin «revisado» ni «nativo»); sin 谚语; voseo; sin países en la interfaz
 //   · regenerable: tools/build-chengyu.js da exactamente classics-chengyu.js y la hoja (fuera del bloque de constancia)
 //   · cargado como en la app, los 9 clásicos de classics.js y su práctica no cambian; el módulo no suma una ruta muerta a DATA_SOURCES
@@ -37,8 +37,8 @@ ok(!dup(E.map(e => e.zh)).length && !dup(E.map(e => e.zhT)).length, 'sin chengyu
 ok(!dup(E.map(e => e.ejemplo_zh)).length && !dup(E.map(e => e.ejemplo_es)).length && !dup(E.map(e => e.id)).length, 'sin ejemplos ni ids duplicados');
 ok(E.every(e => e.revision === 'pendiente') && !/"(revisado|nativo)"|revisor/.test(js), 'revision: todo «pendiente» (ningún «revisado» ni «nativo» en los datos)');
 ok(/todo el chino[^.]*pendiente|`pendiente`/i.test(md) && md.includes('<!-- constancia') && md.includes('<!-- /constancia -->'), 'la hoja declara todo pendiente y tiene el bloque de constancia');
-ok(E.every(e => [1, 2, 3].includes(e.tanda)) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length <= 10) && [1, 2].every(t => E.filter(e => e.tanda === t).length === 10), 'tandas 1..3 de a lo sumo 10; las tandas 1 y 2 tienen los 10 (la 3 todavía no existe: ' + E.filter(e => e.tanda === 3).length + ')');
-ok(E.length === 20 && E.every((e, i) => e.id === 'chengyu_' + String(i + 1).padStart(2, '0') && e.tanda === (i < 10 ? 1 : 2)), 'las tandas van en orden y los ids de la tanda 1 no cambiaron (chengyu_01..10 = tanda 1; chengyu_11..20 = tanda 2): el progreso guardado sigue valiendo');
+ok(E.every(e => [1, 2, 3].includes(e.tanda)) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length <= 10) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length === 10), 'las 3 tandas tienen los 10 (lista aprobada de 30 completa): ' + [1, 2, 3].map(t => E.filter(e => e.tanda === t).length).join('+'));
+ok(E.length === 30 && E.every((e, i) => e.id === 'chengyu_' + String(i + 1).padStart(2, '0') && e.tanda === (i < 10 ? 1 : i < 20 ? 2 : 3)), 'las tandas van en orden y los ids de las anteriores no cambiaron (chengyu_01..10 = tanda 1; 11..20 = tanda 2; 21..30 = tanda 3): el progreso guardado sigue valiendo');
 // OpenCC s2tw convierte «别着» (別著) en «彆著»: en estas frases es un error de chino (別著急 = «no te apures»); se evita escribiendo otra frase
 ok(!/彆/.test(JSON.stringify(E.map(e => [e.zhT, e.ejemplo_zhT]))), 'ninguna frase en tradicional contiene «彆» (conversión equivocada de OpenCC para 别着/別)');
 ok(!/谚语|諺語/.test(JSON.stringify(F.entradas)) && !/谚语|諺語/.test(js), 'sin 谚语 (quedan para una etapa posterior)');
@@ -81,31 +81,41 @@ if (cp.spawnSync(PY, ['-c', 'import opencc'], { encoding: 'utf8' }).status !== 0
 const malPy = E.filter(e => e.py !== g.d.pyFor(e.zh)).map(e => e.zh + ': guardado «' + e.py + '», pinyinFor «' + g.d.pyFor(e.zh) + '»');
 ok(!malPy.length, 'py = pinyinFor(zh, \'hsk\') (la convención del lector), en los ' + E.length + ' chengyu' + (malPy.length ? ': ' + malPy.join(' | ') : ''));
 ok(E.every(e => e.pyEj === (e.ej_py_corr != null ? e.ej_py_corr : g.d.pyFor(e.ejemplo_zh))), 'el pinyin de cada ejemplo = pinyinFor(ejemplo_zh, \'hsk\'), salvo las entradas con ej_py_corr (declaradas)');
-// ej_py_corr: única corrección permitida = 地 (partícula) «dì» → «de», un token por carácter; pinyinFor NO se toca (pinyin-familias.js sin cambios en este PR)
+// ej_py_corr / py_corr: ÚNICAS correcciones permitidas = la tabla CORRECCIONES del build (地 dì→de, 血 xuè→xiě), un token por carácter; pinyinFor NO se toca
+const TAB = B.CORRECCIONES;
+const desvios = (auto, corr, texto) => { const a = auto.split(' '), b = corr.split(' '), ch = Array.from(texto);
+    return a.length !== b.length || a.length !== ch.length || !b.some((t, k) => t !== a[k]) || b.some((t, k) => t !== a[k] && !(TAB[ch[k]] && a[k] === TAB[ch[k]][0] && t === TAB[ch[k]][1])); };
+ok(JSON.stringify(TAB) === JSON.stringify({ '地': ['dì', 'de'], '血': ['xuè', 'xiě'] }), 'tabla de correcciones declaradas (literal, independiente del build): 地 dì→de y 血 xuè→xiě; nada más');
 const CORR = E.filter(e => e.ej_py_corr != null);
-const malCorr = CORR.filter(e => { const a = g.d.pyFor(e.ejemplo_zh).split(' '), b = e.ej_py_corr.split(' '), ch = Array.from(e.ejemplo_zh);
-    return a.length !== b.length || a.length !== ch.length || !b.some((t, k) => t !== a[k]) || b.some((t, k) => t !== a[k] && !(ch[k] === '地' && a[k] === 'dì' && t === 'de')); }).map(e => e.zh);
-ok(!malCorr.length && CORR.length > 0, 'ej_py_corr solo cambia «dì» → «de» en un 地 (un token por carácter) y corrige algo: ' + CORR.map(e => e.zh).join(' ') + (malCorr.length ? ' · MAL: ' + malCorr.join(' ') : ''));
-const CON_DI = ['不以为然', '废寝忘食', '一本正经', '迫不及待', '全心全意', '理直气壮', '小心翼翼', '依依不舍']; // lista INDEPENDIENTE de lo que genera el build: las frases con 地 adverbial
-ok(E.every(e => e.ejemplo_zh.includes('地') === (e.ej_py_corr != null)) && CORR.length === CON_DI.length && CON_DI.every(z => CORR.some(e => e.zh === z)),
-    'toda frase con 地 adverbial lleva la corrección y solo ellas (' + CON_DI.length + ': ' + CON_DI.join(' ') + ')');
-ok(CORR.every(e => / de /.test(' ' + e.pyEj + ' ') && !/(^| )dì( |$)/.test(e.pyEj)), 'las frases corregidas muestran «de» y ningún «dì» suelto');
+const malCorr = CORR.filter(e => desvios(g.d.pyFor(e.ejemplo_zh), e.ej_py_corr, e.ejemplo_zh)).map(e => e.zh);
+ok(!malCorr.length && CORR.length > 0, 'ej_py_corr solo cambia lo declarado (un token por carácter) y corrige algo, en ' + CORR.length + ' frases' + (malCorr.length ? ' · MAL: ' + malCorr.join(' ') : ''));
+const PYC = E.filter(e => e.py_corr != null);
+const malPyC = PYC.filter(e => e.py !== g.d.pyFor(e.zh) || desvios(g.d.pyFor(e.zh), e.py_corr, e.zh)).map(e => e.zh);
+ok(!malPyC.length && JSON.stringify(PYC.map(e => e.zh)) === JSON.stringify(['一针见血']), 'py_corr (el chengyu): solo 一针见血, y solo cambia «xuè» → «xiě»; py sigue siendo lo que da pinyinFor' + (malPyC.length ? ' · MAL: ' + malPyC.join(' ') : ''));
+const CON_CORR = ['不以为然', '废寝忘食', '一本正经', '迫不及待', '全心全意', '理直气壮', '小心翼翼', '依依不舍', '一针见血', '狼吞虎咽']; // lista INDEPENDIENTE de lo que genera el build: 地 adverbial (9) + 血 (1)
+ok(E.every(e => /[地血]/.test(e.ejemplo_zh) === (e.ej_py_corr != null)) && CORR.length === CON_CORR.length && CON_CORR.every(z => CORR.some(e => e.zh === z)),
+    'toda frase con 地 adverbial o con 血 lleva la corrección y solo ellas (' + CON_CORR.length + ': ' + CON_CORR.join(' ') + ')');
+ok(CORR.every(e => Array.from(e.ejemplo_zh).every((h, k) => !(TAB[h] && e.pyEj.split(' ')[k] === TAB[h][0]))) && PYC.every(e => Array.from(e.zh).every((h, k) => !(TAB[h] && e.pyShown.split(' ')[k] === TAB[h][0]))),
+    'lo corregido se ve corregido: ni un «dì» ni un «xuè» suelto donde hay una corrección declarada');
 { // la hoja marca «corregido a mano» en la fila de cada frase corregida y en ninguna otra
     // filas de la tabla de frases de ejemplo: 7 columnas (la de los chengyu tiene 10)
     const filas = md.split('\n').filter(l => /^\| \d\d \| /.test(l) && l.split(' | ').length === 7);
     const marcadas = filas.filter(l => l.includes('corregido a mano')).map(l => l.slice(2, 4));
-    ok(JSON.stringify(marcadas) === JSON.stringify(CORR.map(e => e.id.slice(-2))) && filas.length === E.length && md.includes('## Pinyin del ejemplo corregido a mano'), 'la hoja de revisión marca «corregido a mano» solo en las filas ' + marcadas.join(', ') + ' y tiene la sección con el antes y el después');
+    ok(JSON.stringify(marcadas) === JSON.stringify(CORR.map(e => e.id.slice(-2))) && filas.length === E.length && md.includes('## Pinyin corregido a mano'), 'la hoja de revisión marca «corregido a mano» solo en las filas de ejemplo ' + marcadas.join(', ') + ' y tiene la sección con el antes y el después');
+    const filasZh = md.split('\n').filter(l => /^\| \d\d \| /.test(l) && l.split(' | ').length === 10);
+    ok(filasZh.length === E.length && JSON.stringify(filasZh.filter(l => l.includes('corregido a mano')).map(l => l.slice(2, 4))) === JSON.stringify(PYC.map(e => e.id.slice(-2))), 'la hoja marca «corregido a mano» en la fila del chengyu de py_corr (' + PYC.map(e => e.zh).join(' ') + ') y en ninguna otra de la tabla de chengyu');
 }
-ok(/pinyin-familias\.js/.test(rd('docs/pendientes-app.md')) && !/ej_py_corr/.test(rd('pinyin-familias.js')), 'pinyinFor no se tocó (pinyin-familias.js no menciona ej_py_corr; la corrección vive en la fuente)');
+ok(/pinyin-familias\.js/.test(rd('docs/pendientes-app.md')) && !/ej_py_corr|py_corr/.test(rd('pinyin-familias.js')), 'pinyinFor no se tocó (pinyin-familias.js no menciona ej_py_corr ni py_corr; la corrección vive en la fuente)');
 const malDic = E.filter(e => {
     if (!e.py_diccionario) return false;
-    const a = e.py.split(' '), b = e.py_diccionario.split(' '), h = han(e.zh);
+    const a = e.pyShown.split(' '), b = e.py_diccionario.split(' '), h = han(e.zh);
     return a.length !== 4 || b.length !== 4 || a.some((s, i) => s !== b[i] && !((h[i] === '不' || h[i] === '一') && sinTono(s) === sinTono(b[i])));
 }).map(e => e.zh);
-ok(!malDic.length, 'py_diccionario solo difiere de py en el cambio de tono de 一 / 不' + (malDic.length ? ': ' + malDic.join(' ') : ''));
+ok(!malDic.length, 'py_diccionario solo difiere de lo que se muestra en el cambio de tono de 一 / 不' + (malDic.length ? ': ' + malDic.join(' ') : ''));
 const D = (zh) => E.find(e => e.zh === zh);
 ok(D('不翼而飞').py === 'bú yì ér fēi' && D('不翼而飞').py_diccionario === 'bù yì ér fēi' && D('一本正经').py === 'yì běn zhèng jīng' && D('一本正经').py_diccionario === 'yī běn zhèng jīng' &&
-    md.includes('bù yì ér fēi') && md.includes('yī běn zhèng jīng') && E.filter(e => e.py_diccionario).length === 2,
+    md.includes('bù yì ér fēi') && md.includes('yī běn zhèng jīng') && E.filter(e => e.py_diccionario).length === 3 &&
+    D('一针见血').pyShown === 'yì zhēn jiàn xiě' && D('一针见血').py_diccionario === 'yī zhēn jiàn xiě' && md.includes('yī zhēn jiàn xiě'),
     'pinyin decidido: se guarda lo de pinyinFor (bú yì ér fēi, yì běn zhèng jīng) y la hoja anota la forma de diccionario (bù yì ér fēi, yī běn zhèng jīng)');
 
 // ── tarjetas de práctica ──
@@ -126,7 +136,7 @@ ok(!/Chengyu/i.test(rd('classics.js')) && !/Chengyu/i.test(rd('data-embedded.js'
 const nL = C.blocks.reduce((a, b) => a + b.l.length, 0);
 ok(C.blocks.length === g.d.tandas.length && nL === E.length && TL.length === E.length && FI.length === E.length && P.length === E.length && TLab.length === C.blocks.length, 'un bloque del lector por tanda (' + C.blocks.length + '); ' + E.length + ' líneas, ' + E.length + ' fichas, ' + E.length + ' tarjetas de práctica; rótulos en tradicional');
 ok(C.blocks.every((b, i) => b.n.includes('Tanda ' + g.d.tandas[i])), 'los bloques van por tanda: ' + C.blocks.map(b => b.n).join(' | '));
-ok(E.every((e, i) => C.blocks.map(b => b.l).flat()[i][0] === e.zh && TL[i] === e.zhT && FI[i].py === e.py && FI[i].nivel === e.nivel && FI[i].ej.zh === e.ejemplo_zh && FI[i].ej.zhT === e.ejemplo_zhT && FI[i].ej.py === e.pyEj && FI[i].revision === 'pendiente'),
+ok(E.every((e, i) => C.blocks.map(b => b.l).flat()[i][0] === e.zh && TL[i] === e.zhT && FI[i].py === e.pyShown && FI[i].nivel === e.nivel && FI[i].ej.zh === e.ejemplo_zh && FI[i].ej.zhT === e.ejemplo_zhT && FI[i].ej.py === e.pyEj && FI[i].revision === 'pendiente'),
     'línea, tradicional y ficha van en el mismo orden (el lector las une por índice)');
 const idsOtros = new Set(); vm.runInContext('Object.keys(EMBEDDED_MODULE_DATA).filter(k=>k!=="' + MOD + '")', ctx).forEach(k => { const a = vm.runInContext('EMBEDDED_MODULE_DATA["' + k + '"]', ctx); if (Array.isArray(a)) a.forEach(r => r && r.id && idsOtros.add(r.id)); });
 ok(P.every(r => !idsOtros.has(r.id)) && P.every(r => /^chengyu_\d\d$/.test(r.id)), 'ids de práctica «chengyu_NN», sin chocar con los de otros módulos');
@@ -148,6 +158,14 @@ ok(!PAISES.test(js.slice(js.indexOf('(function'))) && !PAISES.test(rd('classics-
 const rdr = rd('classics-reader.js');
 ok(/'nivel aproximado'/.test(rdr) && /Nivel aproximado · no oficial/.test(rdr) && E.filter(e => e.nivel === 'aprox').length === FI.filter(f => f.nivel === 'aprox').length, 'la ficha muestra «nivel aproximado» cuando nivel = aprox (' + FI.filter(f => f.nivel === 'aprox').length + ' fichas)');
 ok(FI.filter(f => f.origen).length >= 1 && FI.every(f => f.origen === null || f.origen.length > 20), 'origen opcional: solo donde se pudo dar (' + E.filter(e => e.origen).map(e => e.zh).join(' ') + ')');
+// origen: la ficha lo muestra SOLO donde se pudo dar con seguridad; lo que se duda va a la hoja («Origen: a confirmar»), no a la ficha
+const CON_ORIGEN = ['彬彬有礼', '小心翼翼', '塞翁失马', '对牛弹琴', '缘木求鱼', '沉鱼落雁', '星火燎原', '亦步亦趋']; // lista INDEPENDIENTE del build
+ok(JSON.stringify(E.filter(e => e.origen).map(e => e.zh)) === JSON.stringify(CON_ORIGEN) && FI.every((f, i) => (f.origen || null) === (E[i].origen || null)), 'origen en la ficha solo en ' + CON_ORIGEN.length + ' chengyu: ' + CON_ORIGEN.join(' '));
+ok(D('囫囵吞枣').origen === null && /白珽/.test(D('囫囵吞枣').origen_nota) && /No estoy seguro/.test(D('囫囵吞枣').origen_nota) && ['雪上加霜', '一针见血', '狼吞虎咽'].every(z => !D(z).origen && !D(z).origen_nota),
+    '囫囵吞枣: sin origen en la ficha y con la duda anotada; 雪上加霜, 一针见血 y 狼吞虎咽 no llevan origen ni nota');
+{ const sec = md.slice(md.indexOf('## Origen: a confirmar'), md.indexOf('## Fuera de este PR')), lis = sec.split('\n').filter(l => /^- \*\*\d\d · /.test(l));
+    ok(sec.length > 50 && lis.length === E.filter(e => e.origen || e.origen_nota).length && /\*\*24 · 囫囵吞枣\*\* — \*\*sin origen en la ficha\*\*/.test(sec) && /白珽/.test(sec) && !lis.some(l => /^- \*\*(28|29|30) · /.test(l)),
+        'la hoja tiene «Origen: a confirmar» con una línea por entrada con origen o con duda (' + lis.length + '), y 囫囵吞枣 marcado «sin origen en la ficha»'); }
 
 // ── registro en la app ──
 const idx = rd('index.html'), app = rd('app.js'), sw = rd('sw.js');
