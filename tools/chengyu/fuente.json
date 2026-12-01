@@ -1,5 +1,5 @@
 {
- "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1, 2 y 3 (10 cada una; la lista de 30 queda completa). py_corr (opcional) reemplaza el pinyin del chengyu cuando pinyinFor se equivoca (hoy solo 血 «xuè» → «xiě» en 一针见血); py sigue siendo lo que da pinyinFor. ej_py_corr admite «地 dì → de», «得 dé → de» (complemento) y «血 xuè → xiě». origen_nota (opcional) es solo para la hoja de revisión: lo que se cita del origen y lo que hay que confirmar; la ficha solo muestra origen.",
+ "_nota": "Fuente de los chengyu (solo de 4 caracteres; los 谚语 quedan para una etapa posterior). Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión de Ulises. zhT y ejemplo_zhT salen de OpenCC s2tw (tools/check-chengyu.js lo vuelve a verificar). py es lo que da pinyinFor(zh, 'hsk') (la convención del lector); py_diccionario, si existe, es la forma de diccionario (sin cambio de tono de 一/不). nivel sale de data/hsk7.json, hsk8.json y hsk9.json: 'aprox' si el chengyu no está en esa lista. ej_py_corr (opcional) reemplaza el pinyin del ejemplo cuando pinyinFor se equivoca; hoy solo para 地 adverbial (pinyinFor da «dì», debe ser «de») y la hoja de revisión lo marca «corregido a mano». hueco_es es el fragmento de ejemplo_es que traduce al chengyu: es la respuesta en español de la práctica de huecos de Hoy. Tandas: 1, 2 y 3 (10 cada una; la lista de 30 queda completa). ej_py_corr / py_corr (opcionales) reemplazarían el pinyin del ejemplo / del chengyu cuando pinyinFor se equivoque y la hoja los marcaría «corregido a mano»; la tabla de correcciones declaradas (CORRECCIONES en tools/build-chengyu.js) está VACÍA: desde fix/pinyin-particulas pinyinFor da bien 地, 得, 著 y 血 y ninguna entrada necesita corrección. origen_nota (opcional) es solo para la hoja de revisión: lo que se cita del origen y lo que hay que confirmar; la ficha solo muestra origen.",
  "entradas": [
   {
    "zh": "独一无二",
@@ -101,8 +101,7 @@
     "con desaprobación"
    ],
    "tanda": 1,
-   "revision": "pendiente",
-   "ej_py_corr": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。"
+   "revision": "pendiente"
   },
   {
    "zh": "彬彬有礼",
@@ -143,8 +142,7 @@
     "olvidándose de comer y de dormir"
    ],
    "tanda": 1,
-   "revision": "pendiente",
-   "ej_py_corr": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。"
+   "revision": "pendiente"
   },
   {
    "zh": "不翼而飞",
@@ -187,8 +185,7 @@
     "muy serio"
    ],
    "tanda": 1,
-   "revision": "pendiente",
-   "ej_py_corr": "tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。"
+   "revision": "pendiente"
   },
   {
    "zh": "胡说八道",
@@ -248,8 +245,7 @@
     "impaciente"
    ],
    "tanda": 2,
-   "revision": "pendiente",
-   "ej_py_corr": "tā pò bù jí dài de dǎ kāi le lǐ wù 。"
+   "revision": "pendiente"
   },
   {
    "zh": "轻而易举",
@@ -289,8 +285,7 @@
     "con entrega total"
    ],
    "tanda": 2,
-   "revision": "pendiente",
-   "ej_py_corr": "tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。"
+   "revision": "pendiente"
   },
   {
    "zh": "如愿以偿",
@@ -331,8 +326,7 @@
     "con firmeza"
    ],
    "tanda": 2,
-   "revision": "pendiente",
-   "ej_py_corr": "tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。"
+   "revision": "pendiente"
   },
   {
    "zh": "小心翼翼",
@@ -352,8 +346,7 @@
     "con mucho cuidado"
    ],
    "tanda": 2,
-   "revision": "pendiente",
-   "ej_py_corr": "tā xiǎo xīn yì yì de zǒu zài bīng shàng 。"
+   "revision": "pendiente"
   },
   {
    "zh": "顺其自然",
@@ -393,8 +386,7 @@
     "con pena de despedirse"
    ],
    "tanda": 2,
-   "revision": "pendiente",
-   "ej_py_corr": "lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。"
+   "revision": "pendiente"
   },
   {
    "zh": "与众不同",
@@ -519,8 +511,7 @@
     "hermosura sin igual"
    ],
    "tanda": 3,
-   "revision": "pendiente",
-   "ej_py_corr": "tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。"
+   "revision": "pendiente"
   },
   {
    "zh": "星火燎原",
@@ -587,8 +578,7 @@
   {
    "zh": "一针见血",
    "zhT": "一針見血",
-   "py": "yì zhēn jiàn xuè",
-   "py_corr": "yì zhēn jiàn xiě",
+   "py": "yì zhēn jiàn xiě",
    "py_diccionario": "yī zhēn jiàn xiě",
    "nivel": "aprox",
    "literal": "una aguja y se ve la sangre",
@@ -604,8 +594,7 @@
     "fue muy certero"
    ],
    "tanda": 3,
-   "revision": "pendiente",
-   "ej_py_corr": "tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。"
+   "revision": "pendiente"
   },
   {
    "zh": "狼吞虎咽",
@@ -625,8 +614,7 @@
     "como un lobo hambriento"
    ],
    "tanda": 3,
-   "revision": "pendiente",
-   "ej_py_corr": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。"
+   "revision": "pendiente"
   }
  ]
 }

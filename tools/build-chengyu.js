@@ -5,8 +5,8 @@
 //   node tools/build-chengyu.js --dry  → solo el resumen
 // Solo Node (sin Python): el tradicional va guardado en la fuente (salió de OpenCC s2tw) y tools/check-chengyu.js lo vuelve a verificar.
 // El pinyin de los ejemplos sale de pinyinFor(texto, 'hsk') (pinyin-familias.js, la convención del lector), nunca escrito a mano,
-// salvo las entradas con `ej_py_corr` (ejemplo) o `py_corr` (el chengyu): correcciones DECLARADAS (tabla CORRECCIONES: 地 «dì» → «de», 血 «xuè» → «xiě», 得 «dé» → «de» como complemento;
-// pinyinFor NO se toca): la hoja las marca «corregido a mano».
+// salvo las entradas con `ej_py_corr` (ejemplo) o `py_corr` (el chengyu): correcciones DECLARADAS en la tabla CORRECCIONES (carácter → [lo que da pinyinFor, lo que se muestra]); la hoja las
+// marca «corregido a mano». La tabla está VACÍA desde fix/pinyin-particulas (pinyinFor ya da bien 地, 得, 著 y 血); el mecanismo queda para un caso futuro que pinyinFor no resuelva.
 // La hoja conserva tal cual el bloque «Constancia de revisión» (lo completa Ulises). Sin fechas de reloj: la salida depende solo de las entradas.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -18,7 +18,8 @@ const C0 = '<!-- constancia: se completa a mano; build-chengyu.js lo conserva ta
 const HAN = /[㐀-鿿豈-﫿]/;
 const han = (s) => Array.from(String(s)).filter(c => HAN.test(c));
 // correcciones de pinyin admitidas (única forma de apartarse de pinyinFor): carácter → [lo que da pinyinFor, lo que se muestra]. check-chengyu.js la usa también.
-const CORRECCIONES = { '地': ['dì', 'de'], '血': ['xuè', 'xiě'], '得': ['dé', 'de'] };
+// VACÍA a propósito: ver arriba. Para declarar una corrección: agregar acá `'carácter': ['lo que da pinyinFor', 'lo que se muestra']`, poner ej_py_corr / py_corr en la fuente y declararla en tools/check-chengyu.js.
+const CORRECCIONES = {};
 const NIVELES = { 'HSK 7': 7, 'HSK 8': 8, 'HSK 9': 9, 'aprox': 0 }; // 'aprox' = level 0: Hoy no filtra por nivel y las estadísticas ignoran lo que no esté en 1..9
 const TANDA_ZH = { 1: ['第一组', '第一組'], 2: ['第二组', '第二組'], 3: ['第三组', '第三組'] }; // rótulo de bloque: chino escrito por nosotros (a revisar)
 
@@ -54,7 +55,7 @@ function derivar() {
             const a = auto.split(' '), b = String(corr).split(' '), ch = Array.from(texto);
             if (a.length !== b.length || a.length !== ch.length) { errores.push(e.zh + ': ' + campo + ' no tiene un token por carácter'); return auto; }
             const malos = b.map((t, k) => t !== a[k] && !(CORRECCIONES[ch[k]] && a[k] === CORRECCIONES[ch[k]][0] && t === CORRECCIONES[ch[k]][1]) ? k : -1).filter(k => k >= 0);
-            if (malos.length) errores.push(e.zh + ': ' + campo + ' difiere de pinyinFor fuera de las correcciones declaradas (' + Object.keys(CORRECCIONES).map(c => c + ' ' + CORRECCIONES[c].join('→')).join(', ') + '); posiciones ' + malos.join(','));
+            if (malos.length) errores.push(e.zh + ': ' + campo + ' difiere de pinyinFor fuera de las correcciones declaradas (' + (Object.keys(CORRECCIONES).map(c => c + ' ' + CORRECCIONES[c].join('→')).join(', ') || 'ninguna: la tabla está vacía y pinyinFor ya da el pinyin correcto') + '); posiciones ' + malos.join(','));
             if (a.every((t, k) => t === b[k])) errores.push(e.zh + ': ' + campo + ' no corrige nada (igual a pinyinFor)');
             return corr;
         };
@@ -99,7 +100,7 @@ function textoJs(d) {
         '   GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano',
         '   (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).',
         '   · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json (\'aprox\' si no está en esa lista).',
-        '   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, \'hsk\'), la convención del lector; salvo las entradas con ej_py_corr / py_corr (correcciones declaradas: 地 «dì» → «de», 血 «xuè» → «xiě», 得 «dé» → «de»).',
+        '   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, \'hsk\'), la convención del lector' + (Object.keys(CORRECCIONES).length ? '; salvo las entradas con ej_py_corr / py_corr (correcciones declaradas: ' + Object.keys(CORRECCIONES).map(c => c + ' «' + CORRECCIONES[c][0] + '» → «' + CORRECCIONES[c][1] + '»').join(', ') + ').' : ', sin correcciones manuales (pinyinFor da el pinyin de todas las frases).'),
         '   · Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión (docs/revision-chengyu.md).',
         '   · Se suma a window.CLASSIC_TEXTS / window.CLASSIC_T (classics.js, cargado antes), agrega window.CLASSIC_FICHA (la lee classics-reader.js)',
         '     y EMBEDDED_MODULE_DATA[\'' + MOD + '\'] (data-embedded.js, cargado antes: la práctica de Hoy sale de ahí, no de data/classics/*.json).',
@@ -138,7 +139,7 @@ function textoHoja(d, constancia) {
     L.push('- **Alcance:** solo chengyu de 4 caracteres, en 3 tandas de 10 (lista aprobada). Esta hoja cubre ' + tandas.map(t => 'la tanda ' + t).join(' y ') + '. Los 谚语 quedan para una etapa posterior.');
     L.push('- **Nivel:** sale de `data/hsk7.json`, `hsk8.json` y `hsk9.json` (`HSK 7`, `HSK 8`, `HSK 9`). Si el chengyu no está en esa lista, `aprox` («nivel aproximado», visible en la ficha). El validador no deja que el nivel difiera de esos archivos.');
     L.push('- **Tradicional:** OpenCC `s2tw`, del chengyu y de la frase de ejemplo (el validador lo repite).');
-    L.push('- **Pinyin:** `pinyinFor(texto, \'hsk\')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»). Solo el pinyin de las frases con 地 adverbial, con 得 de complemento (美得) y con 血 (一针见血) está **corregido a mano** (`ej_py_corr` / `py_corr`; sección «Pinyin corregido a mano»).');
+    L.push('- **Pinyin:** `pinyinFor(texto, \'hsk\')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»). ' + (Object.keys(CORRECCIONES).length ? 'El pinyin de las entradas con `ej_py_corr` / `py_corr` está **corregido a mano** (sección «Pinyin corregido a mano»).' : 'Ningún pinyin está corregido a mano: `pinyinFor` ya lee bien 地 y 得 de partícula, 著 y 血 de 一针见血 (sección «Pinyin corregido a mano»).'));
     L.push('- **Hoy (práctica de huecos):** en chino el hueco es el chengyu entero dentro de la frase de ejemplo; en español, el fragmento de la frase que lo traduce (`hueco_es`), con sus alternativas. El equivalente en español entra como alternativa solo cuando encaja en esa frase.');
     L.push('- **Escrito por nosotros (a revisar):** las frases de ejemplo y su traducción, el «literal» de cada ficha, los rótulos de bloque (' + tandas.map(t => TANDA_ZH[t][0]).join(', ') + '), la presentación y los textos de la ficha. `origen` solo está donde se pudo dar con seguridad; lo que hay que confirmar está en la sección «Origen: a confirmar».', '');
     tandas.forEach(t => {
@@ -152,14 +153,18 @@ function textoHoja(d, constancia) {
         ET.forEach(e => L.push('| ' + e.id.slice(-2) + ' | ' + esc(e.ejemplo_zh) + ' / ' + esc(e.ejemplo_zhT) + ' | ' + esc(e.pyEj) + (e.corregido ? ' **⚠ corregido a mano** (pinyinFor daba `' + esc(e.pyAuto) + '`)' : '') + ' | ' + esc(e.ejemplo_es) + ' | ' + esc(e.hueco_es) + ' | ' + esc(e.alternativas_es.join(' · ')) + ' | ' + e.revision + ' |'));
         L.push('');
     });
-    L.push('## Pinyin corregido a mano (地 adverbial, 得 de complemento y 血)', '');
-    L.push('`pinyinFor` lee 地 como «dì» también cuando es la partícula que une un adverbio con el verbo (debe ser «de») 得 como «dé» también cuando es el complemento de grado (美得…: debe ser «de»; en 赢得 «dé» es correcto y no se toca) y 血 como «xuè» también en 一针见血 (debe ser «xiě»). **No se corrigió `pinyinFor`** (va aparte; ver `docs/pendientes-app.md`): estas entradas llevan `ej_py_corr` (frase de ejemplo) o `py_corr` (el chengyu) en `tools/chengyu/fuente.json`, que `build-chengyu.js` usa en lugar de `pinyinFor`; `check-chengyu.js` solo admite «' + Object.keys(CORRECCIONES).map(c => c + ' ' + CORRECCIONES[c][0] + ' → ' + CORRECCIONES[c][1]).join('» y «') + '».', '');
+    L.push('## Pinyin corregido a mano', '');
     const corr = E.filter(e => e.corregido || e.corregidoZh);
-    corr.forEach(e => {
-        if (e.corregidoZh) L.push('- **' + e.id.slice(-2) + ' · ' + e.zh + '** (el chengyu): pinyinFor `' + e.py + '` → se muestra `' + e.pyShown + '`.');
-        if (e.corregido) L.push('- **' + e.id.slice(-2) + ' · ' + e.zh + '** (la frase) — `' + e.ejemplo_zh + '`: pinyinFor `' + e.pyAuto + '` → se muestra `' + e.pyEj + '`.');
-    });
-    if (!corr.length) L.push('- Ninguno.');
+    if (!corr.length) {
+        L.push('**Ninguno.** `pinyinFor` (`pinyin-familias.js`) ya da el pinyin correcto de las ' + E.length + ' frases y los ' + E.length + ' chengyu, también donde antes fallaba: 地 adverbial («dì» → «de»), 得 de complemento («dé» → «de», 美得…), 著 sufijo («zhù» → «zhe») y 血 de 一针见血 («xuè» → «xiě»). `tools/check-chengyu.js` y `tests/clasico-chengyu.test.js` fijan los valores esperados LITERALES.');
+        L.push('', 'El mecanismo de corrección declarada (`ej_py_corr` / `py_corr` en `tools/chengyu/fuente.json` + la tabla `CORRECCIONES` de `tools/build-chengyu.js`, hoy **vacía**) se conserva para un caso futuro que `pinyinFor` no resuelva; entonces esta sección lista el antes y el después.');
+    } else {
+        L.push('`pinyinFor` se equivoca en estas entradas; llevan `ej_py_corr` (frase de ejemplo) o `py_corr` (el chengyu) en `tools/chengyu/fuente.json`, que `build-chengyu.js` usa en lugar de `pinyinFor`. Correcciones admitidas (tabla `CORRECCIONES`): ' + Object.keys(CORRECCIONES).map(c => c + ' «' + CORRECCIONES[c][0] + '» → «' + CORRECCIONES[c][1] + '»').join(', ') + '.', '');
+        corr.forEach(e => {
+            if (e.corregidoZh) L.push('- **' + e.id.slice(-2) + ' · ' + e.zh + '** (el chengyu): pinyinFor `' + e.py + '` → se muestra `' + e.pyShown + '`.');
+            if (e.corregido) L.push('- **' + e.id.slice(-2) + ' · ' + e.zh + '** (la frase) — `' + e.ejemplo_zh + '`: pinyinFor `' + e.pyAuto + '` → se muestra `' + e.pyEj + '`.');
+        });
+    }
     L.push('', '## Pinyin: dónde el que se muestra difiere de la forma de diccionario', '');
     const dif = E.filter(e => e.py_diccionario);
     dif.forEach(e => L.push('- **' + e.zh + '**: se muestra `' + e.pyShown + '` (' + (e.corregidoZh ? 'lo de `pinyinFor` con la corrección declarada de arriba' : 'lo que da `pinyinFor`') + ', igual que la línea del lector); forma de diccionario `' + e.py_diccionario + '`. Solo cambia el tono de ' + han(e.zh).filter((c, i) => e.pyShown.split(' ')[i] !== e.py_diccionario.split(' ')[i]).join(', ') + ' (cambio de tono, no un error).'));

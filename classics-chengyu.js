@@ -3,7 +3,7 @@
    GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano
    (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).
    · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json ('aprox' si no está en esa lista).
-   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector; salvo las entradas con ej_py_corr / py_corr (correcciones declaradas: 地 «dì» → «de», 血 «xuè» → «xiě», 得 «dé» → «de»).
+   · Tradicional: OpenCC s2tw. Pinyin: pinyinFor(texto, 'hsk'), la convención del lector, sin correcciones manuales (pinyinFor da el pinyin de todas las frases).
    · Todo el chino, el pinyin y las frases de ejemplo están PENDIENTES de revisión (docs/revision-chengyu.md).
    · Se suma a window.CLASSIC_TEXTS / window.CLASSIC_T (classics.js, cargado antes), agrega window.CLASSIC_FICHA (la lee classics-reader.js)
      y EMBEDDED_MODULE_DATA['Clasicos-Chengyu'] (data-embedded.js, cargado antes: la práctica de Hoy sale de ahí, no de data/classics/*.json).

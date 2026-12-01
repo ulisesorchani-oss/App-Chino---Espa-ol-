@@ -15,7 +15,8 @@
 //   a. cada palabra, en simplificado y en tradicional, da la lectura esperada con la convención HSK (el Lector)
 //   b. exclusiones y casos que NO deben cambiar (la lista de arriba, 頭髮, 打發, 一乾二淨, 東西…)
 //   c. la familia TOCFL: sigue mandando su tabla, y la capa nueva corrige donde TOCFL no dice nada
-//   d. sin regresión: en los textos de la app que no tienen ninguna de las claves ni 髮/臟/幹, pinyinFor da EXACTAMENTE lo mismo que antes
+//   d. sin regresión: en los textos de la app que no tienen ninguna de las claves ni 髮/臟/幹 (ni 地 / 得 / 著: desde fix/pinyin-particulas tienen reglas de CONTEXTO propias, que difieren de
+//      pinyin-pro A PROPÓSITO y se prueban en tests/pinyin-particulas.test.js), pinyinFor da EXACTAMENTE lo mismo que antes
 //   e. la alineación por carácter se conserva (pinyinItemsFor, el Lector, sigue 1:1)
 // Se MIDE en el navegador (Chromium) llamando a pinyinFor / pinyinItemsFor. NO se prueba qué texto escribe el motor Whisper real. No toca app.js, el SRS ni checkAnswer.
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
@@ -98,8 +99,9 @@ const EXCLUSIONES = [['認定為什麼會這樣', 'rèn dìng wèi shén me huì
     const HAN = /[㐀-鿿]/, seen = new Set(), corpus = [];
     const walk = (o, d) => { if (d > 7 || o == null) return; if (typeof o === 'string') { if (o.length >= 2 && o.length < 300 && HAN.test(o) && !seen.has(o)) { seen.add(o); corpus.push(o); } return; } if (typeof o !== 'object' || o instanceof Node || o === window) return; try { for (const k of Object.keys(o)) walk(o[k], d + 1); } catch (e) { /* noop */ } };
     ['GRADED_LESSONS', 'EMBEDDED_MODULE_DATA', 'DAILY_STORIES', 'DICT_MINI'].forEach((k) => { try { if (window[k] !== undefined) walk(window[k], 0); } catch (e) { /* noop */ } });
-    const CLAVES = ['理发', '心脏', '肝脏', '说干就干', '干嘛', '干吗', '变为', '列为', '视为', '尤为', '身为', '还款', '载体', '卷入', '钻空子'];
-    const sinClave = (t) => { const s = simpForPinyin(t); return !/[髮臟幹]/.test(t) && !CLAVES.some((c) => s.indexOf(c) !== -1); };
+    // + las entradas de palabra que sumó fix/pinyin-particulas (一针见血 «xiě», 非得 / 总得 «děi», 受得了 / 舍不得 / 怪不得 / 恨不得 / 看得出 neutras) y los tres caracteres con regla de contexto
+    const CLAVES = ['理发', '心脏', '肝脏', '说干就干', '干嘛', '干吗', '变为', '列为', '视为', '尤为', '身为', '还款', '载体', '卷入', '钻空子', '一针见血', '非得', '总得', '受得了', '舍不得', '怪不得', '恨不得', '看得出'];
+    const sinClave = (t) => { const s = simpForPinyin(t); return !/[髮臟幹地得著]/.test(t) && !/[地得著]/.test(s) && !CLAVES.some((c) => s.indexOf(c) !== -1); };
     let comp = 0, dif = [];
     for (const t of corpus) { if (!sinClave(t)) continue; comp++; const a = pinyinFor(t, 'hsk'), bs = pinyinPro.pinyin(simpForPinyin(t), { type: 'array' }).join(' ').replace(/ r(?= |$)/g, 'r'); if (a !== bs) dif.push(t.slice(0, 30)); }
     return { total: corpus.length, comp, dif: dif.slice(0, 5), nd: dif.length };
