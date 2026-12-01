@@ -206,3 +206,7 @@ nuevo con la traducción en `es`.
 pip install -r requirements.txt
 python serve.py
 ```
+
+## Agradecimientos
+
+- [nar-ran](https://github.com/nar-ran): por auditar, completar e integrar en [hsk-vocab-es](https://github.com/nar-ran/hsk-vocab-es) los listados HSK 4, 5, 6 y 7–9 que aportamos, con categorías gramaticales, notas y oraciones de ejemplo.
