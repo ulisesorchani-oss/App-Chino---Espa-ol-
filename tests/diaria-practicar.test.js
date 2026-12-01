@@ -33,7 +33,7 @@ for(const lang of ['es','zh']) for(const w of [320,360]) for(const th of ['light
  ok(!cut,tag+' línea de Diaria sin cortes');
  await box.screenshot({path:OUT+`diaria-${lang}-${w}-${th}.png`});
  await p.click('#daily-choice .choice-go');await p.waitForTimeout(600);
- ok(await view()==='view-hoy'&&(await p.evaluate(()=>state.activeModule))==='En el colectivo',tag+' ▶ Practicar en Hoy salta a Hoy con el módulo');
+ ok(await view()==='view-hoy'&&(await p.evaluate(()=>state.activeModule))==='En el colectivo',tag+' ▶ Ir a Repasar salta a Repasar (view-hoy) con el módulo');
  // --- Diaria: «todas» (sin escena)
  await p.evaluate(()=>{showView('aprender');document.getElementById('tab-daily').click();});await p.waitForTimeout(300);
  await p.click('#btn-daily-toggle');await p.waitForTimeout(200);await p.click('#daily-menu [data-module="todas"]');await p.waitForTimeout(600);
@@ -49,7 +49,7 @@ for(const lang of ['es','zh']) for(const w of [320,360]) for(const th of ['light
  if(lang==='es')crs.push([tag+' Clásicos',await pixCr(p,await p.$('#classics-choice .choice-go')),await pixCr(p,await p.$('#classics-choice .choice-label'))]);
  await (await p.$('#classics-choice')).screenshot({path:OUT+`clasicos-${lang}-${w}-${th}.png`});
  await p.click('#classics-choice .choice-go');await p.waitForTimeout(600);
- ok(await view()==='view-hoy',tag+' Clásicos ▶ Practicar en Hoy salta');
+ ok(await view()==='view-hoy',tag+' Clásicos ▶ Ir a Repasar salta');
  } else console.log('PARCIAL: '+tag+': sin pestaña Clásicos en este modo; no se probó ahí');
  // --- Exámenes siguen saltando
  await p.evaluate(()=>{showView('aprender');document.getElementById('tab-exams').click();});await p.waitForTimeout(300);

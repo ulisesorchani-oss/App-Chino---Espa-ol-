@@ -77,7 +77,7 @@ function textoJs(d) {
         es: 'Chengyu', emoji: '🧩', badge: 'chengyu',
         badgeTxt: 'expresiones de cuatro caracteres', badgeCard: 'chengyu',
         meta: tandas.length + (tandas.length === 1 ? ' tanda' : ' tandas') + ' · ' + E.length + ' chengyu',
-        intro: 'Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Hoy.',
+        intro: 'Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Repasar.',
         zh: '成语', zhT: '成語', py: 'chéngyǔ',
         blocks: tandas.map(t => ({ n: TANDA_ZH[t][0] + ' · Tanda ' + t, l: E.filter(e => e.tanda === t).map(e => [e.zh, e.significado]) }))
     };

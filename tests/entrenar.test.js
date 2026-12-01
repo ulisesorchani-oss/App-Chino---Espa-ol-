@@ -33,7 +33,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
    for(let i=0;i<3;i++){const t=await p.evaluate(()=>document.getElementById('ob-body')?document.getElementById('ob-body').innerText:document.querySelector('#guide-pop').innerText);if(/Tus cuatro pestañas/.test(t))break;
      const opt=await p.$('.ob-opt, [data-choice]');if(opt&&i===1)await opt.click().catch(()=>{});await p.click('.ob-next').catch(()=>{});await p.waitForTimeout(250);}
    const tabs=await p.evaluate(()=>({txt:document.querySelector('#guide-pop').innerText,cut:[...document.querySelectorAll('#guide-pop *')].filter(e=>e.children.length===0&&(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+.5)).map(e=>e.textContent.slice(0,30))}));
-   ok(/Tus cuatro pestañas/.test(tabs.txt)&&/Entrenar\s*oído, escritura, lectura y práctica de examen/.test(tabs.txt.replace(/\n+/g,' ').replace(/Entrenar /,'Entrenar')||tabs.txt.replace(/\n+/g,' '))||/oído, escritura, lectura y práctica de examen/.test(tabs.txt),tag+' onboarding: Entrenar menciona la práctica de examen');
+   ok(/Tus cuatro pestañas/.test(tabs.txt)&&/Practicar\s*oído, escritura, lectura y práctica de examen/.test(tabs.txt.replace(/\n+/g,' ').replace(/Practicar /,'Practicar')||tabs.txt.replace(/\n+/g,' '))||/oído, escritura, lectura y práctica de examen/.test(tabs.txt),tag+' onboarding: Entrenar menciona la práctica de examen');
    ok(tabs.cut.length===0,tag+' onboarding sin cortes '+JSON.stringify(tabs.cut));
    await p.screenshot({path:OUT+`onboarding-${w}.png`});
   } else ok(false,tag+' no abrió la guía de 1.ª visita');

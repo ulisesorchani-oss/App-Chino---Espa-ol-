@@ -61,7 +61,7 @@ const GOLD = {
             const st = await p.evaluate(() => ({ mod: state.activeModule, box: !document.getElementById('classics-choice').classList.contains('hidden'), lbl: document.querySelector('#classics-choice .choice-label').textContent, cur: document.getElementById('classics-current').textContent, n: getFiltered().length }));
             ok(st.mod === K && st.box && /Chengyu/.test(st.lbl) && st.cur === '成语 · Chengyu' && st.n === E.length, 'elegir el módulo: queda «Elegiste: …Chengyu…» a la vista, sin saltar, con ' + E.length + ' tarjetas ' + JSON.stringify(st));
             await p.click('#classics-choice .choice-go'); await p.waitForTimeout(500);
-            ok(await p.evaluate(() => !document.getElementById('view-hoy').classList.contains('hidden')), '«▶ Practicar en Hoy» lleva a Hoy');
+            ok(await p.evaluate(() => !document.getElementById('view-hoy').classList.contains('hidden')), '«▶ Ir a Repasar» lleva a Repasar (view-hoy)');
         }
         ok(!errs.length, 'menú sin errores JS ' + errs.join('/'));
         await ctx.close();

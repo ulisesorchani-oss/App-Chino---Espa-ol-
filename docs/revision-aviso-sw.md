@@ -1,6 +1,6 @@
 # Aviso del service worker · textos pendientes de revisión
 
-Textos nuevos de `UI_STRINGS` (`app.js`) del cartel de versión nueva, de la fila «Modo sin conexión» de Yo → Ajustes y del aviso sin conexión (`sw-aviso.js`).
+Textos nuevos de `UI_STRINGS` (`app.js`) del cartel de versión nueva, de la fila «Modo sin conexión» de Ajustes (antes «Yo → Ajustes») y del aviso sin conexión (`sw-aviso.js`).
 **El español lo escribió Claude; el chino de cn-es (interfaz en chino) está pendiente de revisión por Ulises.**
 
 | Clave | Español (es-cn) | Chino (cn-es) · PENDIENTE |

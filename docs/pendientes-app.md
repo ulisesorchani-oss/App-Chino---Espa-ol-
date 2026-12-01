@@ -5,9 +5,36 @@ las ve Ulises antes de tocar código de la app.
 
 **Índice rápido de lo consolidado el 2026-11-23** (secciones al final del archivo): [Para el docente (pinyin)](#para-el-docente-pinyin-lista-de-preguntas) · [Observaciones de Gemini en #166](#observaciones-de-gemini-en-166-muestra-de-voz-y-su-veredicto) · [`lector-oro`](#lector-oro-intermitencia-qué-se-hizo-y-qué-queda) · [Observaciones visuales](#observaciones-visuales-sin-investigar) · [Diferido](#diferido-nada-de-esto-está-aprobado-todavía).
 
-## Entrenar: el subtítulo de «Planillas de escritura» desborda a 320 px con una fuente del sistema más ancha que Inter
+## Video de la guía: DESACTUALIZADO (nombres de las pestañas) — `tools/video-guia`
 
-- **Dónde:** vista Entrenar, bloque «✍️ Planillas de escritura 写字» (`#writer-banner`, `index.html`): el subtítulo
+- **Qué pasó:** el cambio de rótulos de la barra inferior (`chore/rotulos-barra`: **Hoy → Repasar**, **Entrenar → Practicar**, **Yo → Ajustes** con ⚙️; Aprender no cambia) dejó desactualizado el video de la guía de 90 segundos. **No se regraba** (decisión de Ulises, 2026-12-01): el video sigue mostrando la barra y diciendo los nombres viejos.
+- **Dónde quedaron los nombres viejos:**
+  - La locución y el guion: `tools/video-guia/guion.md` (escenas «Hoy», «Entrenar» y «Yo»: «Esta es tu tarjeta de hoy…», «En Entrenar practicás…», «En Yo mirás tu racha…») y `tools/video-guia/escenas.js` (`nombre` y `locucion` de las escenas `hoy`, `entrenar` y `yo`).
+  - Las imágenes del video (la barra con «Hoy», «Entrenar», 🙂 «Yo»).
+- **Qué no se rompe:** las escenas navegan por `id` (`tap: '#nav-aprender'`, `#nav-yo`, …), que **no cambiaron**; el generador sigue corriendo.
+- **Si algún día se regraba:** cambiar el guion y `escenas.js` a Repasar / Practicar / Ajustes (⚙️), y revisar que la locución siga cabiendo en el tiempo de cada escena (los nombres nuevos son más largos). Hasta entonces, no publicar el video como si describiera la app actual.
+
+## Barra inferior: con letra muy grande los rótulos nuevos se cortan antes que los de «Hoy / Entrenar / Yo»
+
+- **Qué pasó:** al renombrar las pestañas (Repasar, Practicar, Ajustes), las cuatro etiquetas son largas: la suma de sus anchos pasa de ~147 a ~206 px (a 100 % de letra, tipografía del sistema de Chromium). `.nav-btn` ya tiene **padding 0** (cada columna mide 80 px a 320 px), así que no hay relleno que recuperar.
+- **Medido el 2026-12-01** (Chromium de Playwright; la barra se considera rota si su ancho de scroll pasa del visible, si el último botón se sale de la pantalla o si un texto se sale de su celda; escalas de a 5 % del tamaño de letra de la raíz):
+
+  | Ancho · tipografía | Hoy rompe desde | Nuevos rompen desde |
+  |---|---|---|
+  | 320 px · del sistema | 200 % | **160 %** |
+  | 320 px · más ancha (DejaVu Sans) | 180 % | **135 %** |
+  | 360 px · del sistema | 225 % | **180 %** |
+  | 360 px · más ancha | 200 % | **155 %** |
+
+  En chino (2 caracteres) la barra no rompe hasta el 200 % en ninguno de los cuatro casos.
+- **Decisión de Ulises (2026-12-01):** **no se toca el tamaño de letra ni el relleno** de la barra. Se prueba un criterio **absoluto** (`tests/rotulos-barra.test.js`): a 360 px los rótulos no rompen hasta el 150 % (las dos tipografías) y a 320 px, hasta el 130 %. El punto de quiebre medido queda **documentado** en una comprobación marcada que no falla.
+- **Qué se probó para recuperar la paridad, sin aplicarlo:** letra de la barra a .72rem recupera 10–15 puntos (no alcanza); espaciado −0.03em, menos; columnas por contenido, nada. La paridad exigiría bajar la letra de 12,5 px a ~9,6–9,9 px a 320 px.
+- **No verificado:** la tipografía real del teléfono y el tamaño de letra de Android. Con letra de accesibilidad grande (Android 14 permite hasta 200 %) la barra puede cortarse antes que antes del cambio. Caso de celular `at` de `docs/prueba-celular.md` para registrar el punto de quiebre real.
+- **Si molesta en un teléfono real:** las salidas medidas son bajar la letra de la barra (~9,6–9,9 px para igualar a hoy), o dejar que la barra se desplace en horizontal cuando no quepa (no se midió).
+
+## Practicar (antes «Entrenar»): el subtítulo de «Planillas de escritura» desborda a 320 px con una fuente del sistema más ancha que Inter
+
+- **Dónde:** vista Practicar (antes «Entrenar»), bloque «✍️ Planillas de escritura 写字» (`#writer-banner`, `index.html`): el subtítulo
   `<span class="reader-lang">hojas A4 para imprimir, con orden de trazos</span>`. `.reader-lang` lleva
   `white-space: nowrap` (`style.css`), así que la frase no puede partirse.
 - **Cuánto (medido el 2026-11-19, 320 × 740, Chromium de Playwright 1.63.0):** la cabecera mide 243 px de ancho.
@@ -113,14 +140,14 @@ las ve Ulises antes de tocar código de la app.
   - **«帶著名片» / «拿著作業»** contienen 著名 / 著作 y se leen «zhù» (debe ser «zhe»): más raro que 著名 / 著作 como palabra.
 - **Datos del vocabulario que contradicen al diccionario (se dejaron como estaban):** 不见得, 巴不得, 顾不得 y 落得 figuran con «dé» en el vocabulario HSK; el diccionario las trata como neutras. 值得 es «zhídé» en HSK y «zhíde» en TOCFL.
 - **成语:** ya no lleva correcciones manuales (`ej_py_corr` / `py_corr`); `pinyinFor` da las 12 lecturas y el diff de **datos** de `classics-chengyu.js` quedó vacío. El mecanismo de corrección declarada se conserva con la tabla `CORRECCIONES` **vacía** (`tools/build-chengyu.js`).
-- **Estado:** corregido. Lo que sigue **pendiente** de la sección de abajo es el tono neutro de 子 / 拾 (rama `fix/pinyin-neutro`) y los colores de tono de Hoy (sección siguiente).
+- **Estado:** corregido. Lo que sigue **pendiente** de la sección de abajo es el tono neutro de 子 / 拾 (rama `fix/pinyin-neutro`) y los colores de tono de Repasar (sección siguiente).
 
-## Colores de tono de Hoy: usan `pinyinPro` directo, no `pinyinFor` (127 de 670 oraciones cambiarían) — rama aparte
+## Colores de tono de Repasar: usan `pinyinPro` directo, no `pinyinFor` (127 de 670 oraciones cambiarían) — rama aparte
 
 - **Dónde:** `app.js`, dos lugares: `renderWordHanzi` (~2123, tarjetas de palabra) y `renderSentenceText` (~2160, oraciones), con los colores de tono activados (apagados por defecto, `showToneColors`): `pinyinPro.pinyin(texto, { type: 'all' })`, no `pinyinItemsFor`.
 - **Qué pasa:** el color sale del tono que da pinyin-pro SOLO: sin las correcciones de `pinyinFor` y, en tradicional, sin la conversión a simplificado.
-- **Medido el 2026-11-30:** de las 670 oraciones distintas de Hoy (`chinese_simp_full` y `chinese_trad_full` de `data-embedded.js`), el color de tono cambiaría en **127** (19 %) con `pinyinItemsFor`, en 149 de 5 401 caracteres. Casi todo es texto tradicional leído por pinyin-pro: 嗎 «má» → «ma» (37), 們 «mén» → «men» (20), 於 «wū» → «yú» (14), 個 «gè» → «ge» (13), 為 «wéi» → «wèi» (10), 間 «jiàn» → «jiān» (8), 麼 «mó» → «me» (6), 幾 «jī» → «jǐ» (5), 應 «yīng» → «yìng» (4)… y algunas por la convención TOCFL (行李 «xíngli» → «xíng lǐ», 便宜 «piányi» → «pián yí»). Con esta rama, además, 地 / 得 / 著 de partícula se pintarían bien.
-- **Qué falta:** que ambos lugares usen `pinyinItemsFor(texto, 'hsk' | 'tocfl')` (con `pinyinPro` de respaldo cuando devuelve `null`); es un cambio visible de Hoy, con su prueba. **Va en una rama aparte**: decidido al planear `fix/pinyin-particulas`.
+- **Medido el 2026-11-30:** de las 670 oraciones distintas de Repasar (`chinese_simp_full` y `chinese_trad_full` de `data-embedded.js`), el color de tono cambiaría en **127** (19 %) con `pinyinItemsFor`, en 149 de 5 401 caracteres. Casi todo es texto tradicional leído por pinyin-pro: 嗎 «má» → «ma» (37), 們 «mén» → «men» (20), 於 «wū» → «yú» (14), 個 «gè» → «ge» (13), 為 «wéi» → «wèi» (10), 間 «jiàn» → «jiān» (8), 麼 «mó» → «me» (6), 幾 «jī» → «jǐ» (5), 應 «yīng» → «yìng» (4)… y algunas por la convención TOCFL (行李 «xíngli» → «xíng lǐ», 便宜 «piányi» → «pián yí»). Con esta rama, además, 地 / 得 / 著 de partícula se pintarían bien.
+- **Qué falta:** que ambos lugares usen `pinyinItemsFor(texto, 'hsk' | 'tocfl')` (con `pinyinPro` de respaldo cuando devuelve `null`); es un cambio visible de Repasar, con su prueba. **Va en una rama aparte**: decidido al planear `fix/pinyin-particulas`.
 - **Estado:** pendiente.
 
 ## `fix/pinyin-neutro` (rama siguiente): tono neutro de 子, 拾… que `pinyinFor` marca pleno
@@ -157,24 +184,24 @@ las ve Ulises antes de tocar código de la app.
     - `data/exams/hsk4.json` (líneas 441, 531) y `data/exams/hsk5.json` (líneas 171, 366, 576, 801): son **staging**, la app no los lee (todo viaja embebido; `data/README.md`).
   - **No cuentan (en estos «dì» es correcto):** 天长地久 y 天经地义 (`data-embedded.js`), 翻天覆地 (`hsk5.json`), 於地 (`classics-datong.js`) y 分地之利 / 因地之利 (`classics.js`).
   - **Cobertura:** es un piso, no un total: no mira textos que el alumno escribe o pega, ni 地 al inicio de un tramo, y puede mezclar algún sustantivo que no estaba en la lista de compuestos.
-  - **Dónde se ve en pantalla** (`pinyinFor` en vivo): el Lector (`reader.js`, `pinyinItemsFor`), las lecciones (`lessons-graduated.js`), la práctica tipo examen (`exam-practice.js`) y «Pronunciación libre» (`free-talk.js`). **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy (`app.js` ~2160, `pinyinPro.pinyin(displayText, { type: 'all' })`, apagados por defecto) pintan 地 con el color del 4.º tono en lugar del neutro.
+  - **Dónde se ve en pantalla** (`pinyinFor` en vivo): el Lector (`reader.js`, `pinyinItemsFor`), las lecciones (`lessons-graduated.js`), la práctica tipo examen (`exam-practice.js`) y «Pronunciación libre» (`free-talk.js`). **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Repasar (`app.js` ~2160, `pinyinPro.pinyin(displayText, { type: 'all' })`, apagados por defecto) pintan 地 con el color del 4.º tono en lugar del neutro.
   - **(Historial) En 成语 estaba resuelto a mano** con `ej_py_corr` / `py_corr`; **ya no**: `pinyinFor` lo da bien desde `fix/pinyin-particulas`.
-  - **Para arreglarlo (rama aparte):** una regla en `pinyin-familias.js` para 地 tras adverbio/adjetivo y delante de un verbo (o una tabla por palabra, como `PINYIN_TOCFL`), y que los colores de tono de Hoy usen `pinyinItemsFor` en vez de `pinyinPro` directo. Con su prueba en `tests/pinyin-correcciones.test.js`. Cuando esté, `ej_py_corr` deja de hacer falta (el validador avisa si «no corrige nada»).
+  - **Para arreglarlo (rama aparte):** una regla en `pinyin-familias.js` para 地 tras adverbio/adjetivo y delante de un verbo (o una tabla por palabra, como `PINYIN_TOCFL`), y que los colores de tono de Repasar usen `pinyinItemsFor` en vez de `pinyinPro` directo. Con su prueba en `tests/pinyin-correcciones.test.js`. Cuando esté, `ej_py_corr` deja de hacer falta (el validador avisa si «no corrige nada»).
 - **Mismo defecto, tercer carácter: 血 en 一针见血 sale «xuè» y debe ser «xiě»** (lo confirmó el pedido de la tanda 3). `pinyinFor` y pinyin-pro dan «xuè» siempre: `血` suelto, 流血, 吐血 y `一针见血` (`yì zhēn jiàn xuè`, medido el 2026-11-30). 血 tiene dos lecturas, «xuè» (lengua escrita) y «xiě» (habla); cuál va depende de la palabra y **no medí qué otras palabras de la app pedirían «xiě»**.
   - **Dónde aparece en los datos actuales:** 一针见血 solo está en `tools/chengyu/fuente.json` (tanda 3, `chengyu_29`); no figura en `data-embedded.js`, `lessons*.js`, `readings*.js` ni en `data/*.json`.
   - **(Historial) En 成语 estaba resuelto a mano** (`py_corr` / `ej_py_corr`); **ya no**: `pinyinFor` da «xiě».
-  - **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Hoy pintan 血 con el color del 4.º tono (el de «xuè»); «xiě» es 3.º.
+  - **Aparte, sin pasar por `pinyinFor`:** los colores de tono de Repasar pintan 血 con el color del 4.º tono (el de «xuè»); «xiě» es 3.º.
   - **Para arreglarlo (rama aparte, junto con 地):** una tabla por palabra o regla en `pinyin-familias.js` (一针见血, 吐血…) y que los colores de tono usen `pinyinItemsFor`. Cuando esté, `py_corr` y `ej_py_corr` dejan de hacer falta (el validador avisa si «no corrige nada»).
 - **Mismo defecto, cuarto carácter: 得 como complemento (V/A + 得 + grado) sale «dé» y debe ser «de»** (她美得沉鱼落雁 → «měi dé», no «měi de»). Es **mucho más común que los otros**: pinyin-pro y `pinyinFor` leen «dé» en casi todo 得 de complemento, también con línea completa (medido el 2026-11-30: 你说得对 → «nǐ shuō dé duì», 他跑得很快 → «tā pǎo dé hěn kuài», 我们玩得很开心 → «wán dé hěn kāi xīn»). 觉得 y 记得 salen bien («jué de», «jì de») con línea completa.
   - **Qué NO es el defecto (no se toca):** «dé» es correcto en 赢得, 获得, 取得, 值得, 不得已, 不得了, 心安理得, 怡然自得, 哭笑不得, 只得 y en el 得 clásico (得道, 心不可得). En las 30 frases de 成语 solo hay dos 得: 赢得 (frase 13, bien) y 美得 (frase 25, la corregida); los 11 的 salen todos «de» (ninguno mal).
   - **Dónde aparece en los datos actuales** (búsqueda por patrón, no semántica: carácter + 得 + adverbio, adjetivo o negación, sin los compuestos de arriba; **35 contextos distintos** con simplificado y tradicional contados una vez, con algo de sobreconteo cuando una misma frase se repite): `data-embedded.js` 3 (líneas 646 «说得不好» y 648 «睡得很少»); `lessons.js` 3 (1467, 1775, 3151); `lessons-extra.js` 3 (314, 485, 753); `lessons-dele.js` 5 (148, 159, 259, 271 y una más); `lessons-ninos.js` 4 (467, 1837, 4929, 5638); `readings-pilot.js` 7 (577, 619, 945, 948…); `readings-tocfl.js` 7 (365, 370, 497…); `readings-examen.js` 2 (1096, 1713); `daily-stories.js` 1 (109). Es un piso: **no cuenta** los potenciales de tono neutro (看得见, 来得及, 用得着, 受得了, 合得来) ni los de «děi» (deber).
   - **Otro 得 mal que apareció al medir:** 得 como «děi» (deber) también sale «dé»: 我得走了 → «wǒ dé zǒu le» (debe ser «wǒ děi zǒu le»). **No medí cuántos hay.**
-  - **Dónde se ve en pantalla:** donde se calcula en vivo (Lector, lecciones, práctica tipo examen, «Pronunciación libre»); **no verifiqué cuáles de las líneas de arriba muestran el pinyin calculado y cuáles uno guardado**. Aparte, los colores de tono de Hoy (`pinyinPro` directo) pintan ese 得 con el color del 2.º tono en lugar del neutro.
+  - **Dónde se ve en pantalla:** donde se calcula en vivo (Lector, lecciones, práctica tipo examen, «Pronunciación libre»); **no verifiqué cuáles de las líneas de arriba muestran el pinyin calculado y cuáles uno guardado**. Aparte, los colores de tono de Repasar (`pinyinPro` directo) pintan ese 得 con el color del 2.º tono en lugar del neutro.
   - **Para arreglarlo (rama aparte, junto con 地, 血 y 著):** una regla de contexto en `pinyin-familias.js` (得 detrás de verbo o adjetivo y delante de un complemento → «de»; potenciales → «de»; 得 + verbo con sentido de «deber» → «děi»), con una lista de excepciones para los compuestos de «dé», y su prueba en `tests/pinyin-correcciones.test.js`. Es el más grande de los cuatro: conviene medir antes con las líneas de las lecciones.
 - **`pinyinFor` sobre texto TRADICIONAL: 著 sale «zhù» donde debe ser «zhe»** (爱着 / 望着 → 愛著 / 望著). Medido el 2026-11-30 en la página real con las 30 frases de ejemplo de 成语 (simplificado → tradicional): solo difieren 2, las dos por 着/著 («zhe» → «zhù»): 她全心全意地爱着自己的家人 (`chengyu_14`) y 临走时，她依依不舍地望着老同学 (`chengyu_19`).
   - **Por qué:** `pinyinFor` pasa cada carácter a simplificado solo para el pinyin (`simpForPinyin`), con los pares de las palabras de la app; 著 no está mapeado a 着, así que pinyin-pro lo lee como «zhù».
   - **Alcance:** afecta a todo lo que llama a `pinyinFor` con texto tradicional (el Lector y las lecciones con 繁, la práctica tipo examen y «Pronunciación libre», que transcribe en tradicional). **No medí cuántas palabras más** hay con este problema; el hallazgo sale de solo 30 frases.
-  - **En 成语 no se ve en pantalla:** la ficha y Hoy muestran el pinyin **guardado** (calculado desde el simplificado, «zhe» en las dos escrituras). Solo la prueba de Playwright lo notó, porque comparaba contra `pinyinFor` en vivo sobre el texto que se ve; ahora compara contra el simplificado.
+  - **En 成语 no se ve en pantalla:** la ficha y Repasar muestran el pinyin **guardado** (calculado desde el simplificado, «zhe» en las dos escrituras). Solo la prueba de Playwright lo notó, porque comparaba contra `pinyinFor` en vivo sobre el texto que se ve; ahora compara contra el simplificado.
   - **Para arreglarlo (rama aparte, con lo de 地 y 血):** una regla por palabra o por contexto en `pinyin-familias.js` (著 como sufijo de verbo → «zhe»), cuidando que 著名 y 著作 sigan en «zhù», con su prueba en `tests/pinyin-correcciones.test.js`.
 - **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
 - **Estado:** 子 / 拾 (tono neutro): pendiente, va en `fix/pinyin-neutro`. 地, 得, 著 y 血: **corregidos** en `fix/pinyin-particulas` (ver la sección de arriba).
@@ -203,7 +230,7 @@ La revisión informativa de Gemini en #166 dejó dos observaciones menores (no b
 1. **«`READER_REPRO` sin guarda: posible `ReferenceError` si se invoca antes de que cargue el lector» → falsa alarma.** Verificado (solo lectura, sobre `main` con #166 y medido en el navegador):
    - `audio-tts.js` y `reader.js` son `<script>` comunes, sin `defer` (líneas 921 y 933 de `index.html`); `reader.js` carga después, pero `cortarParaMuestra` solo corre al tocar un botón.
    - `cortarParaMuestra` mira `typeof stopReader === 'function' && typeof READER_REPRO !== 'undefined'` **antes** de usar la variable (la misma condición que Clásicos, lecciones y examen).
-   - Medido: sesión nueva sin abrir el Lector, Yo → Ajustes, tres toques en 🇨🇳/🇦🇷 (zh, es, zh): **sin errores JS** con el servidor sano, con el servidor caído y con `state-machine.js` bloqueado. Con `reader.js` bloqueado y llamando a `playVoiceSample` directo: sin errores de ese código y la muestra habló con la voz del sistema.
+   - Medido: sesión nueva sin abrir el Lector, Ajustes, tres toques en 🇨🇳/🇦🇷 (zh, es, zh): **sin errores JS** con el servidor sano, con el servidor caído y con `state-machine.js` bloqueado. Con `reader.js` bloqueado y llamando a `playVoiceSample` directo: sin errores de ese código y la muestra habló con la voz del sistema.
    - Nota: con `reader.js` bloqueado el botón no responde porque `app.js` falla al cargar (`readCurrentLesson is not defined`); pasa igual en `main` y es un caso artificial.
 2. **«El `speechSynthesis.cancel()` global de `speakVoiceSampleSystem` puede cortar la voz de otros componentes» → diseño aprobado.** Se conserva a propósito: los navegadores encolan `speak()` y sin el cancel la muestra esperaría detrás de la otra voz; es el mismo criterio de `srsSpeak`. Sin cambios. Queda sin verificar el timing con motores de voz reales.
 

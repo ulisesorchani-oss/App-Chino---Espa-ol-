@@ -3,6 +3,8 @@
 **Huayu Diario (App-Chino-Español)** · Auditoría del código real (no del
 diseño en abstracto) · 2026-09-24
 
+> **Nota (2026-12-01): los nombres de las pestañas cambiaron después de esta auditoría.** Donde el texto dice **Hoy**, **Entrenar** y **Yo** (🙂), hoy son **Repasar**, **Practicar** y **Ajustes** (⚙️); **Aprender** no cambió. Este documento conserva los nombres y las líneas de la fecha de la auditoría (por ejemplo `index.html:45`, el `<h2 class="sr-only">`); los `id` y los `data-view` (`hoy`, `entrenar`, `yo`) siguen siendo los mismos.
+
 ## Nota sobre el alcance
 
 El brief original describe `app.js` como "~8000 líneas, orquestador
