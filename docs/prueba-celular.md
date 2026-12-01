@@ -178,6 +178,19 @@ Las pestañas **Hoy**, **Entrenar** y **Yo** se llaman ahora **Repasar** (复习
 | ay | **cn-es con 繁** | Con «aprendo español», en Ajustes tocá **繁 繁體** y mirá la barra, los títulos de vista y los avisos de Diaria y Clásicos | La barra, los títulos y los avisos **siguen en simplificado** (学习 · 复习 · 练习 · 设置; «再点 ▶ 去“复习”»): hoy esas etiquetas no cambian de escritura (solo la guía tiene paquete tradicional). Anotá si preferís que sigan la escritura elegida |
 | az | **Los avisos de Aprender** | En Aprender → Diaria o Clásicos elegí algo | Aparece «✔ Elegiste: …» y el botón **«▶ Ir a Repasar»** (en chino «▶ 去“复习”») lleva a la vista Repasar con lo elegido |
 
+## Créditos y avisos de terceros (`chore/creditos-avisos`)
+
+En **Ajustes**, al pie, hay una línea de créditos con el enlace **«Avisos de terceros»** (en chino **«第三方声明»**) que abre `THIRD-PARTY-NOTICES.md`. La batería prueba el texto, el enlace, el contraste y que el archivo esté en el precaché; **lo que sigue solo se ve en un teléfono real**.
+
+| # | Dónde | Qué hacer | Tiene que pasar |
+|---|---|---|---|
+| ba | **La línea de créditos a 320 px** | Ajustes → bajá hasta el final de la pantalla (probá también con letra grande y con los temas claro, oscuro y papel) | La línea se lee entera, sin cortes ni desborde a los costados, y no tapa nada; el enlace se distingue subrayado |
+| bb | **El enlace, con conexión** | Tocá «Avisos de terceros» | Se abre el archivo **con los acentos bien** («ó», «é», «ñ»), sin caracteres raros como «Ã³»; se puede volver a la app |
+| bc | **El enlace, en modo avión** | Con la app ya instalada y abierta una vez con conexión, activá el modo avión, cerrá y reabrí la app, y tocá el enlace | El archivo abre igual (está en el precaché). Si dice «sin conexión» o no abre, anotalo y mirá Ajustes → «Modo sin conexión» (¿«Incompleto»?) |
+| bd | **El enlace en la app instalada (TWA)** | Con la app instalada desde el navegador, tocá el enlace | Se abre sin salir mal de la app (en el navegador o en una pestaña de la app) y se puede volver. Anotá qué pasó |
+| be | **En chino** | Con «aprendo español», mirá la línea y el enlace «第三方声明» | Se ven los caracteres chinos sin cuadraditos y la línea cabe en el ancho |
+| bf | **TalkBack** | Activá TalkBack y recorré el pie de Ajustes | Lee la línea completa y anuncia el enlace como enlace |
+
 ## Qué anotar
 
 | Dato | Ejemplo |

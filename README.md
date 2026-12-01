@@ -70,6 +70,7 @@ repartidas en archivos más chicos.
 |---|---|
 | `stats.js`, `onboarding.js`, `text-utils.js` | Estadísticas, onboarding y utilidades de texto |
 | `manifest.json`, `icons/` | PWA instalable |
+| `THIRD-PARTY-NOTICES.md` | Avisos de atribución y de licencia de lo de terceros que el repo incluye (HSK 1–3 de nar-ran/hsk-vocab-es, CC-CEDICT, librerías). Se publica con la web, está en el precaché y se enlaza desde Ajustes. Es un registro de lo que declaran las fuentes, no asesoramiento legal |
 | `README-Pronunciacion.md` | Documentación viva del módulo de pronunciación |
 | `docs/historial-actualizaciones/` | Notas de actualización de versiones anteriores (histórico, ya aplicadas) |
 | `docs/revision-lecturas-v1.md` | Constancia (escrita a mano) de quién y cuándo revisó el chino de las lecturas v1 |

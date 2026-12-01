@@ -10,13 +10,13 @@ está en `.vercelignore`.
 node tests/run-all.js
 ```
 
-Corre las 75 suites de `tests/` y las 14 de `tools/`, una por una, y al final muestra una tabla:
+Corre las 76 suites de `tests/` y las 14 de `tools/`, una por una, y al final muestra una tabla:
 
 ```
 SUITE                 COMPROBACIONES  RESULTADO
 ajustes-velocidad     69              🟢 VERDE
 …
-89 suites · 8906 comprobaciones · 82 verdes · 5 parciales · 2 omitidas · 0 rojas
+90 suites · 8990 comprobaciones · 87 verdes · 2 parciales · 1 omitidas · 0 rojas
 ```
 
 **Sin falsos verdes.** Una suite es verde solo si terminó con código 0, informó su cantidad de
@@ -134,6 +134,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `escuchar-todo-mutaciones` | rompe `lessons-listen.js` a propósito (sacar una fila de la tabla, asignación directa `L.state = …`, saltear el corte «ventana») y exige que fallen el chequeo estático y el oro; sin modo estricto (producción) la fila sacada se aplica igual y queda en `AC_SM_LOG` |
 | `entrenar`, `entrenar-grilla` | pantalla Practicar, antes «Entrenar» (secciones, Exámenes, Lecturas de estudio) y su grilla a 320/360 px |
 | `rotulos-barra` | rótulos de la barra inferior en los dos modos (es-cn: Aprender · Repasar · Practicar · Ajustes ⚙️; cn-es: 学习 · 复习 · 练习 · 设置) con los id, `data-view`, `aria-controls` y la clave `ac_view_v1` SIN cambios, íconos `aria-hidden` y nombre accesible = texto visible (sin `aria-label`); títulos de vista, subtítulo de Ajustes, h2 oculto de Repasar, avisos «Ir a Repasar» / «去“复习”», «Lector (Practicar)» e intro de 成语; la guía en sus tres paquetes (es, zh simplificado, zh tradicional con 設定) conservando lo que significa «hoy»; y el DESBORDE de la barra con letra del 100 al 200 % y dos tipografías, con criterio ABSOLUTO (a 320 px no rompe hasta el 130 %, a 360 px hasta el 150 %; en chino hasta el 200 %) y una comprobación marcada «[documenta]» que escribe el punto de quiebre medido frente al de los rótulos de hoy sin fallar. La tipografía real del teléfono y el tamaño de letra de Android NO se prueban acá |
+| `creditos-avisos` | `THIRD-PARTY-NOTICES.md` y la línea de créditos de Ajustes. **Estático:** el archivo empieza con BOM UTF-8; el texto MIT de nar-ran es el proporcionado, palabra por palabra (con «Copyright (c) 2026 nar-ran (Nikol)»); cada cita (manifiesto, cabecera de `dict-mini.js`, cabeceras de html2canvas, jsPDF y hanzi-writer, los 4 bloques distintos de jsPDF) existe LITERAL en su fuente; los conteos de bloques de licencia de jsPDF (28 / 16 / 8 / 4) se recalculan; todo `*.min.js` de la raíz está nombrado; el archivo está en el `PRECACHE` de `sw.js`; el rótulo (es y zh) está en los dos diccionarios de `app.js`. **Navegador** (es-cn y cn-es, 360 y 320 px): `#app-credits` dentro del pie de Ajustes con texto y enlace exactos (mismo origen, `rel=noopener`), el archivo se pide con 200 y BOM y conserva los acentos, sin desborde horizontal y contraste ≥ 4,5 medido de los píxeles reales en los tres temas. Se rompe a propósito con `MUT=<nombre>` (sin-linea, sin-enlace, sin-zh, zh-cambiado, sin-precache, copyright, sin-bom, conteo-jspdf, cita-inventada, contraste-claro/oscuro/papel). **No** prueba cómo sirve el `.md` el hosting real, ni la TWA instalada, ni que las licencias se cumplan |
 | `escritura-pinyin` | capa de errores y pinyin por familia (HSK/TOCFL), carga de la tabla |
 | `escritura-tradicional` | 6 pantallas de lección × escrituras 简/繁 |
 | `repaso-escritura` | escritura del Repaso por tarjeta: prueba de oro (cajas y fechas iguales a las de main, grabadas en `tests/data/repaso-oro.json` con `GOLDEN_RECORD=1` sobre el código viejo), respuesta tecleada en 简 o 繁, TOCFL en tradicional y HSK en simplificado con la elección explícita ganando, tarjetas sin módulo sin convertir |
@@ -201,6 +202,7 @@ sin correr nada. Los comandos de abajo están pensados para copiar y pegar. Si t
 | **`.vercelignore`, `sw.js` (precaché) o archivos nuevos en la raíz** | `node tests/run-all.js vercelignore` |
 | **Niños** (`lessons-ninos.js`, `ninos-*.js`) | `node tests/run-all.js ninos` |
 | **Primer uso / onboarding** | `node tests/run-all.js onboarding` |
+| **Créditos y avisos de terceros** (`THIRD-PARTY-NOTICES.md`, línea de créditos de Ajustes, `PRECACHE` de `sw.js`) | `node tests/run-all.js creditos-avisos vercelignore sw-aviso-version css-accesibilidad` |
 
 Notas:
 
