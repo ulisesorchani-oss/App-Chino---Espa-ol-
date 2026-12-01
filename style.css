@@ -5097,6 +5097,21 @@ body.dark-mode .app-footer-brand { color: #94a3b8; }
 
 body.paper-mode .app-footer { border-top-color: #d9c9a3; }
 body.paper-mode .app-footer-brand { color: #6b5b40; }
+/* Créditos y avisos de terceros (pie de Ajustes): texto chico pero legible; el enlace hereda el color del texto (mismo contraste en los 3 temas) */
+.app-credits {
+    margin: 0;
+    max-width: 34em;
+    padding: 0 6px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: center;
+    color: #ffffff; /* tema claro: el pie va sobre el degradado violeta de la página */
+    overflow-wrap: anywhere;
+}
+.app-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+.app-credits a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+body.dark-mode .app-credits { color: #cbd5e1; }
+body.paper-mode .app-credits { color: #5a4a30; }
 
 /* ===================================================================
    v9.14 — Ajustes estéticos: jerarquía de la tarjeta de práctica,
