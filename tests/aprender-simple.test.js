@@ -80,7 +80,7 @@ const expected = (p, v) => p.evaluate((v) => GRADED_LESSONS.filter(l => {
     s = await state(p); ok(s.lv === 'tocfl:A2' && s.t === 'tocfl:A2' && s.tOn && s.h === '', T + 'recarga: recuerda TOCFL A2 (ac_lesson_level)');
     // hints
     const hints = await p.$$eval('.aprender-hoy-hint', xs => xs.map(x => x.textContent));
-    ok(hints.length === 2 && hints[0].includes('Practicar en Hoy'), T + 'avisos en Diaria y Clásicos (R3: Exámenes sin selector)');
+    ok(hints.length === 2 && hints[0].includes('Ir a Repasar') && hints.every(t => !t.includes('en Hoy')), T + 'avisos en Diaria y Clásicos con «Ir a Repasar» (R3: Exámenes sin selector)');
     await p.click('#tab-exams'); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(150);
     await p.screenshot({ path: OUT + '/es-' + theme + '-examenes.png' });
     // test de colocación: abre y cierra igual
@@ -123,7 +123,7 @@ const expected = (p, v) => p.evaluate((v) => GRADED_LESSONS.filter(l => {
     ok((await z.textContent('[data-i18n="viewAprenderSub"]')) === '选择要学什么。', Z + 'subtítulo zh');
     ok(!(await z.$eval('#lesson-levels', e => getComputedStyle(e).display !== 'none')), Z + 'botones HSK/TOCFL ocultos (DELE)');
     const zh = await z.$$eval('.aprender-hoy-hint', xs => xs.map(x => x.textContent));
-    ok(zh.length === 2 && zh.every(t => t.includes('“今天”')), Z + 'avisos zh con “今天”');
+    ok(zh.length === 2 && zh.every(t => t.includes('“复习”') && !t.includes('今天')), Z + 'avisos zh con “复习”');
     const d0 = await z.$$eval('#dele-list .lesson-card', x => x.length);
     // R15: DELE ya no tiene chips de nivel: un único <select id="dele-level-sel"> (Todos + A1…C2)
     await z.selectOption('#dele-level-sel', 'A1'); await z.waitForTimeout(150);

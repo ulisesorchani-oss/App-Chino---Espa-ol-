@@ -15,12 +15,12 @@ Para cada ítem, tildá lo que pasó. Si algo falla, anotá el celular, el naveg
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
-| 1 | **Hoy 🔊** | En una tarjeta de Hoy, tocá 🔊 en una oración | Suena la voz del sistema y el 🔊 no queda trabado (un segundo toque vuelve a sonar) |
+| 1 | **Repasar 🔊** (antes «Hoy») | En una tarjeta de Repasar, tocá 🔊 en una oración | Suena la voz del sistema y el 🔊 no queda trabado (un segundo toque vuelve a sonar) |
 | 2 | **Lector** | Abrí una lectura y tocá ▶️/Leer | Suena la voz del sistema y el botón no queda trabado |
 | 3 | **Podcast** | 🎙️ Podcast → elegí una lección que **no** hayas escuchado | Pasa por «⏳ Preparando…» hasta que la voz empieza (hasta ~5 s) y **suena** la voz del sistema; la barra dice «Frase 1 / n»; al final «🏁 Listo». **Nunca** «Listo» sin haber oído nada. Ver «Dos cosas sin verificar» |
 | 4 | **«Escuchar todo»** | En una lección de aprendo chino, «Escuchar todo» | Suena la voz del sistema línea por línea (la línea que suena queda resaltada) y el botón no queda trabado |
 | 5 | **Muestra de voz** | Ajustes de voz: 🇨🇳👩 / 🇦🇷👩 (los botones de muestra) | Suena la muestra y el botón no queda trabado. **Ojo con la caché:** el texto de la muestra es fijo y sin red puede sonar el audio del servidor ya guardado (voz neural), sin pasar por la voz del sistema. Anotá si sonó **robótica** (voz del sistema) o **neural** (caché): solo la robótica prueba algo |
-| 6 | **Práctica tipo examen** | Entrenar → práctica tipo examen, con una pregunta con audio | Suena con la voz del sistema y el botón no queda trabado |
+| 6 | **Práctica tipo examen** | Practicar → práctica tipo examen, con una pregunta con audio | Suena con la voz del sistema y el botón no queda trabado |
 
 Después de cada ítem, tocá ▶️/🔊 **una vez más**: tiene que volver a sonar (nada queda trabado). La columna «Tiene que pasar» de los ítems 1, 2, 4, 5 y 6 es **a propósito mínima** (suena y no se traba): no describe cada detalle de esos módulos, y hay defectos conocidos sin arreglar en ellos (del informe de máquinas de estado, que no está en el repo: R9 en la navegación, `nav.js`, y R11 en la práctica tipo examen); si ves algo raro en uno de esos, anotalo igual.
 
@@ -50,15 +50,15 @@ Las tres están en el Podcast con la voz del sistema (`podcast.js`) y **solo se 
 
 ## Enter con el teclado predictivo o un IME (`fix/enter-ime`)
 
-Con la guarda nueva, **Enter mientras se compone texto** (`isComposing` o `keyCode === 229`) ya no envía la respuesta de Hoy (`#answer-input`, `app.js`)
+Con la guarda nueva, **Enter mientras se compone texto** (`isComposing` o `keyCode === 229`) ya no envía la respuesta de Repasar (`#answer-input`, `app.js`)
 ni guarda la oración de «Tu propia oración» (`srs.js:979`). La suite (`tests/enter-ime.test.js`) prueba eventos sintéticos y una composición real de
 **Chromium** (CDP, donde el Enter llegó con `isComposing: true` y `keyCode 13`); la mitad `keyCode 229` solo está cubierta con eventos sintéticos. **No** se probó un
 IME de verdad ni un teclado de teléfono. **Estos casos no necesitan modo avión.**
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
-| a | **Android + Gboard con sugerencias activas**, en Hoy con el campo **«Escribe en español (conjugado)… 用西班牙语写»** (modo «aprendo español») | Escribí la respuesta **en español** con las sugerencias visibles y tocá **Enter** | **Envía al primer Enter** (la respuesta se corrige). Si hace falta tocar Enter dos veces o «Verificar», la guarda es demasiado ancha |
-| b | **Android + Gboard con el teclado de pinyin**, en Hoy con el campo **«Escribe en chino (simplificado)…»** (modo «aprendo chino») | Escribí en pinyin y elegí un candidato. Tocá **Enter** mientras el texto sigue subrayado, y después otra vez | El primer Enter **confirma el candidato y no envía**; el segundo, con el texto ya confirmado, **envía**. Es un problema si el primer Enter ya envía (la guarda no alcanza) o si el segundo no envía (la guarda es demasiado ancha) |
+| a | **Android + Gboard con sugerencias activas**, en Repasar con el campo **«Escribe en español (conjugado)… 用西班牙语写»** (modo «aprendo español») | Escribí la respuesta **en español** con las sugerencias visibles y tocá **Enter** | **Envía al primer Enter** (la respuesta se corrige). Si hace falta tocar Enter dos veces o «Verificar», la guarda es demasiado ancha |
+| b | **Android + Gboard con el teclado de pinyin**, en Repasar con el campo **«Escribe en chino (simplificado)…»** (modo «aprendo chino») | Escribí en pinyin y elegí un candidato. Tocá **Enter** mientras el texto sigue subrayado, y después otra vez | El primer Enter **confirma el candidato y no envía**; el segundo, con el texto ya confirmado, **envía**. Es un problema si el primer Enter ya envía (la guarda no alcanza) o si el segundo no envía (la guarda es demasiado ancha) |
 | c | **iPhone** (si hay uno a mano) | Los mismos dos casos: teclado en español con predicción (a) y teclado de pinyin (b) | Igual que (a) y (b) |
 | d | **PC con un IME de pinyin real** (Windows o macOS) | Escribí en pinyin en «Escribe en chino…», elegí un candidato y tocá **Enter** | El Enter que **confirma el candidato no envía**; el **siguiente** Enter sí envía |
 
@@ -74,11 +74,11 @@ Con Gboard, (a) y (b) se pueden mirar ahí desde ya; si ahí el Enter falla igua
 
 ## «Escribir a mano» con 繁 y con TOCFL (`fix/escribir-a-mano-escritura`)
 
-Cada palabra de la lista de **Entrenar → «Escribir a mano»** se ve y se traza con la escritura de **su familia** (como el Repaso): las tarjetas de **TOCFL**, con la de TOCFL (tradicional por defecto); el resto, con la de «HSK y el resto» (simplificado por defecto). Al tocar una fila, el quiz recibe la forma que se ve. La suite (`tests/escribir-a-mano-escritura.test.js`) prueba la **lista** y lo que recibe `openHandwriteAnswer`, pero **no** el trazo con datos de caracteres tradicionales: Hanzi Writer los baja de un CDN (`jsdelivr`) y la batería no sale a la red. **Estos casos necesitan conexión la primera vez** (los datos de cada carácter quedan cacheados).
+Cada palabra de la lista de **Practicar → «Escribir a mano»** se ve y se traza con la escritura de **su familia** (como el Repaso): las tarjetas de **TOCFL**, con la de TOCFL (tradicional por defecto); el resto, con la de «HSK y el resto» (simplificado por defecto). Al tocar una fila, el quiz recibe la forma que se ve. La suite (`tests/escribir-a-mano-escritura.test.js`) prueba la **lista** y lo que recibe `openHandwriteAnswer`, pero **no** el trazo con datos de caracteres tradicionales: Hanzi Writer los baja de un CDN (`jsdelivr`) y la batería no sale a la red. **Estos casos necesitan conexión la primera vez** (los datos de cada carácter quedan cacheados).
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
-| e | **Con un módulo de HSK activo en Hoy (p. ej. HSK 1)**: **Yo → Ajustes → Escritura → 繁 繁體** (ese botón guarda la elección de la familia del módulo activo: con HSK, la de «HSK y el resto»; con un módulo TOCFL, la de TOCFL), y en el Repaso una palabra que se vea como **謝謝** | **Entrenar → «Escribir a mano»**, tocá **謝謝** | La fila dice **謝謝** y el quiz se abre con el carácter **謝** (tradicional, no 谢) y carga el trazo |
+| e | **Con un módulo de HSK activo en Repasar (p. ej. HSK 1)**: **Ajustes → Escritura → 繁 繁體** (ese botón guarda la elección de la familia del módulo activo: con HSK, la de «HSK y el resto»; con un módulo TOCFL, la de TOCFL), y en el Repaso una palabra que se vea como **謝謝** | **Practicar → «Escribir a mano»**, tocá **謝謝** | La fila dice **謝謝** y el quiz se abre con el carácter **謝** (tradicional, no 谢) y carga el trazo |
 | f | Palabras de **TOCFL** en el Repaso (p. ej. **爺爺**), con la escritura de TOCFL en el valor por defecto | **«Escribir a mano»**, tocá **爺爺** | La fila dice **爺爺** (en tradicional aunque «HSK y el resto» esté en simplificado) y el quiz trae **爺** |
 | g | **Sin conexión** y sin haber trazado nunca ese carácter | Tocá **謝謝** o **爺爺** | Aparece el aviso «⚠ No pude cargar los datos del carácter (¿sin conexión la primera vez?)» **sin trabar** la pantalla; con conexión, el trazo carga |
 
@@ -111,7 +111,7 @@ En el panel de grabación (🎤), ▶ **mi grabación** y ▶ **referencia** aho
 
 ## Diaria y Pronunciación libre: un solo audio (`fix/un-solo-audio-diaria-freetalk`)
 
-Dos cambios: en la **escena de la Diaria** (Aprender → Diaria → una situación con escena), cerrar la escena (✕, Escape, «Practicar» o Atrás) ahora corta **su** voz del sistema (la de reserva cuando el servidor no responde) y **solo esa**: si habla otro módulo, no se toca. En **Pronunciación libre** (🎤 de Entrenar), ▶ de una burbuja corta el audio compartido y el Lector; cerrar el popup, «Borrar historial» o reabrirlo pausan la burbuja; y **empezar a grabar** corta la burbuja, el audio compartido y el Lector. La suite (`tests/un-solo-audio-diaria-freetalk.test.js`) lo prueba en Chromium con un **micrófono falso** y la voz del sistema **simulada**; **no** prueba el micrófono real, el motor Whisper ni el audio o la voz reales del teléfono, ni que el sonido «se cuele» a la grabación.
+Dos cambios: en la **escena de la Diaria** (Aprender → Diaria → una situación con escena), cerrar la escena (✕, Escape, «Practicar» o Atrás) ahora corta **su** voz del sistema (la de reserva cuando el servidor no responde) y **solo esa**: si habla otro módulo, no se toca. En **Pronunciación libre** (🎤 de Practicar), ▶ de una burbuja corta el audio compartido y el Lector; cerrar el popup, «Borrar historial» o reabrirlo pausan la burbuja; y **empezar a grabar** corta la burbuja, el audio compartido y el Lector. La suite (`tests/un-solo-audio-diaria-freetalk.test.js`) lo prueba en Chromium con un **micrófono falso** y la voz del sistema **simulada**; **no** prueba el micrófono real, el motor Whisper ni el audio o la voz reales del teléfono, ni que el sonido «se cuele» a la grabación.
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
@@ -126,7 +126,7 @@ Dos cambios: en la **escena de la Diaria** (Aprender → Diaria → una situaci�
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
-| y | **Pronunciación libre** (🎤 de Entrenar), modo es→zh | Grabá en voz alta «你什麼東西？我才問你，你還是問我» (o «為什麼», «銀行», «睡覺») | El pinyin de la burbuja sale **«nǐ shén me dōng xi ? wǒ cái wèn nǐ , nǐ hái shì wèn wǒ»** (con «shén **me**», «**hái** shì»; antes «shén mó», «huán shì»). Anotá **qué texto escribió la IA** (tradicional o simplificado) y cualquier palabra cuyo pinyin te suene mal |
+| y | **Pronunciación libre** (🎤 de Practicar), modo es→zh | Grabá en voz alta «你什麼東西？我才問你，你還是問我» (o «為什麼», «銀行», «睡覺») | El pinyin de la burbuja sale **«nǐ shén me dōng xi ? wǒ cái wèn nǐ , nǐ hái shì wèn wǒ»** (con «shén **me**», «**hái** shì»; antes «shén mó», «huán shì»). Anotá **qué texto escribió la IA** (tradicional o simplificado) y cualquier palabra cuyo pinyin te suene mal |
 
 ## Clásicos, lecciones y práctica tipo examen cortan al Lector (`fix/un-solo-audio-clasicos-lecciones-examen`)
 
@@ -136,7 +136,7 @@ El 🔊 de un **Clásico**, el 🔊 por línea de una **lección** y ▶ de la *
 |---|---|---|---|
 | z | **Lector** con conexión + **un Clásico** (Aprender → Clásicos → Leer) | Pegá un texto en el Lector y tocá 🔊 Leer; con el Lector sonando abrí un Clásico y tocá el 🔊 de una frase | El Lector **se corta** (su botón vuelve a «🔊 Leer») y suena solo la frase |
 | aa | **Lector** + **una lección** | Igual que z, con el 🔊 de una línea de una lección | Igual que z |
-| ab | **Lector** + **práctica tipo examen** (Entrenar) | Igual que z, con ▶ de una práctica con audio | Igual que z |
+| ab | **Lector** + **práctica tipo examen** (Practicar) | Igual que z, con ▶ de una práctica con audio | Igual que z |
 | ac | **Modo avión** (con una voz china instalada) | Repetí z–ab: el Lector habla con la voz del sistema y el módulo también | Habla **una sola voz**; anotá si la del Lector se corta de verdad o termina la frase, y si el botón del Lector queda bien |
 | ad | Cualquiera de los anteriores | Tocá dos veces el mismo 🔊 de una frase (Clásicos o lección) | El 2.º toque **pausa** y el 3.º **reanuda**, igual que antes |
 
@@ -158,11 +158,25 @@ El 🔊 de un **Clásico**, el 🔊 por línea de una **lección** y ▶ de la *
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
-| ai | **Leer** (Lector) → **Yo → Ajustes** | Pegá un texto largo en el Lector y tocá 🔊 Leer; mientras habla, andá a **Yo → Ajustes** y tocá 🇨🇳 (y después 🇦🇷) | El Lector **se corta** y suena **solo la muestra** (nunca las dos voces a la vez); el Lector no sigue con el trozo siguiente. Anotá si queda el botón en «⏳ ...» |
+| ai | **Leer** (Lector) → **Ajustes** | Pegá un texto largo en el Lector y tocá 🔊 Leer; mientras habla, andá a **Ajustes** y tocá 🇨🇳 (y después 🇦🇷) | El Lector **se corta** y suena **solo la muestra** (nunca las dos voces a la vez); el Lector no sigue con el trozo siguiente. Anotá si queda el botón en «⏳ ...» |
 | aj | Igual, con el celular en **modo avión** (voz del sistema) | Repetí ai | Igual: queda solo la muestra, y el Lector no avanza |
-| ak | **Hoy** → 🔊 de una tarjeta | Con la tarjeta sonando, andá a **Yo → Ajustes** y tocá 🇨🇳 | La tarjeta se corta y suena solo la muestra; al volver a Hoy el 🔊 no queda en «...» |
-| al | **Yo → Ajustes** | Tocá 🇨🇳, 🇨🇳 y 🇦🇷 lo más rápido que puedas | Suena **una sola** muestra (la última), no tres |
+| ak | **Repasar** → 🔊 de una tarjeta | Con la tarjeta sonando, andá a **Ajustes** y tocá 🇨🇳 | La tarjeta se corta y suena solo la muestra; al volver a Repasar el 🔊 no queda en «...» |
+| al | **Ajustes** | Tocá 🇨🇳, 🇨🇳 y 🇦🇷 lo más rápido que puedas | Suena **una sola** muestra (la última), no tres |
 | am | Igual | Tocá 🇨🇳 y, **mientras suena**, andá a Leer y tocá 🔊 Leer | **Límite conocido:** el Lector no corta la muestra (~2 s) y se superponen un momento. Anotá cuánto dura el solapamiento |
+
+## Rótulos de la barra: Repasar · Practicar · Ajustes (`chore/rotulos-barra`)
+
+Las pestañas **Hoy**, **Entrenar** y **Yo** se llaman ahora **Repasar** (复习), **Practicar** (练习) y **Ajustes** (设置, con ⚙️ en lugar de 🙂); **Aprender** (学习) no cambia. Solo cambió el texto y el ícono: la batería lo prueba con una tipografía de escritorio. **Lo que sigue solo se ve en un teléfono real**: la tipografía del teléfono, el tamaño de letra de Android y TalkBack no se prueban acá.
+
+| # | Dónde | Qué hacer | Tiene que pasar |
+|---|---|---|---|
+| at | **Barra a 320 px con letra grande, en español** | Ajustes de Android → Pantalla → Tamaño de letra: probá «Grande» y después el tamaño más grande que permita. Para acercarte a ~320 px de ancho CSS usá un teléfono de pantalla angosta o **subí** el «Tamaño de pantalla» / «Zoom de pantalla» (un tamaño de pantalla **más grande** deja **menos** píxeles CSS de ancho; si podés, anotá el ancho en px CSS que mide la app, por ejemplo con `window.innerWidth` en la consola de Chrome del escritorio conectado al teléfono). Abrí la app | Se leen **«Aprender · Repasar · Practicar · Ajustes»** completos, cada uno dentro de su botón, sin cortes, sin solaparse y **sin scroll horizontal** en la barra. **Anotá el tamaño de letra (y el ancho de pantalla) a partir del cual algo se corta**: ese es el punto de quiebre real. En Chromium con tipografías de escritorio, a 320 px la barra rompe desde ~135–160 % de letra (antes del cambio, desde ~180–200 %) y a 360 px desde ~155–180 %; la prueba automática exige que no rompa hasta 130 % (320 px) ni hasta 150 % (360 px). La fuente real del teléfono puede dar otro punto: esto lo registra este caso. **No se tocó la letra ni el relleno de la barra** (decisión de Ulises); si en un teléfono se corta con un tamaño de letra normal, avisar |
+| au | **Barra a 320 px con letra grande, en chino** | Lo mismo con el modo «aprendo español» (Ajustes → «Estoy aprendiendo») | Se leen **«学习 · 复习 · 练习 · 设置»** sin cortes a cualquier tamaño de letra |
+| av | **TalkBack leyendo la barra** | Activá TalkBack y recorré la barra con deslizamientos | Cada botón se anuncia por su texto, como pestaña y con su estado: **«Aprender», «Repasar», «Practicar», «Ajustes»** (y en chino 学习 / 复习 / 练习 / 设置). El ⚙️ **no** se anuncia aparte ni como «engranaje», y no hay un anuncio doble |
+| aw | **La vista de Ajustes** | Tocá «Ajustes» | Título «Ajustes», subtítulo **«Ajustes, progreso y palabras guardadas.»** (en chino «设置、进度和已学词语。»), y debajo Progreso, Palabras aprendidas y la tarjeta «⚙️ Ajustes». TalkBack lee el título al entrar |
+| ax | **La guía en sus tres paquetes** | Ajustes → 📖 Guía: recorré todos los pasos en (1) «aprendo chino» (español), (2) «aprendo español» (chino simplificado) y (3) «aprendo español» con la guía en 繁 (el botón de escritura de la propia guía) | Se nombran las pestañas con los nombres nuevos en los tres: es **Repasar / Practicar / Ajustes ⚙️**; zh simplificado **复习 / 练习 / 设置 ⚙️**; zh tradicional **複習 / 練習 / 設定 ⚙️** (con **設定**, no 設置). No queda ningún «Hoy», «Entrenar», «Yo», «今天» (como pestaña), «训练», «訓練» ni 🙂. «今天» y «hoy» como *hoy* (la racha, «今日练习») **sí** siguen |
+| ay | **cn-es con 繁** | Con «aprendo español», en Ajustes tocá **繁 繁體** y mirá la barra, los títulos de vista y los avisos de Diaria y Clásicos | La barra, los títulos y los avisos **siguen en simplificado** (学习 · 复习 · 练习 · 设置; «再点 ▶ 去“复习”»): hoy esas etiquetas no cambian de escritura (solo la guía tiene paquete tradicional). Anotá si preferís que sigan la escritura elegida |
+| az | **Los avisos de Aprender** | En Aprender → Diaria o Clásicos elegí algo | Aparece «✔ Elegiste: …» y el botón **«▶ Ir a Repasar»** (en chino «▶ 去“复习”») lleva a la vista Repasar con lo elegido |
 
 ## Qué anotar
 
@@ -172,7 +186,7 @@ El 🔊 de un **Clásico**, el 🔊 por línea de una **lección** y ▶ de la *
 | **¿APK instalado (TWA) o Chrome?** y navegador predeterminado | APK `com.huayudiario.app`; predeterminado: Chrome |
 | Navegador y versión | Chrome 130 |
 | ¿Voz china instalada? | Sí, «中文 (中国)» |
-| Ítem de la lista (1–6), de «Tres cosas sin verificar», de «Enter con el teclado predictivo» (a–d), de «Escribir a mano» (e–g), de «Repaso: un solo audio» (h–l) o de «Grabar y evaluar: un solo audio» (m–r) o de «Diaria y Pronunciación libre: un solo audio» (s–x) o de «Pinyin de Pronunciación libre» (y) o de «Clásicos, lecciones y práctica tipo examen cortan al Lector» (z–ad) o de «Pinyin: correcciones de lecturas» (ae–af) o de «Pronunciación libre: ▶ mientras se graba» (ag–ah) o de «Muestra de voz: un solo audio» (ai–am) | 3 · b |
+| Ítem de la lista (1–6), de «Tres cosas sin verificar», de «Enter con el teclado predictivo» (a–d), de «Escribir a mano» (e–g), de «Repaso: un solo audio» (h–l) o de «Grabar y evaluar: un solo audio» (m–r) o de «Diaria y Pronunciación libre: un solo audio» (s–x) o de «Pinyin de Pronunciación libre» (y) o de «Clásicos, lecciones y práctica tipo examen cortan al Lector» (z–ad) o de «Pinyin: correcciones de lecturas» (ae–af) o de «Pronunciación libre: ▶ mientras se graba» (ag–ah) o de «Muestra de voz: un solo audio» (ai–am) o de «Rótulos de la barra» (at–az) | 3 · b |
 | Texto del estado / del aviso, tal cual | «⚠️ No pude reproducir el audio — tocá ▶️ para reintentar» |
 | ¿Se oyó la voz? ¿Cuánto tardó el aviso? | No se oyó; el aviso salió a los 5 s |
 | Teclado y versión (para los casos a–d de Enter) | Gboard 14.3, sugerencias activas · IME de pinyin de Windows 11 |

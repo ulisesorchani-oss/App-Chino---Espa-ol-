@@ -270,7 +270,7 @@
         let items = [];
         try { items = await plGetAll(); } catch (e) { /* IndexedDB no disponible: lista vacía, sin romper */ }
         if (!items.length) {
-            wrap.innerHTML = '<p class="lessons-intro">Todavía no guardaste ninguna lectura. Pegá un texto en el <b>Lector</b> (Entrenar) y tocá <b>💾 Guardar</b>.</p>';
+            wrap.innerHTML = '<p class="lessons-intro">Todavía no guardaste ninguna lectura. Pegá un texto en el <b>Lector</b> (Practicar) y tocá <b>💾 Guardar</b>.</p>';
             return;
         }
         wrap.innerHTML = '';

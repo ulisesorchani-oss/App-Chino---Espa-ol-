@@ -277,9 +277,9 @@
                 title: 'Tus cuatro pestañas',
                 tabs: [
                     ['📚', 'Aprender', 'elegís qué estudiar'],
-                    ['🀄', 'Hoy', 'practicás frases'],
-                    ['🎯', 'Entrenar', 'oído, escritura, lectura y práctica de examen'],
-                    ['🙂', 'Yo', 'tu progreso, ajustes y esta guía']
+                    ['🀄', 'Repasar', 'practicás frases'],
+                    ['🎯', 'Practicar', 'oído, escritura, lectura y práctica de examen'],
+                    ['⚙️', 'Ajustes', 'configuración, tu progreso y esta guía']
                 ],
                 done: { cero: 'Empezar ▶', test: 'Hacer el test ▶', examen: 'Elegir examen ▶', none: 'Listo' }
             },
@@ -307,12 +307,12 @@
                     '<div class="ob-flow">' +
                         '<div class="ob-flow-step"><span class="ob-flow-ico">📚</span><span class="ob-flow-l">学习</span><span class="ob-flow-d">挑要学的内容</span></div>' +
                         '<span class="ob-flow-arrow">›</span>' +
-                        '<div class="ob-flow-step"><span class="ob-flow-ico">🀄</span><span class="ob-flow-l">今天</span><span class="ob-flow-d">练习句子</span></div>' +
+                        '<div class="ob-flow-step"><span class="ob-flow-ico">🀄</span><span class="ob-flow-l">复习</span><span class="ob-flow-d">练习句子</span></div>' +
                         '<span class="ob-flow-arrow">›</span>' +
                         '<div class="ob-flow-step"><span class="ob-flow-ico">🔁</span><span class="ob-flow-l">复习</span><span class="ob-flow-d">难记的会回来</span></div>' +
                     '</div>' +
                     '<p class="ob-text">每天练 10 分钟左右就够了：该复习什么、什么时候复习，App 替你记着，学过的不会溜走。</p>' +
-                    '<p class="ob-text">你现在在学<b>西班牙语</b>：用西语句子和 🎓 DELE 材料练习。想换成学中文？在 🙂 <b>我的</b> 里切换。</p>'
+                    '<p class="ob-text">你现在在学<b>西班牙语</b>：用西语句子和 🎓 DELE 材料练习。想换成学中文？在 ⚙️ <b>设置</b> 里切换。</p>'
             },
             { // 2 · Aprender
                 ico: '📚',
@@ -323,16 +323,16 @@
                     '<div class="ob-item"><span class="ob-item-ico">🎓</span><span><span class="ob-item-title">考试</span><br><span class="ob-item-desc">按等级的词汇：HSK、TOCFL（学西语则有 DELE）。不知道自己的水平？做 🎯 <b>分级测试</b>。</span></span></div>' +
                     '<div class="ob-item"><span class="ob-item-ico">📚</span><span><span class="ob-item-title">每日</span><br><span class="ob-item-desc">真实生活主题的句子：问候、超市、公交、餐厅……</span></span></div>' +
                     '<div class="ob-item"><span class="ob-item-ico">📜</span><span><span class="ob-item-title">古文</span><br><span class="ob-item-desc">《道德经》等古代经典，按段落阅读原文。</span></span></div>' +
-                    '<div class="ob-tip">💡 选好内容后，App 会带你去<b>今天</b>练习。🔀 <b>交错练习</b>会打乱句子的顺序。</div>'
+                    '<div class="ob-tip">💡 选好内容后，App 会带你去<b>复习</b>开始练习。🔀 <b>交错练习</b>会打乱句子的顺序。</div>'
             },
             { // 3 · Hoy
                 ico: '🀄',
-                title: '今天：练一句',
+                title: '复习：练一句',
                 html:
                     '<p class="ob-text">1️⃣ 看句子、听录音 🔊。2️⃣ 填上缺的词——键盘或手写 ✍️——点 <b>检查</b>。3️⃣ 第一次答错会给<b>提示</b>，第二次才显示答案。</p>' +
                     '<div class="ob-item"><span class="ob-item-ico">👁</span><span><span class="ob-item-title">查看</span><br><span class="ob-item-desc">切换简/繁、显示拼音和声调颜色，或放大字体。</span></span></div>' +
                     '<div class="ob-item"><span class="ob-item-ico">🎤</span><span><span class="ob-item-title">发音</span><br><span class="ob-item-desc">录下你的声音，和标准音对比。录音只在你的设备上处理。</span></span></div>' +
-                    '<div class="ob-item"><span class="ob-item-ico">⭕</span><span><span class="ob-item-title">今日练习</span><br><span class="ob-item-desc">圆环记录今天练了几句。每日目标（5、10 或 20 句）在 🙂 我的 里设置。</span></span></div>' +
+                    '<div class="ob-item"><span class="ob-item-ico">⭕</span><span><span class="ob-item-title">今日练习</span><br><span class="ob-item-desc">圆环记录今天练了几句。每日目标（5、10 或 20 句）在 ⚙️ 设置 里调整。</span></span></div>' +
                     '<div class="ob-tip">💡 不会？点<b>不会，显示答案</b>：没关系，这一句很快会再出现。</div>'
             },
             { // 4 · calificar + cajas + enlace al repaso
@@ -349,15 +349,15 @@
                     '<div id="ob-boxes" class="ob-boxes"></div>' +
                     '<p class="ob-detail" id="ob-detail"></p>' +
                     '<button type="button" id="ob-srs-btn" class="btn-secondary ob-srs-btn">🔁 看看我的复习</button>' +
-                    '<p class="ob-text">在<b>今天</b>里，🔁 <b>智能复习</b>栏会告诉你今天有几张卡到期。</p>'
+                    '<p class="ob-text">在<b>复习</b>里，🔁 <b>智能复习</b>栏会告诉你今天有几张卡到期。</p>'
             },
             { // 5 · Entrenar y Yo
                 ico: '🧭',
-                title: '训练和我的',
+                title: '练习和设置',
                 html:
-                    '<div class="ob-item"><span class="ob-item-ico">🎯</span><span><span class="ob-item-title">训练</span><br><span class="ob-item-desc">单项练习：最小对立词和纯听力 🎧、发音 🎤、手写 ✍️、朗读 🗣️，以及可打印的写字练习纸。</span></span></div>' +
-                    '<div class="ob-item"><span class="ob-item-ico">🙂</span><span><span class="ob-item-title">我的</span><br><span class="ob-item-desc">你的进度和<b>已学词语</b>（点一个词看翻译），以及设置：中文 ⇄ 西语、明暗主题、语音和语速、每日目标和备份 💾。</span></span></div>' +
-                    '<div class="ob-tip">💡 这份指南随时可以再看：🙂 我的 → <b>📖 指南</b>。</div>'
+                    '<div class="ob-item"><span class="ob-item-ico">🎯</span><span><span class="ob-item-title">练习</span><br><span class="ob-item-desc">单项练习：最小对立词和纯听力 🎧、发音 🎤、手写 ✍️、朗读 🗣️，以及可打印的写字练习纸。</span></span></div>' +
+                    '<div class="ob-item"><span class="ob-item-ico">⚙️</span><span><span class="ob-item-title">设置</span><br><span class="ob-item-desc">你的进度和<b>已学词语</b>（点一个词看翻译），以及设置：中文 ⇄ 西语、明暗主题、语音和语速、每日目标和备份 💾。</span></span></div>' +
+                    '<div class="ob-tip">💡 这份指南随时可以再看：⚙️ 设置 → <b>📖 指南</b>。</div>'
             },
             { // 6 · racha + final
                 ico: '🔥', center: true,
@@ -394,12 +394,12 @@
                     '<div class="ob-flow">' +
                         '<div class="ob-flow-step"><span class="ob-flow-ico">📚</span><span class="ob-flow-l">學習</span><span class="ob-flow-d">挑要學的內容</span></div>' +
                         '<span class="ob-flow-arrow">›</span>' +
-                        '<div class="ob-flow-step"><span class="ob-flow-ico">🀄</span><span class="ob-flow-l">今天</span><span class="ob-flow-d">練習句子</span></div>' +
+                        '<div class="ob-flow-step"><span class="ob-flow-ico">🀄</span><span class="ob-flow-l">複習</span><span class="ob-flow-d">練習句子</span></div>' +
                         '<span class="ob-flow-arrow">›</span>' +
                         '<div class="ob-flow-step"><span class="ob-flow-ico">🔁</span><span class="ob-flow-l">複習</span><span class="ob-flow-d">難記的會回來</span></div>' +
                     '</div>' +
                     '<p class="ob-text">每天練 10 分鐘左右就夠了：該複習什麼、什麼時候複習，App 替你記著，學過的不會溜走。</p>' +
-                    '<p class="ob-text">你現在在學<b>西班牙語</b>：用西語句子和 🎓 DELE 材料練習。想換成學中文？在 🙂 <b>我的</b> 裡切換。</p>'
+                    '<p class="ob-text">你現在在學<b>西班牙語</b>：用西語句子和 🎓 DELE 材料練習。想換成學中文？在 ⚙️ <b>設定</b> 裡切換。</p>'
             },
             { // 2 · Aprender
                 ico: '📚',
@@ -410,16 +410,16 @@
                     '<div class="ob-item"><span class="ob-item-ico">🎓</span><span><span class="ob-item-title">考試</span><br><span class="ob-item-desc">按等級的詞彙：HSK、TOCFL（學西語則有 DELE）。不知道自己的水平？做 🎯 <b>分級測驗</b>。</span></span></div>' +
                     '<div class="ob-item"><span class="ob-item-ico">📚</span><span><span class="ob-item-title">每日</span><br><span class="ob-item-desc">真實生活主題的句子：問候、超市、公車、餐廳……</span></span></div>' +
                     '<div class="ob-item"><span class="ob-item-ico">📜</span><span><span class="ob-item-title">古文</span><br><span class="ob-item-desc">《道德經》等古代經典，按段落閱讀原文。</span></span></div>' +
-                    '<div class="ob-tip">💡 選好內容後，App 會帶你去<b>今天</b>練習。🔀 <b>交錯練習</b>會打亂句子的順序。</div>'
+                    '<div class="ob-tip">💡 選好內容後，App 會帶你去<b>複習</b>開始練習。🔀 <b>交錯練習</b>會打亂句子的順序。</div>'
             },
             { // 3 · Hoy
                 ico: '🀄',
-                title: '今天：練一句',
+                title: '複習：練一句',
                 html:
                     '<p class="ob-text">1️⃣ 看句子、聽錄音 🔊。2️⃣ 填上缺的詞——鍵盤或手寫 ✍️——點 <b>檢查</b>。3️⃣ 第一次答錯會給<b>提示</b>，第二次才顯示答案。</p>' +
                     '<div class="ob-item"><span class="ob-item-ico">👁</span><span><span class="ob-item-title">檢視</span><br><span class="ob-item-desc">切換簡/繁、顯示拼音和聲調顏色，或放大字體。</span></span></div>' +
                     '<div class="ob-item"><span class="ob-item-ico">🎤</span><span><span class="ob-item-title">發音</span><br><span class="ob-item-desc">錄下你的聲音，和標準音對比。錄音只在你的裝置上處理。</span></span></div>' +
-                    '<div class="ob-item"><span class="ob-item-ico">⭕</span><span><span class="ob-item-title">今日練習</span><br><span class="ob-item-desc">圓環記錄今天練了幾句。每日目標（5、10 或 20 句）在 🙂 我的 裡設定。</span></span></div>' +
+                    '<div class="ob-item"><span class="ob-item-ico">⭕</span><span><span class="ob-item-title">今日練習</span><br><span class="ob-item-desc">圓環記錄今天練了幾句。每日目標（5、10 或 20 句）在 ⚙️ 設定 裡調整。</span></span></div>' +
                     '<div class="ob-tip">💡 不會？點<b>不會，顯示答案</b>：沒關係，這一句很快會再出現。</div>'
             },
             { // 4 · calificar + cajas + enlace al repaso
@@ -436,15 +436,15 @@
                     '<div id="ob-boxes" class="ob-boxes"></div>' +
                     '<p class="ob-detail" id="ob-detail"></p>' +
                     '<button type="button" id="ob-srs-btn" class="btn-secondary ob-srs-btn">🔁 看看我的複習</button>' +
-                    '<p class="ob-text">在<b>今天</b>裡，🔁 <b>智慧複習</b>欄會告訴你今天有幾張卡到期。</p>'
+                    '<p class="ob-text">在<b>複習</b>裡，🔁 <b>智慧複習</b>欄會告訴你今天有幾張卡到期。</p>'
             },
             { // 5 · Entrenar y Yo
                 ico: '🧭',
-                title: '訓練和我的',
+                title: '練習和設定',
                 html:
-                    '<div class="ob-item"><span class="ob-item-ico">🎯</span><span><span class="ob-item-title">訓練</span><br><span class="ob-item-desc">單項練習：最小對立詞和純聽力 🎧、發音 🎤、手寫 ✍️、朗讀 🗣️，以及可列印的寫字練習紙。</span></span></div>' +
-                    '<div class="ob-item"><span class="ob-item-ico">🙂</span><span><span class="ob-item-title">我的</span><br><span class="ob-item-desc">你的進度和<b>已學詞語</b>（點一個詞看翻譯），以及設定：中文 ⇄ 西語、明暗主題、語音和語速、每日目標和備份 💾。</span></span></div>' +
-                    '<div class="ob-tip">💡 這份指南隨時可以再看：🙂 我的 → <b>📖 指南</b>。</div>'
+                    '<div class="ob-item"><span class="ob-item-ico">🎯</span><span><span class="ob-item-title">練習</span><br><span class="ob-item-desc">單項練習：最小對立詞和純聽力 🎧、發音 🎤、手寫 ✍️、朗讀 🗣️，以及可列印的寫字練習紙。</span></span></div>' +
+                    '<div class="ob-item"><span class="ob-item-ico">⚙️</span><span><span class="ob-item-title">設定</span><br><span class="ob-item-desc">你的進度和<b>已學詞語</b>（點一個詞看翻譯），以及設定：中文 ⇄ 西語、明暗主題、語音和語速、每日目標和備份 💾。</span></span></div>' +
+                    '<div class="ob-tip">💡 這份指南隨時可以再看：⚙️ 設定 → <b>📖 指南</b>。</div>'
             },
             { // 6 · racha + final
                 ico: '🔥', center: true,

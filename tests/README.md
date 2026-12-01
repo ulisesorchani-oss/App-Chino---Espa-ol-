@@ -10,13 +10,13 @@ está en `.vercelignore`.
 node tests/run-all.js
 ```
 
-Corre las 71 suites de `tests/` y las 13 de `tools/`, una por una, y al final muestra una tabla:
+Corre las 75 suites de `tests/` y las 14 de `tools/`, una por una, y al final muestra una tabla:
 
 ```
 SUITE                 COMPROBACIONES  RESULTADO
 ajustes-velocidad     69              🟢 VERDE
 …
-75 suites · 7872 comprobaciones · 69 verdes · 4 parciales · 2 omitidas · 0 rojas
+89 suites · 8906 comprobaciones · 82 verdes · 5 parciales · 2 omitidas · 0 rojas
 ```
 
 **Sin falsos verdes.** Una suite es verde solo si terminó con código 0, informó su cantidad de
@@ -98,7 +98,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 
 | Grupo | Servidor local | Playwright + Chromium | Red | Otros |
 |---|---|---|---|---|
-| `tests/*.test.js` (49, de navegador) | sí (`BASE_URL`; `run-all` lo levanta) | sí | **no** (el audio y las llamadas a `/api/tts` se simulan) | — |
+| `tests/*.test.js` (73, de navegador: todas menos `api-tts` y `zhuyin-conversor`, que no abren navegador) | sí (`BASE_URL`; `run-all` lo levanta) | sí | **no** (el audio y las llamadas a `/api/tts` se simulan) | — |
 | `tests/api-tts.test.js` | no | no | **no** (edge-tts va simulado) | Python 3 + `fastapi`; sin eso figura 🟡 OMITIDA |
 | `tools/test-*.js` (5) | lo levantan ellas | sí | no | — |
 | `tools/check-keywords.js` | no | no | no | solo Node (lee `lessons.js`, `lessons-tocfl.js` y `lessons-extra.js`; falla si una lección no tiene keywords) |
@@ -127,16 +127,17 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | Suite | Cubre |
 |---|---|
 | `aviso-voz-falso` | aviso rojo de voz del Lector con un servidor simulado: servidor sano → sin aviso y suena la voz del servidor; 503 (o sin conexión) y luego 200 → sin aviso y suena la voz del servidor; dos fallos (o sin conexión dos veces) → aviso y voz del sistema; 429 y 429 y «200 sin audio» → voz del sistema sin aviso (como siempre); 502 y luego 429 → aviso; con dos trozos, el aviso espera a que el 2.º caiga a la voz del sistema; guardia: `playAudio` de Hoy con 503 sigue avisando |
-| `ajustes-velocidad` | chip de velocidad del audio en Hoy, Ajustes y lecciones (es/zh × 3 temas) |
+| `ajustes-velocidad` | chip de velocidad del audio en Repasar, Ajustes y lecciones (es/zh × 3 temas) |
 | `aprender-simple` | pantalla Aprender simplificada: nivel, abrir/cerrar con ✕ y con Atrás |
 | `diaria-practicar` | Diaria → «Practicar frases», botón de escena y contraste |
 | `escuchar-todo-oro` | «Escuchar todo»: **prueba de oro por ORDEN de eventos** (no por tiempos; `tests/data/escuchar-todo-oro.json`, grabado con el código anterior a las máquinas de estado y regrabable con `GOLDEN_RECORD=1`): 17 escenarios (sano, pausa en la espera, circuito, cada corte, velocidad, R5…); en modo estricto ninguna transición sin declarar; con `state-machine.js` bloqueado (`page.route` abort) suena igual y la traza es la misma |
 | `escuchar-todo-mutaciones` | rompe `lessons-listen.js` a propósito (sacar una fila de la tabla, asignación directa `L.state = …`, saltear el corte «ventana») y exige que fallen el chequeo estático y el oro; sin modo estricto (producción) la fila sacada se aplica igual y queda en `AC_SM_LOG` |
-| `entrenar`, `entrenar-grilla` | pantalla Entrenar (secciones, Exámenes, Lecturas de estudio) y su grilla a 320/360 px |
+| `entrenar`, `entrenar-grilla` | pantalla Practicar, antes «Entrenar» (secciones, Exámenes, Lecturas de estudio) y su grilla a 320/360 px |
+| `rotulos-barra` | rótulos de la barra inferior en los dos modos (es-cn: Aprender · Repasar · Practicar · Ajustes ⚙️; cn-es: 学习 · 复习 · 练习 · 设置) con los id, `data-view`, `aria-controls` y la clave `ac_view_v1` SIN cambios, íconos `aria-hidden` y nombre accesible = texto visible (sin `aria-label`); títulos de vista, subtítulo de Ajustes, h2 oculto de Repasar, avisos «Ir a Repasar» / «去“复习”», «Lector (Practicar)» e intro de 成语; la guía en sus tres paquetes (es, zh simplificado, zh tradicional con 設定) conservando lo que significa «hoy»; y el DESBORDE de la barra con letra del 100 al 200 % y dos tipografías, con criterio ABSOLUTO (a 320 px no rompe hasta el 130 %, a 360 px hasta el 150 %; en chino hasta el 200 %) y una comprobación marcada «[documenta]» que escribe el punto de quiebre medido frente al de los rótulos de hoy sin fallar. La tipografía real del teléfono y el tamaño de letra de Android NO se prueban acá |
 | `escritura-pinyin` | capa de errores y pinyin por familia (HSK/TOCFL), carga de la tabla |
 | `escritura-tradicional` | 6 pantallas de lección × escrituras 简/繁 |
 | `repaso-escritura` | escritura del Repaso por tarjeta: prueba de oro (cajas y fechas iguales a las de main, grabadas en `tests/data/repaso-oro.json` con `GOLDEN_RECORD=1` sobre el código viejo), respuesta tecleada en 简 o 繁, TOCFL en tradicional y HSK en simplificado con la elección explícita ganando, tarjetas sin módulo sin convertir |
-| `escribir-a-mano-escritura` | «Escribir a mano» (Entrenar): cada palabra con la escritura de su familia, como el Repaso (oráculo = `scriptForCard` con `#srs-pop` abierto; 4 combinaciones de elección × módulo activo de HSK y de TOCFL), el quiz recibe la forma que se ve, y prueba de oro de `acSrsDueWords` (solo suma `m`; `tests/data/escribir-a-mano-oro.json`, grabada con el código de main con `GOLDEN_RECORD=1`) |
+| `escribir-a-mano-escritura` | «Escribir a mano» (Practicar): cada palabra con la escritura de su familia, como el Repaso (oráculo = `scriptForCard` con `#srs-pop` abierto; 4 combinaciones de elección × módulo activo de HSK y de TOCFL), el quiz recibe la forma que se ve, y prueba de oro de `acSrsDueWords` (solo suma `m`; `tests/data/escribir-a-mano-oro.json`, grabada con el código de main con `GOLDEN_RECORD=1`) |
 | `un-solo-audio-srs` | un solo audio de la tarjeta del Repaso (`srsSpeak`): dos 🔊 seguidos suenan uno, calificar y cerrar (✕, Escape, clic afuera, Atrás) cortan, una respuesta del TTS que llega tarde no suena, el corte solo cancela la voz del sistema si hay una utterance propia activa; con TTS y voz del sistema simulados |
 | `un-solo-audio-voicerecorder` | un solo audio en VoiceRecorder (▶ mi grabación, ▶ referencia, `setTarget`, empezar a grabar): se pausan entre sí y cortan el audio compartido y el Lector, y el flujo de grabar y evaluar no se corta; Chromium con micrófono falso (`--use-fake-device-for-media-stream`) y voz del sistema simulada |
 | `muestra-un-solo-audio` | un solo audio en la muestra de voz (🇨🇳/🇦🇷, A03 voz del sistema y A04 audio del servidor): corta el audio compartido y el Lector al sonar (el `stopReader` solo si el Lector no está en idle), un toque nuevo pausa y libera la muestra anterior, la respuesta tardía de un toque viejo se descarta; fija como límite conocido que un módulo que arranca con la muestra sonando no la corta; 12 mutaciones en rojo |
@@ -153,8 +154,8 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `audio-corte-tardio` | `stopGlobalAudio()` invalida un `playAudio` en vuelo (servidor simulado con compuerta): tras el corte, cero «playing» del reproductor global, el 🔊 vuelve a su texto (también con el audio sonando) y un 🔊 nuevo suena; dos toques rápidos (mismo 🔊 y dos botones) suenan una sola vez; el Lector, el Podcast, la práctica tipo examen y las lecciones (🔊 por línea y «Escuchar todo») suenan tras un corte anterior |
 | `lecciones-nombres`, `lecciones-tocfl-contraste` | nombres propios en lecciones (karaoke, audio, pinyin) y contraste en lecciones TOCFL |
 | `lecciones-familia` | fichas de familia (`familia-ui.js`, `#fam-list`): tarjetas por nivel TOCFL y ocultas con HSK y en «aprendo español», `#lesson-list` igual a `GRADED_LESSONS`, pinyin y zhuyin guardados (姊 = jiě, 叔 = shú, neutro adelante), 伯母 una sola vez, ancla «Yo», 🔊 por forma, atribución, sin países ni tuteo, 320/360 px en los tres temas |
-| `clasico-datong` | clásico 禮運大同篇 (`classics-datong.js`, `classics-reader.js`): lista de Clásicos (10) sin entrar en Hoy (9), tradicional por defecto y simplificado con 简, zhuyin y pinyin GUARDADOS (長 zhǎng, 惡 wù, 分 fèn; nunca el generado, también con el pinyin ON al abrir y tras 简/繁), sin fichas, karaoke ni práctica, marcas de cambio de tono, traducción y notas del PDF, 🔊 por línea, 320/360 px en los tres temas; regresión de 大學 |
-| `clasico-chengyu` | módulo 成语 Chengyu (`classics-chengyu.js`, `classics-reader.js`, `app.js`): menú (último de 10; 成語 con 繁) y elección, tarjeta 🧩 de la lista sin cambiar las otras, lector con una ficha por chengyu (cerrada al abrir; nivel o «nivel aproximado»; origen y equivalente solo si hay), pinyin guardado = `pinyinFor`, 🔊 del ejemplo, 简/繁, 320/360 px en los tres temas; los otros clásicos sin fichas; Hoy en español (hueco_es y alternativas) y en chino (simplificado y tradicional), level 7/8/0; «Leer lección» y quiz |
+| `clasico-datong` | clásico 禮運大同篇 (`classics-datong.js`, `classics-reader.js`): lista de Clásicos (10) sin entrar en Repasar (9), tradicional por defecto y simplificado con 简, zhuyin y pinyin GUARDADOS (長 zhǎng, 惡 wù, 分 fèn; nunca el generado, también con el pinyin ON al abrir y tras 简/繁), sin fichas, karaoke ni práctica, marcas de cambio de tono, traducción y notas del PDF, 🔊 por línea, 320/360 px en los tres temas; regresión de 大學 |
+| `clasico-chengyu` | módulo 成语 Chengyu (`classics-chengyu.js`, `classics-reader.js`, `app.js`): menú (último de 10; 成語 con 繁) y elección, tarjeta 🧩 de la lista sin cambiar las otras, lector con una ficha por chengyu (cerrada al abrir; nivel o «nivel aproximado»; origen y equivalente solo si hay), pinyin guardado = `pinyinFor`, 🔊 del ejemplo, 简/繁, 320/360 px en los tres temas; los otros clásicos sin fichas; Repasar (antes «Hoy») en español (hueco_es y alternativas) y en chino (simplificado y tradicional), level 7/8/0; «Leer lección» y quiz |
 | `lector-oro` | Lector de texto libre (`reader.js`): **prueba de oro por ORDEN de eventos** (`tests/data/lector-oro.json`, grabado con el código anterior a las máquinas de estado; regrabable con `GOLDEN_RECORD=1`): 17 escenarios (sano, pausa/continuar/parar, pausa mientras carga un trozo —R2—, pausa en el hueco entre trozos, continuar antes de que llegue, bache y caída a la voz del sistema, trozos mixtos, corte en plena carga y lectura nueva, cada corte); estricto sin transiciones sin declarar; con `state-machine.js` bloqueado suena igual |
 | `lector-mutaciones` | rompe `reader.js` a propósito (sacar una fila, asignación directa `readerPlayState = …`, saltear el reinicio de `stopReader()`) y exige que fallen el chequeo estático y el oro; sin modo estricto la fila sacada se aplica igual y queda en `AC_SM_LOG` |
 | `lecturas-lista`, `lecturas-tocfl-b1` | lista de Lecturas (grupos, tarjetas, etiquetas) y lecturas TOCFL B1 |
@@ -167,7 +168,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `onboarding` | primer uso: pantallas, «Desde cero», «Ya sé algo», saltar |
 | `ordenar-banco` | ejercicio de ordenar (usa `tests/lib/vocabcheck-lib.js`) |
 | `practica-atras`, `practica-generadores`, `practica-lecturas` | práctica: Atrás en sesión, generadores y práctica de lecturas |
-| `lecturas-qzh` | preguntas EN CHINO (y V/F con afirmación en chino y opciones 对/错) con «ver en español» para textos v2 que las traigan (texto crudo sintético cargado antes de `readings-unify.js`), nota visible del texto, y prueba de oro de los 4 HSK 5 v1 (`tests/data/lecturas-hsk5-v1-oro.json`, grabada con `GOLDEN_RECORD=1` sobre el código de `main` anterior al soporte de qZh, `ef6d69d`): lista normalizada, preguntas de Exámenes y de Entrenar, y el progreso guardado `ac_reading_v1` con la pantalla final acertando todo y fallando todo; no cambian |
+| `lecturas-qzh` | preguntas EN CHINO (y V/F con afirmación en chino y opciones 对/错) con «ver en español» para textos v2 que las traigan (texto crudo sintético cargado antes de `readings-unify.js`), nota visible del texto, y prueba de oro de los 4 HSK 5 v1 (`tests/data/lecturas-hsk5-v1-oro.json`, grabada con `GOLDEN_RECORD=1` sobre el código de `main` anterior al soporte de qZh, `ef6d69d`): lista normalizada, preguntas de Exámenes y de Practicar (antes «Entrenar»), y el progreso guardado `ac_reading_v1` con la pantalla final acertando todo y fallando todo; no cambian |
 | `lectura-hsk5-ruido` | texto HSK 5 expositivo `rx-h5-ruido`: datos (largo, 5 preguntas en chino con un V/F, banco con 2 sobrantes, 3 parecidas, 干扰 en un solo ejercicio, sin 正确率 ni «eficiencia», inferencia que aplica la regla a casos nuevos y no está escrita en el texto), la nota visible en todas las vistas, Exámenes 320/360 px 简/繁 con la cadena completa y Entrenar (HSK 5 = 5 textos) |
 | `practica-hsk4` | práctica tipo examen HSK 4 (textos v2 de tipo examen): generador (sin Ordenar/Diálogo, sin el texto de estudio, correcta y `whyNot` bien ubicadas, V/F fijo, rotación) y pantalla a 320/360 px en claro/oscuro, 简/繁 |
 | `racha-singular` | racha en el modal de estadísticas: «día seguido» con 1 y «días seguidos» con 0 y 2 (español); el chino (天连续学习) no cambia; el chip 🔥 de la cabecera lleva solo el número |
@@ -178,7 +179,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `vercelignore` | `.vercelignore` no deja fuera nada que la app o `sw.js` carguen (precaché, referencias del código, cargas perezosas y lo que el navegador pide al recorrer todas las vistas); tests/, tools/, docs/, data/ y los documentos de raíz sí quedan fuera |
 | `tts-service-worker` | `sw.js` REAL frente a un `/api/tts` simulado en otro puerto: una respuesta con `X-TTS-Fallback` o `no-store` (voz alternativa) nunca entra en `chino-es-tts-v2` y una normal sí |
 | `voz-no-disponible` | `VOCES_NO_DISPONIBLES = ['tw-m']` (temporal, `audio-tts.js`): con la constante activa no sale ningún pedido a tw-m (se pide la continental m), la elección del alumno y el botón no se tocan y el aviso sale una vez por sesión; apagada vuelve el comportamiento anterior; tw-f y las continentales no cambian |
-| `voz-lecciones` | botones de voz/ciclo en lecciones, podcast y tarjetas de Hoy |
+| `voz-lecciones` | botones de voz/ciclo en lecciones, podcast y tarjetas de Repasar |
 
 ## Qué suites correr según lo que cambió
 
@@ -191,7 +192,7 @@ sin correr nada. Los comandos de abajo están pensados para copiar y pegar. Si t
 | **Lecciones** (`lessons*.js`, `karaoke.js`, pantalla de lección) | `node tests/run-all.js lecciones keywords glosario segmentador ninos lessons-listen dele-layout classics` |
 | **Lecturas** (`readings-*.js`, `readings-ui.js`, `tools/lecturas-examen/`) | `node tests/run-all.js lecturas entrenar check-readings` |
 | **Aprender** (pantalla, selector de nivel, hoja de módulos, Diaria) | `node tests/run-all.js aprender selector-nivel tocfl-menu hoja- diaria` |
-| **Entrenar / práctica / exámenes** (`exam-practice.js`, `exam-items.js`) | `node tests/run-all.js entrenar practica ordenar-banco` |
+| **Practicar (antes Entrenar) / práctica / exámenes** (`exam-practice.js`, `exam-items.js`) | `node tests/run-all.js entrenar practica ordenar-banco` |
 | **Atrás** (`nav.js`, capas, hojas) | `node tests/run-all.js navegacion practica-atras hoja-modulos aprender-simple` |
 | **Audio** (`audio-tts.js`, velocidad, «Escuchar todo», caché de TTS en `sw.js`) | `node tests/run-all.js ajustes-velocidad voz-lecciones lessons-listen escuchar-fallos tts-service-worker voz-no-disponible speak-es navegacion-tanda1 ninos-sonidos api-tts` |
 | **Escritura 简/繁** (`text-utils.js`, preferencia de escritura) | `node tests/run-all.js escritura- lecciones-tocfl-contraste segmentador lecturas-tocfl-b1 practica-lecturas check-readings` |

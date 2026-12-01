@@ -42,7 +42,7 @@
              VISTA HOY — practicar. Única pantalla con la tarjeta.
              ============================================================ -->
         <section class="view hidden" id="view-hoy" role="tabpanel" aria-labelledby="nav-hoy">
-            <h2 class="sr-only">Hoy</h2>
+            <h2 class="sr-only" data-i18n="navHoy">Repasar</h2>
 
             <!-- v9.62: Gagné evento 3 — activa conocimiento previo. Lo llena
                  renderLastSessionNote() (app.js) con HuayuStats.getLastSession();
@@ -299,7 +299,7 @@
                 <div class="tab-panel section-daily hidden" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
                     <h3 class="section-title" data-i18n="dailyTitle">📚 PRÁCTICA DIARIA</h3>
                     <p class="lessons-intro" data-i18n="dailyIntro">Elegí una situación cotidiana: primero leés un diálogo corto para entender el contexto, después practicás sus frases sueltas con hueco ___. "Todas" mezcla las oraciones de todas las situaciones.</p>
-                    <p class="aprender-hoy-hint" data-i18n="hoyHintDaily">↪ Elegí una situación y tocá ▶ Practicar en Hoy.</p>
+                    <p class="aprender-hoy-hint" data-i18n="hoyHintDaily">↪ Elegí una situación y tocá ▶ Ir a Repasar.</p>
                     <div class="category-filter daily-filter">
                         <div class="daily-dropdown" id="daily-dropdown">
                             <button id="btn-daily-toggle" class="daily-main-btn" type="button"
@@ -328,7 +328,7 @@
                     <!-- v9.7x: elegir NO salta a Hoy; queda la elección a la vista y el salto es explícito -->
                     <div class="choice-confirm hidden" id="daily-choice" role="status" aria-live="polite">
                         <span class="choice-label"></span>
-                        <button type="button" class="choice-go">▶ Practicar en Hoy</button>
+                        <button type="button" class="choice-go">▶ Ir a Repasar</button>
                     </div>
                 </div>
 
@@ -336,7 +336,7 @@
                 <div class="tab-panel section-classics hidden" id="panel-classics" role="tabpanel" aria-labelledby="tab-classics">
                     <h3 class="section-title classics-title"><span data-i18n="classicsTitle">📜 CLÁSICOS ANTIGUOS</span> <span class="classics-sub">(Sabiduría Milenaria)</span></h3>
                     <p class="lessons-intro" data-i18n="classicsIntro">Elegí un clásico para practicar frases sueltas de sus enseñanzas más conocidas, o tocá 📖 Leer el texto original para recorrer el texto completo por capítulos, con pinyin y traducción.</p>
-                    <p class="aprender-hoy-hint" data-i18n="hoyHintClassics">↪ Elegí un clásico del menú y tocá ▶ Practicar en Hoy; el texto original se lee acá.</p>
+                    <p class="aprender-hoy-hint" data-i18n="hoyHintClassics">↪ Elegí un clásico del menú y tocá ▶ Ir a Repasar; el texto original se lee acá.</p>
                     <div class="classics-dropdown" id="classics-dropdown">
                         <button id="btn-classics-toggle" class="classics-main-btn" type="button"
                                 aria-haspopup="menu" aria-expanded="false" aria-controls="classics-menu"
@@ -370,7 +370,7 @@
                     <!-- v9.7x: elegir NO salta a Hoy; queda la elección a la vista y el salto es explícito -->
                     <div class="choice-confirm hidden" id="classics-choice" role="status" aria-live="polite">
                         <span class="choice-label"></span>
-                        <button type="button" class="choice-go">▶ Practicar en Hoy</button>
+                        <button type="button" class="choice-go">▶ Ir a Repasar</button>
                     </div>
                     <h4 class="cread-head">📖 Leer el texto original <span class="cread-sub">por bloques, como las lecciones</span></h4>
                     <div class="cread-list" id="cread-list" role="group" aria-label="Leer el texto original de un clásico"></div>
@@ -381,7 +381,7 @@
                      nivel HSK/TOCFL/DELE asociado. -->
                 <div class="tab-panel section-personal hidden" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal">
                     <h3 class="section-title">📌 MIS LECTURAS</h3>
-                    <p class="lessons-intro">Textos que guardaste desde el Lector (Entrenar) — se leen y se escuchan tal cual, sin ejercicios.</p>
+                    <p class="lessons-intro">Textos que guardaste desde el Lector (Practicar) — se leen y se escuchan tal cual, sin ejercicios.</p>
                     <div class="lesson-list" id="personal-list"></div>
                 </div>
             </div>
@@ -392,7 +392,7 @@
              ============================================================ -->
         <section class="view hidden" id="view-entrenar" role="tabpanel" aria-labelledby="nav-entrenar">
             <div class="view-head">
-                <h2 class="view-title" data-i18n="viewEntrenar">Entrenar</h2>
+                <h2 class="view-title" data-i18n="viewEntrenar">Practicar</h2>
                 <p class="view-sub" data-i18n="viewEntrenarSub">Ejercicios sueltos para el oído, la voz y la mano.</p>
             </div>
 
@@ -513,8 +513,8 @@
              ============================================================ -->
         <section class="view hidden" id="view-yo" role="tabpanel" aria-labelledby="nav-yo">
             <div class="view-head">
-                <h2 class="view-title" data-i18n="viewYo">Yo</h2>
-                <p class="view-sub" data-i18n="viewYoSub">Tu progreso, tu repaso y los ajustes de la app.</p>
+                <h2 class="view-title" data-i18n="viewYo">Ajustes</h2>
+                <p class="view-sub" data-i18n="viewYoSub">Ajustes, progreso y palabras guardadas.</p>
             </div>
 
             <div class="card yo-card yo-progress">
@@ -621,13 +621,13 @@
                 <span class="nav-ico" aria-hidden="true">📚</span><span class="nav-txt" data-i18n="navAprender">Aprender</span>
             </button>
             <button class="nav-btn" id="nav-hoy" role="tab" aria-selected="false" aria-controls="view-hoy" data-view="hoy" type="button" tabindex="-1">
-                <span class="nav-ico" aria-hidden="true">🀄</span><span class="nav-txt" data-i18n="navHoy">Hoy</span>
+                <span class="nav-ico" aria-hidden="true">🀄</span><span class="nav-txt" data-i18n="navHoy">Repasar</span>
             </button>
             <button class="nav-btn" id="nav-entrenar" role="tab" aria-selected="false" aria-controls="view-entrenar" data-view="entrenar" type="button" tabindex="-1">
-                <span class="nav-ico" aria-hidden="true">🎯</span><span class="nav-txt" data-i18n="navEntrenar">Entrenar</span>
+                <span class="nav-ico" aria-hidden="true">🎯</span><span class="nav-txt" data-i18n="navEntrenar">Practicar</span>
             </button>
             <button class="nav-btn" id="nav-yo" role="tab" aria-selected="false" aria-controls="view-yo" data-view="yo" type="button" tabindex="-1">
-                <span class="nav-ico" aria-hidden="true">🙂</span><span class="nav-txt" data-i18n="navYo">Yo</span>
+                <span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-txt" data-i18n="navYo">Ajustes</span>
             </button>
         </nav>
 
@@ -918,13 +918,13 @@
     <script src="ninos-ui.js?v=20261029a"></script>
     <script src="classics.js?v=20261002b"></script>
     <script src="classics-datong.js?v=20261119c"></script>
-    <script src="onboarding.js?v=20261116b"></script>
+    <script src="onboarding.js?v=20261201a"></script>
     <script src="stats.js?v=20261120a"></script>
     <script src="audio-tts.js?v=20261122a"></script>
     <script src="data-embedded.js?v=20261002a"></script>
-    <script src="classics-chengyu.js?v=20261130e"></script>
+    <script src="classics-chengyu.js?v=20261201a"></script>
     <script src="feature-tips.js?v=20261009b"></script>
-    <script src="app.js?v=20261130a"></script>
+    <script src="app.js?v=20261201a"></script>
     <script src="module-sheet.js?v=20261015b"></script>
     <script src="exam-items.js?v=20261018b"></script>
     <script src="exam-practice.js?v=20261121c"></script>
@@ -950,7 +950,7 @@
     <script src="daily-stories.js?v=20261121a"></script>
     <script src="podcast.js?v=20261118a"></script>
     <script src="free-talk.js?v=20261122a"></script>
-    <script src="personal-lessons.js?v=20260928a"></script>
+    <script src="personal-lessons.js?v=20261201a"></script>
     <script src="nav.js?v=20261016b"></script>
     <script src="sw-aviso.js?v=20261120c"></script>
     <script>

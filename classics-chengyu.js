@@ -19,7 +19,7 @@ C["Clasicos-Chengyu"] = {
  "badgeTxt": "expresiones de cuatro caracteres",
  "badgeCard": "chengyu",
  "meta": "3 tandas · 30 chengyu",
- "intro": "Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Hoy.",
+ "intro": "Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Repasar.",
  "zh": "成语",
  "zhT": "成語",
  "py": "chéngyǔ",

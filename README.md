@@ -51,7 +51,7 @@ repartidas en archivos más chicos.
 | `lessons.js`, `lessons-tocfl.js`, `lessons-extra.js`, `lessons-dele.js` | Lecciones graduadas y textos largos |
 | `classics.js` | Los 9 clásicos chinos (texto original) |
 | `classics-datong.js` | 禮運大同篇 («Texto de la Gran Armonía»): zhuyin y traducción del PDF «Presentación con traducción», solo en la lista de Clásicos. GENERADO por `tools/build-datong.js` desde `tools/clasico-datong/`; revisión en `docs/revision-datong.md` |
-| `classics-chengyu.js` | 成语 Chengyu (módulo de Aprender → 📜 Clásicos): lector con una ficha por chengyu (nivel o «nivel aproximado», literal, significado, origen y equivalente si hay, ejemplo con 🔊) y práctica de huecos en Hoy. GENERADO por `tools/build-chengyu.js` desde `tools/chengyu/fuente.json`; se carga entre `data-embedded.js` y `app.js`; revisión del chino en `docs/revision-chengyu.md` |
+| `classics-chengyu.js` | 成语 Chengyu (módulo de Aprender → 📜 Clásicos): lector con una ficha por chengyu (nivel o «nivel aproximado», literal, significado, origen y equivalente si hay, ejemplo con 🔊) y práctica de huecos en Repasar. GENERADO por `tools/build-chengyu.js` desde `tools/chengyu/fuente.json`; se carga entre `data-embedded.js` y `app.js`; revisión del chino en `docs/revision-chengyu.md` |
 | `lessons-familia.js`, `familia-ui.js` | Fichas de familia (TOCFL, nivel aproximado; material del Instituto Guó Fēng, permiso de uso confirmado; ver docs/revision-familia.md). Datos GENERADOS por `tools/build-familia.js` desde `tools/lecciones-familia/`; revisión en `docs/revision-familia.md` |
 | `dict-mini.js` | Diccionario offline zh↔es |
 | `data-embedded.js` | Oraciones de práctica + vocabulario HSK/TOCFL |
@@ -73,7 +73,7 @@ repartidas en archivos más chicos.
 | `README-Pronunciacion.md` | Documentación viva del módulo de pronunciación |
 | `docs/historial-actualizaciones/` | Notas de actualización de versiones anteriores (histórico, ya aplicadas) |
 | `docs/revision-lecturas-v1.md` | Constancia (escrita a mano) de quién y cuándo revisó el chino de las lecturas v1 |
-| `docs/prueba-celular.md` | Lista a mano, en modo avión, para verificar en un celular real lo que la batería no prueba (la voz del sistema: Hoy 🔊, Lector, Podcast, «Escuchar todo», muestra de voz y práctica tipo examen) y las tres cosas del Podcast sin verificar en un dispositivo |
+| `docs/prueba-celular.md` | Lista a mano, en modo avión, para verificar en un celular real lo que la batería no prueba (la voz del sistema: Repasar 🔊 (antes Hoy), Lector, Podcast, «Escuchar todo», muestra de voz y práctica tipo examen) y las tres cosas del Podcast sin verificar en un dispositivo |
 | `docs/matriz-de-audio.md` | Matriz (a mano) de «un solo audio a la vez»: las 26 fuentes de audio (14 `new Audio` + 12 `speechSynthesis.speak`), qué corta cada una y quién puede cortarla; la valida `tools/check-audio-matriz.js`. Los arreglos por módulo van en el paso 2 de `fix/un-solo-audio` |
 | `docs/prueba-gemini-revision.md` | Plan de prueba (a mano) de la revisión informativa de PR con Gemini (`.github/workflows/gemini-revision.yml`, reglas en `GEMINI.md`): antes del merge, en el PR, y después, en un PR descartable (prueba de inyección y `@gemini-cli /review`) |
 
