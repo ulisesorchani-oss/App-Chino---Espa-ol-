@@ -74,5 +74,9 @@ Solo se transcribe lo que dice cada cabecera. Los números de versión y los tit
 ## 4. Lo que este archivo no cubre
 
 - Lo que la app pide a otros servidores al usarla (por ejemplo datos de trazos de Hanzi Writer y modelos) y el servicio de voz.
-- Los textos y datos propios del proyecto; los créditos «Fuente:» de algunos contenidos (Clásicos, fichas de familia) están en sus propios archivos.
+- Los textos y datos propios del proyecto; los créditos «Fuente:» de algunos contenidos (Clásicos, fichas de familia) están en sus propios archivos. La licencia del contenido propio y lo que queda fuera de ella están en `LICENSE-CONTENIDO.md`.
 - Si las condiciones de cada licencia se cumplen.
+
+## 5. Contenido de origen no identificado
+
+- **`classics-chengyu.js` y `tools/chengyu/` (chengyu):** según quien mantiene este repositorio, la lista de chengyu procede de una lista web sin autor identificado. El repositorio no registra la dirección ni la fecha en que se obtuvo. No se ofrece bajo la licencia propia de contenido (ver `LICENSE-CONTENIDO.md`).

@@ -71,6 +71,7 @@ repartidas en archivos más chicos.
 | `stats.js`, `onboarding.js`, `text-utils.js` | Estadísticas, onboarding y utilidades de texto |
 | `manifest.json`, `icons/` | PWA instalable |
 | `THIRD-PARTY-NOTICES.md` | Avisos de atribución y de licencia de lo de terceros que el repo incluye (HSK 1–3 de nar-ran/hsk-vocab-es, CC-CEDICT, librerías). Se publica con la web, está en el precaché y se enlaza desde Ajustes. Es un registro de lo que declaran las fuentes, no asesoramiento legal |
+| `LICENSE`, `LICENSE-CONTENIDO.md` | Licencia del código (MIT) y del contenido original (CC BY-SA 4.0), con lo que queda fuera. Se publican con la web |
 | `README-Pronunciacion.md` | Documentación viva del módulo de pronunciación |
 | `docs/historial-actualizaciones/` | Notas de actualización de versiones anteriores (histórico, ya aplicadas) |
 | `docs/revision-lecturas-v1.md` | Constancia (escrita a mano) de quién y cuándo revisó el chino de las lecturas v1 |
@@ -211,3 +212,11 @@ python serve.py
 ## Agradecimientos
 
 - [nar-ran](https://github.com/nar-ran): por auditar, completar e integrar en [hsk-vocab-es](https://github.com/nar-ran/hsk-vocab-es) los listados HSK 4, 5, 6 y 7–9 que aportamos, con categorías gramaticales, notas y oraciones de ejemplo.
+
+## Licencia
+
+- [`LICENSE`](LICENSE): el código, bajo licencia MIT.
+- [`LICENSE-CONTENIDO.md`](LICENSE-CONTENIDO.md): el contenido original (lecciones y textos), bajo CC BY-SA 4.0, y lo que no está cubierto.
+- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md): los datos y librerías de terceros, que siguen bajo su propia licencia.
+
+El nombre «Huayu Diario», el sello 日常華語 y todo `icons/` quedan reservados y fuera de la licencia. El nombre y el logo del Instituto Guó Fēng no están incluidos en la licencia.
