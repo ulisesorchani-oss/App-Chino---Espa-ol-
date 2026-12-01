@@ -42,7 +42,7 @@ Con 謀 = ㄇㄡˊ (móu) deja de haber diferencia con el pinyin automático en 
 - **pdf**: El PDF no se sube al repo (público): solo esta transcripción.
 - **pinyin**: El pinyin que se muestra sale del zhuyin del PDF (tools/clasico-datong/zhuyin-pinyin.js), nunca de pinyin-pro. Sin fichas al tocar un carácter.
 - **escritura**: Arranca en tradicional (como el PDF) si no se eligió una escritura para «HSK y el resto»; con 简 elegido, el texto sale en simplificado (OpenCC tw2s, salvo 於, que se mantiene) y cada carácter conserva el mismo zhuyin (la misma sílaba, sobre su forma simplificada); el pinyin derivado tampoco cambia.
-- **practica**: Sin práctica por ahora: el clásico no entra en el menú de Repasar, antes «Hoy» (CLASSICS_MODULES) ni en la Biblioteca; solo en la lista de Clásicos.
+- **practica**: Sin práctica por ahora: el clásico no entra en el menú de Hoy (CLASSICS_MODULES) ni en la Biblioteca; solo en la lista de Clásicos.
 - **puntuacion**: Se usa la puntuación de la versión frase por frase (p.2–9), latina (, . ;), con las dos comas agregadas después de 也 (correcciones). Las otras versiones puntúan distinto. Pasarla a la puntuación china completa (，。；「」) es decisión de Ulises.
 - **终終**: p.4 escribe 终 (simplificado) en 使老有所終; p.11 y p.14 escriben 終. Se usa 終 en el tradicional.
 - **鰥矜**: Se usa 鰥 (PDF, ㄍㄨㄢ). El texto base de Ulises decía 矜: queda anotado como variante.
