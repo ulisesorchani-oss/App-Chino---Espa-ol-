@@ -24,12 +24,16 @@ Según lo declarado por el titular, es contenido original escrito para la app, s
 | `ninos-sonidos.js` | Los textos y datos de `NINOS_SONIDOS` |
 | `lessons-ninos.js` | Las lecciones para niños (`NINOS_LESSONS`) |
 | `readings-pilot.js`, `readings-tocfl.js`, `readings-examen.js` | Las lecturas. `readings-examen.js` se genera desde sus fuentes `tools/lecturas-examen/fuente-hsk4.json` y `tools/lecturas-examen/fuente-hsk5.json`, que también están cubiertas |
-| `data-embedded.js` | **Solo** las oraciones de práctica de `EMBEDDED_SENTENCES`. No cubre el resto del archivo |
-| `classics.js` | **Solo** las traducciones al español. No cubre el texto chino |
+| `lessons.js` | **Solo** `GRADED_LESSONS` (las 10 historias graduadas con sus ítems de práctica). No cubre `LESSONS_DATA` |
+| `data-embedded.js` | **Solo** las oraciones de práctica: `EMBEDDED_SENTENCES` y, en `EMBEDDED_MODULE_DATA`, los módulos de oraciones de Práctica Diaria (`todas`, los temas sueltos, `Saludos`, `Migraciones`, `Supermercado` y las 8 situaciones), `TOCFL`, `DELE-A1-Escolares` y `DELE-A2B1-Escolares`. No cubre el resto del archivo |
+| `data/sentences.json`, `data/data/sentences.json`, `data/exams/dele.json`, `data/exams/tocfl.json` | Copias viejas de esas mismas oraciones: siguen el estado de su contenido (cubierto lo cubierto, no cubierto lo no cubierto) |
 
 ## 3. Generado con asistencia de inteligencia artificial
 
 Parte de este contenido fue generado con asistencia de inteligencia artificial (primero GLM, luego Claude). Se licencia **en la medida en que sea protegible**. Este archivo no afirma titularidad sobre lo que no pueda ser objeto de protección.
+
+- **Práctica Diaria, `TOCFL` y `DELE-*`** (los módulos de oraciones de `data-embedded.js`): generados con asistencia de IA; según el autor, sin copia ni adaptación de ítems de exámenes publicados. Es una declaración del autor, no una garantía. Los niveles son estimaciones, no oficiales.
+- **Pinyin de los clásicos** (`Clasicos-*`): generado con asistencia de IA, según el autor.
 
 ## 4. Archivos que mezclan código y contenido
 
@@ -43,9 +47,11 @@ Estos contenidos **no** se ofrecen bajo CC BY-SA 4.0 en este archivo:
 |---|---|
 | `classics-chengyu.js` y `tools/chengyu/` | Proceden, según el titular, de una lista web sin autor identificado (ver `THIRD-PARTY-NOTICES.md`) |
 | `classics-datong.js` y `tools/clasico-datong/` | La autoría del PDF de origen está por confirmar |
-| El texto chino de `classics.js` | Obras antiguas de dominio público |
+| El texto chino de `classics.js` y de los módulos `Clasicos-*` de `data-embedded.js` | Obras antiguas de dominio público |
+| Las traducciones al español de los clásicos (`classics.js` y los módulos `Clasicos-*` de `data-embedded.js`) | No cubierto: procedencia a confirmar |
+| `LESSONS_DATA` de `lessons.js` | Los clásicos chinos de dominio público y entradas sin contenido; no cubierto |
 | `lessons-familia.js` y `tools/lecciones-familia/` | Material del Instituto Guó Fēng, con permiso de uso (no es una licencia) |
-| Las listas oficiales HSK (GF0025-2021) y TOCFL (華語八千詞表 2023) | De terceros: las claves de vocabulario de `EMBEDDED_MODULE_DATA` (`HSK1` a `HSK9`, `TOCFL-Prep` a `TOCFL-C`) y sus tuplas en `data-embedded.js`, además de `pinyin-tocfl.js` y `data/` |
+| Las listas oficiales HSK (GF0025-2021) y TOCFL (華語八千詞表 2023) | De terceros: las claves de vocabulario de `EMBEDDED_MODULE_DATA` (`HSK1` a `HSK9`, `TOCFL-Prep` a `TOCFL-C`) y sus tuplas en `data-embedded.js`, además de `pinyin-tocfl.js` y los listados `data/hsk1.json` a `data/hsk9.json` |
 | `dict-mini.js` | CC-BY-SA 4.0 por su propia cabecera; contenido de terceros (CC-CEDICT) |
 | Las glosas de HSK 1–3 de nar-ran/hsk-vocab-es | Bajo la licencia MIT de ese proyecto (ver `THIRD-PARTY-NOTICES.md`) |
 | Las glosas de HSK 4–9 | Generadas con asistencia de IA y auditoría de nar-ran: autoría compartida |
