@@ -25,16 +25,16 @@ Una fila por entrada. **Todo el chino, el pinyin, las frases de ejemplo y sus tr
 
 | # | Chengyu (simp. / trad.) | Pinyin (el que se muestra) | Forma de diccionario | Nivel | Literal | Significado | Origen | Equivalente | Revisión |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | 独一无二 / 獨一無二 | dú yī wú èr | = | HSK 7 | uno solo, no hay un segundo | único, sin igual | — | — | pendiente |
-| 02 | 成千上万 / 成千上萬 | chéng qiān shàng wàn | = | HSK 7 | llegar a miles, subir a decenas de miles | miles y miles | — | — | pendiente |
-| 03 | 乱七八糟 / 亂七八糟 | luàn qī bā zāo | = | HSK 8 | desorden, siete, ocho, echado a perder | todo revuelto, un desastre | — | patas para arriba | pendiente |
-| 04 | 大惊小怪 / 大驚小怪 | dà jīng xiǎo guài | = | HSK 7 | sobresaltarse mucho, extrañarse por poco | asustarse por nada | — | hacer una tormenta en un vaso de agua | pendiente |
-| 05 | 不以为然 / 不以為然 | bù yǐ wéi rán | = | HSK 7 | no considerarlo correcto | no estar de acuerdo, no darle valor | — | — | pendiente |
-| 06 | 彬彬有礼 / 彬彬有禮 | bīn bīn yǒu lǐ | = | HSK 7 | refinado, con cortesía | educado, cortés | Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn». | — | pendiente |
-| 07 | 废寝忘食 / 廢寢忘食 | fèi qǐn wàng shí | = | HSK 7 | dejar el dormir, olvidar el comer | olvidarse de comer y dormir por algo | — | — | pendiente |
-| 08 | 不翼而飞 / 不翼而飛 | bú yì ér fēi | bù yì ér fēi | HSK 7 | no tener alas y volar | desaparecer sin dejar rastro | — | se lo tragó la tierra | pendiente |
-| 09 | 一本正经 / 一本正經 | yì běn zhèng jīng | yī běn zhèng jīng | aprox (no está en HSK 7-9) | uno, base, recto, formal | con toda seriedad (a veces irónico) | — | — | pendiente |
-| 10 | 胡说八道 / 胡說八道 | hú shuō bā dào | = | aprox (no está en HSK 7-9) | hablar al azar, ocho caminos | decir disparates | — | decir pavadas | pendiente |
+| 01 | 独一无二 / 獨一無二 | dú yī wú èr | = | HSK 7 | uno solo, no hay un segundo | irrepetible: no existe otro igual | — | — | pendiente |
+| 02 | 成千上万 / 成千上萬 | chéng qiān shàng wàn | = | HSK 7 | llegar a miles, subir a decenas de miles | una cantidad enorme, de millares | — | — | pendiente |
+| 03 | 乱七八糟 / 亂七八糟 | luàn qī bā zāo | = | HSK 8 | desorden, siete, ocho, echado a perder | en completo desorden, hecho un caos | — | patas para arriba | pendiente |
+| 04 | 大惊小怪 / 大驚小怪 | dà jīng xiǎo guài | = | HSK 7 | sobresaltarse mucho, extrañarse por poco | alarmarse o exagerar por algo sin importancia | — | hacer una tormenta en un vaso de agua | pendiente |
+| 05 | 不以为然 / 不以為然 | bù yǐ wéi rán | = | HSK 7 | no considerarlo correcto | no compartir una opinión y verla con reparo | — | — | pendiente |
+| 06 | 彬彬有礼 / 彬彬有禮 | bīn bīn yǒu lǐ | = | HSK 7 | refinado, con cortesía | de trato fino y modales correctos | Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn». | — | pendiente |
+| 07 | 废寝忘食 / 廢寢忘食 | fèi qǐn wàng shí | = | HSK 7 | dejar el dormir, olvidar el comer | entregarse a algo hasta descuidar el sueño y la comida | — | — | pendiente |
+| 08 | 不翼而飞 / 不翼而飛 | bú yì ér fēi | bù yì ér fēi | HSK 7 | no tener alas y volar | esfumarse de repente, sin saber cómo | — | se lo tragó la tierra | pendiente |
+| 09 | 一本正经 / 一本正經 | yì běn zhèng jīng | yī běn zhèng jīng | aprox (no está en HSK 7-9) | uno, base, recto, formal | con aire muy serio y formal (a veces con ironía) | — | — | pendiente |
+| 10 | 胡说八道 / 胡說八道 | hú shuō bā dào | = | aprox (no está en HSK 7-9) | hablar al azar, ocho caminos | hablar sin fundamento, soltar tonterías | — | decir pavadas | pendiente |
 
 ## Tanda 1 · frases de ejemplo y huecos
 
@@ -55,16 +55,16 @@ Una fila por entrada. **Todo el chino, el pinyin, las frases de ejemplo y sus tr
 
 | # | Chengyu (simp. / trad.) | Pinyin (el que se muestra) | Forma de diccionario | Nivel | Literal | Significado | Origen | Equivalente | Revisión |
 |---|---|---|---|---|---|---|---|---|---|
-| 11 | 力不从心 / 力不從心 | lì bù cóng xīn | = | HSK 8 | la fuerza no sigue al deseo | las fuerzas no alcanzan para lo que uno quiere | — | — | pendiente |
-| 12 | 迫不及待 / 迫不及待 | pò bù jí dài | = | HSK 8 | apremiado, no alcanza a esperar | no poder esperar | — | — | pendiente |
-| 13 | 轻而易举 / 輕而易舉 | qīng ér yì jǔ | = | HSK 8 | ligero y fácil de levantar | facilísimo | — | pan comido | pendiente |
-| 14 | 全心全意 / 全心全意 | quán xīn quán yì | = | HSK 8 | todo el corazón, toda la intención | de todo corazón | — | — | pendiente |
-| 15 | 如愿以偿 / 如願以償 | rú yuàn yǐ cháng | = | HSK 8 | conforme al deseo, quedar compensado | ver cumplido un deseo | — | — | pendiente |
-| 16 | 理直气壮 / 理直氣壯 | lǐ zhí qì zhuàng | = | HSK 8 | razón recta, ánimo fuerte | con la seguridad de quien tiene razón | — | — | pendiente |
-| 17 | 小心翼翼 / 小心翼翼 | xiǎo xīn yì yì | = | HSK 9 | cuidado, cauteloso y reverente | con muchísimo cuidado | Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso. | con pies de plomo | pendiente |
-| 18 | 顺其自然 / 順其自然 | shùn qí zì rán | = | HSK 9 | seguir su propia naturaleza | dejar que las cosas sigan su curso | — | — | pendiente |
-| 19 | 依依不舍 / 依依不捨 | yī yī bù shě | = | HSK 9 | apegado, apegado, sin poder soltar | no querer separarse | — | — | pendiente |
-| 20 | 与众不同 / 與眾不同 | yǔ zhòng bù tóng | = | HSK 9 | no igual a la multitud | distinto a los demás | — | — | pendiente |
+| 11 | 力不从心 / 力不從心 | lì bù cóng xīn | = | HSK 8 | la fuerza no sigue al deseo | querer hacer algo y no tener la capacidad para lograrlo | — | — | pendiente |
+| 12 | 迫不及待 / 迫不及待 | pò bù jí dài | = | HSK 8 | apremiado, no alcanza a esperar | estar tan ansioso que no se soporta la espera | — | — | pendiente |
+| 13 | 轻而易举 / 輕而易舉 | qīng ér yì jǔ | = | HSK 8 | ligero y fácil de levantar | que se logra sin esfuerzo | — | pan comido | pendiente |
+| 14 | 全心全意 / 全心全意 | quán xīn quán yì | = | HSK 8 | todo el corazón, toda la intención | con dedicación completa y sincera | — | — | pendiente |
+| 15 | 如愿以偿 / 如願以償 | rú yuàn yǐ cháng | = | HSK 8 | conforme al deseo, quedar compensado | conseguir por fin lo que se anhelaba | — | — | pendiente |
+| 16 | 理直气壮 / 理直氣壯 | lǐ zhí qì zhuàng | = | HSK 8 | razón recta, ánimo fuerte | hablar con firmeza porque uno se sabe en lo justo | — | — | pendiente |
+| 17 | 小心翼翼 / 小心翼翼 | xiǎo xīn yì yì | = | HSK 9 | cuidado, cauteloso y reverente | actuar con extrema cautela y atención | Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso. | con pies de plomo | pendiente |
+| 18 | 顺其自然 / 順其自然 | shùn qí zì rán | = | HSK 9 | seguir su propia naturaleza | no forzar nada y aceptar cómo se dan las cosas | — | — | pendiente |
+| 19 | 依依不舍 / 依依不捨 | yī yī bù shě | = | HSK 9 | apegado, apegado, sin poder soltar | sentir pena al despedirse y querer quedarse | — | — | pendiente |
+| 20 | 与众不同 / 與眾不同 | yǔ zhòng bù tóng | = | HSK 9 | no igual a la multitud | que se destaca por no parecerse al resto | — | — | pendiente |
 
 ## Tanda 2 · frases de ejemplo y huecos
 
@@ -85,16 +85,16 @@ Una fila por entrada. **Todo el chino, el pinyin, las frases de ejemplo y sus tr
 
 | # | Chengyu (simp. / trad.) | Pinyin (el que se muestra) | Forma de diccionario | Nivel | Literal | Significado | Origen | Equivalente | Revisión |
 |---|---|---|---|---|---|---|---|---|---|
-| 21 | 塞翁失马 / 塞翁失馬 | sài wēng shī mǎ | = | aprox (no está en HSK 7-9) | el viejo de la frontera pierde un caballo | una desgracia puede traer algo bueno (la frase sigue 焉知非福) | Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno. | no hay mal que por bien no venga | pendiente |
+| 21 | 塞翁失马 / 塞翁失馬 | sài wēng shī mǎ | = | aprox (no está en HSK 7-9) | el viejo de la frontera pierde un caballo | un revés puede ocultar un beneficio (la frase sigue 焉知非福) | Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno. | no hay mal que por bien no venga | pendiente |
 | 22 | 对牛弹琴 / 對牛彈琴 | duì niú tán qín | = | aprox (no está en HSK 7-9) | tocar la cítara ante una vaca | hablarle a quien no puede entender | Viene del Lihuolun, atribuido a Mou Rong: Gongming Yi tocaba una melodía clásica ante una vaca, y la vaca siguió comiendo como si nada. | predicar en el desierto | pendiente |
-| 23 | 缘木求鱼 / 緣木求魚 | yuán mù qiú yú | = | aprox (no está en HSK 7-9) | trepar a un árbol para buscar peces | buscar algo por el camino equivocado | Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces. | pedirle peras al olmo | pendiente |
-| 24 | 囫囵吞枣 / 囫圇吞棗 | hú lún tūn zǎo | = | aprox (no está en HSK 7-9) | tragar el dátil entero | tragar sin masticar: aprender sin entender | — (sin origen en la ficha: ver «Origen: a confirmar») | — | pendiente |
-| 25 | 沉鱼落雁 / 沉魚落雁 | chén yú luò yàn | = | aprox (no está en HSK 7-9) | los peces se hunden y los gansos caen | belleza deslumbrante (de una mujer) | La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer. | — | pendiente |
-| 26 | 星火燎原 / 星火燎原 | xīng huǒ liáo yuán | = | aprox (no está en HSK 7-9) | una chispa quema la llanura | de una chispa nace un gran incendio | La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»). | — | pendiente |
-| 27 | 亦步亦趋 / 亦步亦趨 | yì bù yì qū | = | aprox (no está en HSK 7-9) | si él camina, camino; si él trota, troto | copiar a alguien en todo | Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: "cuando el maestro camina, yo camino; cuando trota, yo troto". | — | pendiente |
-| 28 | 雪上加霜 / 雪上加霜 | xuě shàng jiā shuāng | = | HSK 9 | escarcha sobre la nieve | una desgracia sobre otra | — | sobre llovido, mojado | pendiente |
-| 29 | 一针见血 / 一針見血 | yì zhēn jiàn xiě | yī zhēn jiàn xiě | aprox (no está en HSK 7-9) | una aguja y se ve la sangre | ir directo al punto | — | dar en el clavo | pendiente |
-| 30 | 狼吞虎咽 / 狼吞虎嚥 | láng tūn hǔ yàn | = | aprox (no está en HSK 7-9) | el lobo traga, el tigre engulle | comer con voracidad | — | comer como un desaforado | pendiente |
+| 23 | 缘木求鱼 / 緣木求魚 | yuán mù qiú yú | = | aprox (no está en HSK 7-9) | trepar a un árbol para buscar peces | intentar lograr algo con un método que no puede funcionar | Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces. | pedirle peras al olmo | pendiente |
+| 24 | 囫囵吞枣 / 囫圇吞棗 | hú lún tūn zǎo | = | aprox (no está en HSK 7-9) | tragar el dátil entero | asimilar algo de golpe, sin analizarlo ni comprenderlo | — (sin origen en la ficha: ver «Origen: a confirmar») | — | pendiente |
+| 25 | 沉鱼落雁 / 沉魚落雁 | chén yú luò yàn | = | aprox (no está en HSK 7-9) | los peces se hunden y los gansos caen | belleza extraordinaria, dicha de una mujer | La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer. | — | pendiente |
+| 26 | 星火燎原 / 星火燎原 | xīng huǒ liáo yuán | = | aprox (no está en HSK 7-9) | una chispa quema la llanura | un comienzo pequeño que termina volviéndose enorme | La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»). | — | pendiente |
+| 27 | 亦步亦趋 / 亦步亦趨 | yì bù yì qū | = | aprox (no está en HSK 7-9) | si él camina, camino; si él trota, troto | seguir a otro paso a paso, sin iniciativa propia | Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: «cuando el maestro camina, yo camino; cuando trota, yo troto». | — | pendiente |
+| 28 | 雪上加霜 / 雪上加霜 | xuě shàng jiā shuāng | = | HSK 9 | escarcha sobre la nieve | agravar una mala situación con un problema más | — | sobre llovido, mojado | pendiente |
+| 29 | 一针见血 / 一針見血 | yì zhēn jiàn xiě | yī zhēn jiàn xiě | aprox (no está en HSK 7-9) | una aguja y se ve la sangre | decir algo certero que va al fondo de la cuestión | — | dar en el clavo | pendiente |
+| 30 | 狼吞虎咽 / 狼吞虎嚥 | láng tūn hǔ yàn | = | aprox (no está en HSK 7-9) | el lobo traga, el tigre engulle | comer a toda prisa y con ansia | — | comer como un desaforado | pendiente |
 
 ## Tanda 3 · frases de ejemplo y huecos
 
@@ -135,7 +135,7 @@ La ficha muestra `origen` **solo donde se pudo dar con seguridad**; todo sigue `
 - **24 · 囫囵吞枣** — **sin origen en la ficha** · Tu nota: 白珽《湛渊静语》. No estoy seguro de que la expresión aparezca ahí (también se citan el 碧岩录 y el 朱子语类), por eso la ficha NO trae origen. A confirmar.
 - **25 · 沉鱼落雁** — ficha: «La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer.» · Tu nota: 庄子·齐物论. Agregué el matiz del texto original; a confirmar.
 - **26 · 星火燎原** — ficha: «La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).» · Tu nota: 尚书·盘庚. La forma de cuatro caracteres es posterior; a confirmar.
-- **27 · 亦步亦趋** — ficha: «Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: "cuando el maestro camina, yo camino; cuando trota, yo troto".» · Tu nota: 庄子·田子方. Texto de la ficha según tu corrección (Yan Hui le dice a Confucio); a confirmar.
+- **27 · 亦步亦趋** — ficha: «Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: «cuando el maestro camina, yo camino; cuando trota, yo troto».» · Tu nota: 庄子·田子方. Texto de la ficha según tu corrección (Yan Hui le dice a Confucio); a confirmar.
 
 ## Fuera de este PR
 
