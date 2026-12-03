@@ -7,8 +7,9 @@
        { es, emoji, badge, intro, blocks:[{n, l:[[zh,es],…]}] }
    · El tradicional (zhT) viaja en T_LINE y T_TITLE (mapas por
      índice: mismo orden que blocks/l) — horneado con opencc.
-   · Los textos clásicos son de dominio público; traducciones
-     al español: autoría propia (Huayu Diario).
+   · Los textos clásicos son de dominio público. Traducciones
+     al español: procedencia a confirmar (no se afirma autoría
+     propia; ver LICENSE-CONTENIDO.md).
    ============================================================ */
 (function () {
 "use strict";
