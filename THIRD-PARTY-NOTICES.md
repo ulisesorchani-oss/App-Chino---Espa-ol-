@@ -79,4 +79,4 @@ Solo se transcribe lo que dice cada cabecera. Los números de versión y los tit
 
 ## 5. Contenido de origen no identificado
 
-- **`classics-chengyu.js` y `tools/chengyu/` (chengyu):** según quien mantiene este repositorio, la lista de chengyu procede de una lista web sin autor identificado. El repositorio no registra la dirección ni la fecha en que se obtuvo. No se ofrece bajo la licencia propia de contenido (ver `LICENSE-CONTENIDO.md`).
+- **`classics-chengyu.js` y `tools/chengyu/` (chengyu):** Lista de 30 chengyu: la selección parte de la lista de Armando Turturici, publicada en Sapore di Cina (https://www.saporedicina.com/es/chengyu-expresiones-idiomaticas/), sin licencia declarada para el texto. Permiso no solicitado todavía. Procedencia de las glosas: a confirmar. No se ofrece bajo la licencia propia de contenido (ver `LICENSE-CONTENIDO.md`).

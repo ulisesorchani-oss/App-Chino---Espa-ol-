@@ -29,43 +29,43 @@ C["Clasicos-Chengyu"] = {
    "l": [
     [
      "独一无二",
-     "único, sin igual"
+     "irrepetible: no existe otro igual"
     ],
     [
      "成千上万",
-     "miles y miles"
+     "una cantidad enorme, de millares"
     ],
     [
      "乱七八糟",
-     "todo revuelto, un desastre"
+     "en completo desorden, hecho un caos"
     ],
     [
      "大惊小怪",
-     "asustarse por nada"
+     "alarmarse o exagerar por algo sin importancia"
     ],
     [
      "不以为然",
-     "no estar de acuerdo, no darle valor"
+     "no compartir una opinión y verla con reparo"
     ],
     [
      "彬彬有礼",
-     "educado, cortés"
+     "de trato fino y modales correctos"
     ],
     [
      "废寝忘食",
-     "olvidarse de comer y dormir por algo"
+     "entregarse a algo hasta descuidar el sueño y la comida"
     ],
     [
      "不翼而飞",
-     "desaparecer sin dejar rastro"
+     "esfumarse de repente, sin saber cómo"
     ],
     [
      "一本正经",
-     "con toda seriedad (a veces irónico)"
+     "con aire muy serio y formal (a veces con ironía)"
     ],
     [
      "胡说八道",
-     "decir disparates"
+     "hablar sin fundamento, soltar tonterías"
     ]
    ]
   },
@@ -74,43 +74,43 @@ C["Clasicos-Chengyu"] = {
    "l": [
     [
      "力不从心",
-     "las fuerzas no alcanzan para lo que uno quiere"
+     "querer hacer algo y no tener la capacidad para lograrlo"
     ],
     [
      "迫不及待",
-     "no poder esperar"
+     "estar tan ansioso que no se soporta la espera"
     ],
     [
      "轻而易举",
-     "facilísimo"
+     "que se logra sin esfuerzo"
     ],
     [
      "全心全意",
-     "de todo corazón"
+     "con dedicación completa y sincera"
     ],
     [
      "如愿以偿",
-     "ver cumplido un deseo"
+     "conseguir por fin lo que se anhelaba"
     ],
     [
      "理直气壮",
-     "con la seguridad de quien tiene razón"
+     "hablar con firmeza porque uno se sabe en lo justo"
     ],
     [
      "小心翼翼",
-     "con muchísimo cuidado"
+     "actuar con extrema cautela y atención"
     ],
     [
      "顺其自然",
-     "dejar que las cosas sigan su curso"
+     "no forzar nada y aceptar cómo se dan las cosas"
     ],
     [
      "依依不舍",
-     "no querer separarse"
+     "sentir pena al despedirse y querer quedarse"
     ],
     [
      "与众不同",
-     "distinto a los demás"
+     "que se destaca por no parecerse al resto"
     ]
    ]
   },
@@ -119,7 +119,7 @@ C["Clasicos-Chengyu"] = {
    "l": [
     [
      "塞翁失马",
-     "una desgracia puede traer algo bueno (la frase sigue 焉知非福)"
+     "un revés puede ocultar un beneficio (la frase sigue 焉知非福)"
     ],
     [
      "对牛弹琴",
@@ -127,35 +127,35 @@ C["Clasicos-Chengyu"] = {
     ],
     [
      "缘木求鱼",
-     "buscar algo por el camino equivocado"
+     "intentar lograr algo con un método que no puede funcionar"
     ],
     [
      "囫囵吞枣",
-     "tragar sin masticar: aprender sin entender"
+     "asimilar algo de golpe, sin analizarlo ni comprenderlo"
     ],
     [
      "沉鱼落雁",
-     "belleza deslumbrante (de una mujer)"
+     "belleza extraordinaria, dicha de una mujer"
     ],
     [
      "星火燎原",
-     "de una chispa nace un gran incendio"
+     "un comienzo pequeño que termina volviéndose enorme"
     ],
     [
      "亦步亦趋",
-     "copiar a alguien en todo"
+     "seguir a otro paso a paso, sin iniciativa propia"
     ],
     [
      "雪上加霜",
-     "una desgracia sobre otra"
+     "agravar una mala situación con un problema más"
     ],
     [
      "一针见血",
-     "ir directo al punto"
+     "decir algo certero que va al fondo de la cuestión"
     ],
     [
      "狼吞虎咽",
-     "comer con voracidad"
+     "comer a toda prisa y con ansia"
     ]
    ]
   }
@@ -169,7 +169,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "dú yī wú èr",
   "nivel": "HSK 7",
   "literal": "uno solo, no hay un segundo",
-  "significado": "único, sin igual",
+  "significado": "irrepetible: no existe otro igual",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -185,7 +185,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "chéng qiān shàng wàn",
   "nivel": "HSK 7",
   "literal": "llegar a miles, subir a decenas de miles",
-  "significado": "miles y miles",
+  "significado": "una cantidad enorme, de millares",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -201,7 +201,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "luàn qī bā zāo",
   "nivel": "HSK 8",
   "literal": "desorden, siete, ocho, echado a perder",
-  "significado": "todo revuelto, un desastre",
+  "significado": "en completo desorden, hecho un caos",
   "origen": null,
   "equivalente": "patas para arriba",
   "ej": {
@@ -217,7 +217,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "dà jīng xiǎo guài",
   "nivel": "HSK 7",
   "literal": "sobresaltarse mucho, extrañarse por poco",
-  "significado": "asustarse por nada",
+  "significado": "alarmarse o exagerar por algo sin importancia",
   "origen": null,
   "equivalente": "hacer una tormenta en un vaso de agua",
   "ej": {
@@ -233,7 +233,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "bù yǐ wéi rán",
   "nivel": "HSK 7",
   "literal": "no considerarlo correcto",
-  "significado": "no estar de acuerdo, no darle valor",
+  "significado": "no compartir una opinión y verla con reparo",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -249,7 +249,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "bīn bīn yǒu lǐ",
   "nivel": "HSK 7",
   "literal": "refinado, con cortesía",
-  "significado": "educado, cortés",
+  "significado": "de trato fino y modales correctos",
   "origen": "Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn».",
   "equivalente": null,
   "ej": {
@@ -265,7 +265,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "fèi qǐn wàng shí",
   "nivel": "HSK 7",
   "literal": "dejar el dormir, olvidar el comer",
-  "significado": "olvidarse de comer y dormir por algo",
+  "significado": "entregarse a algo hasta descuidar el sueño y la comida",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -281,7 +281,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "bú yì ér fēi",
   "nivel": "HSK 7",
   "literal": "no tener alas y volar",
-  "significado": "desaparecer sin dejar rastro",
+  "significado": "esfumarse de repente, sin saber cómo",
   "origen": null,
   "equivalente": "se lo tragó la tierra",
   "ej": {
@@ -297,7 +297,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "yì běn zhèng jīng",
   "nivel": "aprox",
   "literal": "uno, base, recto, formal",
-  "significado": "con toda seriedad (a veces irónico)",
+  "significado": "con aire muy serio y formal (a veces con ironía)",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -313,7 +313,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "hú shuō bā dào",
   "nivel": "aprox",
   "literal": "hablar al azar, ocho caminos",
-  "significado": "decir disparates",
+  "significado": "hablar sin fundamento, soltar tonterías",
   "origen": null,
   "equivalente": "decir pavadas",
   "ej": {
@@ -329,7 +329,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "lì bù cóng xīn",
   "nivel": "HSK 8",
   "literal": "la fuerza no sigue al deseo",
-  "significado": "las fuerzas no alcanzan para lo que uno quiere",
+  "significado": "querer hacer algo y no tener la capacidad para lograrlo",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -345,7 +345,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "pò bù jí dài",
   "nivel": "HSK 8",
   "literal": "apremiado, no alcanza a esperar",
-  "significado": "no poder esperar",
+  "significado": "estar tan ansioso que no se soporta la espera",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -361,7 +361,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "qīng ér yì jǔ",
   "nivel": "HSK 8",
   "literal": "ligero y fácil de levantar",
-  "significado": "facilísimo",
+  "significado": "que se logra sin esfuerzo",
   "origen": null,
   "equivalente": "pan comido",
   "ej": {
@@ -377,7 +377,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "quán xīn quán yì",
   "nivel": "HSK 8",
   "literal": "todo el corazón, toda la intención",
-  "significado": "de todo corazón",
+  "significado": "con dedicación completa y sincera",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -393,7 +393,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "rú yuàn yǐ cháng",
   "nivel": "HSK 8",
   "literal": "conforme al deseo, quedar compensado",
-  "significado": "ver cumplido un deseo",
+  "significado": "conseguir por fin lo que se anhelaba",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -409,7 +409,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "lǐ zhí qì zhuàng",
   "nivel": "HSK 8",
   "literal": "razón recta, ánimo fuerte",
-  "significado": "con la seguridad de quien tiene razón",
+  "significado": "hablar con firmeza porque uno se sabe en lo justo",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -425,7 +425,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "xiǎo xīn yì yì",
   "nivel": "HSK 9",
   "literal": "cuidado, cauteloso y reverente",
-  "significado": "con muchísimo cuidado",
+  "significado": "actuar con extrema cautela y atención",
   "origen": "Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso.",
   "equivalente": "con pies de plomo",
   "ej": {
@@ -441,7 +441,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "shùn qí zì rán",
   "nivel": "HSK 9",
   "literal": "seguir su propia naturaleza",
-  "significado": "dejar que las cosas sigan su curso",
+  "significado": "no forzar nada y aceptar cómo se dan las cosas",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -457,7 +457,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "yī yī bù shě",
   "nivel": "HSK 9",
   "literal": "apegado, apegado, sin poder soltar",
-  "significado": "no querer separarse",
+  "significado": "sentir pena al despedirse y querer quedarse",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -473,7 +473,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "yǔ zhòng bù tóng",
   "nivel": "HSK 9",
   "literal": "no igual a la multitud",
-  "significado": "distinto a los demás",
+  "significado": "que se destaca por no parecerse al resto",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -489,7 +489,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "sài wēng shī mǎ",
   "nivel": "aprox",
   "literal": "el viejo de la frontera pierde un caballo",
-  "significado": "una desgracia puede traer algo bueno (la frase sigue 焉知非福)",
+  "significado": "un revés puede ocultar un beneficio (la frase sigue 焉知非福)",
   "origen": "Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno.",
   "equivalente": "no hay mal que por bien no venga",
   "ej": {
@@ -521,7 +521,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "yuán mù qiú yú",
   "nivel": "aprox",
   "literal": "trepar a un árbol para buscar peces",
-  "significado": "buscar algo por el camino equivocado",
+  "significado": "intentar lograr algo con un método que no puede funcionar",
   "origen": "Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces.",
   "equivalente": "pedirle peras al olmo",
   "ej": {
@@ -537,7 +537,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "hú lún tūn zǎo",
   "nivel": "aprox",
   "literal": "tragar el dátil entero",
-  "significado": "tragar sin masticar: aprender sin entender",
+  "significado": "asimilar algo de golpe, sin analizarlo ni comprenderlo",
   "origen": null,
   "equivalente": null,
   "ej": {
@@ -553,7 +553,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "chén yú luò yàn",
   "nivel": "aprox",
   "literal": "los peces se hunden y los gansos caen",
-  "significado": "belleza deslumbrante (de una mujer)",
+  "significado": "belleza extraordinaria, dicha de una mujer",
   "origen": "La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer.",
   "equivalente": null,
   "ej": {
@@ -569,7 +569,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "xīng huǒ liáo yuán",
   "nivel": "aprox",
   "literal": "una chispa quema la llanura",
-  "significado": "de una chispa nace un gran incendio",
+  "significado": "un comienzo pequeño que termina volviéndose enorme",
   "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
   "equivalente": null,
   "ej": {
@@ -585,8 +585,8 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "yì bù yì qū",
   "nivel": "aprox",
   "literal": "si él camina, camino; si él trota, troto",
-  "significado": "copiar a alguien en todo",
-  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: \"cuando el maestro camina, yo camino; cuando trota, yo troto\".",
+  "significado": "seguir a otro paso a paso, sin iniciativa propia",
+  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: «cuando el maestro camina, yo camino; cuando trota, yo troto».",
   "equivalente": null,
   "ej": {
    "zh": "他做什么都模仿老师，亦步亦趋。",
@@ -601,7 +601,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "xuě shàng jiā shuāng",
   "nivel": "HSK 9",
   "literal": "escarcha sobre la nieve",
-  "significado": "una desgracia sobre otra",
+  "significado": "agravar una mala situación con un problema más",
   "origen": null,
   "equivalente": "sobre llovido, mojado",
   "ej": {
@@ -617,7 +617,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "yì zhēn jiàn xiě",
   "nivel": "aprox",
   "literal": "una aguja y se ve la sangre",
-  "significado": "ir directo al punto",
+  "significado": "decir algo certero que va al fondo de la cuestión",
   "origen": null,
   "equivalente": "dar en el clavo",
   "ej": {
@@ -633,7 +633,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "py": "láng tūn hǔ yàn",
   "nivel": "aprox",
   "literal": "el lobo traga, el tigre engulle",
-  "significado": "comer con voracidad",
+  "significado": "comer a toda prisa y con ansia",
   "origen": null,
   "equivalente": "comer como un desaforado",
   "ej": {

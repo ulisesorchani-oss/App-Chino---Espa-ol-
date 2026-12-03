@@ -45,7 +45,7 @@ Estos contenidos **no** se ofrecen bajo CC BY-SA 4.0 en este archivo:
 
 | Qué | Motivo |
 |---|---|
-| `classics-chengyu.js` y `tools/chengyu/` | Proceden, según el titular, de una lista web sin autor identificado (ver `THIRD-PARTY-NOTICES.md`) |
+| `classics-chengyu.js` y `tools/chengyu/` | Lista de 30 chengyu: la selección parte de la lista de Armando Turturici, publicada en Sapore di Cina (https://www.saporedicina.com/es/chengyu-expresiones-idiomaticas/), sin licencia declarada para el texto. Permiso no solicitado todavía. Procedencia de las glosas: a confirmar. Ver `THIRD-PARTY-NOTICES.md`. |
 | `classics-datong.js` y `tools/clasico-datong/` | La autoría del PDF de origen está por confirmar |
 | El texto chino de `classics.js` y de los módulos `Clasicos-*` de `data-embedded.js` | Obras antiguas de dominio público |
 | Las traducciones al español de los clásicos (`classics.js` y los módulos `Clasicos-*` de `data-embedded.js`) | No cubierto: procedencia a confirmar |
