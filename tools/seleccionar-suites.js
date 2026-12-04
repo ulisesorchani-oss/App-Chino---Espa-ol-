@@ -172,7 +172,7 @@ function resumenMd(r, titulo) {
 }
 
 // ── git ──
-const git = (args) => cp.execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+const git = (args) => cp.execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 function archivosDelRango(rango) {
     const out = git(['diff', '--no-renames', '--name-status', rango]).trim();
     const arch = out ? out.split('\n').map(l => l.split('\t')[1]) : [];
@@ -200,12 +200,14 @@ if (require.main === module) {
     if (val('--historial')) {
         const n = parseInt(val('--historial'), 10);
         const merges = git(['log', '--first-parent', '--merges', '-n', String(n), '--format=%H%x09%P%x09%s']).trim().split('\n').filter(Boolean).map(l => l.split('\t'));
-        let completas = 0; const porArchivo = {}, soloPor = {}, filas = [];
+        let completas = 0, omitidos = 0; const porArchivo = {}, soloPor = {}, filas = [];
         for (const [h, padres, asunto] of merges) {
             const [p1, p2] = padres.split(' ');
             if (!p2) continue;
             const num = (/#(\d+)/.exec(asunto) || [])[1] || h.slice(0, 7);
-            const r = decidir({ archivos: archivosDelRango(p1 + '...' + p2), mapa: ctx.mapa, catalogo: ctx.catalogo, menciones: ctx.menciones, duraciones: ctx.duraciones });
+            let r;
+            try { r = decidir({ archivos: archivosDelRango(p1 + '...' + p2), mapa: ctx.mapa, catalogo: ctx.catalogo, menciones: ctx.menciones, duraciones: ctx.duraciones }); }
+            catch (e) { filas.push('#' + num + ' (se omite: la rama no tiene base común con main, p. ej. historias unidas)'); omitidos++; continue; }
             if (r.modo === 'completa') {
                 completas++;
                 const dec = r.archivos.filter(a => a.tipo === 'completa' || a.tipo === 'desconocido');
@@ -215,7 +217,7 @@ if (require.main === module) {
             filas.push('#' + num + ' ' + r.modo.padEnd(9) + ' ' + (r.modo === 'completa' ? r.motivo : r.suites.length + ' suites · ≈' + Math.round(r.segundos_parte_mas_larga / 60 * 10) / 10 + ' min la parte más larga'));
         }
         console.log(filas.join('\n'));
-        console.log('\n' + completas + ' de ' + filas.length + ' PRs habrían corrido la batería completa. Archivos que más la dispararon:');
+        console.log('\n' + completas + ' de ' + (filas.length - omitidos) + ' PRs habrían corrido la batería completa. Archivos que más la dispararon:');
         Object.entries(porArchivo).sort((a, b) => b[1] - a[1]).forEach(([f, c]) => console.log('  ' + String(c).padStart(3) + '  ' + f + (soloPor[f] ? '   (en ' + soloPor[f] + ' fue el ÚNICO archivo que la disparó)' : '')));
         process.exit(0);
     }
