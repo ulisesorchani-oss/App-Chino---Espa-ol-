@@ -1,0 +1,433 @@
+{
+ "_nota": "Mapa de suites para la CI selectiva (lo lee tools/seleccionar-suites.js; lo valida tools/check-mapa-suites.js, que está en el grupo base). Una suite sale en un PR por: (1) el ÁREA del archivo que cambió, (2) mención directa del archivo en el código de la suite (automático), (3) cambio de su propio archivo. Sobre eso siempre corre `base`. Un archivo que ninguna regla conoce → batería COMPLETA. Al agregar una suite hay que declararla acá (en `base` o en alguna área): si no, check-mapa-suites da rojo. Patrones: `*` no cruza «/», `**` sí. Ver tests/README.md.",
+ "base": [
+  "tools/check-undef",
+  "tools/check-chengyu",
+  "tools/check-datong",
+  "tools/check-familia",
+  "tools/check-ninos",
+  "tools/check-keywords",
+  "tools/check-maquinas",
+  "tools/check-audio-matriz",
+  "tools/check-readings",
+  "tools/check-mapa-suites",
+  "tools/test-seleccionar-suites",
+  "zhuyin-conversor",
+  "api-tts",
+  "vercelignore",
+  "creditos-avisos",
+  "pinyin-particulas",
+  "pinyin-correcciones",
+  "enter-ime",
+  "escritura-pinyin",
+  "podcast-frases",
+  "oracion-tonos-escape",
+  "hoja-contador-ajustes",
+  "tts-service-worker",
+  "onboarding",
+  "rotulos-barra"
+ ],
+ "completa": [
+  "app.js",
+  "index.html",
+  "style.css",
+  "config.js",
+  "text-utils.js",
+  "state-machine.js",
+  "nav.js",
+  "srs.js",
+  "stats.js",
+  "audio-tts.js",
+  "pinyin-familias.js",
+  "data-embedded.js",
+  "dict-mini.js",
+  "dict.js",
+  "*.min.js",
+  "data/*.json",
+  "data/**/*.json",
+  "requirements.txt",
+  "manifest.json",
+  ".github/workflows/bateria.yml",
+  "tests/run-all.js",
+  "tests/run-paralelo.js",
+  "tests/lib/**",
+  "tools/seleccionar-suites.js",
+  "tests/mapa-suites.json"
+ ],
+ "solo-version": {
+  "archivos": [
+   "sw.js",
+   "index.html"
+  ],
+  "area": "service worker",
+  "_nota": "Si el diff de estos archivos toca SOLO la línea `const VERSION =` (sw.js) o SOLO el valor de `?v=` (index.html), no dispara la completa: corre el área indicada. index.html con cualquier otro cambio → completa."
+ },
+ "solo-completa": {
+  "_nota": "Suites cuyo código fuente depende SOLO de archivos del núcleo (los de `completa`: un cambio ahí ya dispara la batería completa), así que corren en la completa. Cada una lleva en `motivos` por qué no tiene área: check-mapa-suites da rojo si falta o si la suite figura también en la base o en un área. Todas las suites de navegador cargan la app entera: un error de carga de un módulo lo agarra el grupo base; acá cuenta solo lo que la suite ejercita. Si una de estas pasa a depender de un archivo de área, se mueve a esa área.",
+  "suites": [
+   "entrenar-grilla",
+   "racha-singular",
+   "reset-progreso",
+   "un-solo-audio-srs"
+  ],
+  "motivos": {
+   "entrenar-grilla": "Prueba la grilla de las 5 tarjetas de Entrenar (1/2 columnas, última a ancho completo, sin superposición) en 320-600 px y en los dos modos. Qué tarjeta se ve lo decide app.js (setMode / show) y cómo se acomoda, style.css; los botones están en index.html. exam-practice.js, podcast.js, minimal-pairs.js y free-talk.js solo les enganchan el clic y la suite no hace clic. Revisado a mano el 2026-12-04, no solo por menciones.",
+   "racha-singular": "Modal de estadísticas (stats.js: .st-hero) y chip 🔥 de la cabecera (app.js), con ac_stats_v1 sembrado. No abre nada de ningún módulo de área; la mención de #header-streak en onboarding.js es un comentario sobre una lista blanca. Revisado a mano el 2026-12-04.",
+   "reset-progreso": "«Borrar progreso» (app.js: #btn-reset, ac_session_v1, anillo y tarjeta del día) y ac_stats_v1 (stats.js). No usa lecciones, lector ni otro módulo; classics-reader.js nombra #sentence-card, pero la suite solo lee/oculta esa tarjeta ella misma. Revisado a mano el 2026-12-04.",
+   "un-solo-audio-srs": "Repaso (srs.js: srsSpeak, doGrade, srsClose) y el audio compartido (audio-tts.js), con el TTS simulado. La «voz ajena» (la del Lector) la simula el propio test con speechSynthesis.speak: no ejercita reader.js (stopReader() está protegido con typeof en srs.js). Revisado a mano el 2026-12-04."
+  }
+ },
+ "areas": [
+  {
+   "n": "service worker",
+   "archivos": [
+    "sw.js",
+    "sw-aviso.js"
+   ],
+   "suites": [
+    "sw-aviso-version",
+    "tts-service-worker",
+    "vercelignore",
+    "creditos-avisos"
+   ]
+  },
+  {
+   "n": "publicación (Vercel)",
+   "archivos": [
+    ".vercelignore",
+    "vercel.json",
+    ".well-known/**"
+   ],
+   "suites": [
+    "vercelignore"
+   ]
+  },
+  {
+   "n": "chengyu",
+   "archivos": [
+    "classics-chengyu.js",
+    "tools/chengyu/**",
+    "tools/build-chengyu.js",
+    "tools/check-chengyu.js",
+    "docs/revision-chengyu.md"
+   ],
+   "suites": [
+    "clasico-chengyu",
+    "clasico-datong",
+    "tools/check-chengyu",
+    "tools/test-classics-cq",
+    "rotulos-barra",
+    "hoja-modulos"
+   ]
+  },
+  {
+   "n": "datong",
+   "archivos": [
+    "classics-datong.js",
+    "tools/clasico-datong/**",
+    "tools/build-datong.js",
+    "tools/check-datong.js",
+    "docs/revision-datong.md"
+   ],
+   "suites": [
+    "clasico-datong",
+    "tools/check-datong",
+    "tools/test-classics-cq"
+   ]
+  },
+  {
+   "n": "clásicos (núcleo)",
+   "archivos": [
+    "classics.js",
+    "classics-reader.js"
+   ],
+   "suites": [
+    "clasico-chengyu",
+    "clasico-datong",
+    "tools/check-chengyu",
+    "tools/check-datong",
+    "tools/test-classics-cq",
+    "un-solo-audio-clasicos-lecciones-examen",
+    "hoja-modulos",
+    "diaria-practicar",
+    "rotulos-barra",
+    "navegacion-tanda1"
+   ]
+  },
+  {
+   "n": "familia",
+   "archivos": [
+    "lessons-familia.js",
+    "familia-ui.js",
+    "tools/lecciones-familia/**",
+    "tools/build-familia.js",
+    "tools/check-familia.js",
+    "docs/revision-familia.md"
+   ],
+   "suites": [
+    "lecciones-familia",
+    "tools/check-familia",
+    "zhuyin-conversor"
+   ]
+  },
+  {
+   "n": "lecciones graduadas",
+   "archivos": [
+    "lessons.js",
+    "lessons-tocfl.js",
+    "lessons-extra.js",
+    "lessons-dele.js",
+    "lessons-graduated.js",
+    "pinyin-tocfl.js"
+   ],
+   "suites": [
+    "lecciones-familia",
+    "lecciones-nombres",
+    "lecciones-tocfl-contraste",
+    "glosario-tocfl",
+    "keywords-hsk",
+    "keywords-lecciones",
+    "tocfl-menu-lecciones",
+    "aprender-simple",
+    "escritura-tradicional",
+    "escritura-pinyin",
+    "voz-lecciones",
+    "lecturas-lista",
+    "un-solo-audio-clasicos-lecciones-examen",
+    "tools/check-keywords",
+    "tools/test-dele-layout",
+    "tools/test-speak-es",
+    "tools/test-lessons-listen",
+    "tools/test-lecturas-ui",
+    "ajustes-velocidad",
+    "css-accesibilidad",
+    "navegacion-tanda1",
+    "segmentador",
+    "selector-nivel-botones"
+   ]
+  },
+  {
+   "n": "niños",
+   "archivos": [
+    "lessons-ninos.js",
+    "ninos-ui.js",
+    "ninos-sonidos.js",
+    "tools/gen-ninos-imagenes.js"
+   ],
+   "suites": [
+    "ninos-pantalla",
+    "ninos-sonidos",
+    "hoja-ninos",
+    "tools/check-ninos"
+   ]
+  },
+  {
+   "n": "lecturas / examen",
+   "archivos": [
+    "readings-*.js",
+    "exam-practice.js",
+    "exam-items.js",
+    "tools/lecturas-examen/**",
+    "tools/build-readings-examen.js",
+    "tools/check-readings.js",
+    "tools/test-lecturas-ui.js"
+   ],
+   "suites": [
+    "lectura-hsk5-ruido",
+    "lecturas-qzh",
+    "lecturas-lista",
+    "lecturas-tocfl-b1",
+    "practica-lecturas",
+    "practica-hsk4",
+    "practica-generadores",
+    "practica-atras",
+    "tools/check-readings",
+    "tools/test-lecturas-ui",
+    "un-solo-audio-clasicos-lecciones-examen",
+    "navegacion-tanda2",
+    "ordenar-banco"
+   ]
+  },
+  {
+   "n": "lector libre",
+   "archivos": [
+    "reader.js"
+   ],
+   "suites": [
+    "lector-oro",
+    "lector-mutaciones",
+    "aviso-voz-falso",
+    "audio-corte-tardio",
+    "un-solo-audio-clasicos-lecciones-examen",
+    "tools/check-maquinas",
+    "muestra-un-solo-audio",
+    "segmentador"
+   ]
+  },
+  {
+   "n": "podcast",
+   "archivos": [
+    "podcast.js"
+   ],
+   "suites": [
+    "podcast-oro",
+    "podcast-carga-fallida",
+    "podcast-frases",
+    "aviso-voz-falso",
+    "audio-corte-tardio",
+    "tools/check-maquinas",
+    "navegacion-tanda1"
+   ]
+  },
+  {
+   "n": "escuchar todo",
+   "archivos": [
+    "lessons-listen.js",
+    "tools/gen-maquinas.js"
+   ],
+   "suites": [
+    "escuchar-todo-oro",
+    "escuchar-todo-mutaciones",
+    "lecciones-escuchar-fallos",
+    "aviso-voz-falso",
+    "audio-corte-tardio",
+    "tools/test-lessons-listen",
+    "tools/check-maquinas",
+    "velocidad-05"
+   ]
+  },
+  {
+   "n": "pronunciación libre y grabación",
+   "archivos": [
+    "free-talk.js",
+    "VoiceRecorder.js",
+    "voice-evaluator.js",
+    "pitch-analyzer.js"
+   ],
+   "suites": [
+    "freetalk-play-grabando",
+    "pinyin-libre",
+    "un-solo-audio-diaria-freetalk",
+    "un-solo-audio-voicerecorder",
+    "tools/check-audio-matriz",
+    "navegacion-tanda2"
+   ]
+  },
+  {
+   "n": "diaria",
+   "archivos": [
+    "daily-stories.js"
+   ],
+   "suites": [
+    "un-solo-audio-diaria-freetalk",
+    "diaria-practicar",
+    "tools/check-audio-matriz",
+    "navegacion-tanda1"
+   ]
+  },
+  {
+   "n": "hoja A4",
+   "archivos": [
+    "module-sheet.js",
+    "trazos.js"
+   ],
+   "suites": [
+    "hoja-modulos",
+    "hoja-contador-ajustes",
+    "hoja-escritura-modulo",
+    "hoja-ninos",
+    "escritura-tradicional",
+    "escribir-a-mano-escritura",
+    "repaso-escritura",
+    "navegacion-tanda1",
+    "navegacion-tanda2"
+   ]
+  },
+  {
+   "n": "onboarding y ayudas",
+   "archivos": [
+    "onboarding.js",
+    "feature-tips.js",
+    "placement-test.js",
+    "minimal-pairs.js",
+    "personal-lessons.js",
+    "karaoke.js"
+   ],
+   "suites": [
+    "onboarding",
+    "hover-tactil",
+    "practica-atras",
+    "rotulos-barra",
+    "clasico-chengyu",
+    "aprender-simple",
+    "entrenar",
+    "navegacion-tanda1",
+    "navegacion-tanda2"
+   ]
+  },
+  {
+   "n": "voz (servidor)",
+   "archivos": [
+    "api/**",
+    "serve.py",
+    "tests/api-tts/**",
+    "tools/medir-tts.js"
+   ],
+   "suites": [
+    "api-tts",
+    "velocidad-05",
+    "velocidad-05-mutaciones",
+    "muestra-de-voz",
+    "voz-no-disponible"
+   ]
+  },
+  {
+   "n": "mutaciones de pinyin-particulas",
+   "archivos": [
+    "tests/pinyin-particulas.test.js"
+   ],
+   "suites": [
+    "pinyin-particulas-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de escuchar-todo-oro",
+   "archivos": [
+    "tests/escuchar-todo-oro.test.js"
+   ],
+   "suites": [
+    "escuchar-todo-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de lector-oro",
+   "archivos": [
+    "tests/lector-oro.test.js"
+   ],
+   "suites": [
+    "lector-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de velocidad-05",
+   "archivos": [
+    "tests/velocidad-05.test.js"
+   ],
+   "suites": [
+    "velocidad-05-mutaciones"
+   ]
+  }
+ ],
+ "sin-suites": [
+  "docs/**",
+  "*.md",
+  "**/*.md",
+  "LICENSE*",
+  "tools/video-guia/**",
+  "tests/data/**",
+  "tests/duraciones.json",
+  ".gitignore",
+  "diag-voz.html",
+  ".github/workflows/gemini-revision.yml"
+ ]
+}
