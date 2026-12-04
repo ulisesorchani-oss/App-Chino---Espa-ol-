@@ -18,140 +18,155 @@ C["Clasicos-Chengyu"] = {
  "badge": "chengyu",
  "badgeTxt": "expresiones de cuatro caracteres",
  "badgeCard": "chengyu",
- "meta": "3 tandas · 30 chengyu",
+ "meta": "6 temas · 30 chengyu",
  "intro": "Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Repasar.",
  "zh": "成语",
  "zhT": "成語",
  "py": "chéngyǔ",
  "blocks": [
   {
-   "n": "第一组 · Tanda 1",
-   "l": [
-    [
-     "独一无二",
-     "irrepetible: no existe otro igual"
-    ],
-    [
-     "成千上万",
-     "una cantidad enorme, de millares"
-    ],
-    [
-     "乱七八糟",
-     "en completo desorden, hecho un caos"
-    ],
-    [
-     "大惊小怪",
-     "alarmarse o exagerar por algo sin importancia"
-    ],
-    [
-     "不以为然",
-     "no compartir una opinión y verla con reparo"
-    ],
-    [
-     "彬彬有礼",
-     "de trato fino y modales correctos"
-    ],
-    [
-     "废寝忘食",
-     "entregarse a algo hasta descuidar el sueño y la comida"
-    ],
-    [
-     "不翼而飞",
-     "esfumarse de repente, sin saber cómo"
-    ],
-    [
-     "一本正经",
-     "con aire muy serio y formal (a veces con ironía)"
-    ],
-    [
-     "胡说八道",
-     "hablar sin fundamento, soltar tonterías"
-    ]
-   ]
-  },
-  {
-   "n": "第二组 · Tanda 2",
-   "l": [
-    [
-     "力不从心",
-     "querer hacer algo y no tener la capacidad para lograrlo"
-    ],
-    [
-     "迫不及待",
-     "estar tan ansioso que no se soporta la espera"
-    ],
-    [
-     "轻而易举",
-     "que se logra sin esfuerzo"
-    ],
-    [
-     "全心全意",
-     "con dedicación completa y sincera"
-    ],
-    [
-     "如愿以偿",
-     "conseguir por fin lo que se anhelaba"
-    ],
-    [
-     "理直气壮",
-     "hablar con firmeza porque uno se sabe en lo justo"
-    ],
-    [
-     "小心翼翼",
-     "actuar con extrema cautela y atención"
-    ],
-    [
-     "顺其自然",
-     "no forzar nada y aceptar cómo se dan las cosas"
-    ],
-    [
-     "依依不舍",
-     "sentir pena al despedirse y querer quedarse"
-    ],
-    [
-     "与众不同",
-     "que se destaca por no parecerse al resto"
-    ]
-   ]
-  },
-  {
-   "n": "第三组 · Tanda 3",
+   "n": "🌿 人生与命运 · La vida y el destino",
    "l": [
     [
      "塞翁失马",
      "un revés puede ocultar un beneficio (la frase sigue 焉知非福)"
     ],
     [
-     "对牛弹琴",
-     "hablarle a quien no puede entender"
-    ],
-    [
-     "缘木求鱼",
-     "intentar lograr algo con un método que no puede funcionar"
-    ],
-    [
-     "囫囵吞枣",
-     "asimilar algo de golpe, sin analizarlo ni comprenderlo"
-    ],
-    [
-     "沉鱼落雁",
-     "belleza extraordinaria, dicha de una mujer"
-    ],
-    [
-     "星火燎原",
-     "un comienzo pequeño que termina volviéndose enorme"
-    ],
-    [
-     "亦步亦趋",
-     "seguir a otro paso a paso, sin iniciativa propia"
+     "顺其自然",
+     "no forzar nada y aceptar cómo se dan las cosas"
     ],
     [
      "雪上加霜",
      "agravar una mala situación con un problema más"
     ],
     [
+     "力不从心",
+     "querer hacer algo y no tener la capacidad para lograrlo"
+    ],
+    [
+     "如愿以偿",
+     "conseguir por fin lo que se anhelaba"
+    ]
+   ]
+  },
+  {
+   "n": "😮 惊讶与情感 · Sorpresas y emociones",
+   "l": [
+    [
+     "大惊小怪",
+     "alarmarse o exagerar por algo sin importancia"
+    ],
+    [
+     "不翼而飞",
+     "esfumarse de repente, sin saber cómo"
+    ],
+    [
+     "迫不及待",
+     "estar tan ansioso que no se soporta la espera"
+    ],
+    [
+     "依依不舍",
+     "sentir pena al despedirse y querer quedarse"
+    ]
+   ]
+  },
+  {
+   "n": "🤔 学习与努力 · Aprender y esforzarse",
+   "l": [
+    [
+     "囫囵吞枣",
+     "asimilar algo de golpe, sin analizarlo ni comprenderlo"
+    ],
+    [
+     "废寝忘食",
+     "entregarse a algo hasta descuidar el sueño y la comida"
+    ],
+    [
+     "全心全意",
+     "con dedicación completa y sincera"
+    ],
+    [
+     "轻而易举",
+     "que se logra sin esfuerzo"
+    ],
+    [
+     "星火燎原",
+     "un comienzo pequeño que termina volviéndose enorme"
+    ]
+   ]
+  },
+  {
+   "n": "⚠️ 警示 · Advertencias",
+   "l": [
+    [
+     "缘木求鱼",
+     "intentar lograr algo con un método que no puede funcionar"
+    ],
+    [
+     "亦步亦趋",
+     "seguir a otro paso a paso, sin iniciativa propia"
+    ],
+    [
+     "对牛弹琴",
+     "hablarle a quien no puede entender"
+    ],
+    [
+     "小心翼翼",
+     "actuar con extrema cautela y atención"
+    ]
+   ]
+  },
+  {
+   "n": "🗣️ 说话与看法 · Hablar y opinar",
+   "l": [
+    [
+     "胡说八道",
+     "hablar sin fundamento, soltar tonterías"
+    ],
+    [
      "一针见血",
      "decir algo certero que va al fondo de la cuestión"
+    ],
+    [
+     "不以为然",
+     "no compartir una opinión y verla con reparo"
+    ],
+    [
+     "理直气壮",
+     "hablar con firmeza porque uno se sabe en lo justo"
+    ],
+    [
+     "一本正经",
+     "con aire muy serio y formal (a veces con ironía)"
+    ]
+   ]
+  },
+  {
+   "n": "👀 描写人与事 · Describir personas y cosas",
+   "l": [
+    [
+     "独一无二",
+     "irrepetible: no existe otro igual"
+    ],
+    [
+     "与众不同",
+     "que se destaca por no parecerse al resto"
+    ],
+    [
+     "彬彬有礼",
+     "de trato fino y modales correctos"
+    ],
+    [
+     "沉鱼落雁",
+     "belleza extraordinaria, dicha de una mujer"
+    ],
+    [
+     "乱七八糟",
+     "en completo desorden, hecho un caos"
+    ],
+    [
+     "成千上万",
+     "una cantidad enorme, de millares"
     ],
     [
      "狼吞虎咽",
@@ -161,280 +176,24 @@ C["Clasicos-Chengyu"] = {
   }
  ]
 };
-T.line["Clasicos-Chengyu"] = ["獨一無二","成千上萬","亂七八糟","大驚小怪","不以為然","彬彬有禮","廢寢忘食","不翼而飛","一本正經","胡說八道","力不從心","迫不及待","輕而易舉","全心全意","如願以償","理直氣壯","小心翼翼","順其自然","依依不捨","與眾不同","塞翁失馬","對牛彈琴","緣木求魚","囫圇吞棗","沉魚落雁","星火燎原","亦步亦趨","雪上加霜","一針見血","狼吞虎嚥"];
-T.label["Clasicos-Chengyu"] = ["第一組 · Tanda 1","第二組 · Tanda 2","第三組 · Tanda 3"];
+T.line["Clasicos-Chengyu"] = ["塞翁失馬","順其自然","雪上加霜","力不從心","如願以償","大驚小怪","不翼而飛","迫不及待","依依不捨","囫圇吞棗","廢寢忘食","全心全意","輕而易舉","星火燎原","緣木求魚","亦步亦趨","對牛彈琴","小心翼翼","胡說八道","一針見血","不以為然","理直氣壯","一本正經","獨一無二","與眾不同","彬彬有禮","沉魚落雁","亂七八糟","成千上萬","狼吞虎嚥"];
+T.label["Clasicos-Chengyu"] = ["🌿 人生與命運 · La vida y el destino","😮 驚訝與情感 · Sorpresas y emociones","🤔 學習與努力 · Aprender y esforzarse","⚠️ 警示 · Advertencias","🗣️ 說話與看法 · Hablar y opinar","👀 描寫人與事 · Describir personas y cosas"];
 window.CLASSIC_FICHA = window.CLASSIC_FICHA || {};
 window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
  {
-  "py": "dú yī wú èr",
-  "nivel": "HSK 7",
-  "literal": "uno solo, no hay un segundo",
-  "significado": "irrepetible: no existe otro igual",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "这幅画独一无二，世界上只有这一幅。",
-   "zhT": "這幅畫獨一無二，世界上只有這一幅。",
-   "py": "zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu zhè yì fú 。",
-   "es": "Este cuadro es único: en el mundo hay uno solo."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "chéng qiān shàng wàn",
-  "nivel": "HSK 7",
-  "literal": "llegar a miles, subir a decenas de miles",
-  "significado": "una cantidad enorme, de millares",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "每年有成千上万的游客来这里看海。",
-   "zhT": "每年有成千上萬的遊客來這裡看海。",
-   "py": "měi nián yǒu chéng qiān shàng wàn de yóu kè lái zhè lǐ kàn hǎi 。",
-   "es": "Todos los años vienen miles y miles de turistas a ver el mar."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "luàn qī bā zāo",
-  "nivel": "HSK 8",
-  "literal": "desorden, siete, ocho, echado a perder",
-  "significado": "en completo desorden, hecho un caos",
-  "origen": null,
-  "equivalente": "patas para arriba",
-  "ej": {
-   "zh": "你看，房间里乱七八糟的，快整理一下！",
-   "zhT": "你看，房間裡亂七八糟的，快整理一下！",
-   "py": "nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài zhěng lǐ yí xià ！",
-   "es": "¡Mirá cómo está el cuarto, todo revuelto! Ordenalo ya."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "dà jīng xiǎo guài",
-  "nivel": "HSK 7",
-  "literal": "sobresaltarse mucho, extrañarse por poco",
-  "significado": "alarmarse o exagerar por algo sin importancia",
-  "origen": null,
-  "equivalente": "hacer una tormenta en un vaso de agua",
-  "ej": {
-   "zh": "不过是一只小虫，没必要大惊小怪。",
-   "zhT": "不過是一隻小蟲，沒必要大驚小怪。",
-   "py": "bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。",
-   "es": "Es solo un bichito, no es para tanto."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "bù yǐ wéi rán",
-  "nivel": "HSK 7",
-  "literal": "no considerarlo correcto",
-  "significado": "no compartir una opinión y verla con reparo",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "听了他的建议，经理不以为然地摇了摇头。",
-   "zhT": "聽了他的建議，經理不以為然地搖了搖頭。",
-   "py": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。",
-   "es": "Al oír su propuesta, el gerente negó con la cabeza, en desacuerdo."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "bīn bīn yǒu lǐ",
-  "nivel": "HSK 7",
-  "literal": "refinado, con cortesía",
-  "significado": "de trato fino y modales correctos",
-  "origen": "Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn».",
-  "equivalente": null,
-  "ej": {
-   "zh": "这个年轻人彬彬有礼，大家都喜欢他。",
-   "zhT": "這個年輕人彬彬有禮，大家都喜歡他。",
-   "py": "zhè ge nián qīng rén bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。",
-   "es": "Este joven es educado y a todos les cae bien."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "fèi qǐn wàng shí",
-  "nivel": "HSK 7",
-  "literal": "dejar el dormir, olvidar el comer",
-  "significado": "entregarse a algo hasta descuidar el sueño y la comida",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "为了准备考试，他废寝忘食地复习。",
-   "zhT": "為了準備考試，他廢寢忘食地複習。",
-   "py": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。",
-   "es": "Para preparar el examen, estudia olvidándose de comer y dormir."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "bú yì ér fēi",
-  "nivel": "HSK 7",
-  "literal": "no tener alas y volar",
-  "significado": "esfumarse de repente, sin saber cómo",
-  "origen": null,
-  "equivalente": "se lo tragó la tierra",
-  "ej": {
-   "zh": "我放在桌上的钱包不翼而飞了！",
-   "zhT": "我放在桌上的錢包不翼而飛了！",
-   "py": "wǒ fàng zài zhuō shàng de qián bāo bú yì ér fēi le ！",
-   "es": "¡La billetera que dejé en la mesa desapareció sin dejar rastro!"
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "yì běn zhèng jīng",
+  "py": "sài wēng shī mǎ",
   "nivel": "aprox",
-  "literal": "uno, base, recto, formal",
-  "significado": "con aire muy serio y formal (a veces con ironía)",
-  "origen": null,
-  "equivalente": null,
+  "literal": "el viejo de la frontera pierde un caballo",
+  "significado": "un revés puede ocultar un beneficio (la frase sigue 焉知非福)",
+  "origen": "Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno.",
+  "equivalente": "no hay mal que por bien no venga",
   "ej": {
-   "zh": "他一本正经地说自己是外星人，大家都笑了。",
-   "zhT": "他一本正經地說自己是外星人，大家都笑了。",
-   "py": "tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。",
-   "es": "Dijo con toda seriedad que era un extraterrestre, y todos se rieron."
+   "zh": "他丢了工作，却找到了更好的，真是塞翁失马。",
+   "zhT": "他丟了工作，卻找到了更好的，真是塞翁失馬。",
+   "py": "tā diū le gōng zuò ， què zhǎo dào le gèng hǎo de ， zhēn shì sài wēng shī mǎ 。",
+   "es": "Perdió el empleo, pero encontró uno mejor: un mal trae un bien."
   },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "hú shuō bā dào",
-  "nivel": "aprox",
-  "literal": "hablar al azar, ocho caminos",
-  "significado": "hablar sin fundamento, soltar tonterías",
-  "origen": null,
-  "equivalente": "decir pavadas",
-  "ej": {
-   "zh": "别听他的，他是在胡说八道。",
-   "zhT": "別聽他的，他是在胡說八道。",
-   "py": "bié tīng tā de ， tā shì zài hú shuō bā dào 。",
-   "es": "No le hagas caso: está diciendo disparates."
-  },
-  "tanda": 1,
-  "revision": "pendiente"
- },
- {
-  "py": "lì bù cóng xīn",
-  "nivel": "HSK 8",
-  "literal": "la fuerza no sigue al deseo",
-  "significado": "querer hacer algo y no tener la capacidad para lograrlo",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "年纪大了，有很多事想做，却力不从心。",
-   "zhT": "年紀大了，有很多事想做，卻力不從心。",
-   "py": "nián jì dà le ， yǒu hěn duō shì xiǎng zuò ， què lì bù cóng xīn 。",
-   "es": "Con la edad, hay muchas cosas que uno quiere hacer, pero las fuerzas no alcanzan."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "pò bù jí dài",
-  "nivel": "HSK 8",
-  "literal": "apremiado, no alcanza a esperar",
-  "significado": "estar tan ansioso que no se soporta la espera",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "他迫不及待地打开了礼物。",
-   "zhT": "他迫不及待地打開了禮物。",
-   "py": "tā pò bù jí dài de dǎ kāi le lǐ wù 。",
-   "es": "No pudo esperar y abrió el regalo enseguida."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "qīng ér yì jǔ",
-  "nivel": "HSK 8",
-  "literal": "ligero y fácil de levantar",
-  "significado": "que se logra sin esfuerzo",
-  "origen": null,
-  "equivalente": "pan comido",
-  "ej": {
-   "zh": "对她来说，赢得这场比赛轻而易举。",
-   "zhT": "對她來說，贏得這場比賽輕而易舉。",
-   "py": "duì tā lái shuō ， yíng dé zhè chǎng bǐ sài qīng ér yì jǔ 。",
-   "es": "Para ella, ganar este partido fue facilísimo."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "quán xīn quán yì",
-  "nivel": "HSK 8",
-  "literal": "todo el corazón, toda la intención",
-  "significado": "con dedicación completa y sincera",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "她全心全意地爱着自己的家人。",
-   "zhT": "她全心全意地愛著自己的家人。",
-   "py": "tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。",
-   "es": "Ama a su familia de todo corazón."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "rú yuàn yǐ cháng",
-  "nivel": "HSK 8",
-  "literal": "conforme al deseo, quedar compensado",
-  "significado": "conseguir por fin lo que se anhelaba",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "经过三年努力，他终于如愿以偿，考上了大学。",
-   "zhT": "經過三年努力，他終於如願以償，考上了大學。",
-   "py": "jīng guò sān nián nǔ lì ， tā zhōng yú rú yuàn yǐ cháng ， kǎo shàng le dà xué 。",
-   "es": "Tras tres años de esfuerzo, por fin vio cumplido su deseo y entró a la universidad."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "lǐ zhí qì zhuàng",
-  "nivel": "HSK 8",
-  "literal": "razón recta, ánimo fuerte",
-  "significado": "hablar con firmeza porque uno se sabe en lo justo",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "他理直气壮地说，这不是他的错。",
-   "zhT": "他理直氣壯地說，這不是他的錯。",
-   "py": "tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。",
-   "es": "Dijo, muy seguro de tener razón, que no era culpa suya."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "xiǎo xīn yì yì",
-  "nivel": "HSK 9",
-  "literal": "cuidado, cauteloso y reverente",
-  "significado": "actuar con extrema cautela y atención",
-  "origen": "Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso.",
-  "equivalente": "con pies de plomo",
-  "ej": {
-   "zh": "她小心翼翼地走在冰上。",
-   "zhT": "她小心翼翼地走在冰上。",
-   "py": "tā xiǎo xīn yì yì de zǒu zài bīng shàng 。",
-   "es": "Caminó sobre el hielo con muchísimo cuidado."
-  },
-  "tanda": 2,
+  "tema": 1,
   "revision": "pendiente"
  },
  {
@@ -450,151 +209,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "py": "bié dān xīn ， yí qiè shùn qí zì rán ba 。",
    "es": "No te preocupes, dejá que todo fluya."
   },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "yī yī bù shě",
-  "nivel": "HSK 9",
-  "literal": "apegado, apegado, sin poder soltar",
-  "significado": "sentir pena al despedirse y querer quedarse",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "临走时，她依依不舍地望着老同学。",
-   "zhT": "臨走時，她依依不捨地望著老同學。",
-   "py": "lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。",
-   "es": "Al irse, miró a sus viejos compañeros sin querer separarse."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "yǔ zhòng bù tóng",
-  "nivel": "HSK 9",
-  "literal": "no igual a la multitud",
-  "significado": "que se destaca por no parecerse al resto",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "他的想法与众不同，大家都很吃惊。",
-   "zhT": "他的想法與眾不同，大家都很吃驚。",
-   "py": "tā de xiǎng fǎ yǔ zhòng bù tóng ， dà jiā dōu hěn chī jīng 。",
-   "es": "Piensa distinto que todos, y eso sorprendió a la gente."
-  },
-  "tanda": 2,
-  "revision": "pendiente"
- },
- {
-  "py": "sài wēng shī mǎ",
-  "nivel": "aprox",
-  "literal": "el viejo de la frontera pierde un caballo",
-  "significado": "un revés puede ocultar un beneficio (la frase sigue 焉知非福)",
-  "origen": "Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno.",
-  "equivalente": "no hay mal que por bien no venga",
-  "ej": {
-   "zh": "他丢了工作，却找到了更好的，真是塞翁失马。",
-   "zhT": "他丟了工作，卻找到了更好的，真是塞翁失馬。",
-   "py": "tā diū le gōng zuò ， què zhǎo dào le gèng hǎo de ， zhēn shì sài wēng shī mǎ 。",
-   "es": "Perdió el empleo, pero encontró uno mejor: un mal trae un bien."
-  },
-  "tanda": 3,
-  "revision": "pendiente"
- },
- {
-  "py": "duì niú tán qín",
-  "nivel": "aprox",
-  "literal": "tocar la cítara ante una vaca",
-  "significado": "hablarle a quien no puede entender",
-  "origen": "Viene del Lihuolun, atribuido a Mou Rong: Gongming Yi tocaba una melodía clásica ante una vaca, y la vaca siguió comiendo como si nada.",
-  "equivalente": "predicar en el desierto",
-  "ej": {
-   "zh": "跟他说这些话，简直是对牛弹琴。",
-   "zhT": "跟他說這些話，簡直是對牛彈琴。",
-   "py": "gēn tā shuō zhè xiē huà ， jiǎn zhí shì duì niú tán qín 。",
-   "es": "Decirle estas cosas es como predicar en el desierto."
-  },
-  "tanda": 3,
-  "revision": "pendiente"
- },
- {
-  "py": "yuán mù qiú yú",
-  "nivel": "aprox",
-  "literal": "trepar a un árbol para buscar peces",
-  "significado": "intentar lograr algo con un método que no puede funcionar",
-  "origen": "Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces.",
-  "equivalente": "pedirle peras al olmo",
-  "ej": {
-   "zh": "不努力就想成功，等于缘木求鱼。",
-   "zhT": "不努力就想成功，等於緣木求魚。",
-   "py": "bù nǔ lì jiù xiǎng chéng gōng ， děng yú yuán mù qiú yú 。",
-   "es": "Querer triunfar sin esforzarse es pedirle peras al olmo."
-  },
-  "tanda": 3,
-  "revision": "pendiente"
- },
- {
-  "py": "hú lún tūn zǎo",
-  "nivel": "aprox",
-  "literal": "tragar el dátil entero",
-  "significado": "asimilar algo de golpe, sin analizarlo ni comprenderlo",
-  "origen": null,
-  "equivalente": null,
-  "ej": {
-   "zh": "学习不能囫囵吞枣，要弄懂内容。",
-   "zhT": "學習不能囫圇吞棗，要弄懂內容。",
-   "py": "xué xí bù néng hú lún tūn zǎo ， yào nòng dǒng nèi róng 。",
-   "es": "Al estudiar no hay que tragar sin masticar: hay que entender el contenido."
-  },
-  "tanda": 3,
-  "revision": "pendiente"
- },
- {
-  "py": "chén yú luò yàn",
-  "nivel": "aprox",
-  "literal": "los peces se hunden y los gansos caen",
-  "significado": "belleza extraordinaria, dicha de una mujer",
-  "origen": "La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer.",
-  "equivalente": null,
-  "ej": {
-   "zh": "她美得沉鱼落雁，大家都看呆了。",
-   "zhT": "她美得沉魚落雁，大家都看呆了。",
-   "py": "tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
-   "es": "Era de una belleza deslumbrante y todos se quedaron mirándola."
-  },
-  "tanda": 3,
-  "revision": "pendiente"
- },
- {
-  "py": "xīng huǒ liáo yuán",
-  "nivel": "aprox",
-  "literal": "una chispa quema la llanura",
-  "significado": "un comienzo pequeño que termina volviéndose enorme",
-  "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
-  "equivalente": null,
-  "ej": {
-   "zh": "这个小小的环保活动后来星火燎原，传遍了全国。",
-   "zhT": "這個小小的環保活動後來星火燎原，傳遍了全國。",
-   "py": "zhè ge xiǎo xiǎo de huán bǎo huó dòng hòu lái xīng huǒ liáo yuán ， chuán biàn le quán guó 。",
-   "es": "Esta pequeña campaña ambiental se fue extendiendo hasta llegar a todo el país."
-  },
-  "tanda": 3,
-  "revision": "pendiente"
- },
- {
-  "py": "yì bù yì qū",
-  "nivel": "aprox",
-  "literal": "si él camina, camino; si él trota, troto",
-  "significado": "seguir a otro paso a paso, sin iniciativa propia",
-  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: «cuando el maestro camina, yo camino; cuando trota, yo troto».",
-  "equivalente": null,
-  "ej": {
-   "zh": "他做什么都模仿老师，亦步亦趋。",
-   "zhT": "他做什麼都模仿老師，亦步亦趨。",
-   "py": "tā zuò shén me dōu mó fǎng lǎo shī ， yì bù yì qū 。",
-   "es": "Imita al maestro en todo, siguiéndole los pasos."
-  },
-  "tanda": 3,
+  "tema": 1,
   "revision": "pendiente"
  },
  {
@@ -610,7 +225,263 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "py": "tā gāng shī liàn ， yòu shēng le bìng ， zhēn shì xuě shàng jiā shuāng 。",
    "es": "Acababa de terminar con su pareja y se enfermó: una desgracia sobre otra."
   },
-  "tanda": 3,
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "lì bù cóng xīn",
+  "nivel": "HSK 8",
+  "literal": "la fuerza no sigue al deseo",
+  "significado": "querer hacer algo y no tener la capacidad para lograrlo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "年纪大了，有很多事想做，却力不从心。",
+   "zhT": "年紀大了，有很多事想做，卻力不從心。",
+   "py": "nián jì dà le ， yǒu hěn duō shì xiǎng zuò ， què lì bù cóng xīn 。",
+   "es": "Con la edad, hay muchas cosas que uno quiere hacer, pero las fuerzas no alcanzan."
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "rú yuàn yǐ cháng",
+  "nivel": "HSK 8",
+  "literal": "conforme al deseo, quedar compensado",
+  "significado": "conseguir por fin lo que se anhelaba",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "经过三年努力，他终于如愿以偿，考上了大学。",
+   "zhT": "經過三年努力，他終於如願以償，考上了大學。",
+   "py": "jīng guò sān nián nǔ lì ， tā zhōng yú rú yuàn yǐ cháng ， kǎo shàng le dà xué 。",
+   "es": "Tras tres años de esfuerzo, por fin vio cumplido su deseo y entró a la universidad."
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "dà jīng xiǎo guài",
+  "nivel": "HSK 7",
+  "literal": "sobresaltarse mucho, extrañarse por poco",
+  "significado": "alarmarse o exagerar por algo sin importancia",
+  "origen": null,
+  "equivalente": "hacer una tormenta en un vaso de agua",
+  "ej": {
+   "zh": "不过是一只小虫，没必要大惊小怪。",
+   "zhT": "不過是一隻小蟲，沒必要大驚小怪。",
+   "py": "bú guò shì yì zhī xiǎo chóng ， méi bì yào dà jīng xiǎo guài 。",
+   "es": "Es solo un bichito, no es para tanto."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "bú yì ér fēi",
+  "nivel": "HSK 7",
+  "literal": "no tener alas y volar",
+  "significado": "esfumarse de repente, sin saber cómo",
+  "origen": null,
+  "equivalente": "se lo tragó la tierra",
+  "ej": {
+   "zh": "我放在桌上的钱包不翼而飞了！",
+   "zhT": "我放在桌上的錢包不翼而飛了！",
+   "py": "wǒ fàng zài zhuō shàng de qián bāo bú yì ér fēi le ！",
+   "es": "¡La billetera que dejé en la mesa desapareció sin dejar rastro!"
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "pò bù jí dài",
+  "nivel": "HSK 8",
+  "literal": "apremiado, no alcanza a esperar",
+  "significado": "estar tan ansioso que no se soporta la espera",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他迫不及待地打开了礼物。",
+   "zhT": "他迫不及待地打開了禮物。",
+   "py": "tā pò bù jí dài de dǎ kāi le lǐ wù 。",
+   "es": "No pudo esperar y abrió el regalo enseguida."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yī yī bù shě",
+  "nivel": "HSK 9",
+  "literal": "apegado, apegado, sin poder soltar",
+  "significado": "sentir pena al despedirse y querer quedarse",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "临走时，她依依不舍地望着老同学。",
+   "zhT": "臨走時，她依依不捨地望著老同學。",
+   "py": "lín zǒu shí ， tā yī yī bù shě de wàng zhe lǎo tóng xué 。",
+   "es": "Al irse, miró a sus viejos compañeros sin querer separarse."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "hú lún tūn zǎo",
+  "nivel": "aprox",
+  "literal": "tragar el dátil entero",
+  "significado": "asimilar algo de golpe, sin analizarlo ni comprenderlo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "学习不能囫囵吞枣，要弄懂内容。",
+   "zhT": "學習不能囫圇吞棗，要弄懂內容。",
+   "py": "xué xí bù néng hú lún tūn zǎo ， yào nòng dǒng nèi róng 。",
+   "es": "Al estudiar no hay que tragar sin masticar: hay que entender el contenido."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "fèi qǐn wàng shí",
+  "nivel": "HSK 7",
+  "literal": "dejar el dormir, olvidar el comer",
+  "significado": "entregarse a algo hasta descuidar el sueño y la comida",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "为了准备考试，他废寝忘食地复习。",
+   "zhT": "為了準備考試，他廢寢忘食地複習。",
+   "py": "wèi le zhǔn bèi kǎo shì ， tā fèi qǐn wàng shí de fù xí 。",
+   "es": "Para preparar el examen, estudia olvidándose de comer y dormir."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "quán xīn quán yì",
+  "nivel": "HSK 8",
+  "literal": "todo el corazón, toda la intención",
+  "significado": "con dedicación completa y sincera",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "她全心全意地爱着自己的家人。",
+   "zhT": "她全心全意地愛著自己的家人。",
+   "py": "tā quán xīn quán yì de ài zhe zì jǐ de jiā rén 。",
+   "es": "Ama a su familia de todo corazón."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "qīng ér yì jǔ",
+  "nivel": "HSK 8",
+  "literal": "ligero y fácil de levantar",
+  "significado": "que se logra sin esfuerzo",
+  "origen": null,
+  "equivalente": "pan comido",
+  "ej": {
+   "zh": "对她来说，赢得这场比赛轻而易举。",
+   "zhT": "對她來說，贏得這場比賽輕而易舉。",
+   "py": "duì tā lái shuō ， yíng dé zhè chǎng bǐ sài qīng ér yì jǔ 。",
+   "es": "Para ella, ganar este partido fue facilísimo."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xīng huǒ liáo yuán",
+  "nivel": "aprox",
+  "literal": "una chispa quema la llanura",
+  "significado": "un comienzo pequeño que termina volviéndose enorme",
+  "origen": "La imagen del fuego que se extiende por la llanura viene del Shangshu (capítulo «Pangeng»).",
+  "equivalente": null,
+  "ej": {
+   "zh": "这个小小的环保活动后来星火燎原，传遍了全国。",
+   "zhT": "這個小小的環保活動後來星火燎原，傳遍了全國。",
+   "py": "zhè ge xiǎo xiǎo de huán bǎo huó dòng hòu lái xīng huǒ liáo yuán ， chuán biàn le quán guó 。",
+   "es": "Esta pequeña campaña ambiental se fue extendiendo hasta llegar a todo el país."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yuán mù qiú yú",
+  "nivel": "aprox",
+  "literal": "trepar a un árbol para buscar peces",
+  "significado": "intentar lograr algo con un método que no puede funcionar",
+  "origen": "Viene del Mencio («Liang Hui Wang shang»): Mencio le dice al rey Xuan de Qi que querer conseguir lo que desea con esos medios es como trepar a un árbol para buscar peces.",
+  "equivalente": "pedirle peras al olmo",
+  "ej": {
+   "zh": "不努力就想成功，等于缘木求鱼。",
+   "zhT": "不努力就想成功，等於緣木求魚。",
+   "py": "bù nǔ lì jiù xiǎng chéng gōng ， děng yú yuán mù qiú yú 。",
+   "es": "Querer triunfar sin esforzarse es pedirle peras al olmo."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yì bù yì qū",
+  "nivel": "aprox",
+  "literal": "si él camina, camino; si él trota, troto",
+  "significado": "seguir a otro paso a paso, sin iniciativa propia",
+  "origen": "Viene del Zhuangzi («Tian Zifang»): Yan Hui le dice a Confucio: «cuando el maestro camina, yo camino; cuando trota, yo troto».",
+  "equivalente": null,
+  "ej": {
+   "zh": "他做什么都模仿老师，亦步亦趋。",
+   "zhT": "他做什麼都模仿老師，亦步亦趨。",
+   "py": "tā zuò shén me dōu mó fǎng lǎo shī ， yì bù yì qū 。",
+   "es": "Imita al maestro en todo, siguiéndole los pasos."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "duì niú tán qín",
+  "nivel": "aprox",
+  "literal": "tocar la cítara ante una vaca",
+  "significado": "hablarle a quien no puede entender",
+  "origen": "Viene del Lihuolun, atribuido a Mou Rong: Gongming Yi tocaba una melodía clásica ante una vaca, y la vaca siguió comiendo como si nada.",
+  "equivalente": "predicar en el desierto",
+  "ej": {
+   "zh": "跟他说这些话，简直是对牛弹琴。",
+   "zhT": "跟他說這些話，簡直是對牛彈琴。",
+   "py": "gēn tā shuō zhè xiē huà ， jiǎn zhí shì duì niú tán qín 。",
+   "es": "Decirle estas cosas es como predicar en el desierto."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xiǎo xīn yì yì",
+  "nivel": "HSK 9",
+  "literal": "cuidado, cauteloso y reverente",
+  "significado": "actuar con extrema cautela y atención",
+  "origen": "Aparece en el Shijing (Libro de las Odas), en un poema sobre el rey Wen, para decir que era cuidadoso y respetuoso.",
+  "equivalente": "con pies de plomo",
+  "ej": {
+   "zh": "她小心翼翼地走在冰上。",
+   "zhT": "她小心翼翼地走在冰上。",
+   "py": "tā xiǎo xīn yì yì de zǒu zài bīng shàng 。",
+   "es": "Caminó sobre el hielo con muchísimo cuidado."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "hú shuō bā dào",
+  "nivel": "aprox",
+  "literal": "hablar al azar, ocho caminos",
+  "significado": "hablar sin fundamento, soltar tonterías",
+  "origen": null,
+  "equivalente": "decir pavadas",
+  "ej": {
+   "zh": "别听他的，他是在胡说八道。",
+   "zhT": "別聽他的，他是在胡說八道。",
+   "py": "bié tīng tā de ， tā shì zài hú shuō bā dào 。",
+   "es": "No le hagas caso: está diciendo disparates."
+  },
+  "tema": 5,
   "revision": "pendiente"
  },
  {
@@ -626,7 +497,151 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "py": "tā de píng lùn yì zhēn jiàn xiě ， dà jiā dōu chén mò le 。",
    "es": "Su comentario dio en el clavo y todos se quedaron callados."
   },
-  "tanda": 3,
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "bù yǐ wéi rán",
+  "nivel": "HSK 7",
+  "literal": "no considerarlo correcto",
+  "significado": "no compartir una opinión y verla con reparo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "听了他的建议，经理不以为然地摇了摇头。",
+   "zhT": "聽了他的建議，經理不以為然地搖了搖頭。",
+   "py": "tīng le tā de jiàn yì ， jīng lǐ bù yǐ wéi rán de yáo le yáo tóu 。",
+   "es": "Al oír su propuesta, el gerente negó con la cabeza, en desacuerdo."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "lǐ zhí qì zhuàng",
+  "nivel": "HSK 8",
+  "literal": "razón recta, ánimo fuerte",
+  "significado": "hablar con firmeza porque uno se sabe en lo justo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他理直气壮地说，这不是他的错。",
+   "zhT": "他理直氣壯地說，這不是他的錯。",
+   "py": "tā lǐ zhí qì zhuàng de shuō ， zhè bú shì tā de cuò 。",
+   "es": "Dijo, muy seguro de tener razón, que no era culpa suya."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yì běn zhèng jīng",
+  "nivel": "aprox",
+  "literal": "uno, base, recto, formal",
+  "significado": "con aire muy serio y formal (a veces con ironía)",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他一本正经地说自己是外星人，大家都笑了。",
+   "zhT": "他一本正經地說自己是外星人，大家都笑了。",
+   "py": "tā yì běn zhèng jīng de shuō zì jǐ shì wài xīng rén ， dà jiā dōu xiào le 。",
+   "es": "Dijo con toda seriedad que era un extraterrestre, y todos se rieron."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "dú yī wú èr",
+  "nivel": "HSK 7",
+  "literal": "uno solo, no hay un segundo",
+  "significado": "irrepetible: no existe otro igual",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "这幅画独一无二，世界上只有这一幅。",
+   "zhT": "這幅畫獨一無二，世界上只有這一幅。",
+   "py": "zhè fú huà dú yī wú èr ， shì jiè shàng zhǐ yǒu zhè yì fú 。",
+   "es": "Este cuadro es único: en el mundo hay uno solo."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yǔ zhòng bù tóng",
+  "nivel": "HSK 9",
+  "literal": "no igual a la multitud",
+  "significado": "que se destaca por no parecerse al resto",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他的想法与众不同，大家都很吃惊。",
+   "zhT": "他的想法與眾不同，大家都很吃驚。",
+   "py": "tā de xiǎng fǎ yǔ zhòng bù tóng ， dà jiā dōu hěn chī jīng 。",
+   "es": "Piensa distinto que todos, y eso sorprendió a la gente."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "bīn bīn yǒu lǐ",
+  "nivel": "HSK 7",
+  "literal": "refinado, con cortesía",
+  "significado": "de trato fino y modales correctos",
+  "origen": "Viene de una frase de las Analectas (capítulo «Yong Ye») que dice que la persona ideal equilibra lo natural y lo cultivado: «wén zhì bīn bīn».",
+  "equivalente": null,
+  "ej": {
+   "zh": "这个年轻人彬彬有礼，大家都喜欢他。",
+   "zhT": "這個年輕人彬彬有禮，大家都喜歡他。",
+   "py": "zhè ge nián qīng rén bīn bīn yǒu lǐ ， dà jiā dōu xǐ huan tā 。",
+   "es": "Este joven es educado y a todos les cae bien."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "chén yú luò yàn",
+  "nivel": "aprox",
+  "literal": "los peces se hunden y los gansos caen",
+  "significado": "belleza extraordinaria, dicha de una mujer",
+  "origen": "La imagen está en el Zhuangzi («Qiwulun»), pero allí se usa para decir que la belleza de las personas no lo es para los peces ni para las aves, que huyen. Después pasó a elogiar la belleza de una mujer.",
+  "equivalente": null,
+  "ej": {
+   "zh": "她美得沉鱼落雁，大家都看呆了。",
+   "zhT": "她美得沉魚落雁，大家都看呆了。",
+   "py": "tā měi de chén yú luò yàn ， dà jiā dōu kàn dāi le 。",
+   "es": "Era de una belleza deslumbrante y todos se quedaron mirándola."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "luàn qī bā zāo",
+  "nivel": "HSK 8",
+  "literal": "desorden, siete, ocho, echado a perder",
+  "significado": "en completo desorden, hecho un caos",
+  "origen": null,
+  "equivalente": "patas para arriba",
+  "ej": {
+   "zh": "你看，房间里乱七八糟的，快整理一下！",
+   "zhT": "你看，房間裡亂七八糟的，快整理一下！",
+   "py": "nǐ kàn ， fáng jiān lǐ luàn qī bā zāo de ， kuài zhěng lǐ yí xià ！",
+   "es": "¡Mirá cómo está el cuarto, todo revuelto! Ordenalo ya."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "chéng qiān shàng wàn",
+  "nivel": "HSK 7",
+  "literal": "llegar a miles, subir a decenas de miles",
+  "significado": "una cantidad enorme, de millares",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "每年有成千上万的游客来这里看海。",
+   "zhT": "每年有成千上萬的遊客來這裡看海。",
+   "py": "měi nián yǒu chéng qiān shàng wàn de yóu kè lái zhè lǐ kàn hǎi 。",
+   "es": "Todos los años vienen miles y miles de turistas a ver el mar."
+  },
+  "tema": 6,
   "revision": "pendiente"
  },
  {
@@ -642,7 +657,7 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "py": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。",
    "es": "Estaba muerto de hambre y se comió tres tazones de arroz como un desaforado."
   },
-  "tanda": 3,
+  "tema": 6,
   "revision": "pendiente"
  }
 ];
