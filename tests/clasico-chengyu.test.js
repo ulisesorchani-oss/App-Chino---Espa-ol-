@@ -1,18 +1,27 @@
 // tests/clasico-chengyu.test.js — el módulo «成语 Chengyu» de Aprender → 📜 Clásicos (classics-chengyu.js + classics-reader.js + app.js).
 // Los valores esperados salen de tools/chengyu/fuente.json (no del archivo generado): lo que se ve tiene que ser lo que dice la fuente.
-//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 30 tarjetas (3 tandas)
+//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 30 tarjetas (6 temas)
 //   · lista de Clásicos: tarjeta 🧩 con su propio rótulo; las otras no cambian (mismo rótulo y «N bloques · M líneas»)
-//   · lector: un bloque por tanda (2), 10 líneas cada uno, una ficha por chengyu (cerrada al abrir): nivel o «nivel aproximado», literal, significado,
+//   · lector: un bloque por TEMA (6: 5+4+5+4+5+7 líneas), título «emoji 中文 · español», una ficha por chengyu (cerrada al abrir): nivel o «nivel aproximado», literal, significado,
 //     origen y equivalente solo si hay, y un ejemplo con 🔊; pinyin ON/OFF con el pinyin GUARDADO (el de pinyinFor); 简/繁
 //   · los otros clásicos no dibujan ninguna ficha (regresión de 大學)
 //   · Hoy: en español el hueco es hueco_es (y sus alternativas); en chino, el chengyu entero (simplificado o tradicional); level 7/8/0
 //   · «Leer lección» (CR_open con la oración) salta a la línea del chengyu; el quiz del lector usa los 30 chengyu como opciones
-//   · sin desborde a 320/360 px en los tres temas; sin errores JS
+//   · sin desborde a 320/360 px en los 3 temas visuales (y la navegación entre bloques, con los 6 títulos, a 320 px); sin errores JS
 const fs = require('fs'), path = require('path');
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' };
 const K = 'Clasicos-Chengyu';
-const E = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'chengyu', 'fuente.json'), 'utf8')).entradas;
+const E = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'chengyu', 'fuente.json'), 'utf8')).entradas;   // en el orden del lector (tema, y dentro de cada tema el aprobado)
+const EP = E.slice().sort((a, b) => a.id < b.id ? -1 : 1);   // en orden de id: es el orden de la práctica de Hoy y del quiz (igual que en main)
+// LITERALES, independientes de la fuente y del build (lo aprobado): títulos de bloque, reparto por tema y cantidad de frases con valor literal de pinyin (GOLD)
+const TIT = [['🌿 人生与命运 · La vida y el destino', '🌿 人生與命運 · La vida y el destino'], ['😮 惊讶与情感 · Sorpresas y emociones', '😮 驚訝與情感 · Sorpresas y emociones'],
+    ['🤔 学习与努力 · Aprender y esforzarse', '🤔 學習與努力 · Aprender y esforzarse'], ['⚠️ 警示 · Advertencias', '⚠️ 警示 · Advertencias'],
+    ['🗣️ 说话与看法 · Hablar y opinar', '🗣️ 說話與看法 · Hablar y opinar'], ['👀 描写人与事 · Describir personas y cosas', '👀 描寫人與事 · Describir personas y cosas']];
+const REP = ['塞翁失马 顺其自然 雪上加霜 力不从心 如愿以偿', '大惊小怪 不翼而飞 迫不及待 依依不舍', '囫囵吞枣 废寝忘食 全心全意 轻而易举 星火燎原', '缘木求鱼 亦步亦趋 对牛弹琴 小心翼翼',
+    '胡说八道 一针见血 不以为然 理直气壮 一本正经', '独一无二 与众不同 彬彬有礼 沉鱼落雁 乱七八糟 成千上万 狼吞虎咽'].map(t => t.split(' '));
+const N_GOLD = [0, 2, 3, 1, 4, 2];
+const N = REP.flat().length;   // total (agregar un chengyu = su zh en REP, en su tema y en su lugar)
 const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
 // Valores esperados LITERALES del pinyin de las frases que 成语 corregía a mano antes de fix/pinyin-particulas (地 adverbial → «de», 美得 → «de», 一针见血 → «xiě») y de la de 赢得
 // («dé», correcto: no se toca). Ya no hay correcciones en la fuente: los da pinyinFor SOLA.
@@ -73,7 +82,7 @@ const GOLD = {
         await p.evaluate(() => showView('aprender')); await p.click('#tab-classics'); await p.waitForTimeout(250);
         const cards = await p.evaluate(() => [...document.querySelectorAll('#cread-list .cr-card')].map(c => ({ mod: c.dataset.mod, emoji: c.querySelector('.cr-emoji').textContent, zh: c.querySelector('.cr-zh').textContent, badge: c.querySelector('.cr-badge').textContent, es: c.querySelector('.cr-es').textContent, meta: c.querySelector('.cr-meta').textContent })));
         const c = cards[cards.length - 1];
-        ok(cards.length === 11 && c.mod === K && c.emoji === '🧩' && c.zh === '成语' && c.es === 'Chengyu' && c.badge === 'chengyu' && c.meta === '3 tandas · 30 chengyu', 'tarjeta de la lista: 🧩 成语 Chengyu · chengyu · «3 tandas · 30 chengyu» ' + JSON.stringify(c));
+        ok(cards.length === 11 && c.mod === K && c.emoji === '🧩' && c.zh === '成语' && c.es === 'Chengyu' && c.badge === 'chengyu' && c.meta === '6 temas · ' + N + ' chengyu', 'tarjeta de la lista: 🧩 成语 Chengyu · chengyu · «6 temas · ' + N + ' chengyu» ' + JSON.stringify(c));
         const otras = cards.filter(x => x.mod !== K);
         ok(otras.length === 10 && otras.every(x => /^\d+ bloques · \d+ líneas$/.test(x.meta) && (x.badge === '✓ completo' || x.badge === 'selección')), 'las otras 10 tarjetas conservan su rótulo («N bloques · M líneas», «✓ completo» / «selección»)');
         ok(!errs.length, 'lista sin errores JS ' + errs.join('/'));
@@ -100,18 +109,19 @@ const GOLD = {
             fuera: [...body.querySelectorAll('.cr-chengyu *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 0.5; }).map(e => e.className).slice(0, 3)
         };
     });
-    for (const [th, sc, w] of [['light', '', 320], ['dark', 'simp', 320], ['paper', 'trad', 360], ['light', 'simp', 360]]) for (const bi of [0, 1, 2]) {
+    for (const [th, sc, w] of [['light', '', 320], ['dark', 'simp', 320], ['paper', 'trad', 360], ['light', 'simp', 360]]) for (const bi of [0, 1, 2, 3, 4, 5]) {
         const { ctx, p, errs, tts } = await pagina({ th, sc, w });
-        const tag = th + '/' + (sc || 'sin elegir') + '/' + w + '/tanda ' + (bi + 1);
+        const tag = th + '/' + (sc || 'sin elegir') + '/' + w + '/tema ' + (bi + 1);
         const trad = sc === 'trad';
-        const Eb = E.filter(e => e.tanda === bi + 1); // los chengyu de este bloque
+        const Eb = E.filter(e => e.tema === bi + 1); // los chengyu de este bloque (tema = bi + 1)
+        ok(JSON.stringify(Eb.map(e => e.zh)) === JSON.stringify(REP[bi]), 'tema ' + (bi + 1) + ': la fuente tiene el reparto aprobado, en orden (' + REP[bi].join(' ') + ')');
         await abrirLector(p);
         if (bi > 0) { await p.click('#cr-chips .cr-chip[data-b="' + bi + '"]'); await p.waitForTimeout(250); }
         let r = await leer(p);
-        ok(r.n === 10 && r.fichas === 10 && r.abiertas === 0, tag + ' 10 chengyu, 10 fichas, todas cerradas al abrir (el bloque de la tanda ' + (bi + 1) + ')');
+        ok(r.n === REP[bi].length && r.fichas === REP[bi].length && r.abiertas === 0, tag + ' ' + REP[bi].length + ' chengyu, ' + REP[bi].length + ' fichas, todas cerradas al abrir (el bloque del tema ' + (bi + 1) + ')');
         ok(JSON.stringify(r.zh) === JSON.stringify(Eb.map(e => trad ? e.zhT : e.zh)), tag + ' los chengyu en ' + (trad ? 'tradicional' : 'simplificado') + ', en el orden de la fuente');
         ok(r.titulo === (trad ? '成語' : '成语') && r.es0 === 'Chengyu · expresiones de cuatro caracteres', tag + ' cabecera: «' + r.titulo + '» · «' + r.es0 + '»');
-        ok(r.chips.length === 3 && r.chips[0] === (trad ? '第一組 · Tanda 1' : '第一组 · Tanda 1') && r.chips[1] === (trad ? '第二組 · Tanda 2' : '第二组 · Tanda 2') && r.chips[2] === (trad ? '第三組 · Tanda 3' : '第三组 · Tanda 3') && r.prog === (bi + 1) + '/3', tag + ' un bloque por tanda: ' + r.chips.join('|') + ' ' + r.prog);
+        ok(JSON.stringify(r.chips) === JSON.stringify(TIT.map(t => t[trad ? 1 : 0])) && r.prog === (bi + 1) + '/6', tag + ' un bloque por tema, con título «emoji 中文 · español»: ' + r.chips.join(' | ') + ' · progreso ' + r.prog);
         ok(/^Un chengyu es una expresión fija/.test(r.intro) && /Abrí la ficha/.test(r.intro), tag + ' presentación con voseo');
         ok(r.pract && r.kara && !r.zyBtn && !r.nivelCab && !r.fuente, tag + ' con «Practicar» y karaoke; sin zhuyin, sin «Nivel:» de cabecera ni «Fuente:»');
         ok(JSON.stringify(r.es) === JSON.stringify(Eb.map(e => e.significado)) && r.esOculto.every(Boolean), tag + ' el significado está en la línea, oculto hasta tocar 🇪🇸');
@@ -137,16 +147,23 @@ const GOLD = {
         ok(r.ej.every((x, i) => x.py === gen[i].e && x.py === x.dpy), tag + ' Pinyin ON: el ejemplo trae su pinyin guardado = pinyinFor en vivo (sin correcciones manuales)');
         // valores LITERALES de lo que antes se corregía a mano; 赢得 (轻而易举) sigue «dé»
         const iG = Eb.map((e, i) => GOLD[e.zh] !== undefined ? i : -1).filter(i => i >= 0);
-        ok(iG.length === [3, 6, 3][bi] && iG.every(k => r.ej[k].py === GOLD[Eb[k].zh]), tag + ' ' + iG.length + ' frases con valor literal (' + iG.map(k => Eb[k].zh).join(' ') + '): 地 adverbial «de», 美得 «de», 一针见血 «xiě», 赢得 «dé»');
+        ok(iG.length === N_GOLD[bi] && iG.every(k => r.ej[k].py === GOLD[Eb[k].zh]), tag + ' ' + iG.length + ' frases con valor literal (' + iG.map(k => Eb[k].zh).join(' ') + '): 地 adverbial «de», 美得 «de», 一针见血 «xiě», 赢得 «dé»');
         const k1 = Eb.findIndex(e => e.zh === '一针见血');
         if (k1 >= 0) ok(r.py[k1] === 'yì zhēn jiàn xiě', tag + ' el chengyu 一针见血 se muestra «yì zhēn jiàn xiě» (lo da pinyinFor)');
         ok(r.ej.every((x) => !/(^| )(dì|xuè)( |$)/.test(x.py)), tag + ' ninguna frase muestra «dì» ni «xuè» sueltos');
-        if (bi === 0) ok(r.py[7] === 'bú yì ér fēi' && r.py[8] === 'yì běn zhèng jīng', tag + ' 不翼而飞 = bú yì ér fēi y 一本正经 = yì běn zhèng jīng (decidido: igual que la línea del lector; la forma de diccionario va en la hoja)');
+        { const kb = Eb.findIndex(e => e.zh === '不翼而飞'), kj = Eb.findIndex(e => e.zh === '一本正经');
+          if (kb >= 0) ok(r.py[kb] === 'bú yì ér fēi', tag + ' 不翼而飞 = bú yì ér fēi (decidido: igual que la línea del lector; la forma de diccionario va en la hoja)');
+          if (kj >= 0) ok(r.py[kj] === 'yì běn zhèng jīng', tag + ' 一本正经 = yì běn zhèng jīng'); }
         await p.click('#cr-py'); await p.waitForTimeout(100); r = await leer(p);
         ok(r.pyHidden.every(Boolean) && r.ejPyOculto.every(Boolean), tag + ' Pinyin OFF oculta el de la línea y el del ejemplo');
         // 🇪🇸 ON muestra el significado de la línea
         await p.click('#cr-es'); await p.waitForTimeout(100); r = await leer(p);
         ok(JSON.stringify(r.es) === JSON.stringify(Eb.map(e => e.significado)) && r.ej.every((x, i) => x.es === Eb[i].ejemplo_es), tag + ' 🇪🇸 ON: significado de cada línea y traducción de cada ejemplo');
+        // la navegación entre bloques con el título largo del tema (el más largo: «👀 描写人与事 · Describir personas y cosas», 39 caracteres): sin desborde a 320 px, ni el título cortado ni los botones fuera de pantalla
+        const nav = await p.evaluate(() => { const nv = document.querySelector('#cr-body .cr-nav'), num = nv.querySelector('.cr-nav-num'), pv = nv.querySelector('#cr-prev'), nx = nv.querySelector('#cr-next'), rr = (e) => e.getBoundingClientRect();
+            const L = (e) => { const x = rr(e); return { l: x.left, r: x.right }; };
+            return { num: num.textContent, enVista: [nv, num, pv, nx].every(e => rr(e).left >= -0.5 && rr(e).right <= innerWidth + 0.5), cortado: num.scrollWidth > num.clientWidth + 1, h: Math.round(rr(num).height), solapa: rr(pv).right > rr(num).left + 0.5 || rr(num).right > rr(nx).left + 0.5, pv: L(pv), nx: L(nx), desb: document.documentElement.scrollWidth > innerWidth + 1 }; });
+        ok(nav.num === TIT[bi][trad ? 1 : 0] && nav.enVista && !nav.cortado && !nav.solapa && !nav.desb, tag + ' navegación: «' + nav.num + '» dentro de la pantalla, sin cortar ni pisar los botones (alto ' + nav.h + 'px) ' + (nav.enVista && !nav.cortado && !nav.solapa ? '' : JSON.stringify(nav)));
         if (th === 'light' && w === 320) {
             await p.click('.cr-chengyu >> nth=0 >> .cr-ej .lq-line-say'); await p.waitForTimeout(600);
             ok(tts.includes(Eb[0].ejemplo_zh), tag + ' 🔊 del ejemplo pide el audio de la frase ' + JSON.stringify(tts.slice(-1)));
@@ -181,13 +198,15 @@ const GOLD = {
         const { ctx, p, errs } = await pagina({ mode: 'cn-es' });
         await p.evaluate(() => setModule('Clasicos-Chengyu')); await p.waitForTimeout(900);
         const base = await p.evaluate(() => ({ n: getFiltered().length, mods: [...new Set(getFiltered().map(s => s.module))], levels: EMBEDDED_MODULE_DATA['Clasicos-Chengyu'].map(s => s.level), ids: EMBEDDED_MODULE_DATA['Clasicos-Chengyu'].map(s => s.id) }));
+        ok(JSON.stringify(base.ids) === JSON.stringify(Array.from({ length: N }, (_, i) => 'chengyu_' + String(i + 1).padStart(2, '0'))), 'Hoy: la práctica va en orden de id, chengyu_01…30 (igual que en main), no en el del lector');
         ok(base.n === E.length && base.mods.join() === K, 'Hoy: ' + E.length + ' tarjetas del módulo (los datos embebidos; sin data/classics/*.json)');
-        ok(JSON.stringify(base.levels) === JSON.stringify(E.map(e => ({ 'HSK 7': 7, 'HSK 8': 8, 'HSK 9': 9, aprox: 0 })[e.nivel])) && base.levels.filter(x => x === 0).length === APROX.length, 'level 7/8/9 según la fuente y 0 para los «aprox»: ' + base.levels.join(','));
+        ok(JSON.stringify(base.levels) === JSON.stringify(EP.map(e => ({ 'HSK 7': 7, 'HSK 8': 8, 'HSK 9': 9, aprox: 0 })[e.nivel])) && base.levels.filter(x => x === 0).length === APROX.length, 'level 7/8/9 según la fuente y 0 para los «aprox»: ' + base.levels.join(','));
         const resp = (id, txt) => p.evaluate(([id, txt]) => { const f = getFiltered(); state.currentIndex = f.findIndex(s => s.id === id); renderCurrentSentence();
             const shown = document.getElementById('sentence-text').textContent;
             document.getElementById('answer-input').value = txt; checkAnswer(); return { shown, res: state.lastResult }; }, [id, txt]);
         for (let i = 0; i < E.length; i++) {
-            const e = E[i], id = base.ids[i];
+            const e = EP[i], id = base.ids[i];
+            if (e.id !== id) { ok(false, 'es · orden de id: la tarjeta ' + i + ' es ' + id + ' y la fuente dice ' + e.id); continue; }
             let r = await resp(id, e.hueco_es);
             ok(r.res === 'correct' && r.shown.includes('___') && !r.shown.toLowerCase().includes(e.hueco_es.toLowerCase()), 'es · ' + e.zh + ': el hueco es «' + e.hueco_es + '» y se acepta (' + r.res + ') · «' + r.shown + '»');
             for (const a of e.alternativas_es) { r = await resp(id, a); ok(r.res === 'correct', 'es · ' + e.zh + ': se acepta la alternativa «' + a + '» (' + r.res + ')'); }
@@ -205,7 +224,8 @@ const GOLD = {
             const shown = document.getElementById('sentence-text').textContent;
             document.getElementById('answer-input').value = txt; checkAnswer(); return { shown, res: state.lastResult }; }, [id, txt]);
         for (let i = 0; i < E.length; i++) {
-            const e = E[i];
+            const e = EP[i];
+            if (e.id !== ids[i]) { ok(false, 'zh · orden de id: la tarjeta ' + i + ' es ' + ids[i] + ' y la fuente dice ' + e.id); continue; }
             let r = await resp(ids[i], e.zh);
             ok(r.res === 'correct' && r.shown.includes('___') && !r.shown.includes(e.zh), 'zh · ' + e.zh + ': el hueco es el chengyu entero y se acepta en simplificado (' + r.res + ') · «' + r.shown + '»');
             r = await resp(ids[i], e.zhT); ok(r.res === 'correct', 'zh · ' + e.zh + ': y en tradicional «' + e.zhT + '» (' + r.res + ')');
@@ -225,7 +245,7 @@ const GOLD = {
         for (let i = 0; i < E.length; i++) {
             const r = await p.evaluate((i) => { const row = EMBEDDED_MODULE_DATA['Clasicos-Chengyu'][i]; CR_open('Clasicos-Chengyu', row);
                 const hit = document.querySelector('#cr-hit'); return { flash: CR_DEBUG.flash, zh: hit ? hit.querySelector('.lq-line-zh').textContent : null }; }, i);
-            if (r.flash && r.zh === E[i].zh) bien++; else detalle.push(E[i].zh + '→' + r.zh);
+            if (r.flash && r.zh === EP[i].zh) bien++; else detalle.push(EP[i].zh + '→' + r.zh);
         }
         ok(bien === E.length, '«Leer lección» desde la oración practicada salta a la línea de su chengyu (' + bien + '/' + E.length + ') ' + detalle.join(' '));
         await p.evaluate(() => document.getElementById('cr-close').click()); await abrirLector(p);
@@ -235,9 +255,9 @@ const GOLD = {
         const propios = new Set(E.map(e => e.zh)); let buenas = 0, fb = 0;
         for (let i = 0; i < E.length; i++) {
             const v = await p.evaluate(() => ({ opts: [...document.querySelectorAll('#cq-opts .lq-opt-zh')].map(x => x.textContent), zh: document.getElementById('cq-zh').textContent, idx: CR_DEBUG.quiz.idx }));
-            if (v.opts.length === 3 && new Set(v.opts).size === 3 && v.opts.every(o => propios.has(o)) && v.opts.includes(E[v.idx].zh) && v.zh.includes('？') && !v.zh.includes(E[v.idx].zh)) buenas++;
+            if (v.opts.length === 3 && new Set(v.opts).size === 3 && v.opts.every(o => propios.has(o)) && v.opts.includes(EP[v.idx].zh) && v.zh.includes('？') && !v.zh.includes(EP[v.idx].zh) && v.idx === i) buenas++;
             await p.evaluate(() => document.querySelector('#cq-opts .lq-opt').click()); await p.waitForTimeout(60);
-            if (await p.evaluate((s) => document.getElementById('cq-feedback').textContent.includes(s), E[i].hueco_es)) fb++;
+            if (await p.evaluate((s) => document.getElementById('cq-feedback').textContent.includes(s), EP[i].hueco_es)) fb++;
             await p.evaluate(() => document.getElementById('cq-next').click()); await p.waitForTimeout(80);
         }
         ok(buenas === E.length, 'quiz: cada pregunta muestra la frase con el hueco y 3 chengyu distintos de este módulo, con el correcto entre ellos (' + buenas + '/' + E.length + ')');

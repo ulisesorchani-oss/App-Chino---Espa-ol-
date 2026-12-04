@@ -7,6 +7,8 @@
 // El pinyin de los ejemplos sale de pinyinFor(texto, 'hsk') (pinyin-familias.js, la convención del lector), nunca escrito a mano,
 // salvo las entradas con `ej_py_corr` (ejemplo) o `py_corr` (el chengyu): correcciones DECLARADAS en la tabla CORRECCIONES (carácter → [lo que da pinyinFor, lo que se muestra]); la hoja las
 // marca «corregido a mano». La tabla está VACÍA desde fix/pinyin-particulas (pinyinFor ya da bien 地, 得, 著 y 血); el mecanismo queda para un caso futuro que pinyinFor no resuelva.
+// Agrupación: el lector muestra UN BLOQUE POR TEMA (fuente.json → `temas`, en ese orden; cada entrada lleva su `tema` y su `id` explícito). Dentro de cada bloque, el orden de las entradas
+// de la fuente. La práctica de Hoy y el quiz salen SIEMPRE en orden de id (no dependen del tema ni del orden de la fuente). Cómo agregar un chengyu: tools/chengyu/README.md.
 // La hoja conserva tal cual el bloque «Constancia de revisión» (lo completa Ulises). Sin fechas de reloj: la salida depende solo de las entradas.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -21,7 +23,9 @@ const han = (s) => Array.from(String(s)).filter(c => HAN.test(c));
 // VACÍA a propósito: ver arriba. Para declarar una corrección: agregar acá `'carácter': ['lo que da pinyinFor', 'lo que se muestra']`, poner ej_py_corr / py_corr en la fuente y declararla en tools/check-chengyu.js.
 const CORRECCIONES = {};
 const NIVELES = { 'HSK 7': 7, 'HSK 8': 8, 'HSK 9': 9, 'aprox': 0 }; // 'aprox' = level 0: Hoy no filtra por nivel y las estadísticas ignoran lo que no esté en 1..9
-const TANDA_ZH = { 1: ['第一组', '第一組'], 2: ['第二组', '第二組'], 3: ['第三组', '第三組'] }; // rótulo de bloque: chino escrito por nosotros (a revisar)
+// título del bloque del lector = «emoji 中文 · español» (el chino es nuestro, a revisar; el tradicional va guardado en la fuente: temas[].zhT)
+const tituloTema = (t, trad) => t.emoji + ' ' + (trad ? t.zhT : t.zh) + ' · ' + t.es;
+const idNum = (id) => parseInt(String(id).slice(8), 10);
 
 // pinyinFor tal como lo carga la app (pinyin-familias.js sobre pinyin-pro)
 function cargarPinyinFor() {
@@ -43,8 +47,8 @@ function derivar() {
     const F = JSON.parse(fs.readFileSync(FUENTE, 'utf8'));
     const pyFor = cargarPinyinFor();
     const errores = [];
-    const E = (F.entradas || []).map((e, i) => {
-        const id = 'chengyu_' + String(i + 1).padStart(2, '0');
+    const E = (F.entradas || []).map((e) => {
+        const id = e.id;   // EXPLÍCITO en la fuente: no depende de la posición
         if (!(e.nivel in NIVELES)) errores.push(e.zh + ': nivel «' + e.nivel + '» no válido');
         const cz = hueco(e.ejemplo_zh, e.zh), ct = hueco(e.ejemplo_zhT, e.zhT), ce = hueco(e.ejemplo_es, e.hueco_es, true);
         if (cz == null) errores.push(e.zh + ': el ejemplo no contiene el chengyu');
@@ -64,30 +68,43 @@ function derivar() {
         const pyShown = e.py_corr != null ? aplicar(e.py, e.py_corr, e.zh, 'py_corr') : e.py; // lo que se muestra del chengyu
         return Object.assign({}, e, { id, level: NIVELES[e.nivel] || 0, pyEj, pyAuto, pyShown, corregido: e.ej_py_corr != null, corregidoZh: e.py_corr != null, clozeZh: cz, clozeZhT: ct, clozeEs: ce });
     });
-    const tandas = [...new Set(E.map(e => e.tanda))].sort((a, b) => a - b);
-    tandas.forEach(t => { if (!TANDA_ZH[t]) errores.push('tanda ' + t + ' sin rótulo'); });
-    // las tandas van en orden: el índice de línea del lector (flatBase + i) tiene que coincidir con el de la ficha
-    const ord = [].concat(...tandas.map(t => E.filter(e => e.tanda === t)));
-    return { F, E: ord, tandas, errores, pyFor };
+    const temas = F.temas || [];
+    if (!temas.length) errores.push('la fuente no tiene la lista `temas`');
+    temas.forEach((t, k) => {
+        if (t.n !== k + 1) errores.push('temas: el de la posición ' + (k + 1) + ' tiene n = ' + t.n + ' (tienen que ser 1, 2, 3… en orden)');
+        ['emoji', 'es', 'zh', 'zhT'].forEach(c => { if (!t[c] || typeof t[c] !== 'string') errores.push('tema ' + t.n + ': falta «' + c + '»'); });
+    });
+    const ids = new Set();
+    E.forEach(e => {
+        if (!/^chengyu_\d\d+$/.test(String(e.id))) errores.push((e.zh || '?') + ': id «' + e.id + '» no válido (chengyu_NN)');
+        else if (ids.has(e.id)) errores.push(e.id + ' repetido');
+        ids.add(e.id);
+        if (!temas.some(t => t.n === e.tema)) errores.push(e.zh + ': tema «' + e.tema + '» no está en la lista de temas');
+    });
+    // el lector: un bloque por tema, en el orden de `temas`; dentro de cada bloque, el orden de la fuente. El índice de línea (flatBase + i) tiene que coincidir con el de la ficha
+    const ord = [].concat(...temas.map(t => E.filter(e => e.tema === t.n)));
+    // la práctica de Hoy y el quiz: SIEMPRE en orden de id (no depende del tema ni del orden de la fuente)
+    const P = E.slice().sort((a, b) => idNum(a.id) - idNum(b.id));
+    return { F, E: ord, P, temas, errores, pyFor };
 }
 
 function textoJs(d) {
-    const { E, tandas } = d;
+    const { E, P, temas } = d;
     const info = {
         es: 'Chengyu', emoji: '🧩', badge: 'chengyu',
         badgeTxt: 'expresiones de cuatro caracteres', badgeCard: 'chengyu',
-        meta: tandas.length + (tandas.length === 1 ? ' tanda' : ' tandas') + ' · ' + E.length + ' chengyu',
+        meta: temas.length + (temas.length === 1 ? ' tema' : ' temas') + ' · ' + E.length + ' chengyu',
         intro: 'Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Repasar.',
         zh: '成语', zhT: '成語', py: 'chéngyǔ',
-        blocks: tandas.map(t => ({ n: TANDA_ZH[t][0] + ' · Tanda ' + t, l: E.filter(e => e.tanda === t).map(e => [e.zh, e.significado]) }))
+        blocks: temas.map(t => ({ n: tituloTema(t, false), l: E.filter(e => e.tema === t.n).map(e => [e.zh, e.significado]) }))
     };
     const lineT = E.map(e => e.zhT);
-    const labelT = tandas.map(t => TANDA_ZH[t][1] + ' · Tanda ' + t);
+    const labelT = temas.map(t => tituloTema(t, true));
     const ficha = E.map(e => ({
         py: e.pyShown, nivel: e.nivel, literal: e.literal, significado: e.significado, origen: e.origen || null, equivalente: e.equivalente || null,
-        ej: { zh: e.ejemplo_zh, zhT: e.ejemplo_zhT, py: e.pyEj, es: e.ejemplo_es }, tanda: e.tanda, revision: e.revision
+        ej: { zh: e.ejemplo_zh, zhT: e.ejemplo_zhT, py: e.pyEj, es: e.ejemplo_es }, tema: e.tema, revision: e.revision
     }));
-    const practica = E.map(e => ({
+    const practica = P.map(e => ({   // en orden de id
         level: e.level, module: MOD,
         spanish_full: e.ejemplo_es, spanish_cloze: e.clozeEs, spanish_answer: e.hueco_es, spanish_alternatives: e.alternativas_es,
         chinese_simp_full: e.ejemplo_zh, chinese_simp_cloze: e.clozeZh, chinese_simp_answer: e.zh,
@@ -128,7 +145,7 @@ function constanciaDe(md) {
 }
 
 function textoHoja(d, constancia) {
-    const { E, tandas } = d;
+    const { E, temas } = d;
     const esc = (s) => String(s == null ? '' : s).replace(/\|/g, '\\|');
     const L = [];
     L.push('# 成语 Chengyu · hoja de revisión', '');
@@ -136,19 +153,25 @@ function textoHoja(d, constancia) {
     L.push('Una fila por entrada. **Todo el chino, el pinyin, las frases de ejemplo y sus traducciones están `pendiente`** de revisión: nada es `revisado` ni `nativo`. Una etiqueta distinta solo se escribe si la constancia de abajo registra quién y cuándo (regla 4 de «Después de editar» en el `README.md`).', '');
     L.push('## Constancia de revisión', '', C0, constancia, C1, '');
     L.push('## Cómo se armó', '');
-    L.push('- **Alcance:** solo chengyu de 4 caracteres, en 3 tandas de 10 (lista aprobada). Esta hoja cubre ' + tandas.map(t => 'la tanda ' + t).join(' y ') + '. Los 谚语 quedan para una etapa posterior.');
+    L.push('- **Alcance:** solo chengyu de 4 caracteres (' + E.length + '), agrupados por **tema**: el lector muestra un bloque por tema, en el orden de la sección «Temas del lector». Los 谚语 quedan para una etapa posterior.');
+    L.push('- **Orden y ids:** dentro de cada tema, el orden de esta hoja es el del lector. Cada chengyu tiene un `id` fijo (`chengyu_NN`, columna `#`) que **no cambia con el tema**; la práctica de Hoy y el quiz salen siempre en orden de id.');
     L.push('- **Nivel:** sale de `data/hsk7.json`, `hsk8.json` y `hsk9.json` (`HSK 7`, `HSK 8`, `HSK 9`). Si el chengyu no está en esa lista, `aprox` («nivel aproximado», visible en la ficha). El validador no deja que el nivel difiera de esos archivos.');
     L.push('- **Tradicional:** OpenCC `s2tw`, del chengyu y de la frase de ejemplo (el validador lo repite).');
     L.push('- **Pinyin:** `pinyinFor(texto, \'hsk\')` (la convención del lector: una sílaba por carácter, con el cambio de tono de 一 y 不). Donde difiere de la forma de diccionario se anota al lado (columna «Forma de diccionario»). ' + (Object.keys(CORRECCIONES).length ? 'El pinyin de las entradas con `ej_py_corr` / `py_corr` está **corregido a mano** (sección «Pinyin corregido a mano»).' : 'Ningún pinyin está corregido a mano: `pinyinFor` ya lee bien 地 y 得 de partícula, 著 y 血 de 一针见血 (sección «Pinyin corregido a mano»).'));
     L.push('- **Hoy (práctica de huecos):** en chino el hueco es el chengyu entero dentro de la frase de ejemplo; en español, el fragmento de la frase que lo traduce (`hueco_es`), con sus alternativas. El equivalente en español entra como alternativa solo cuando encaja en esa frase.');
-    L.push('- **Escrito por nosotros (a revisar):** las frases de ejemplo y su traducción, el «literal» de cada ficha, los rótulos de bloque (' + tandas.map(t => TANDA_ZH[t][0]).join(', ') + '), la presentación y los textos de la ficha. `origen` solo está donde se pudo dar con seguridad; lo que hay que confirmar está en la sección «Origen: a confirmar».', '');
-    tandas.forEach(t => {
-        const ET = E.filter(e => e.tanda === t);
-        L.push('## Tanda ' + t + ' · los chengyu', '');
+    L.push('- **Escrito por nosotros (a revisar):** las frases de ejemplo y su traducción, el «literal» de cada ficha, los títulos de los temas (sección «Temas del lector»), la presentación y los textos de la ficha. `origen` solo está donde se pudo dar con seguridad; lo que hay que confirmar está en la sección «Origen: a confirmar».', '');
+    L.push('## Temas del lector', '');
+    L.push('Un bloque por tema, en este orden. **El chino de los títulos es nuestro y está `pendiente` de revisión.** El título que ve el alumno es «emoji 中文 · español» (en tradicional con 繁).', '');
+    L.push('| Tema | Título en el lector (simp.) | Título (trad.) | Chengyu, en el orden del lector | Revisión |', '|---|---|---|---|---|');
+    temas.forEach(t => L.push('| ' + t.n + ' | ' + esc(tituloTema(t, false)) + ' | ' + esc(tituloTema(t, true)) + ' | ' + E.filter(e => e.tema === t.n).map(e => e.zh).join(' · ') + ' | pendiente |'));
+    L.push('');
+    temas.forEach(t => {
+        const ET = E.filter(e => e.tema === t.n);
+        L.push('## Tema ' + t.n + ' · ' + tituloTema(t, false) + ' — los chengyu', '');
         L.push('| # | Chengyu (simp. / trad.) | Pinyin (el que se muestra) | Forma de diccionario | Nivel | Literal | Significado | Origen | Equivalente | Revisión |', '|---|---|---|---|---|---|---|---|---|---|');
         ET.forEach(e => L.push('| ' + e.id.slice(-2) + ' | ' + e.zh + ' / ' + e.zhT + ' | ' + e.pyShown + (e.corregidoZh ? ' **⚠ corregido a mano** (pinyinFor daba `' + e.py + '`)' : '') + ' | ' + (e.py_diccionario || '=') + ' | ' + (e.nivel === 'aprox' ? 'aprox (no está en HSK 7-9)' : e.nivel) + ' | ' +
             esc(e.literal) + ' | ' + esc(e.significado) + ' | ' + esc(e.origen || (e.origen_nota ? '— (sin origen en la ficha: ver «Origen: a confirmar»)' : '—')) + ' | ' + esc(e.equivalente || '—') + ' | ' + e.revision + ' |'));
-        L.push('', '## Tanda ' + t + ' · frases de ejemplo y huecos', '');
+        L.push('', '## Tema ' + t.n + ' · ' + tituloTema(t, false) + ' — frases de ejemplo y huecos', '');
         L.push('| # | Frase (simp. / trad.) | Pinyin (pinyinFor) | Traducción | Hueco en español | Alternativas | Revisión |', '|---|---|---|---|---|---|---|');
         ET.forEach(e => L.push('| ' + e.id.slice(-2) + ' | ' + esc(e.ejemplo_zh) + ' / ' + esc(e.ejemplo_zhT) + ' | ' + esc(e.pyEj) + (e.corregido ? ' **⚠ corregido a mano** (pinyinFor daba `' + esc(e.pyAuto) + '`)' : '') + ' | ' + esc(e.ejemplo_es) + ' | ' + esc(e.hueco_es) + ' | ' + esc(e.alternativas_es.join(' · ')) + ' | ' + e.revision + ' |'));
         L.push('');
@@ -175,7 +198,7 @@ function textoHoja(d, constancia) {
     conO.forEach(e => L.push('- **' + e.id.slice(-2) + ' · ' + e.zh + '** — ' + (e.origen ? 'ficha: «' + e.origen + '»' : '**sin origen en la ficha**') + (e.origen_nota ? ' · ' + e.origen_nota : ' · (a confirmar)')));
     if (!conO.length) L.push('- Ninguno.');
     L.push('', '## Fuera de este PR', '');
-    L.push('- Con la tanda 3 la lista aprobada (30 chengyu) queda completa.');
+    L.push('- Agregar un chengyu: una entrada nueva en `tools/chengyu/fuente.json` con su `id` (el siguiente) y su `tema`; ver `tools/chengyu/README.md`.');
     L.push('- Enlazar la ficha con el texto original en el lector de Clásicos (p. ej. 缘木求鱼 → Mencio): esa línea no está hoy en `Clasicos-Mengzi`.');
     L.push('- Los 谚语.');
     L.push('- Un quiz «chengyu → significado» en el lector: hoy el quiz es el de los otros clásicos (frase con hueco y 3 chengyu como opciones).', '');
@@ -193,7 +216,7 @@ module.exports = { generar, derivar, OUT_JS, OUT_MD, FUENTE, MOD, NIVELES, CORRE
 if (require.main === module) {
     const g = generar();
     if (g.errores.length) { g.errores.forEach(e => console.error('✗ ' + e)); process.exit(1); }
-    console.log(g.d.E.length + ' chengyu · ' + g.d.tandas.length + ' tanda(s)');
+    console.log(g.d.E.length + ' chengyu · ' + g.d.temas.length + ' temas');
     if (process.argv.includes('--dry')) process.exit(0);
     fs.writeFileSync(OUT_JS, g.js); fs.writeFileSync(OUT_MD, g.md);
     console.log('escrito: classics-chengyu.js, docs/revision-chengyu.md');
