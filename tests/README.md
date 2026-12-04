@@ -46,25 +46,88 @@ node tests/run-all.js --list [filtro]   # lista las suites (o las que coinciden)
 Una suite conocida como rota o desactualizada **no se esconde**: se corre igual y se marca en la tabla con el
 motivo (`NOTAS` al principio de `run-all.js`).
 
-## En GitHub (cada PR)
+## En GitHub: CI selectiva
 
-`.github/workflows/bateria.yml` corre la batería en cada pull request, en 4 partes en paralelo (`--shard=i/4`: reparto por turnos,
-cada suite cae en una sola parte) y con `--permitir-parciales`. Es **informativa**: no es un chequeo obligatorio para mergear.
-La tabla de cada parte queda en el resumen del trabajo; si algo falla, las capturas se suben como artefacto.
+`.github/workflows/bateria.yml` corre la batería con `--permitir-parciales`. Es **informativa**: no es un chequeo obligatorio para mergear.
+Un PR **no corre las ~90 suites**: corre las que dependen de lo que cambió. La completa corre cuando hace falta.
 
-En la máquina de GitHub el navegador tendría internet, así que el workflow activa la **guarda de red**
-(`tests/lib/red-local.js`, con `AC_RED_LOCAL=1` y `NODE_OPTIONS="--require …/tests/lib/red-local.js"`): todo pedido del
-navegador que no vaya a localhost se aborta (las rutas simuladas de cada suite siguen ganando) y cada suite que abre un
-navegador deja una línea `red-local:` con los hosts cortados (las dos de mutaciones no: corren sus escenarios en procesos
-hijos, que heredan la guarda pero no muestran la línea). Hueco conocido: ninguna suite prueba que los pedidos que hace el
-*service worker* hacia afuera pasen por la guarda (`tts-service-worker` usa un servidor simulado en localhost). La cabecera
-de `run-all` dice si la guarda está activa. A mano:
+| Cuándo | Qué corre |
+|---|---|
+| **PR** | el grupo base + las suites afectadas por los archivos que cambiaron (1 a 4 partes, ~6 min de suites por parte) |
+| PR que cambia el **núcleo**, un archivo **desconocido**, el workflow, `run-all.js` o `tests/lib` | la batería **completa** |
+| PR con la etiqueta **`bateria-completa`** | la batería **completa** (en cada push del PR mientras la tenga) |
+| **Push a main** (cada merge) | la completa |
+| **Una vez por noche** (06:17 UTC) | la completa |
+| **A pedido** (Actions → «Batería de pruebas» → *Run workflow*) | la completa |
+
+Cada corrida deja en su resumen el **modo**, los **archivos que decidieron** (con su efecto) y las **suites elegidas** por parte.
+Si la completa da rojo en un push a main, en la nocturna o a pedido, el último trabajo abre un issue con la etiqueta `ci-rojo`
+(o comenta en el que ya está abierto) con las suites rojas, el commit y el enlace a la corrida. No se cierra solo: lo cerrás
+cuando se arregle. (La etiqueta `ci-rojo` la crea el propio trabajo. La etiqueta `bateria-completa` hay que crearla una vez en
+*Issues → Labels* para poder ponerla en un PR.)
+
+### Cómo se elige (`tools/seleccionar-suites.js` + `tests/mapa-suites.json`)
+
+El selector compara la rama contra la base del PR (diff de tres puntos: solo lo que trae la rama) y decide archivo por archivo:
+
+1. **Núcleo → completa.** Los archivos de la lista `completa` del mapa (`app.js`, `index.html`, `style.css`, `nav.js`, `config.js`, `text-utils.js`,
+   `state-machine.js`, `srs.js`, `stats.js`, `audio-tts.js`, `pinyin-familias.js`, `data-embedded.js`, diccionarios y librerías, `data/*.json`,
+   `manifest.json`, `requirements.txt`) y la infraestructura de la propia CI (el workflow, `tests/run-all.js`, `tests/run-paralelo.js`, `tests/lib/**`,
+   el selector y el mapa).
+2. **Archivo desconocido → completa.** Un archivo que ninguna regla conoce (ni área, ni mención, ni «sin suites propias») dispara todo: ante la duda, todo.
+3. **«Solo versión».** Un diff de `sw.js` que toca únicamente la línea `const VERSION =`, o de `index.html` que toca únicamente el valor de `?v=`,
+   **no** dispara la completa (casi todos los PRs suben la versión): corre el área «service worker» (`sw-aviso-version`, `tts-service-worker`…).
+   `index.html` con cualquier otro cambio (un `<script>` nuevo, un texto) sí dispara la completa. `sw.js` con un cambio sustantivo (p. ej. el `PRECACHE`)
+   va al área «service worker», no a la completa.
+4. **Lo demás → selectiva**: el **grupo base** (`base` del mapa: 25 suites rápidas, ~2,4 min en serie: `check-undef`, los `check-*` de datos, `vercelignore`,
+   `creditos-avisos`, `pinyin-particulas`, `onboarding`, `rotulos-barra`, el chequeo del mapa y la prueba del selector…) más, por cada archivo:
+   - las suites de su **área** en el mapa (p. ej. `classics-chengyu.js` → `clasico-chengyu`, `clasico-datong`, `check-chengyu`, `hoja-modulos`…);
+   - las suites que **mencionan el archivo en su código** (se detecta solo, sin mantenimiento: `tests/data/lector-oro.json` dispara `lector-oro`);
+   - **la suite cuyo propio archivo cambió** (`tests/x.test.js`, `tools/check-x.js`).
+   Los PRs solo de docs corren únicamente el grupo base.
+
+Para ver qué haría con tu rama: `node tools/seleccionar-suites.js --base origin/main --head HEAD` (muestra el mismo resumen que la CI). Para correr
+a mano exactamente lo que correría la CI: `node tests/run-all.js --suites=a,b,c` (nombres **exactos**; falla si uno no existe).
+
+### Pedir la batería completa
+- En un PR: etiqueta **`bateria-completa`** (corre en cada push mientras la tenga).
+- Sin PR: *Actions → Batería de pruebas → Run workflow*, o `gh workflow run bateria.yml --ref <rama>`.
+- En local: `node tests/run-paralelo.js` (ver más abajo).
+
+### Agregar una suite nueva: declararla en el mapa
+Toda suite de `node tests/run-all.js --list` tiene que figurar en `tests/mapa-suites.json`: en `base` (corre siempre), en un área (corre cuando cambian
+los archivos de esa área) o en `solo-completa` (solo en la completa: para suites cuyos archivos son todos del núcleo). **Si no la declarás,
+`tools/check-mapa-suites` da rojo** (está en el grupo base, así que lo ve cualquier PR): una suite sin declarar no correría nunca en un PR.
+El mismo chequeo falla si el mapa nombra una suite que ya no existe o un patrón que ya no coincide con ningún archivo.
+Las de `tools/` además se registran a mano en el array `TOOLS` de `run-all.js` (las de `tests/*.test.js` se descubren solas).
+
+### Cuando la completa encuentra un acople que el mapa no tenía
+Si la completa (push a main o nocturna) da rojo en una suite que la selección de ese PR no había corrido, **el mapa no conocía ese acople**:
+en el PR que lo arregla, **agregá esa suite al área del archivo que la rompió** en `tests/mapa-suites.json` (y a `tools/test-seleccionar-suites.js` un caso
+si querés dejarlo fijo). Así el mismo acople no vuelve a esperar a la completa.
+
+### Medir si algo del núcleo puede pasar a un nivel intermedio (revisión a las 3-4 semanas)
+`style.css` y `audio-tts.js` están en el núcleo por prudencia. Para ver qué PRs dispararon la completa y por qué archivo:
 
 ```
-AC_RED_LOCAL=1 NODE_OPTIONS="--require $PWD/tests/lib/red-local.js" node tests/run-all.js --shard=1/4
+node tools/seleccionar-suites.js --historial 40
 ```
 
-Con el reparto por turnos, las 4 partes quedaron (con los tiempos del contenedor) entre 10 y 19 minutos cada una.
+Muestra, por cada uno de los últimos 40 PRs mergeados, si habría sido selectiva o completa y **qué archivo la disparó**, y al final cuántas veces cada
+archivo la disparó y en cuántas fue **el único** (esos son los que costaría poco pasar a un nivel intermedio: una lista de áreas en vez de la completa).
+Mirá también las corridas reales: el resumen de cada una dice el modo y los archivos que decidieron. Pasar un archivo a nivel intermedio es editar
+`tests/mapa-suites.json` (sacarlo de `completa` y listarlo en un área); si después la completa encuentra acoples nuevos, se corrige como arriba.
+
+### Reparto por duración y `tests/duraciones.json`
+`--shard=i/n` (y el selector) reparten las suites por **duración**, con la más larga primero (`tests/lib/reparto.js`): determinista, así las partes que corren
+en máquinas distintas calculan el mismo reparto, y parejo (las 4 partes de la completa quedan en ~18 min contra 14-22 con el reparto por turnos).
+Las duraciones son las **medianas de las corridas de CI** de 24 corridas (segundos); una suite sin dato usa 60 s. Para refrescarlas: la completa nocturna sube un
+artefacto `duraciones-parte-N` por parte; juntalos y reemplazá `tests/duraciones.json` (`node tests/run-all.js --guardar-duraciones=archivo.json` también lo escribe
+para una corrida local, pero en local los tiempos son otros).
+
+### Cachés
+En todos los modos se cachean los paquetes de **apt** (.deb y listas, renovados por semana), los navegadores de **Playwright**, **npm** y **pip**
+(claves con las versiones fijadas del workflow). Un caché que falla no rompe la corrida. El tiempo de preparación se ve en los pasos de cada trabajo.
 
 ## Las 4 partes a la vez, en local
 
@@ -72,7 +135,7 @@ Con el reparto por turnos, las 4 partes quedaron (con los tiempos del contenedor
 node tests/run-paralelo.js            # PARTES=2 para 2 partes; las opciones de run-all pasan tal cual
 ```
 
-Corre `run-all.js --shard=i/4` cuatro veces a la vez, cada una con su `SHOTS_DIR/parte-i`, y une las tablas. No chocan:
+Corre `run-all.js --shard=i/4` (reparto por duración) cuatro veces a la vez, cada una con su `SHOTS_DIR/parte-i`, y une las tablas. No chocan:
 servidores en puertos libres, contextos de navegador nuevos (almacenamiento vacío) y temporales con el pid. Medido el
 2026-11-19 en el contenedor (4 núcleos, con la guarda): **18,9 min reales contra ~60 en serie**, con el mismo resultado
 en las 60 suites (estado y comprobaciones). La batería espera más de lo que calcula, por eso se solapa bien.
@@ -105,6 +168,8 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `tools/check-familia.js` | no | no | no | solo Node (regenera `lessons-familia.js` y `docs/revision-familia.md` y exige que coincidan; la ida y vuelta s2tw necesita `pip install opencc`, sin eso queda PARCIAL) |
 | `tools/check-datong.js` | no | no | no | solo Node (regenera `classics-datong.js` y `docs/revision-datong.md`; compara el zhuyin y la traducción con la transcripción del PDF; el simplificado se verifica con `pip install opencc`, sin eso queda PARCIAL) |
 | `tools/check-chengyu.js` | no | no | no | solo Node (regenera `classics-chengyu.js` y `docs/revision-chengyu.md`; 4 caracteres, nivel contra `data/hsk7-9.json`, ejemplo con el chengyu, pinyin = `pinyinFor`, todo `pendiente`, voseo, registro en `index.html`/`sw.js`/`app.js`; el tradicional s2tw se verifica con `pip install opencc`, sin eso queda PARCIAL) |
+| `tools/check-mapa-suites.js` | no | no | no | solo Node + git (el mapa de la CI selectiva: toda suite de `--list` declarada en `tests/mapa-suites.json`, sin nombres inexistentes ni patrones muertos; **rojo si una suite no está declarada**) |
+| `tools/test-seleccionar-suites.js` | no | no | no | solo Node + git (el selector de la CI: «solo versión», casos de diff → suites esperadas, archivo desconocido → completa, suite sin mapa → rojo, reparto por duración, repo de juguete con git real y casos con la forma de PRs verdaderos) |
 | `tools/check-ninos.js` | no | no | no | solo Node |
 | `tools/check-maquinas.js` | no | no | no | solo Node: máquinas de estado (`state-machine.js` + las tablas de `lessons-listen.js` —«Escuchar todo»—, `reader.js` —el Lector— y `podcast.js` —el Podcast—): sin asignaciones directas a `L.state`/`L.waiting`/`L.tripped` ni a `readerPlayState`/`readerActiveEngine`/`pState`, cada `go()` (y cada `stopAll()` en «Escuchar todo») con su fila/corte declarado, cada fila emitida, y `docs/maquinas-de-estado.md` (de `tools/gen-maquinas.js`) al día |
 | `tools/check-audio-matriz.js` | no | no | no | solo Node: `docs/matriz-de-audio.md` al día con el código (26 fuentes `new Audio` / `speechSynthesis.speak`, sus cortes `stopGlobalAudio` / `stopReader`) + la regla de «corte externo» fila por fila + autoprueba con 19 mutaciones que tienen que dar rojo (cada una por la regla que prueba) |
@@ -220,6 +285,8 @@ Notas:
 3. Si una comprobación falla, imprime una línea que empiece con `FAIL`.
 4. Si saltea algo (una rama que no se dio, una dependencia opcional), imprime `PARCIAL: motivo` —nunca lo
    dejes pasar en silencio—; si no pudo correr nada, `OMITIDA: motivo`.
+
+5. **Declarala en `tests/mapa-suites.json`** (en `base`, en el área que corresponda o en `solo-completa`): si no, `tools/check-mapa-suites` da rojo. Si es de `tools/`, además registrala en el array `TOOLS` de `run-all.js`.
 
 `run-all.js` descubre solo los `*.test.js`.
 

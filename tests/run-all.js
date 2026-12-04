@@ -4,8 +4,10 @@
 //   node tests/run-all.js              todas
 //   node tests/run-all.js ninos hsk    solo las que contienen alguno de esos textos en el nombre
 //   node tests/run-all.js --list [filtro]  lista las suites (las que coinciden con el filtro) y qué necesita cada una
+//   node tests/run-all.js --suites=a,b,c   SOLO esas suites, por NOMBRE EXACTO (los filtros de arriba comparan por texto contenido); falla (código 2) si un nombre no existe
+//   node tests/run-all.js --guardar-duraciones=archivo.json   al terminar, guarda los segundos de cada suite (para refrescar tests/duraciones.json)
 //   node tests/run-all.js --permitir-parciales   no falla (código 3) por suites parciales/omitidas
-//   node tests/run-all.js --shard=2/4  solo la 2.ª de 4 partes (reparto por turnos sobre la lista ordenada: cada suite cae en UNA parte)
+//   node tests/run-all.js --shard=2/4  solo la 2.ª de 4 partes (reparto por DURACIÓN con tests/duraciones.json, ver tests/lib/reparto.js; determinista: cada suite cae en UNA parte)
 //   AC_RED_LOCAL=1 NODE_OPTIONS="--require $PWD/tests/lib/red-local.js"  el navegador no sale de localhost (ver tests/lib/red-local.js)
 //   TIMEOUT_S=300 node tests/run-all.js   tope por suite (por defecto 900 s)
 //
@@ -26,6 +28,7 @@ const os = require('os');
 const path = require('path');
 const http = require('http');
 const { spawn, spawnSync } = require('child_process');
+const { repartir, leerDuraciones } = require('./lib/reparto.js');
 
 const RAIZ = path.resolve(__dirname, '..');
 const TIMEOUT_MS = (Number(process.env.TIMEOUT_S) || 900) * 1000;
@@ -39,6 +42,8 @@ const TOOLS = [
     { name: 'tools/check-keywords', file: 'tools/check-keywords.js', needs: 'Node', cuenta: /(\d+) palabras clave/ },
     { name: 'tools/check-familia', file: 'tools/check-familia.js', needs: 'Node (la ida y vuelta s2tw necesita Python con «pip install opencc»; sin OpenCC queda PARCIAL)' },
     { name: 'tools/check-datong', file: 'tools/check-datong.js', needs: 'Node (el simplificado se verifica con Python y «pip install opencc»; sin OpenCC queda PARCIAL)' },
+    { name: 'tools/check-mapa-suites', file: 'tools/check-mapa-suites.js', needs: 'Node + git (el mapa de la CI selectiva: toda suite declarada)' },
+    { name: 'tools/test-seleccionar-suites', file: 'tools/test-seleccionar-suites.js', needs: 'Node + git (el selector de la CI: casos de diff → suites esperadas)' },
     { name: 'tools/check-chengyu', file: 'tools/check-chengyu.js', needs: 'Node (el tradicional s2tw se verifica con Python y «pip install opencc»; sin OpenCC queda PARCIAL)' },
     { name: 'tools/check-readings', file: 'tools/check-readings.js', needs: 'Playwright + Chromium + Python con «pip install opencc»', pre: 'opencc', cuenta: /(\d+) lecturas v2/ },
     { name: 'tools/test-classics-cq', file: 'tools/test-classics-cq.js', needs: 'Playwright + Chromium' },
@@ -136,19 +141,35 @@ function correr(s, env) {
 
 function pad(t, n) { t = String(t); return t.length >= n ? t : t + ' '.repeat(n - t.length); }
 
-(async () => {
+// Catálogo completo (89+ suites, ordenado como --list): lo usan tools/seleccionar-suites.js y tools/check-mapa-suites.js
+function catalogo() { return suitesDeTests().concat(TOOLS); }
+module.exports = { catalogo, suitesDeTests, TOOLS };
+
+if (require.main === module) (async () => {
     const args = process.argv.slice(2);
-    let todas = suitesDeTests().concat(TOOLS);
+    let todas = catalogo();
     const filtros = args.filter(a => !a.startsWith('--'));
     if (filtros.length) todas = todas.filter(s => filtros.some(f => s.name.includes(f)));
-    // --shard=i/n: reparto por turnos (0-based k % n === i-1) sobre la lista completa y ordenada → las n partes no se pisan
+    // --suites=a,b,c: nombres EXACTOS. Un nombre que no existe es un error (no se corre «lo que alcance»: una selección equivocada no puede pasar en verde)
+    const suitesArg = args.find(a => a.startsWith('--suites='));
+    if (suitesArg) {
+        const pedidas = suitesArg.slice(9).split(',').map(x => x.trim()).filter(Boolean);
+        const existentes = new Set(catalogo().map(s => s.name));
+        const faltan = pedidas.filter(x => !existentes.has(x));
+        if (!pedidas.length) { console.error('--suites= sin nombres'); process.exit(2); }
+        if (faltan.length) { console.error('--suites: no existe(n) la(s) suite(s): ' + faltan.join(', ') + ' (nombres exactos de «node tests/run-all.js --list»)'); process.exit(2); }
+        const set = new Set(pedidas);
+        todas = todas.filter(s => set.has(s.name));
+    }
+    // --shard=i/n: reparto por DURACIÓN (tests/lib/reparto.js, tests/duraciones.json) de la lista elegida → las n partes no se pisan y quedan parejas
     const shardArg = args.find(a => a.startsWith('--shard='));
     let shard = null;
     if (shardArg) {
         const m = shardArg.slice(8).match(/^(\d+)\/(\d+)$/);
         if (!m || +m[1] < 1 || +m[1] > +m[2]) { console.error('--shard=i/n con 1 ≤ i ≤ n (ej. --shard=2/4)'); process.exit(2); }
         shard = { i: +m[1], n: +m[2] };
-        todas = todas.filter((s, k) => k % shard.n === shard.i - 1);
+        const mia = new Set(repartir(todas.map(s => s.name), shard.n, leerDuraciones())[shard.i - 1].suites);
+        todas = todas.filter(s => mia.has(s.name));
     }
     if (args.includes('--list')) {
         todas.forEach(s => console.log(pad(s.name, 30) + ' ' + pad(s.file, 48) + ' ' + s.needs + (NOTAS[s.name] ? '  [' + NOTAS[s.name] + ']' : '')));
@@ -199,6 +220,8 @@ function pad(t, n) { t = String(t); return t.length >= n ? t : t + ' '.repeat(n 
         (r.red || []).forEach(l => console.log('    ' + l));
     }
     if (srv) srv.close();
+    const durArg = args.find(a => a.startsWith('--guardar-duraciones='));
+    if (durArg) fs.writeFileSync(durArg.slice(21), JSON.stringify(Object.fromEntries(filas.map(f => [f.s.name, Math.round(f.seg || 0)])), null, 1) + '\n');
 
     const w = Math.max(5, ...filas.map(f => f.s.name.length));
     console.log('\n' + pad('SUITE', w) + '  ' + pad('COMPROBACIONES', 14) + '  RESULTADO');

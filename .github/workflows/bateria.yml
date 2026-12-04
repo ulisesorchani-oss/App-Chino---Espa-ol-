@@ -1,33 +1,100 @@
-# Batería de pruebas (node tests/run-all.js) en cada PR. INFORMATIVA: no es un chequeo obligatorio para mergear
+# Batería de pruebas (node tests/run-all.js). INFORMATIVA: no es un chequeo obligatorio para mergear
 # (eso se configura en GitHub, no acá) hasta verla verde un par de veces. Un rojo la deja en rojo: sin continue-on-error.
-#   · 4 partes en paralelo (--shard=i/4): cada suite cae en una sola parte
-#   · --permitir-parciales: PARCIAL/OMITIDA no la ponen en rojo (siguen visibles en la tabla del resumen)
+#
+# CI SELECTIVA (tests/README.md, «CI selectiva»):
+#   · PR            → el grupo base + las suites afectadas por los archivos que cambiaron (tools/seleccionar-suites.js + tests/mapa-suites.json).
+#                     Cambia el núcleo (app.js, index.html más que su versión, style.css…), un archivo que el mapa no conoce, el workflow, run-all.js
+#                     o tests/lib → la batería COMPLETA.
+#   · batería COMPLETA → push a main (cada merge), una vez por noche (cron), a pedido (workflow_dispatch) y en un PR con la etiqueta «bateria-completa».
+#   · Si la completa da rojo en push a main o en la nocturna, el último job abre un issue (o comenta en el que ya está abierto) con la etiqueta «ci-rojo».
+#   · El resumen de cada corrida dice el modo, los archivos que decidieron y las suites elegidas.
+#   · Las suites elegidas se reparten en partes por duración (tests/lib/reparto.js + tests/duraciones.json): 1 a 4 partes en paralelo en un PR; 4 en la completa.
 #   · el navegador no sale de localhost (tests/lib/red-local.js): ninguna suite pega al servidor real de voz ni a los CDN
+#   · --permitir-parciales: PARCIAL/OMITIDA no la ponen en rojo (siguen visibles en la tabla del resumen)
 #   · versiones fijadas a las del contenedor donde la batería dio verde (Node 22, Playwright 1.63.0, ESLint 10.1.0,
 #     Python 3.13, OpenCC 1.4.2), zona horaria UTC y las mismas fuentes (WenQuanYi Zen Hei, Unifont, Noto Color Emoji, Inter)
+#   · CACHÉS (en todos los modos): paquetes de apt (.deb y listas, renovados por semana), navegadores de Playwright, npm y pip.
+#     Un caché que falla no rompe la corrida: se instala de cero, como antes.
+#   · Ninguna expresión ${{ }} con datos del PR va dentro de un `run:`: todo entra por `env:`.
 name: Batería de pruebas
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]   # «labeled»: para la etiqueta «bateria-completa» (otras etiquetas se ignoran, ver `seleccion`)
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * *'                              # 06:17 UTC, de noche en Argentina; el minuto 17 evita la hora en punto, que va más cargada
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# En un PR, una corrida nueva cancela la anterior. En main, en la nocturna y a pedido NO se cancela nada (un merge no pisa la completa del anterior).
+# Una etiqueta ajena a «bateria-completa» arma un grupo propio: su corrida se saltea y no cancela la que está andando.
 concurrency:
-  group: bateria-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'pull_request' && format('bateria-pr-{0}-{1}', github.event.pull_request.number, (github.event.action == 'labeled' && github.event.label.name != 'bateria-completa') && github.run_id || 'activa') || format('bateria-{0}-{1}', github.event_name, github.sha) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  seleccion:
+    name: Selección de suites
+    if: ${{ !(github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name != 'bateria-completa') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      modo: ${{ steps.sel.outputs.modo }}
+      matriz: ${{ steps.sel.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0              # el selector compara contra la base del PR
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Elegir suites
+        id: sel
+        shell: bash
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          ANTES_PUSH: ${{ github.event.before }}
+          ETIQUETADA: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'bateria-completa') }}
+        run: |
+          set -euo pipefail
+          sel=(node tools/seleccionar-suites.js --json "$RUNNER_TEMP/seleccion.json" --resumen "$RUNNER_TEMP/seleccion.md" --github-output)
+          if [ "$EVENTO" = pull_request ] && [ "$ETIQUETADA" != true ]; then
+            "${sel[@]}" --base "$BASE_SHA" --head "$HEAD_SHA"
+          else
+            rango=()
+            case "$EVENTO" in
+              push)
+                motivo="merge a main (${GITHUB_SHA:0:7})"
+                if [ -n "$ANTES_PUSH" ] && [ "${ANTES_PUSH//0/}" != "" ] && git cat-file -e "$ANTES_PUSH^{commit}" 2>/dev/null; then rango=(--base "$ANTES_PUSH" --head "$GITHUB_SHA"); fi ;;
+              schedule) motivo="corrida nocturna" ;;
+              workflow_dispatch) motivo="pedida a mano (workflow_dispatch)" ;;
+              *) motivo="etiqueta «bateria-completa» en el PR"; rango=(--base "$BASE_SHA" --head "$HEAD_SHA") ;;
+            esac
+            "${sel[@]}" --completa --motivo "$motivo" "${rango[@]}"
+          fi
+          cat "$RUNNER_TEMP/seleccion.md" >> "$GITHUB_STEP_SUMMARY"
+
   bateria:
-    name: Batería (parte ${{ matrix.parte }} de 4)
+    name: Batería (parte ${{ matrix.parte }} de ${{ matrix.de }})
+    needs: seleccion
+    if: ${{ needs.seleccion.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        parte: [1, 2, 3, 4]
+        include: ${{ fromJSON(needs.seleccion.outputs.matriz || '[{"parte":1,"de":1,"suites":"sin-seleccion"}]') }}   # sin selección (job salteado) el `if` de abajo la deja sin correr
     env:
       TZ: UTC
+      MODO: ${{ needs.seleccion.outputs.modo }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +105,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+
+      # ── cachés ──
+      # apt: se cachean los .deb y las listas de paquetes (con las listas tibias, «apt-get update» —que también hace Playwright— baja casi nada).
+      # Para que actions/cache pueda leer y escribir esas carpetas (son de root) se le pasan al usuario del runner; apt, como root, sigue andando igual.
+      # La clave lleva la semana (%G-%V): las listas se renuevan cada semana; el hash del workflow renueva el caché si cambian las versiones o los paquetes.
+      - name: Preparar el caché de apt
+        id: semana
+        run: |
+          echo "s=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+          echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99conservar-debs >/dev/null
+          sudo chown -R "$USER" /var/cache/apt/archives /var/lib/apt/lists
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /var/cache/apt/archives
+            /var/lib/apt/lists
+          key: apt-${{ runner.os }}-${{ steps.semana.outputs.s }}-${{ hashFiles('.github/workflows/bateria.yml', 'tests/lib/fontconfig/**') }}
+          restore-keys: |
+            apt-${{ runner.os }}-${{ steps.semana.outputs.s }}-
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.63.0-chromium-${{ hashFiles('.github/workflows/bateria.yml') }}
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-playwright1.63.0-eslint10.1.0-${{ hashFiles('.github/workflows/bateria.yml') }}
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-3.13-${{ hashFiles('requirements.txt', '.github/workflows/bateria.yml') }}
 
       - name: Fuentes (chino, Unifont, emoji e Inter)
         run: |
@@ -62,21 +164,23 @@ jobs:
       - name: Python (api/ y OpenCC)
         run: pip install -r requirements.txt opencc==1.4.2
 
-      - name: Batería, parte ${{ matrix.parte }} de 4
+      - name: Batería, parte ${{ matrix.parte }} de ${{ matrix.de }}
         shell: bash
         env:
           AC_RED_LOCAL: '1'
           NODE_OPTIONS: --require ${{ github.workspace }}/tests/lib/red-local.js
           SHOTS_DIR: ${{ runner.temp }}/ac-tests
+          SUITES: ${{ matrix.suites }}
         run: |
-          node tests/run-all.js --permitir-parciales --shard=${{ matrix.parte }}/4 2>&1 | tee "$RUNNER_TEMP/bateria.txt"
+          echo "Modo: $MODO · parte ${{ matrix.parte }} de ${{ matrix.de }}"
+          node tests/run-all.js --permitir-parciales --suites="$SUITES" --guardar-duraciones="$RUNNER_TEMP/duraciones.json" 2>&1 | tee "$RUNNER_TEMP/bateria.txt"
 
       - name: Resumen
         if: always()
         shell: bash
         run: |
           {
-            echo "### Batería · parte ${{ matrix.parte }} de 4"
+            echo "### Batería · parte ${{ matrix.parte }} de ${{ matrix.de }} · modo ${MODO^^}"
             echo '```'
             grep -E '^Red del navegador' "$RUNNER_TEMP/bateria.txt" || true
             sed -n '/^SUITE/,$p' "$RUNNER_TEMP/bateria.txt" || true
@@ -88,6 +192,26 @@ jobs:
             echo '```'
             echo '</details>'
           } >> "$GITHUB_STEP_SUMMARY"
+          # las suites rojas de esta parte, una por línea, para el aviso de la completa (job `alerta`)
+          grep '🔴 ROJO' "$RUNNER_TEMP/bateria.txt" | sed -E 's/^ *([^ ]+) +([0-9]+|—) +🔴 ROJO( — )?/\1: /' > "$RUNNER_TEMP/rojas.txt" || true
+
+      - name: Suites rojas (para el aviso)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rojas-parte-${{ matrix.parte }}
+          path: ${{ runner.temp }}/rojas.txt
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Duraciones medidas (para refrescar tests/duraciones.json)
+        if: ${{ always() && needs.seleccion.outputs.modo == 'completa' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: duraciones-parte-${{ matrix.parte }}
+          path: ${{ runner.temp }}/duraciones.json
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Capturas (si algo falló)
         if: failure()
@@ -97,3 +221,65 @@ jobs:
           path: ${{ runner.temp }}/ac-tests
           retention-days: 7
           if-no-files-found: ignore
+
+  # Red de seguridad: si la completa (push a main, nocturna, a pedido) da rojo, queda a la vista en un issue con la etiqueta «ci-rojo»
+  # (uno solo: si ya hay uno abierto, se comenta ahí). Cierra el issue cuando lo arreglen; no se cierra solo.
+  alerta:
+    name: Aviso de CI roja
+    needs: [seleccion, bateria]
+    if: ${{ always() && github.event_name != 'pull_request' && (needs.seleccion.result == 'failure' || needs.bateria.result == 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: rojas-parte-*
+          path: rojas
+          merge-multiple: true
+
+      - name: Abrir el issue «ci-rojo» o comentar en el abierto
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENTO: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+          URL_CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SELECCION: ${{ needs.seleccion.result }}
+        run: |
+          set -uo pipefail
+          asunto="$(gh api "repos/$GH_REPO/commits/$SHA" --jq '.commit.message | split("\n")[0]' 2>/dev/null || echo '(sin asunto)')"
+          case "$EVENTO" in
+            push) cuando="merge a main" ;;
+            schedule) cuando="corrida nocturna" ;;
+            *) cuando="corrida a pedido" ;;
+          esac
+          rojas="$(cat rojas/*.txt 2>/dev/null || true)"
+          if [ "$SELECCION" = failure ]; then rojas="(falló la selección de suites, antes de correr ninguna: mirá el job «Selección de suites»)"; fi
+          [ -n "$rojas" ] || rojas="(ninguna suite informó rojo en la tabla: una parte se cayó antes de terminar; mirá los jobs rojos)"
+          {
+            echo "La batería **completa** dio rojo — $cuando."
+            echo
+            echo "- **Commit:** [\`${SHA:0:7}\`](https://github.com/$GH_REPO/commit/$SHA) — $asunto"
+            echo "- **Corrida:** $URL_CORRIDA"
+            echo
+            echo "**Suites rojas:**"
+            echo
+            echo '```'
+            echo "$rojas"
+            echo '```'
+            echo
+            echo "Para reproducir una: \`node tests/run-all.js --suites=<nombre>\`. Si es un acople que el mapa de la CI selectiva no tenía, agregalo a \`tests/mapa-suites.json\` en el PR que lo arregla (tests/README.md)."
+          } > cuerpo.md
+          gh label create ci-rojo --color B60205 --description "La batería completa dio rojo (push a main o corrida nocturna)" 2>/dev/null || true
+          existente="$(gh issue list --label ci-rojo --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$existente" ]; then
+            gh issue comment "$existente" --body-file cuerpo.md
+            echo "Comentado en el issue #$existente"
+          else
+            gh issue create --title "CI roja: la batería completa falló ($cuando, ${SHA:0:7})" --label ci-rojo --body-file cuerpo.md
+          fi
