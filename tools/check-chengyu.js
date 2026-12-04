@@ -3,12 +3,13 @@
 //   node tools/check-chengyu.js   → una línea por comprobación (✓ / ✗) y «comprobaciones N · FALLAS: k»; código 1 si algo falla
 //   · cada zh tiene exactamente 4 caracteres chinos; sin duplicados (chengyu, ejemplos, ids)
 //   · el nivel coincide con data/hsk7.json, hsk8.json y hsk9.json (si está en la lista, ese nivel; si no, 'aprox'; ninguno está en HSK 1-6)
-//   · el tradicional es OpenCC s2tw del simplificado (chengyu y ejemplo); sin OpenCC: «PARCIAL: …», nunca verde
+//   · el tradicional es OpenCC s2tw del simplificado (chengyu, ejemplo y título de tema); sin OpenCC: «PARCIAL: …», nunca verde
 //   · el ejemplo contiene el chengyu (una sola vez y ningún otro chengyu de la lista); hueco_es aparece una sola vez en ejemplo_es
 //   · el pinyin guardado es el de pinyinFor(zh, 'hsk'); solo se aparta de él con correcciones DECLARADAS (py_corr / ej_py_corr: 地 dì→de, 血 xuè→xiě); py_diccionario solo difiere en el cambio de tono de 一 / 不
 //   · revision: todo 'pendiente' (sin «revisado» ni «nativo»); sin 谚语; voseo; sin países en la interfaz
 //   · regenerable: tools/build-chengyu.js da exactamente classics-chengyu.js y la hoja (fuera del bloque de constancia)
 //   · cargado como en la app, los 9 clásicos de classics.js y su práctica no cambian; el módulo no suma una ruta muerta a DATA_SOURCES
+//   · TEMAS: cada entrada tiene un `tema` que está en la lista fija (6, literal acá), ningún tema queda vacío, ningún chengyu está en dos temas; el reparto, el orden y la tabla chengyu→id son LITERALES (independientes del build)
 //   · registro: orden de scripts de index.html, PRECACHE de sw.js, menú, MODULE_LABELS, CLASSICS_MODULES, CLASSICS_INFO
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
@@ -37,8 +38,34 @@ ok(!dup(E.map(e => e.zh)).length && !dup(E.map(e => e.zhT)).length, 'sin chengyu
 ok(!dup(E.map(e => e.ejemplo_zh)).length && !dup(E.map(e => e.ejemplo_es)).length && !dup(E.map(e => e.id)).length, 'sin ejemplos ni ids duplicados');
 ok(E.every(e => e.revision === 'pendiente') && !/"(revisado|nativo)"|revisor/.test(js), 'revision: todo «pendiente» (ningún «revisado» ni «nativo» en los datos)');
 ok(/todo el chino[^.]*pendiente|`pendiente`/i.test(md) && md.includes('<!-- constancia') && md.includes('<!-- /constancia -->'), 'la hoja declara todo pendiente y tiene el bloque de constancia');
-ok(E.every(e => [1, 2, 3].includes(e.tanda)) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length <= 10) && [1, 2, 3].every(t => E.filter(e => e.tanda === t).length === 10), 'las 3 tandas tienen los 10 (lista aprobada de 30 completa): ' + [1, 2, 3].map(t => E.filter(e => e.tanda === t).length).join('+'));
-ok(E.length === 30 && E.every((e, i) => e.id === 'chengyu_' + String(i + 1).padStart(2, '0') && e.tanda === (i < 10 ? 1 : i < 20 ? 2 : 3)), 'las tandas van en orden y los ids de las anteriores no cambiaron (chengyu_01..10 = tanda 1; 11..20 = tanda 2; 21..30 = tanda 3): el progreso guardado sigue valiendo');
+// ── temas, reparto e ids: TODO LITERAL, independiente del build (así un cambio en fuente.json que no se haya decidido queda en rojo) ──
+// la lista fija de temas (la aprobada). El chino de los títulos es nuestro y está pendiente de revisión.
+const TEMAS = [
+    { n: 1, emoji: '🌿', es: 'La vida y el destino', zh: '人生与命运', zhT: '人生與命運' }, { n: 2, emoji: '😮', es: 'Sorpresas y emociones', zh: '惊讶与情感', zhT: '驚訝與情感' },
+    { n: 3, emoji: '🤔', es: 'Aprender y esforzarse', zh: '学习与努力', zhT: '學習與努力' }, { n: 4, emoji: '⚠️', es: 'Advertencias', zh: '警示', zhT: '警示' },
+    { n: 5, emoji: '🗣️', es: 'Hablar y opinar', zh: '说话与看法', zhT: '說話與看法' }, { n: 6, emoji: '👀', es: 'Describir personas y cosas', zh: '描写人与事', zhT: '描寫人與事' }
+];
+// reparto aprobado: tema → [chengyu en el orden del lector con su id]. Los ids son los de siempre (chengyu_01…30 de main): el progreso guardado sigue valiendo.
+const REPARTO = [
+    [['塞翁失马', 21], ['顺其自然', 18], ['雪上加霜', 28], ['力不从心', 11], ['如愿以偿', 15]],
+    [['大惊小怪', 4], ['不翼而飞', 8], ['迫不及待', 12], ['依依不舍', 19]],
+    [['囫囵吞枣', 24], ['废寝忘食', 7], ['全心全意', 14], ['轻而易举', 13], ['星火燎原', 26]],
+    [['缘木求鱼', 23], ['亦步亦趋', 27], ['对牛弹琴', 22], ['小心翼翼', 17]],
+    [['胡说八道', 10], ['一针见血', 29], ['不以为然', 5], ['理直气壮', 16], ['一本正经', 9]],
+    [['独一无二', 1], ['与众不同', 20], ['彬彬有礼', 6], ['沉鱼落雁', 25], ['乱七八糟', 3], ['成千上万', 2], ['狼吞虎咽', 30]]
+];
+const N = REPARTO.flat().length;   // total de chengyu = los de la tabla (agregar uno = una línea en REPARTO, con su id y su tema)
+const idDe = (num) => 'chengyu_' + String(num).padStart(2, '0');
+const tituloLit = (t, trad) => t.emoji + ' ' + (trad ? t.zhT : t.zh) + ' · ' + t.es;
+ok(JSON.stringify(F.temas) === JSON.stringify(TEMAS), 'la lista de temas de la fuente es la fija (6, en este orden, con emoji, español, chino simp. y trad.)');
+ok(E.every(e => Number.isInteger(e.tema)) && E.every(e => TEMAS.some(t => t.n === e.tema)), 'todas las entradas tienen un `tema` y está en la lista fija' + (E.filter(e => !TEMAS.some(t => t.n === e.tema)).map(e => ' · ' + e.zh + ': «' + e.tema + '»').join('')));
+ok(TEMAS.every(t => E.some(e => e.tema === t.n)), 'ningún tema queda vacío: ' + TEMAS.map(t => E.filter(e => e.tema === t.n).length).join('+'));
+{ const veces = {}; F.entradas.forEach(e => { (veces[e.zh] = veces[e.zh] || new Set()).add(e.tema); }); const dos = Object.keys(veces).filter(z => veces[z].size > 1 || F.entradas.filter(e => e.zh === z).length > 1);
+    ok(!dos.length, 'ningún chengyu está en dos temas (ni repetido en la fuente)' + (dos.length ? ': ' + dos.join(' ') : '')); }
+ok(E.length === N && JSON.stringify(TEMAS.map(t => E.filter(e => e.tema === t.n).length)) === JSON.stringify(REPARTO.map(r => r.length)), 'cantidad por tema (la de la tabla literal): ' + REPARTO.map(r => r.length).join(' + ') + ' = ' + N);
+ok(JSON.stringify(TEMAS.map(t => E.filter(e => e.tema === t.n).map(e => [e.zh, e.id]))) === JSON.stringify(REPARTO.map(r => r.map(([z, k]) => [z, idDe(k)]))),
+    'reparto, orden dentro de cada tema y tabla chengyu → id (' + N + ', literal): los ids ya existentes no cambian con la agrupación');
+ok(JSON.stringify(E.map(e => e.id).sort()) === JSON.stringify(Array.from({ length: N }, (_, i) => idDe(i + 1))), 'los ids son exactamente chengyu_01…chengyu_' + N + ', una vez cada uno (sin huecos ni repetidos)');
 // OpenCC s2tw convierte «别着» (別著) en «彆著»: en estas frases es un error de chino (別著急 = «no te apures»); se evita escribiendo otra frase
 ok(!/彆/.test(JSON.stringify(E.map(e => [e.zhT, e.ejemplo_zhT]))), 'ninguna frase en tradicional contiene «彆» (conversión equivocada de OpenCC para 别着/別)');
 ok(!/谚语|諺語/.test(JSON.stringify(F.entradas)) && !/谚语|諺語/.test(js), 'sin 谚语 (quedan para una etapa posterior)');
@@ -71,10 +98,10 @@ const PY = process.env.PYTHON || 'python3';
 if (cp.spawnSync(PY, ['-c', 'import opencc'], { encoding: 'utf8' }).status !== 0) {
     console.log('PARCIAL: sin OpenCC (pip install opencc): no se verificó el tradicional con s2tw (chengyu y ejemplos)');
 } else {
-    const pares = [].concat(...E.map(e => [[e.zh, e.zhT], [e.ejemplo_zh, e.ejemplo_zhT]]));
+    const pares = [].concat(...E.map(e => [[e.zh, e.zhT], [e.ejemplo_zh, e.ejemplo_zhT]]), F.temas.map(t => [t.zh, t.zhT]));
     const out = JSON.parse(cp.execFileSync(PY, ['-c', 'import json,sys,opencc\nP=json.load(sys.stdin);c=opencc.OpenCC("s2tw")\njson.dump([c.convert(s) for s,t in P],sys.stdout,ensure_ascii=False)'], { input: JSON.stringify(pares), encoding: 'utf8' }));
     const mal = pares.map(([s, t], i) => out[i] !== t ? s + ' → ' + out[i] + ' (guardado ' + t + ')' : null).filter(Boolean);
-    ok(!mal.length, 'el tradicional = OpenCC s2tw del simplificado, en los ' + E.length + ' chengyu y sus ' + E.length + ' ejemplos' + (mal.length ? ': ' + mal.join(' | ') : ''));
+    ok(!mal.length, 'el tradicional = OpenCC s2tw del simplificado, en los ' + E.length + ' chengyu, sus ' + E.length + ' ejemplos y los ' + F.temas.length + ' títulos de tema' + (mal.length ? ': ' + mal.join(' | ') : ''));
 }
 
 // ── pinyin ──
@@ -130,13 +157,15 @@ ok(nAntes === 9 && Object.keys(ctx.window.CLASSIC_TEXTS).length === 10 && JSON.s
 ok(Object.keys(ctx.window.CLASSIC_FICHA).join() === MOD, 'window.CLASSIC_FICHA solo tiene entrada para ' + MOD + ' (los otros clásicos no dibujan ficha)');
 ok(!/Chengyu/i.test(rd('classics.js')) && !/Chengyu/i.test(rd('data-embedded.js')), 'classics.js y data-embedded.js no se tocaron (el módulo entra solo por classics-chengyu.js)');
 const nL = C.blocks.reduce((a, b) => a + b.l.length, 0);
-ok(C.blocks.length === g.d.tandas.length && nL === E.length && TL.length === E.length && FI.length === E.length && P.length === E.length && TLab.length === C.blocks.length, 'un bloque del lector por tanda (' + C.blocks.length + '); ' + E.length + ' líneas, ' + E.length + ' fichas, ' + E.length + ' tarjetas de práctica; rótulos en tradicional');
-ok(C.blocks.every((b, i) => b.n.includes('Tanda ' + g.d.tandas[i])), 'los bloques van por tanda: ' + C.blocks.map(b => b.n).join(' | '));
+ok(C.blocks.length === 6 && nL === E.length && TL.length === E.length && FI.length === E.length && P.length === E.length && TLab.length === C.blocks.length, 'un bloque del lector por tema (' + C.blocks.length + '); ' + E.length + ' líneas, ' + E.length + ' fichas, ' + E.length + ' tarjetas de práctica; rótulos en tradicional');
+ok(C.blocks.every((b, i) => b.n === tituloLit(TEMAS[i], false) && TLab[i] === tituloLit(TEMAS[i], true) && b.l.length === REPARTO[i].length && b.l.every((l, j) => l[0] === REPARTO[i][j][0])) && C.meta === '6 temas · ' + N + ' chengyu', 'un bloque por tema, con título «emoji 中文 · español» (y en tradicional) y los chengyu en el orden aprobado: ' + C.blocks.map(b => b.n).join(' | '));
 ok(E.every((e, i) => C.blocks.map(b => b.l).flat()[i][0] === e.zh && TL[i] === e.zhT && FI[i].py === e.pyShown && FI[i].nivel === e.nivel && FI[i].ej.zh === e.ejemplo_zh && FI[i].ej.zhT === e.ejemplo_zhT && FI[i].ej.py === e.pyEj && FI[i].revision === 'pendiente'),
     'línea, tradicional y ficha van en el mismo orden (el lector las une por índice)');
 const idsOtros = new Set(); vm.runInContext('Object.keys(EMBEDDED_MODULE_DATA).filter(k=>k!=="' + MOD + '")', ctx).forEach(k => { const a = vm.runInContext('EMBEDDED_MODULE_DATA["' + k + '"]', ctx); if (Array.isArray(a)) a.forEach(r => r && r.id && idsOtros.add(r.id)); });
 ok(P.every(r => !idsOtros.has(r.id)) && P.every(r => /^chengyu_\d\d$/.test(r.id)), 'ids de práctica «chengyu_NN», sin chocar con los de otros módulos');
-const form = P.every((r, i) => { const e = E[i];
+// Hoy y el quiz salen en ORDEN DE ID (como en main), no en el del lector: chengyu_01, 02, … 30
+ok(JSON.stringify(P.map(r => r.id)) === JSON.stringify(Array.from({ length: N }, (_, i) => idDe(i + 1))) && P.every(r => REPARTO.flat().some(([z, k]) => z === r.chinese_simp_answer && idDe(k) === r.id)), 'la práctica de Hoy y el quiz van en orden de id (01…' + N + ') y cada tarjeta lleva el id de su chengyu (tabla literal)');
+const form = P.every((r) => { const e = E.find(x => x.id === r.id);
     return r.module === MOD && r.level === e.level && r.chinese_simp_answer === e.zh && r.chinese_trad_answer === e.zhT && r.spanish_answer === e.hueco_es && JSON.stringify(r.spanish_alternatives) === JSON.stringify(e.alternativas_es) &&
         r.chinese_simp_cloze.split('___').length === 2 && r.chinese_trad_cloze.split('___').length === 2 && r.spanish_cloze.split('___').length === 2 &&
         r.chinese_simp_cloze.replace('___', r.chinese_simp_answer) === r.chinese_simp_full && r.chinese_trad_cloze.replace('___', r.chinese_trad_answer) === r.chinese_trad_full &&
@@ -156,7 +185,7 @@ ok(/'nivel aproximado'/.test(rdr) && /Nivel aproximado · no oficial/.test(rdr) 
 ok(FI.filter(f => f.origen).length >= 1 && FI.every(f => f.origen === null || f.origen.length > 20), 'origen opcional: solo donde se pudo dar (' + E.filter(e => e.origen).map(e => e.zh).join(' ') + ')');
 // origen: la ficha lo muestra SOLO donde se pudo dar con seguridad; lo que se duda va a la hoja («Origen: a confirmar»), no a la ficha
 const CON_ORIGEN = ['彬彬有礼', '小心翼翼', '塞翁失马', '对牛弹琴', '缘木求鱼', '沉鱼落雁', '星火燎原', '亦步亦趋']; // lista INDEPENDIENTE del build
-ok(JSON.stringify(E.filter(e => e.origen).map(e => e.zh)) === JSON.stringify(CON_ORIGEN) && FI.every((f, i) => (f.origen || null) === (E[i].origen || null)), 'origen en la ficha solo en ' + CON_ORIGEN.length + ' chengyu: ' + CON_ORIGEN.join(' '));
+ok(JSON.stringify(E.filter(e => e.origen).map(e => e.zh).sort()) === JSON.stringify(CON_ORIGEN.slice().sort()) && FI.every((f, i) => (f.origen || null) === (E[i].origen || null)), 'origen en la ficha solo en ' + CON_ORIGEN.length + ' chengyu: ' + CON_ORIGEN.join(' '));
 ok(D('囫囵吞枣').origen === null && /白珽/.test(D('囫囵吞枣').origen_nota) && /No estoy seguro/.test(D('囫囵吞枣').origen_nota) && ['雪上加霜', '一针见血', '狼吞虎咽'].every(z => !D(z).origen && !D(z).origen_nota),
     '囫囵吞枣: sin origen en la ficha y con la duda anotada; 雪上加霜, 一针见血 y 狼吞虎咽 no llevan origen ni nota');
 { const sec = md.slice(md.indexOf('## Origen: a confirmar'), md.indexOf('## Fuera de este PR')), lis = sec.split('\n').filter(l => /^- \*\*\d\d · /.test(l));
