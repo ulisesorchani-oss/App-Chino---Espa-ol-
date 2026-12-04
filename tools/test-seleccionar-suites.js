@@ -39,7 +39,7 @@ const MAPA = {
     base: ['chequeo-rapido', 'chequeo-mapa'],
     completa: ['app.js', 'index.html', 'style.css', 'data/*.json', '.github/workflows/bateria.yml', 'tests/run-all.js', 'tests/lib/**', 'tools/seleccionar-suites.js', 'tests/mapa-suites.json'],
     'solo-version': { archivos: ['sw.js', 'index.html'], area: 'service worker' },
-    'solo-completa': { suites: ['solo-nucleo'] },
+    'solo-completa': { suites: ['solo-nucleo'], motivos: { 'solo-nucleo': 'Solo prueba app.js y style.css (núcleo); ningún módulo de área interviene. Revisado a mano.' } },
     areas: [
         { n: 'service worker', archivos: ['sw.js'], suites: ['sw-aviso'] },
         { n: 'modulo a', archivos: ['modulo-a.js', 'tools/a/**'], suites: ['suite-a', 'suite-compartida'] },
@@ -121,6 +121,18 @@ e = S.validarMapa(Object.assign({}, mapaOk, { 'solo-version': { archivos: ['sw.j
 ok(e.some(x => /solo-version/.test(x)), '«solo-version» apuntando a un área inexistente → error');
 e = S.validarMapa(Object.assign({}, mapaOk, { base: mapaOk.base.concat([mapaOk.base[0]]) }), NOMBRES, RASTREADOS);
 ok(e.some(x => /repite/.test(x)), 'una suite repetida en `base` → error');
+// `solo-completa` exige motivo escrito y no puede repetirse donde sí corre en un PR
+const sinMotivo = (motivos) => Object.assign({}, mapaOk, { 'solo-completa': { suites: ['solo-nucleo'], motivos } });
+e = S.validarMapa(sinMotivo({}), NOMBRES, RASTREADOS);
+ok(e.length === 1 && /«solo-nucleo»/.test(e[0]) && /sin motivo escrito/.test(e[0]), 'SOLO-COMPLETA SIN MOTIVO → ROJO: una suite en `solo-completa` sin `motivos` da error');
+e = S.validarMapa(Object.assign({}, mapaOk, { 'solo-completa': { suites: ['solo-nucleo'] } }), NOMBRES, RASTREADOS);
+ok(e.some(x => /sin motivo escrito/.test(x)), 'SOLO-COMPLETA sin la clave `motivos` → error (no es un opcional)');
+e = S.validarMapa(sinMotivo({ 'solo-nucleo': 'x' }), NOMBRES, RASTREADOS);
+ok(e.some(x => /sin motivo escrito/.test(x)), 'un motivo de relleno («x») no vale: hace falta al menos una frase');
+e = S.validarMapa(sinMotivo({ 'solo-nucleo': MAPA['solo-completa'].motivos['solo-nucleo'], 'suite-a': 'Un motivo para una suite que no está en solo-completa, que sobra.' }), NOMBRES, RASTREADOS);
+ok(e.some(x => /«suite-a»/.test(x) && /no está en `solo-completa.suites`/.test(x)), 'un motivo de una suite que no está en `solo-completa` → error (el mapa no acumula notas huérfanas)');
+e = S.validarMapa(Object.assign({}, mapaOk, { 'solo-completa': { suites: ['solo-nucleo', 'suite-a'], motivos: { 'solo-nucleo': MAPA['solo-completa'].motivos['solo-nucleo'], 'suite-a': 'Texto suficientemente largo para pasar el mínimo de una frase.' } } }), NOMBRES, RASTREADOS);
+ok(e.some(x => /«suite-a»/.test(x) && /también en la base o en un área/.test(x)), 'una suite en `solo-completa` que además está en un área → error (el motivo sería falso)');
 
 // ── D. reparto por duración ──
 const dur = { a: 100, b: 90, c: 80, d: 70, e: 60, f: 50, g: 1 };
@@ -209,12 +221,22 @@ ok(R.repartir(['x', 'y'], 4, {}).filter(p => p.suites.length).length === 2 && R.
     x = d(['una-carpeta-nueva/archivo.js']);
     ok(x.modo === 'completa' && x.archivos[0].tipo === 'desconocido', 'F9 un archivo que el mapa real no conoce → completa');
     // cada suite del catálogo es alcanzable: la dispara algún archivo, está en la base, o declarada en solo-completa
+    // «alcanzable» = la base, o una selectiva que sale de tocar un archivo AJENO a la suite (su propio archivo no cuenta: siempre la dispara).
+    // Un archivo del núcleo da «completa» (todas las suites): no es una forma de que la suite corra en un PR, así que no entra.
+    const archivoDe = {}; catalogo.forEach(s => { archivoDe[s.name] = s.file; });
     const alcanzables = new Set(mapa.base);
-    rastreados.forEach(f => d([f]).suites.forEach(s => alcanzables.add(s)));
+    rastreados.forEach(f => { const r = d([f]); if (r.modo === 'selectiva') r.suites.forEach(s => { if (archivoDe[s] !== f) alcanzables.add(s); }); });
     const sc = new Set(mapa['solo-completa'].suites);
     const huerfanas = catalogo.map(s => s.name).filter(s => !alcanzables.has(s) && !sc.has(s));
-    ok(!huerfanas.length, 'F10 toda suite corre en algún PR (base, un archivo la dispara) o está declarada «solo-completa»' + (huerfanas.length ? ': ' + huerfanas.join(', ') : ''));
-    ok([...sc].every(s => !alcanzables.has(s) || true) && sc.size === mapa['solo-completa'].suites.length, 'F11 `solo-completa` no repite suites');
+    ok(!huerfanas.length, 'F10 toda suite corre en algún PR (base, o la dispara un archivo que no es el suyo) o está declarada «solo-completa» con motivo' + (huerfanas.length ? ': ' + huerfanas.join(', ') : ''));
+    const malDeclaradas = [...sc].filter(s => alcanzables.has(s));
+    ok(!malDeclaradas.length && sc.size === mapa['solo-completa'].suites.length, 'F11 ninguna suite de `solo-completa` es alcanzable por un PR (si lo fuera, el motivo sería falso)' + (malDeclaradas.length ? ': ' + malDeclaradas.join(', ') : ''));
+    ok([...sc].every(s => String((mapa['solo-completa'].motivos || {})[s] || '').trim().length >= 40), 'F13 cada suite de `solo-completa` tiene su motivo escrito (' + [...sc].length + ' suites)');
+    // las suites «-mutaciones» corren al editar la suite hermana que lanzan como subproceso
+    for (const [sib, mut] of [['pinyin-particulas', 'pinyin-particulas-mutaciones'], ['escuchar-todo-oro', 'escuchar-todo-mutaciones'], ['lector-oro', 'lector-mutaciones'], ['velocidad-05', 'velocidad-05-mutaciones']]) {
+        x = d(['tests/' + sib + '.test.js']);
+        ok(x.modo === 'selectiva' && x.suites.includes(sib) && x.suites.includes(mut), 'F14 editar tests/' + sib + '.test.js corre también ' + mut);
+    }
     // la propia suite de una tool nueva queda corriendo en un PR que solo la toca
     x = d(['tools/check-mapa-suites.js']);
     ok(x.modo === 'selectiva' && x.suites.includes('tools/check-mapa-suites'), 'F12 tocar tools/check-mapa-suites.js corre esa suite');

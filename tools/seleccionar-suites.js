@@ -88,6 +88,15 @@ function validarMapa(mapa, nombres, rastreados) {
     const refs = [...(mapa.base || []), ...[].concat(...(mapa.areas || []).map(a => a.suites || [])), ...((mapa['solo-completa'] || {}).suites || [])];
     for (const s of new Set(refs)) if (!todos.has(s)) errores.push('el mapa nombra la suite «' + s + '», que no existe (¿renombrada o borrada?)');
     const dup = (a) => a.filter((x, i) => a.indexOf(x) !== i);
+    // `solo-completa`: cada suite lleva escrito por qué no tiene área, y no puede figurar también donde sí corre en un PR
+    const sc = mapa['solo-completa'] || {}, motivos = sc.motivos || {};
+    const corrienEnPr = new Set(base);
+    (mapa.areas || []).forEach(a => (a.suites || []).forEach(x => corrienEnPr.add(x)));
+    for (const x of sc.suites || []) {
+        if (typeof motivos[x] !== 'string' || motivos[x].trim().length < 40) errores.push('la suite «' + x + '» está en `solo-completa` sin motivo escrito (falta `motivos[\"' + x + '\"]`, de al menos una frase): decí de qué archivos depende y por qué ninguno es de un área');
+        if (corrienEnPr.has(x)) errores.push('la suite «' + x + '» está en `solo-completa` y también en la base o en un área: sacala de `solo-completa`');
+    }
+    for (const x of Object.keys(motivos)) if (!(sc.suites || []).includes(x)) errores.push('`solo-completa.motivos` tiene «' + x + '», que no está en `solo-completa.suites`');
     if (dup(mapa.base || []).length) errores.push('`base` repite: ' + [...new Set(dup(mapa.base))].join(', '));
     (mapa.areas || []).forEach(a => { if (dup(a.suites || []).length) errores.push('el área «' + a.n + '» repite: ' + [...new Set(dup(a.suites))].join(', ')); });
     const patrones = [].concat(mapa.completa || [], mapa['sin-suites'] || [], ...(mapa.areas || []).map(a => a.archivos || []), (mapa['solo-version'] || {}).archivos || []);

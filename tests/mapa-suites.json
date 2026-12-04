@@ -63,23 +63,19 @@
   "_nota": "Si el diff de estos archivos toca SOLO la línea `const VERSION =` (sw.js) o SOLO el valor de `?v=` (index.html), no dispara la completa: corre el área indicada. index.html con cualquier otro cambio → completa."
  },
  "solo-completa": {
-  "_nota": "Suites cuyos archivos son TODOS del núcleo (app.js, style.css, srs.js, stats.js, nav.js, audio-tts.js, pinyin-familias.js…): un cambio ahí dispara la batería completa, así que corren en la completa. Se declaran acá para que check-mapa-suites sepa que no están olvidadas.",
+  "_nota": "Suites cuyo código fuente depende SOLO de archivos del núcleo (los de `completa`: un cambio ahí ya dispara la batería completa), así que corren en la completa. Cada una lleva en `motivos` por qué no tiene área: check-mapa-suites da rojo si falta o si la suite figura también en la base o en un área. Todas las suites de navegador cargan la app entera: un error de carga de un módulo lo agarra el grupo base; acá cuenta solo lo que la suite ejercita. Si una de estas pasa a depender de un archivo de área, se mueve a esa área.",
   "suites": [
-   "ajustes-velocidad",
-   "css-accesibilidad",
-   "entrenar",
    "entrenar-grilla",
-   "muestra-un-solo-audio",
-   "navegacion-tanda1",
-   "navegacion-tanda2",
-   "ordenar-banco",
-   "pinyin-particulas-mutaciones",
    "racha-singular",
    "reset-progreso",
-   "segmentador",
-   "selector-nivel-botones",
    "un-solo-audio-srs"
-  ]
+  ],
+  "motivos": {
+   "entrenar-grilla": "Prueba la grilla de las 5 tarjetas de Entrenar (1/2 columnas, última a ancho completo, sin superposición) en 320-600 px y en los dos modos. Qué tarjeta se ve lo decide app.js (setMode / show) y cómo se acomoda, style.css; los botones están en index.html. exam-practice.js, podcast.js, minimal-pairs.js y free-talk.js solo les enganchan el clic y la suite no hace clic. Revisado a mano el 2026-12-04, no solo por menciones.",
+   "racha-singular": "Modal de estadísticas (stats.js: .st-hero) y chip 🔥 de la cabecera (app.js), con ac_stats_v1 sembrado. No abre nada de ningún módulo de área; la mención de #header-streak en onboarding.js es un comentario sobre una lista blanca. Revisado a mano el 2026-12-04.",
+   "reset-progreso": "«Borrar progreso» (app.js: #btn-reset, ac_session_v1, anillo y tarjeta del día) y ac_stats_v1 (stats.js). No usa lecciones, lector ni otro módulo; classics-reader.js nombra #sentence-card, pero la suite solo lee/oculta esa tarjeta ella misma. Revisado a mano el 2026-12-04.",
+   "un-solo-audio-srs": "Repaso (srs.js: srsSpeak, doGrade, srsClose) y el audio compartido (audio-tts.js), con el TTS simulado. La «voz ajena» (la del Lector) la simula el propio test con speechSynthesis.speak: no ejercita reader.js (stopReader() está protegido con typeof en srs.js). Revisado a mano el 2026-12-04."
+  }
  },
  "areas": [
   {
@@ -154,7 +150,8 @@
     "un-solo-audio-clasicos-lecciones-examen",
     "hoja-modulos",
     "diaria-practicar",
-    "rotulos-barra"
+    "rotulos-barra",
+    "navegacion-tanda1"
    ]
   },
   {
@@ -201,7 +198,12 @@
     "tools/test-dele-layout",
     "tools/test-speak-es",
     "tools/test-lessons-listen",
-    "tools/test-lecturas-ui"
+    "tools/test-lecturas-ui",
+    "ajustes-velocidad",
+    "css-accesibilidad",
+    "navegacion-tanda1",
+    "segmentador",
+    "selector-nivel-botones"
    ]
   },
   {
@@ -241,7 +243,9 @@
     "practica-atras",
     "tools/check-readings",
     "tools/test-lecturas-ui",
-    "un-solo-audio-clasicos-lecciones-examen"
+    "un-solo-audio-clasicos-lecciones-examen",
+    "navegacion-tanda2",
+    "ordenar-banco"
    ]
   },
   {
@@ -255,7 +259,9 @@
     "aviso-voz-falso",
     "audio-corte-tardio",
     "un-solo-audio-clasicos-lecciones-examen",
-    "tools/check-maquinas"
+    "tools/check-maquinas",
+    "muestra-un-solo-audio",
+    "segmentador"
    ]
   },
   {
@@ -269,7 +275,8 @@
     "podcast-frases",
     "aviso-voz-falso",
     "audio-corte-tardio",
-    "tools/check-maquinas"
+    "tools/check-maquinas",
+    "navegacion-tanda1"
    ]
   },
   {
@@ -302,7 +309,8 @@
     "pinyin-libre",
     "un-solo-audio-diaria-freetalk",
     "un-solo-audio-voicerecorder",
-    "tools/check-audio-matriz"
+    "tools/check-audio-matriz",
+    "navegacion-tanda2"
    ]
   },
   {
@@ -313,7 +321,8 @@
    "suites": [
     "un-solo-audio-diaria-freetalk",
     "diaria-practicar",
-    "tools/check-audio-matriz"
+    "tools/check-audio-matriz",
+    "navegacion-tanda1"
    ]
   },
   {
@@ -329,7 +338,9 @@
     "hoja-ninos",
     "escritura-tradicional",
     "escribir-a-mano-escritura",
-    "repaso-escritura"
+    "repaso-escritura",
+    "navegacion-tanda1",
+    "navegacion-tanda2"
    ]
   },
   {
@@ -348,7 +359,10 @@
     "practica-atras",
     "rotulos-barra",
     "clasico-chengyu",
-    "aprender-simple"
+    "aprender-simple",
+    "entrenar",
+    "navegacion-tanda1",
+    "navegacion-tanda2"
    ]
   },
   {
@@ -365,6 +379,42 @@
     "velocidad-05-mutaciones",
     "muestra-de-voz",
     "voz-no-disponible"
+   ]
+  },
+  {
+   "n": "mutaciones de pinyin-particulas",
+   "archivos": [
+    "tests/pinyin-particulas.test.js"
+   ],
+   "suites": [
+    "pinyin-particulas-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de escuchar-todo-oro",
+   "archivos": [
+    "tests/escuchar-todo-oro.test.js"
+   ],
+   "suites": [
+    "escuchar-todo-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de lector-oro",
+   "archivos": [
+    "tests/lector-oro.test.js"
+   ],
+   "suites": [
+    "lector-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de velocidad-05",
+   "archivos": [
+    "tests/velocidad-05.test.js"
+   ],
+   "suites": [
+    "velocidad-05-mutaciones"
    ]
   }
  ],

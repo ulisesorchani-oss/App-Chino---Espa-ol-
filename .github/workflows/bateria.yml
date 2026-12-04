@@ -275,11 +275,29 @@ jobs:
             echo
             echo "Para reproducir una: \`node tests/run-all.js --suites=<nombre>\`. Si es un acople que el mapa de la CI selectiva no tenía, agregalo a \`tests/mapa-suites.json\` en el PR que lo arregla (tests/README.md)."
           } > cuerpo.md
+          # La etiqueta se crea sola la primera vez. Si no existe y no se pudo crear, el issue se abre IGUAL, sin etiqueta: que el aviso salga
+          # es más importante que la etiqueta (un `gh issue create --label` con una etiqueta que no existe falla y no abre nada).
           gh label create ci-rojo --color B60205 --description "La batería completa dio rojo (push a main o corrida nocturna)" 2>/dev/null || true
-          existente="$(gh issue list --label ci-rojo --state open --limit 1 --json number --jq '.[0].number // empty')"
+          con_etiqueta=1
+          if ! gh api "repos/$GH_REPO/labels/ci-rojo" --silent 2>/dev/null; then
+            con_etiqueta=0
+            echo "::warning::No existe la etiqueta «ci-rojo» y no se pudo crear: el issue se abre sin etiqueta. Creala una vez en el repo (Issues → Labels)."
+          fi
+          existente=""
+          [ "$con_etiqueta" = 1 ] && existente="$(gh issue list --label ci-rojo --state open --limit 1 --json number --jq '.[0].number // empty' 2>/dev/null)"
+          # sin etiqueta no hay forma de reconocer «el issue abierto» por ella: se lo reconoce por el título, para no abrir uno por noche
+          [ -n "$existente" ] || existente="$(gh issue list --state open --limit 100 --json number,title --jq '[.[] | select(.title | startswith("CI roja: la batería completa falló"))][0].number // empty' 2>/dev/null)"
+          titulo="CI roja: la batería completa falló ($cuando, ${SHA:0:7})"
           if [ -n "$existente" ]; then
-            gh issue comment "$existente" --body-file cuerpo.md
-            echo "Comentado en el issue #$existente"
+            if gh issue comment "$existente" --body-file cuerpo.md; then
+              echo "Comentado en el issue #$existente"
+            else
+              echo "::error::No se pudo comentar en el issue #$existente de CI roja"; exit 1
+            fi
+          elif [ "$con_etiqueta" = 1 ] && gh issue create --title "$titulo" --label ci-rojo --body-file cuerpo.md; then
+            echo "Issue abierto con la etiqueta ci-rojo"
+          elif gh issue create --title "$titulo" --body-file cuerpo.md; then
+            echo "::warning::El issue se abrió SIN la etiqueta ci-rojo"
           else
-            gh issue create --title "CI roja: la batería completa falló ($cuando, ${SHA:0:7})" --label ci-rojo --body-file cuerpo.md
+            echo "::error::No se pudo abrir el issue de CI roja (¿issues desactivados en el repo, o el token sin permiso?). La batería completa dio rojo: $URL_CORRIDA"; exit 1
           fi

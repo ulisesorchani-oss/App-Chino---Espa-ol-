@@ -96,8 +96,16 @@ a mano exactamente lo que correría la CI: `node tests/run-all.js --suites=a,b,c
 
 ### Agregar una suite nueva: declararla en el mapa
 Toda suite de `node tests/run-all.js --list` tiene que figurar en `tests/mapa-suites.json`: en `base` (corre siempre), en un área (corre cuando cambian
-los archivos de esa área) o en `solo-completa` (solo en la completa: para suites cuyos archivos son todos del núcleo). **Si no la declarás,
+los archivos de esa área) o en `solo-completa` (solo en la completa). **Si no la declarás,
 `tools/check-mapa-suites` da rojo** (está en el grupo base, así que lo ve cualquier PR): una suite sin declarar no correría nunca en un PR.
+
+**`solo-completa` no es un cajón para lo que cuesta ubicar.** Solo vale para una suite cuyo código depende únicamente de archivos del núcleo, y
+cada una lleva escrito en `motivos` de qué depende y por qué ninguno es de un área (sin motivo, o con la suite también en la base o en un área,
+`check-mapa-suites` da rojo). Cómo decidirlo: mirá qué **ejercita** la suite, no solo qué archivos nombra (casi ninguna suite de navegador nombra
+un módulo: abre la app y toca botones). Si abre una lección (`lessons-graduated.js`), el Lector (`reader.js`), un popup de un módulo, el
+onboarding, etc., va a esa área; si una suite depende de varias áreas, va a todas. El chequeo automático solo ve lo que el mapa dice, no lo que
+la suite hace: esa lectura es manual. Una suite que lanza a otra como subproceso (las `-mutaciones`) se declara en un área cuyo `archivos` sea la
+suite hermana.
 El mismo chequeo falla si el mapa nombra una suite que ya no existe o un patrón que ya no coincide con ningún archivo.
 Las de `tools/` además se registran a mano en el array `TOOLS` de `run-all.js` (las de `tests/*.test.js` se descubren solas).
 
@@ -286,7 +294,7 @@ Notas:
 4. Si saltea algo (una rama que no se dio, una dependencia opcional), imprime `PARCIAL: motivo` —nunca lo
    dejes pasar en silencio—; si no pudo correr nada, `OMITIDA: motivo`.
 
-5. **Declarala en `tests/mapa-suites.json`** (en `base`, en el área que corresponda o en `solo-completa`): si no, `tools/check-mapa-suites` da rojo. Si es de `tools/`, además registrala en el array `TOOLS` de `run-all.js`.
+5. **Declarala en `tests/mapa-suites.json`** (en `base`, en el área que corresponda o en `solo-completa`, con su motivo): si no, `tools/check-mapa-suites` da rojo. Si es de `tools/`, además registrala en el array `TOOLS` de `run-all.js`.
 
 `run-all.js` descubre solo los `*.test.js`.
 
