@@ -16,7 +16,8 @@
 //   b. exclusiones y casos que NO deben cambiar (la lista de arriba, 頭髮, 打發, 一乾二淨, 東西…)
 //   c. la familia TOCFL: sigue mandando su tabla, y la capa nueva corrige donde TOCFL no dice nada
 //   d. sin regresión: en los textos de la app que no tienen ninguna de las claves ni 髮/臟/幹 (ni 地 / 得 / 著: desde fix/pinyin-particulas tienen reglas de CONTEXTO propias, que difieren de
-//      pinyin-pro A PROPÓSITO y se prueban en tests/pinyin-particulas.test.js), pinyinFor da EXACTAMENTE lo mismo que antes
+//      pinyin-pro A PROPÓSITO y se prueban en tests/pinyin-particulas.test.js), pinyinFor da EXACTAMENTE lo mismo que antes. 子 y 拾 (fix/pinyin-neutro: 子 sufijo neutro y 收拾 neutro, probados en
+//      tests/pinyin-neutro.test.js) difieren a propósito: esos textos SE COMPARAN igual, salteando solo la sílaba de 子 y de 拾 (el resto de la línea tiene que dar lo de antes)
 //   e. la alineación por carácter se conserva (pinyinItemsFor, el Lector, sigue 1:1)
 // Se MIDE en el navegador (Chromium) llamando a pinyinFor / pinyinItemsFor. NO se prueba qué texto escribe el motor Whisper real. No toca app.js, el SRS ni checkAnswer.
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
@@ -102,11 +103,18 @@ const EXCLUSIONES = [['認定為什麼會這樣', 'rèn dìng wèi shén me huì
     // + las entradas de palabra que sumó fix/pinyin-particulas (一针见血 «xiě», 非得 / 总得 «děi», 受得了 / 舍不得 / 怪不得 / 恨不得 / 看得出 neutras) y los tres caracteres con regla de contexto
     const CLAVES = ['理发', '心脏', '肝脏', '说干就干', '干嘛', '干吗', '变为', '列为', '视为', '尤为', '身为', '还款', '载体', '卷入', '钻空子', '一针见血', '非得', '总得', '受得了', '舍不得', '怪不得', '恨不得', '看得出'];
     const sinClave = (t) => { const s = simpForPinyin(t); return !/[髮臟幹地得著]/.test(t) && !/[地得著]/.test(s) && !CLAVES.some((c) => s.indexOf(c) !== -1); };
-    let comp = 0, dif = [];
-    for (const t of corpus) { if (!sinClave(t)) continue; comp++; const a = pinyinFor(t, 'hsk'), bs = pinyinPro.pinyin(simpForPinyin(t), { type: 'array' }).join(' ').replace(/ r(?= |$)/g, 'r'); if (a !== bs) dif.push(t.slice(0, 30)); }
-    return { total: corpus.length, comp, dif: dif.slice(0, 5), nd: dif.length };
+    let comp = 0, conZi = 0, dif = [];
+    for (const t of corpus) {
+      if (!sinClave(t)) continue; comp++;
+      const sp = simpForPinyin(t), ch = Array.from(sp), a = pinyinArrayFor(t, 'hsk'), bs = pinyinPro.pinyin(sp, { type: 'array' });
+      if (/[子拾]/.test(sp)) conZi++;
+      // fix/pinyin-neutro: 子 y 拾 cambian a propósito (neutro); todo lo demás de la línea tiene que dar lo mismo que pinyin-pro
+      let d = a.length !== bs.length; for (let i = 0; !d && i < a.length; i++) if (a[i] !== bs[i] && ch[i] !== '子' && ch[i] !== '拾') d = true;
+      if (d) dif.push(t.slice(0, 30));
+    }
+    return { total: corpus.length, comp, conZi, dif: dif.slice(0, 5), nd: dif.length };
   });
-  ok(reg.comp > 1000 && reg.nd === 0, 'd. ' + reg.comp + ' textos de la app sin ninguna clave: pinyinFor da exactamente lo de antes (diferencias ' + reg.nd + ' ' + JSON.stringify(reg.dif) + ')');
+  ok(reg.comp > 1000 && reg.nd === 0, 'd. ' + reg.comp + ' textos de la app sin ninguna clave (' + reg.conZi + ' con 子 / 拾, comparados salteando esa sílaba): pinyinFor da exactamente lo de antes (diferencias ' + reg.nd + ' ' + JSON.stringify(reg.dif) + ')');
 
   // e. el Lector (pinyinItemsFor) conserva la alineación 1:1 por carácter
   const items = await p.evaluate(() => { const t = '他被視為英雄,說幹就幹,我還款了。'; const it = pinyinItemsFor(t, 'hsk'); return { ok: !!it && it.length === Array.from(t).length, py: it ? it.filter((x) => x.isZh).map((x) => x.pinyin).join(' ') : '' }; });

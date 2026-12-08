@@ -17,6 +17,7 @@
   "vercelignore",
   "creditos-avisos",
   "pinyin-particulas",
+  "pinyin-neutro",
   "pinyin-correcciones",
   "enter-ime",
   "escritura-pinyin",
@@ -388,6 +389,15 @@
    ],
    "suites": [
     "pinyin-particulas-mutaciones"
+   ]
+  },
+  {
+   "n": "mutaciones de pinyin-neutro",
+   "archivos": [
+    "tests/pinyin-neutro.test.js"
+   ],
+   "suites": [
+    "pinyin-neutro-mutaciones"
    ]
   },
   {
