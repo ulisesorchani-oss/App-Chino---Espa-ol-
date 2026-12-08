@@ -140,7 +140,7 @@ las ve Ulises antes de tocar código de la app.
   - **«帶著名片» / «拿著作業»** contienen 著名 / 著作 y se leen «zhù» (debe ser «zhe»): más raro que 著名 / 著作 como palabra.
 - **Datos del vocabulario que contradicen al diccionario (se dejaron como estaban):** 不见得, 巴不得, 顾不得 y 落得 figuran con «dé» en el vocabulario HSK; el diccionario las trata como neutras. 值得 es «zhídé» en HSK y «zhíde» en TOCFL.
 - **成语:** ya no lleva correcciones manuales (`ej_py_corr` / `py_corr`); `pinyinFor` da las 12 lecturas y el diff de **datos** de `classics-chengyu.js` quedó vacío. El mecanismo de corrección declarada se conserva con la tabla `CORRECCIONES` **vacía** (`tools/build-chengyu.js`).
-- **Estado:** corregido. Lo que sigue **pendiente** de la sección de abajo es el tono neutro de 子 / 拾 (rama `fix/pinyin-neutro`) y los colores de tono de Repasar (sección siguiente).
+- **Estado:** corregido. El tono neutro de 子 / 拾 quedó **corregido** en `fix/pinyin-neutro` (sección de abajo). Sigue **pendiente** lo de los colores de tono y el lector de Clásicos, que usan `pinyinPro` directo (sección siguiente).
 
 ## Colores de tono de Repasar: usan `pinyinPro` directo, no `pinyinFor` (127 de 670 oraciones cambiarían) — rama aparte
 
@@ -148,15 +148,25 @@ las ve Ulises antes de tocar código de la app.
 - **Qué pasa:** el color sale del tono que da pinyin-pro SOLO: sin las correcciones de `pinyinFor` y, en tradicional, sin la conversión a simplificado.
 - **Medido el 2026-11-30:** de las 670 oraciones distintas de Repasar (`chinese_simp_full` y `chinese_trad_full` de `data-embedded.js`), el color de tono cambiaría en **127** (19 %) con `pinyinItemsFor`, en 149 de 5 401 caracteres. Casi todo es texto tradicional leído por pinyin-pro: 嗎 «má» → «ma» (37), 們 «mén» → «men» (20), 於 «wū» → «yú» (14), 個 «gè» → «ge» (13), 為 «wéi» → «wèi» (10), 間 «jiàn» → «jiān» (8), 麼 «mó» → «me» (6), 幾 «jī» → «jǐ» (5), 應 «yīng» → «yìng» (4)… y algunas por la convención TOCFL (行李 «xíngli» → «xíng lǐ», 便宜 «piányi» → «pián yí»). Con esta rama, además, 地 / 得 / 著 de partícula se pintarían bien.
 - **Qué falta:** que ambos lugares usen `pinyinItemsFor(texto, 'hsk' | 'tocfl')` (con `pinyinPro` de respaldo cuando devuelve `null`); es un cambio visible de Repasar, con su prueba. **Va en una rama aparte**: decidido al planear `fix/pinyin-particulas`.
+- **Mismo patrón en el lector de Clásicos:** `classics-reader.js` (`pyLine`, línea 71) arma el pinyin con `pinyinPro.pinyin(zh)` directo, no con `pinyinFor` (cuando la línea no trae su pinyin guardado, `fi.py`). Por eso las correcciones de `pinyinFor` (地 / 得 / 著, 子 neutro, 收拾…) **no llegan al lector de Clásicos**, igual que a los colores de tono de Repasar / Hoy (`app.js`, mismos dos lugares). **Va en la misma rama aparte**: pasar los tres a `pinyinFor` / `pinyinItemsFor`, con su prueba. Ojo con los clásicos: en 论语 / 孟子 / 大学 el 子 de 子曰 y 君子 es «zǐ» (la lista cerrada de `fix/pinyin-neutro` lo respeta; falta comprobarlo con el texto completo del lector).
 - **Estado:** pendiente.
 
-## `fix/pinyin-neutro` (rama siguiente): tono neutro de 子, 拾… que `pinyinFor` marca pleno
+## Pinyin: 子 sufijo y 收拾 — CORREGIDOS en `fix/pinyin-neutro` (lo medido, cómo y los límites)
 
-- **Alcance:** 子 en 虫子 y 小伙子, 拾 en 收拾 y el patrón (sílabas neutras que pinyin-pro no marca). **Estaban en el alcance de `fix/pinyin-particulas`**, pero se dejaron para esta rama porque aquella ya era grande.
-- **Lo medido y las listas de dónde aparecen están en la sección de abajo** («Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro»): 虫子 / 小伙子 «zǐ» y 收拾 «shí» en la familia HSK; en TOCFL, 虫子 y 小伙子 salen bien por la tabla `PINYIN_TOCFL` y 收拾 no. **Alcance real sin medir**: la forma de medirlo es comparar `pinyinFor` de cada palabra HSK/TOCFL con su pinyin de diccionario (que sí trae el neutro) y listar las diferencias solo de tono.
-- **Estado:** pendiente.
+- **Qué se corrigió** (todo dentro de `pinyinFor`, capa «D» y una entrada de la tabla por palabra en `pinyin-familias.js`; `pinyinPro` y sus otros llamadores no cambian): 子 sufijo «zǐ» → «zi» (虫子, 小伙子, 饺子, 肚子, 鞋子, 箱子, 勺子, 袖子…) y 收拾 «shōu shí» → «shōu shi» **solo en la familia HSK** (en TOCFL queda «shōu shí»: es una diferencia **regional** real —continente / Taiwán—, no una duda, y **no va al docente**).
+- **Cómo:** regla «子 → zi si pinyin-pro lo da «zǐ», lo precede un carácter chino y NO es parte de una palabra de la lista cerrada `PINYIN_ZI_PALABRAS`» (no una tabla de palabras neutras: `pinyinFor` recibe texto libre). Probado con retención (reglas con el vocabulario HSK 1-6, evaluadas en HSK 7-9): la tabla acierta 36 de 68 (igual que hoy: no mejora nada con palabras nuevas) y la regla 64 de 68 (cero neutras mal; las 4 que fallaban —瓜子, 莲子, 棋子, 知识分子— están ahora en la lista). Con todo el vocabulario HSK 1-9 en -子 (132 palabras): hoy 85 bien y 47 mal; con la regla, 132 bien (`tests/pinyin-neutro.test.js` lo comprueba contra el vocabulario).
+- **La lista cerrada de «zǐ»** (con el motivo en el código): 子 «semilla / pieza» (瓜子 莲子 松子 棋子 精子 卵子 孢子), 子 de persona culta, maestro, noble o hijo (君子 孔子 孟子 庄子 弟子 学子 赤子 仙子 诸子 长子…), 子 científico (电子 原子 分子 知识分子 量子…), 子 como rama terrestre (甲子 庚子 子时 子夜…) y las palabras que **empiezan** con 子 cuando las precede otro carácter (我的子女, 他们的子孙, 这些子弹, 的子夜: la lista se mira por palabra que *contenga* el 子, no solo por las que terminan en él).
+- **Medido el 2026-12-08 sobre los textos que se dibujan con `pinyinFor`** (lecciones, lecturas, Diaria, práctica tipo examen; textos únicos por contenedor): 子 ya neutro 64 simp / 44 trad (no cambian), **«zǐ» → «zi»: 17 simp / 15 trad**, queda «zǐ» (correcto) 12 simp / 11 trad (君子 de las citas clásicas, 孟子, 子 de 子不学, 电子邮件 / 电子书). Cambian: Diaria (鞋子, 饺子), lecciones (箱子 `lessons.js:4018`, 儿子 `lessons-extra.js:944`; niños: 肚子 ×3 `lessons-ninos.js:1046,1392`), lecturas (孩子, 肚子, 饺子 ×8 en 过年包饺子 `readings-examen.js:1085`), Niños sonidos (橙子, 椰子). Práctica tipo examen: nada. **Cambios en otros caracteres: 0.** 拾: 0 ocurrencias en esos textos (solo está en el vocabulario).
+- **Qué NO cambia (con prueba):** 孔子, 君子, 孟子, 子女, 子孙, 子弹, 电子, 原子, 瓜子, 莲子, 棋子, 弟子, 学子, 甲子, 庚子, 子时, 知识分子, 子 después de un signo (子不学) y 子 al principio del texto; 老子 sigue «zǐ» (ver «Para el docente»); 小子, 孙子 y 儿子 ya salían neutros; 拾起, 拾金不昧, 拾取, 拾荒者 y 拾 suelto siguen «shí».
+- **Límites conocidos (sin resolver):**
+  - **Un 子 sufijo seguido de una palabra de la lista que empieza con 子 queda «zǐ»** (como antes): 孩子弹钢琴 («hái zǐ dàn…», debe ser «hái zi tán»).
+  - **Palabras con 子 inicial que no están en la lista** (子公司, 子集, 子类, 子系统, 子目录): precedidas por un carácter chino salen «zi» (debe ser «zǐ»). Se pueden agregar si el docente las quiere.
+  - **Nombres propios** (山田花子, 名子…): 子 sufijo sale «zi» (el nombre se lee «zǐ» en chino). No se distingue de 孩子 sin saber la clase de palabra.
+  - **Los clásicos:** `classics-reader.js` y los colores de tono no pasan por `pinyinFor` (ver la sección de arriba); el texto clásico pegado en el Lector sí.
+- **Otros neutros con la misma causa — rama futura, NO en esta** (solo medido, el 2026-12-08, comparando `pinyinFor` con el pinyin de diccionario de las 10 942 palabras HSK 1-9): 304 palabras difieren **solo** en el tono neutro (otras 328 difieren por otros motivos, r final, sandhi…, fuera de alcance). Por carácter que debería ser neutro y sale marcado: 子 44 (lo de esta rama) · 不 27 (对不起, 差不多, 看不起) · 上 16 (车上, 地上, 晚上) · 边 12 (北边, 里边) · 下 9 (坐下, 放下) · 候 6 (时候) · 气 6 (运气, 脾气) · 友 5 (朋友) · 里 4 · 意 4 · 实 4 · 道 4 · 头 4 (罐头, 上头) · 方 3 · 人 3 · 事 3 · 情 3 · 思 3 · 夫 3 · 活 3 · 司 3 … Los demás tienen 2 o menos. 石头, 木头, 么, 们 y 东西 ya salen bien. Sirve de punto de partida para esa rama (medir por texto dibujado antes de proponer una regla).
+- **Estado:** corregido (`tests/pinyin-neutro.test.js` + 17 mutaciones en `tests/pinyin-neutro-mutaciones.test.js`).
 
-## Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) — pendiente en `fix/pinyin-neutro`; el historial de 地, 得, 著 y 血 quedó CORREGIDO en `fix/pinyin-particulas` (ver arriba)
+## (Historial) Pinyin: `pinyinFor` marca tono pleno donde el diccionario pone neutro (子 en 虫子 y 小伙子, 拾 en 收拾) — 子 / 拾 CORREGIDOS en `fix/pinyin-neutro`; 地, 得, 著 y 血 en `fix/pinyin-particulas` (ver arriba). Lo de abajo es lo medido ANTES de corregir
 
 - **Dónde:** `pinyinFor` / `pinyinArrayFor` (`pinyin-familias.js`), que parte de `pinyinPro.pinyin(texto, { type: 'array' })`. pinyin-pro lee la sílaba final de estas palabras con tono pleno; en la familia TOCFL hay además una tabla por palabra (`window.PINYIN_TOCFL`, `pinyin-tocfl.js`) que las corrige solo si la palabra está en ella.
 - **Qué sale (medido el 2026-11-30 con pinyin-pro, `pinyin-familias.js`, `familyOf` de `app.js` y `pinyin-tocfl.js` cargados; `pinyinPro.pinyin` solo da lo mismo que la familia «HSK y el resto»):**
@@ -203,12 +213,12 @@ las ve Ulises antes de tocar código de la app.
   - **Alcance:** afecta a todo lo que llama a `pinyinFor` con texto tradicional (el Lector y las lecciones con 繁, la práctica tipo examen y «Pronunciación libre», que transcribe en tradicional). **No medí cuántas palabras más** hay con este problema; el hallazgo sale de solo 30 frases.
   - **En 成语 no se ve en pantalla:** la ficha y Repasar muestran el pinyin **guardado** (calculado desde el simplificado, «zhe» en las dos escrituras). Solo la prueba de Playwright lo notó, porque comparaba contra `pinyinFor` en vivo sobre el texto que se ve; ahora compara contra el simplificado.
   - **Para arreglarlo (rama aparte, con lo de 地 y 血):** una regla por palabra o por contexto en `pinyin-familias.js` (著 como sufijo de verbo → «zhe»), cuidando que 著名 y 著作 sigan en «zhù», con su prueba en `tests/pinyin-correcciones.test.js`.
-- **Duda de datos, para el docente:** 收拾 es «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`).
-- **Estado:** 子 / 拾 (tono neutro): pendiente, va en `fix/pinyin-neutro`. 地, 得, 著 y 血: **corregidos** en `fix/pinyin-particulas` (ver la sección de arriba).
+- **(Resuelto) 收拾:** «shōushi» en HSK 5 y «shōushí» en TOCFL B2 (`data-embedded.js:635` y `:644`) es una diferencia regional, no un error: `pinyinFor` da «shōu shi» en HSK y «shōu shí» en TOCFL.
+- **Estado:** 子 / 拾 (tono neutro): **corregidos** en `fix/pinyin-neutro`. 地, 得, 著 y 血: **corregidos** en `fix/pinyin-particulas` (ver las secciones de arriba).
 
 ## Para el docente (pinyin): lista de preguntas
 
-Todo esto sale de `fix/pinyin-correcciones` (#164); el detalle y los ejemplos están arriba, en «Pinyin: lo que `fix/pinyin-correcciones` NO corrige». Ninguna de estas palabras está en la tabla (leen como pinyin-pro) salvo la nota de 髮:
+Los puntos 1-6 salen de `fix/pinyin-correcciones` (#164), el 7-12 de `fix/pinyin-particulas` y el 13-16 de `fix/pinyin-neutro`; el detalle y los ejemplos están arriba, en «Pinyin: lo que `fix/pinyin-correcciones` NO corrige». Ninguna de estas palabras está en la tabla (leen como pinyin-pro) salvo la nota de 髮:
 
 1. **為人 / 有為 / 為師:** ¿«wéi» (conducta, «ser maestro»)? Ojo: 為人民 es «wèi rénmín»; una entrada 為人 necesitaría una exclusión («民»).
 2. **轉動:** ¿«zhuǎndòng» o «zhuàndòng»? Los datos dicen «zhuǎn»; pinyin-pro dice «zhuàn».
@@ -222,6 +232,10 @@ Todo esto sale de `fix/pinyin-correcciones` (#164); el detalle y los ejemplos es
 10. **V + 得到 / 得出 / 得了 potenciales** (看得到, 做得到, 吃得了): quedan «dé» porque se confunden con 得到 / 得出 («obtener», «concluir»). ¿Se puede decidir por contexto?
 11. **著 «zháo» de 睡不著 / 用不著:** salen «zhe»; pinyin-pro los lee así también en simplificado. ¿Los quieren «zháo»?
 12. **«帶著名片» / «拿著作業»** se leen «zhù» por contener 著名 / 著作. ¿Aceptable, o conviene sacar 著作 / 著名 de la lista y vivir con «著名 = zhe» donde 著 es sufijo?
+13. **老子 (`fix/pinyin-neutro`):** «lǎozi» (papá; «yo» en tono fanfarrón) o «Lǎozǐ» (el filósofo). Con la palabra sola no se distingue: hoy sale «lǎo zǐ» (como pinyin-pro; está en la lista cerrada para que la regla no lo toque) y en TOCFL «lǎo zi» (lo trae la tabla TOCFL). ¿Cuál quieren? ¿Hay un contexto que lo decida (老子说, 我老子)?
+14. **小子:** «xiǎozi» (muchacho; ya sale así). ¿Algún caso de «zǐ» (nombres propios, 小子 como título) que convenga tratar aparte?
+15. **孙子:** «sūnzi» (nieto; ya sale así) frente a «Sūnzǐ» (el estratega, 孙子兵法). Sale «sūn zi» siempre: la lista cerrada trae 孙子兵法 pero solo evita que la regla lo toque, y pinyin-pro ya lo lee neutro. ¿Quieren una entrada que lo fuerce a «sūn zǐ»?
+16. **Entradas de la lista cerrada de «zǐ» que agregó Claude** (no están en el vocabulario ni en el pedido; revisar el chino): 韩非子 列子 晏子 鬼谷子 淮南子 抱朴子 · 皇子 骄子 长子 次子 幼子 独子 养子 爱子 亲子 嫡子 庶子 继子 逆子 世子 嗣子 · 光子 · 丙子 戊子 壬子 (los otros años del ciclo con 子, junto a 甲子 y 庚子). Si alguna es neutra hay que sacarla de `PINYIN_ZI_PALABRAS`; si falta alguna con «zǐ», agregarla (子公司, 子集, 子类, 子系统, 子目录 empiezan con 子 y hoy salen «zi» detrás de un carácter chino).
 
 ## Observaciones de Gemini en #166 (muestra de voz) y su veredicto
 
