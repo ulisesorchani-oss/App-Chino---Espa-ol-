@@ -45,6 +45,7 @@ const TOOLS = [
     { name: 'tools/check-mapa-suites', file: 'tools/check-mapa-suites.js', needs: 'Node + git (el mapa de la CI selectiva: toda suite declarada)' },
     { name: 'tools/test-seleccionar-suites', file: 'tools/test-seleccionar-suites.js', needs: 'Node + git (el selector de la CI: casos de diff → suites esperadas)' },
     { name: 'tools/check-chengyu', file: 'tools/check-chengyu.js', needs: 'Node (el tradicional s2tw se verifica con Python y «pip install opencc»; sin OpenCC queda PARCIAL)' },
+    { name: 'tools/check-redaccion', file: 'tools/check-redaccion.js', needs: 'Node', cuenta: /comprobaciones (\d+)/ },
     { name: 'tools/check-readings', file: 'tools/check-readings.js', needs: 'Playwright + Chromium + Python con «pip install opencc»', pre: 'opencc', cuenta: /(\d+) lecturas v2/ },
     { name: 'tools/test-classics-cq', file: 'tools/test-classics-cq.js', needs: 'Playwright + Chromium' },
     { name: 'tools/test-speak-es', file: 'tools/test-speak-es.js', needs: 'Playwright + Chromium' },

@@ -10,8 +10,8 @@ for(const [w,mode] of [[320,'es-cn'],[360,'es-cn'],[420,'es-cn'],[600,'es-cn'],[
   const last=vis[vis.length-1].getBoundingClientRect();return {cols:cs,n:vis.length,lastFull:Math.abs(last.width-gw)<2,rows:new Set(r.map(x=>Math.round(x.top))).size,overlap:r.some((a,i)=>r.some((c,j)=>j>i&&a.left<c.right-1&&c.left<a.right-1&&a.top<c.bottom-1&&c.top<a.bottom-1)),w:vis.map(c=>Math.round(c.getBoundingClientRect().width))};});
  const tag=w+'/'+mode+'/'+th;
  if(mode==='es-cn'){
-  if(w>380){ok(g.cols===2&&g.n===5&&g.lastFull&&!g.overlap,tag+' 2 columnas: 5 tarjetas, la última al ancho completo '+JSON.stringify(g));}
-  else{ok(g.cols===1&&g.n===5&&!g.overlap,tag+' 1 columna (≤380 px): 5 tarjetas '+JSON.stringify(g));}
+  if(w>380){ok(g.cols===2&&g.n===6&&!g.lastFull&&g.rows===3&&!g.overlap,tag+' 2 columnas: 6 tarjetas en 3 filas, sin hueco '+JSON.stringify(g));}
+  else{ok(g.cols===1&&g.n===6&&!g.overlap,tag+' 1 columna (≤380 px): 6 tarjetas '+JSON.stringify(g));}
  } else {ok(g.n===2&&!g.overlap&&g.cols===2&&!g.lastFull,tag+' aprendo español: 2 tarjetas lado a lado, sin hueco raro '+JSON.stringify(g));}
  await p.evaluate(()=>{const c=document.getElementById('btn-exam-practice');if(c.offsetParent)c.scrollIntoView({block:'center'});else window.scrollTo(0,0);});await p.waitForTimeout(250);
  await p.screenshot({path:OUT+`${w}-${mode}-${th}.png`});

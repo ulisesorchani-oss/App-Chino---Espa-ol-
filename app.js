@@ -965,7 +965,8 @@ function updateUILanguage(mode) {
     // v9.70: ídem Podcast — GRADED_LESSONS son mini-dramas en chino con
     //    glosa en español, mismo alcance que btn-listen/btn-mp-pairs.
     // R7: la práctica tipo examen (Entrenar) es solo de HSK/TOCFL: tampoco se ofrece en «aprendo español»
-    ['btn-pinyin', 'btn-tones', 'btn-tone-info', 'btn-listen', 'btn-mp-pairs', 'btn-podcast', 'btn-exam-practice'].forEach((id) => show(id, !cnMode));
+    // ✍️ Redacción (redaccion.js): consignas en chino para docentes de chino: ídem
+    ['btn-pinyin', 'btn-tones', 'btn-tone-info', 'btn-listen', 'btn-mp-pairs', 'btn-podcast', 'btn-exam-practice', 'btn-redaccion'].forEach((id) => show(id, !cnMode));
 
     // 6) v9.11: UN solo botón de audio — siempre el idioma que se aprende.
     //    Aprendiendo chino (es-cn): 🔊 CN suena la oración china; 🔊 ES oculto.
