@@ -10,7 +10,7 @@ está en `.vercelignore`.
 node tests/run-all.js
 ```
 
-Corre las 76 suites de `tests/` y las 14 de `tools/`, una por una, y al final muestra una tabla:
+Corre las 77 suites de `tests/` y las 17 de `tools/`, una por una, y al final muestra una tabla:
 
 ```
 SUITE                 COMPROBACIONES  RESULTADO
@@ -182,6 +182,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `tools/check-maquinas.js` | no | no | no | solo Node: máquinas de estado (`state-machine.js` + las tablas de `lessons-listen.js` —«Escuchar todo»—, `reader.js` —el Lector— y `podcast.js` —el Podcast—): sin asignaciones directas a `L.state`/`L.waiting`/`L.tripped` ni a `readerPlayState`/`readerActiveEngine`/`pState`, cada `go()` (y cada `stopAll()` en «Escuchar todo») con su fila/corte declarado, cada fila emitida, y `docs/maquinas-de-estado.md` (de `tools/gen-maquinas.js`) al día |
 | `tools/check-audio-matriz.js` | no | no | no | solo Node: `docs/matriz-de-audio.md` al día con el código (26 fuentes `new Audio` / `speechSynthesis.speak`, sus cortes `stopGlobalAudio` / `stopReader`) + la regla de «corte externo» fila por fila + autoprueba con 19 mutaciones que tienen que dar rojo (cada una por la regla que prueba) |
 | `tools/check-undef.js` | no | no | no | ESLint (`npx`) |
+| `tools/check-redaccion.js` | no | no | no | solo Node: consignas de Redacción (`redaccion-consignas.js`: ids únicos, tipo 题, minutos, largo, chino, conectores con «…», estructura existente, voseo), funciones puras de `redaccion.js` (conteo de 字, rango, conectores) y registro en `index.html`/`sw.js`/`nav.js`/`app.js`; autoprueba con mutaciones que tienen que dar rojo |
 | `tools/check-readings.js` | lo levanta | sí | no | Python con `pip install opencc` (opcional `OPENCC_PYTHONPATH`) |
 | `tools/medir-tts.js` | — | — | **sí** (llama al API real) | no es una suite: mide, no verifica; `run-all` no la corre |
 
@@ -205,7 +206,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `diaria-practicar` | Diaria → «Practicar frases», botón de escena y contraste |
 | `escuchar-todo-oro` | «Escuchar todo»: **prueba de oro por ORDEN de eventos** (no por tiempos; `tests/data/escuchar-todo-oro.json`, grabado con el código anterior a las máquinas de estado y regrabable con `GOLDEN_RECORD=1`): 17 escenarios (sano, pausa en la espera, circuito, cada corte, velocidad, R5…); en modo estricto ninguna transición sin declarar; con `state-machine.js` bloqueado (`page.route` abort) suena igual y la traza es la misma |
 | `escuchar-todo-mutaciones` | rompe `lessons-listen.js` a propósito (sacar una fila de la tabla, asignación directa `L.state = …`, saltear el corte «ventana») y exige que fallen el chequeo estático y el oro; sin modo estricto (producción) la fila sacada se aplica igual y queda en `AC_SM_LOG` |
-| `entrenar`, `entrenar-grilla` | pantalla Practicar, antes «Entrenar» (secciones, Exámenes, Lecturas de estudio) y su grilla a 320/360 px |
+| `entrenar`, `entrenar-grilla` | pantalla Practicar, antes «Entrenar» (secciones, Exámenes, Lecturas de estudio) y su grilla de 6 tarjetas a 320/360 px |
 | `rotulos-barra` | rótulos de la barra inferior en los dos modos (es-cn: Aprender · Repasar · Practicar · Ajustes ⚙️; cn-es: 学习 · 复习 · 练习 · 设置) con los id, `data-view`, `aria-controls` y la clave `ac_view_v1` SIN cambios, íconos `aria-hidden` y nombre accesible = texto visible (sin `aria-label`); títulos de vista, subtítulo de Ajustes, h2 oculto de Repasar, avisos «Ir a Repasar» / «去“复习”», «Lector (Practicar)» e intro de 成语; la guía en sus tres paquetes (es, zh simplificado, zh tradicional con 設定) conservando lo que significa «hoy»; y el DESBORDE de la barra con letra del 100 al 200 % y dos tipografías, con criterio ABSOLUTO (a 320 px no rompe hasta el 130 %, a 360 px hasta el 150 %; en chino hasta el 200 %) y una comprobación marcada «[documenta]» que escribe el punto de quiebre medido frente al de los rótulos de hoy sin fallar. La tipografía real del teléfono y el tamaño de letra de Android NO se prueban acá |
 | `creditos-avisos` | `THIRD-PARTY-NOTICES.md` y la línea de créditos de Ajustes. **Estático:** el archivo empieza con BOM UTF-8; el texto MIT de nar-ran es el proporcionado, palabra por palabra (con «Copyright (c) 2026 nar-ran (Nikol)»); cada cita (manifiesto, cabecera de `dict-mini.js`, cabeceras de html2canvas, jsPDF y hanzi-writer, los 4 bloques distintos de jsPDF) existe LITERAL en su fuente; los conteos de bloques de licencia de jsPDF (28 / 16 / 8 / 4) se recalculan; todo `*.min.js` de la raíz está nombrado; el archivo está en el `PRECACHE` de `sw.js`; el rótulo (es y zh) está en los dos diccionarios de `app.js`. **Navegador** (es-cn y cn-es, 360 y 320 px): `#app-credits` dentro del pie de Ajustes con texto y enlace exactos (mismo origen, `rel=noopener`), el archivo se pide con 200 y BOM y conserva los acentos, sin desborde horizontal y contraste ≥ 4,5 medido de los píxeles reales en los tres temas. Se rompe a propósito con `MUT=<nombre>` (sin-linea, sin-enlace, sin-zh, zh-cambiado, sin-precache, copyright, sin-bom, conteo-jspdf, cita-inventada, contraste-claro/oscuro/papel). **No** prueba cómo sirve el `.md` el hosting real, ni la TWA instalada, ni que las licencias se cumplan |
 | `escritura-pinyin` | capa de errores y pinyin por familia (HSK/TOCFL), carga de la tabla |
@@ -241,6 +242,7 @@ BASE_URL=http://localhost:8960 node tests/ninos-sonidos.test.js
 | `ninos-pantalla`, `ninos-sonidos` | pantalla Niños y tarjetas de sonidos |
 | `onboarding` | primer uso: pantallas, «Desde cero», «Ya sé algo», saltar |
 | `ordenar-banco` | ejercicio de ordenar (usa `tests/lib/vocabcheck-lib.js`) |
+| `redaccion` | ✍️ Redacción en Practicar: lista de consignas, consigna con material, conectores ✓, contador de 字, borrador guardado, reloj (pausa, «+m:ss», ↺), hecha / borrar / copiar, guía, Escape y Atrás, 320 px en los tres temas, oculta en «aprendo español» |
 | `practica-atras`, `practica-generadores`, `practica-lecturas` | práctica: Atrás en sesión, generadores y práctica de lecturas |
 | `lecturas-qzh` | preguntas EN CHINO (y V/F con afirmación en chino y opciones 对/错) con «ver en español» para textos v2 que las traigan (texto crudo sintético cargado antes de `readings-unify.js`), nota visible del texto, y prueba de oro de los 4 HSK 5 v1 (`tests/data/lecturas-hsk5-v1-oro.json`, grabada con `GOLDEN_RECORD=1` sobre el código de `main` anterior al soporte de qZh, `ef6d69d`): lista normalizada, preguntas de Exámenes y de Practicar (antes «Entrenar»), y el progreso guardado `ac_reading_v1` con la pantalla final acertando todo y fallando todo; no cambian |
 | `lectura-hsk5-ruido` | texto HSK 5 expositivo `rx-h5-ruido`: datos (largo, 5 preguntas en chino con un V/F, banco con 2 sobrantes, 3 parecidas, 干扰 en un solo ejercicio, sin 正确率 ni «eficiencia», inferencia que aplica la regla a casos nuevos y no está escrita en el texto), la nota visible en todas las vistas, Exámenes 320/360 px 简/繁 con la cadena completa y Entrenar (HSK 5 = 5 textos) |
@@ -267,6 +269,7 @@ sin correr nada. Los comandos de abajo están pensados para copiar y pegar. Si t
 | **Lecturas** (`readings-*.js`, `readings-ui.js`, `tools/lecturas-examen/`) | `node tests/run-all.js lecturas entrenar check-readings` |
 | **Aprender** (pantalla, selector de nivel, hoja de módulos, Diaria) | `node tests/run-all.js aprender selector-nivel tocfl-menu hoja- diaria` |
 | **Practicar (antes Entrenar) / práctica / exámenes** (`exam-practice.js`, `exam-items.js`) | `node tests/run-all.js entrenar practica ordenar-banco` |
+| **Redacción** (`redaccion.js`, `redaccion-consignas.js`) | `node tests/run-all.js redaccion check-redaccion entrenar` |
 | **Atrás** (`nav.js`, capas, hojas) | `node tests/run-all.js navegacion practica-atras hoja-modulos aprender-simple` |
 | **Audio** (`audio-tts.js`, velocidad, «Escuchar todo», caché de TTS en `sw.js`) | `node tests/run-all.js ajustes-velocidad voz-lecciones lessons-listen escuchar-fallos tts-service-worker voz-no-disponible speak-es navegacion-tanda1 ninos-sonidos api-tts` |
 | **Escritura 简/繁** (`text-utils.js`, preferencia de escritura) | `node tests/run-all.js escritura- lecciones-tocfl-contraste segmentador lecturas-tocfl-b1 practica-lecturas check-readings` |

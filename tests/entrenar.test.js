@@ -13,10 +13,10 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  const g=await p.evaluate(()=>{const cards=[...document.querySelectorAll('.train-grid .train-card')];const vis=cards.filter(c=>c.offsetParent!==null);const e=document.getElementById('btn-exam-practice');const r=e.getBoundingClientRect();const gr=document.querySelector('.train-grid').getBoundingClientRect();
   return {n:vis.length,ids:vis.map(c=>c.id),last:cards[cards.length-1].id,sub:document.querySelector('[data-i18n="viewEntrenarSub"]').textContent,title:e.querySelector('.tc-title').textContent,desc:e.querySelector('.tc-sub').textContent,
    full:Math.abs(r.width-gr.width)<2,cut:vis.some(c=>c.scrollWidth>c.clientWidth+1||c.getBoundingClientRect().right>innerWidth+.5),aria:[e.getAttribute('aria-haspopup'),e.getAttribute('aria-controls')],ico:e.querySelector('.tc-ico').textContent};});
- ok(g.n===5&&g.last==='btn-exam-practice'&&g.title==='Práctica tipo examen'&&g.desc==='Escuchar, leer y ordenar · no oficial'&&g.ico==='📝',tag+' Entrenar: 5 tarjetas, la nueva al final con su texto '+JSON.stringify(g));
+ ok(g.n===6&&g.ids[4]==='btn-exam-practice'&&g.last==='btn-redaccion'&&g.title==='Práctica tipo examen'&&g.desc==='Escuchar, leer y ordenar · no oficial'&&g.ico==='📝',tag+' Entrenar: 6 tarjetas, la de examen quinta (Redacción al final) con su texto '+JSON.stringify(g));
  ok(g.sub==='Ejercicios sueltos: oído, voz, mano y práctica de examen.',tag+' subtítulo de Entrenar actualizado: '+g.sub);
  ok(!g.cut&&JSON.stringify(g.aria)==='["dialog","exam-pop"]',tag+' tarjetas sin cortes y con aria');
- if(w>380)ok(g.full,tag+' la tarjeta impar final ocupa el ancho completo');
+ if(w>380)ok(!g.full,tag+' con 6 tarjetas la de examen ya no ocupa el ancho completo');
  const e=await p.$('#btn-exam-practice');crs.push([tag+' título',await pixCr(p,await e.$('.tc-title'))],[tag+' sub',await pixCr(p,await e.$('.tc-sub'))]);
  await (await p.$('.train-grid')).screenshot({path:OUT+`entrenar-${w}-${th}.png`});
  // ===== Exámenes: sin la práctica, intro sin mención

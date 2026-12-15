@@ -13,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Huayu Diario">
-    <link rel="stylesheet" href="style.css?v=20261201a">
+    <link rel="stylesheet" href="style.css?v=20261215a">
 </head>
 <body>
     <!-- v10 UX: skip link — primer elemento focusable del body -->
@@ -428,6 +428,13 @@
                     <span class="tc-title">Práctica tipo examen</span>
                     <span class="tc-sub">Escuchar, leer y ordenar · no oficial</span>
                 </button>
+                <!-- ✍️ Redacción (redaccion.js + redaccion-consignas.js): consignas de escritura tipo examen para docentes,
+                     con reloj, contador de 字 y borradores. Solo en «aprendo chino»: en cn-es se oculta como la práctica tipo examen. -->
+                <button id="btn-redaccion" class="train-card" type="button" aria-haspopup="dialog" aria-controls="red-pop" title="Consignas de escritura como las de una prueba escrita para docentes: con reloj, largo pedido y conectores. La app no corrige">
+                    <span class="tc-ico" aria-hidden="true">✍️</span>
+                    <span class="tc-title">Redacción</span>
+                    <span class="tc-sub">Consignas tipo examen docente, con reloj</span>
+                </button>
             </div>
 
             <!-- LECTOR DE TEXTO LIBRE -->
@@ -807,6 +814,18 @@
         </div>
     </div>
 
+    <!-- ✍️ REDACCIÓN (redaccion.js; Atrás = ✕ vía nav.js) -->
+    <div id="red-pop" class="lq-pop hidden" role="dialog" aria-modal="true" aria-label="Redacción">
+        <div class="lq-inner">
+            <div class="lq-header">
+                <span id="red-num" class="lq-progress-num"></span>
+                <div id="red-seg" class="lq-segments" aria-hidden="true"></div>
+                <button id="red-close" class="lq-x" type="button" aria-label="Cerrar">✕</button>
+            </div>
+            <div id="red-body" class="lq-body"></div>
+        </div>
+    </div>
+
     <!-- v9.2: LECTOR DE CLÁSICOS -->
     <div id="cread-pop" class="lq-pop hidden" role="dialog" aria-modal="true" aria-label="Leer clásico">
         <div class="lq-inner">
@@ -925,10 +944,12 @@
     <script src="data-embedded.js?v=20261002a"></script>
     <script src="classics-chengyu.js?v=20261204a"></script>
     <script src="feature-tips.js?v=20261009b"></script>
-    <script src="app.js?v=20261201b"></script>
+    <script src="app.js?v=20261215a"></script>
     <script src="module-sheet.js?v=20261015b"></script>
     <script src="exam-items.js?v=20261018b"></script>
     <script src="exam-practice.js?v=20261121c"></script>
+    <script src="redaccion-consignas.js?v=20261215a"></script>
+    <script src="redaccion.js?v=20261215a"></script>
     <script src="dict.js?v=20261014b"></script>
     <script src="pinyin-familias.js?v=20261130f"></script>
     <script src="trazos.js?v=20261120a"></script>
@@ -952,7 +973,7 @@
     <script src="podcast.js?v=20261118a"></script>
     <script src="free-talk.js?v=20261122a"></script>
     <script src="personal-lessons.js?v=20261201a"></script>
-    <script src="nav.js?v=20261016b"></script>
+    <script src="nav.js?v=20261215a"></script>
     <script src="sw-aviso.js?v=20261120c"></script>
     <script>
     // Registro del Service Worker (PWA offline)
