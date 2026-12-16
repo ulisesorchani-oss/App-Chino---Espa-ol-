@@ -72,8 +72,8 @@ const B=await p.evaluate((EXPECT)=>{const perm=(a)=>a.length<=1?[a]:a.flatMap((x
  return res;},EXPECT);
 const bad=B.filter(r=>r.wrongAcc.length||r.missed.length||r.acc!==r.want||r.shownOk||r.accept!==r.want);
 ok(bad.length===0,'permutaciones: en cada oración y escritura se aceptan SOLO el original y las variantes y se rechaza todo lo demás '+JSON.stringify(bad.slice(0,3)));
-const totPerm=B.reduce((s,r)=>s+r.tot,0);ok(B.length===114&&B.every(r=>r.tot>=6),'se probaron las '+totPerm.toLocaleString('es')+' permutaciones de '+B.length+' combinaciones (oración × escritura)');
-ok(B.filter(r=>r.want===2).length===16,'8 oraciones con variante × 2 escrituras aceptan exactamente 2 órdenes');
+const totPerm=B.reduce((s,r)=>s+r.tot,0);ok(B.length===138&&B.every(r=>r.tot>=6),'se probaron las '+totPerm.toLocaleString('es')+' permutaciones de '+B.length+' combinaciones (oración × escritura)');
+ok(B.filter(r=>r.want===2).length===18,'9 oraciones con variante × 2 escrituras aceptan exactamente 2 órdenes');
 
 // ===== C. tandas: banco solo, 3 de «Ordenar», mezcla 5/3/6/3/3, 20 ítems
 const C=await p.evaluate(()=>{const out={};for(const k of ['TOCFL-Prep','TOCFL-A1','HSK1']){localStorage.removeItem('ac_order_deck_v1');const o={bad:[],sig:{},seqs:[],cnt:{}};const act=EXAM_ITEMS[k].orders.filter(x=>x.st==='ok');const actEs=new Set(act.map(x=>x.es));const les=new Set();GRADED_LESSONS.forEach(l=>l.lines.forEach(x=>les.add(x.es)));
