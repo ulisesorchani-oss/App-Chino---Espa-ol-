@@ -1,6 +1,6 @@
 // Verificador de vocabulario por nivel: se inyecta en la página (usa EMBEDDED_MODULE_DATA y zhSegmentAll reales).
 window.VC=(function(){
- const MODS={'TOCFL-Prep':['TOCFL-Prep'],'TOCFL-A1':['TOCFL-Prep','TOCFL-A1'],'HSK1':['HSK1']};
+ const MODS={'TOCFL-Prep':['TOCFL-Prep'],'TOCFL-A1':['TOCFL-Prep','TOCFL-A1'],'HSK1':['HSK1'],'HSK2':['HSK1','HSK2'],'HSK3':['HSK1','HSK2','HSK3']};
  const cache={};
  function sets(k){if(cache[k])return cache[k];const words=new Set(),chars=new Set();
   MODS[k].forEach(m=>EMBEDDED_MODULE_DATA[m].forEach(e=>{[e[0],e[1]].forEach(w=>{if(!w)return;words.add(w);Array.from(w).forEach(c=>chars.add(c));});}));

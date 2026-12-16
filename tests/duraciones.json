@@ -74,6 +74,7 @@
  "tools/check-mapa-suites": 1,
  "tools/check-maquinas": 0,
  "tools/check-ninos": 0,
+ "tools/check-oraciones-hsk": 1,
  "tools/check-readings": 3,
  "tools/check-tono-neutro": 1,
  "tools/check-undef": 3,

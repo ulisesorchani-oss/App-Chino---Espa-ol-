@@ -212,7 +212,7 @@
         lines: [
             { zh: '星期天，妈妈很忙。', zhT: '星期天，媽媽很忙。', es: 'El domingo, mamá está muy ocupada.' },
             { zh: '小明说：「妈妈，我帮您做饭。」', zhT: '小明說：「媽媽，我幫您做飯。」', es: 'Xiaoming dice: «Mamá, te ayudo a cocinar.»' },
-            { zh: '妈妈很高兴：「你会做饭吗？」', zhT: '媽媽很高興：「你會做飯嗎？」', es: 'Mamá se alegra: «¿Sabes cocinar?»' },
+            { zh: '妈妈很高兴：「你会做饭吗？」', zhT: '媽媽很高興：「你會做飯嗎？」', es: 'Mamá se alegra: «¿Sabés cocinar?»' },
             { zh: '小明说：「会！我已经学会了。」', zhT: '小明說：「會！我已經學會了。」', es: 'Xiaoming dice: «¡Sí! Ya aprendí.»' },
             { zh: '他们先洗菜，然后做饭。', zhT: '他們先洗菜，然後做飯。', es: 'Primero lavan la verdura y después cocinan.' },
             { zh: '小明觉得做饭很有意思。', zhT: '小明覺得做飯很有意思。', es: 'A Xiaoming le parece que cocinar es muy interesante.' },
@@ -235,7 +235,7 @@
                 { z: '做饭', t: '做飯', p: 'zuòfàn', e: 'Cocinar' },
                 { z: '看病', t: '看病', p: 'kànbìng', e: 'Ir al médico' },
                 { z: '打球', t: '打球', p: 'dǎqiú', e: 'Jugar con pelota' } ] },
-            { zh: '妈妈很高兴：「你___做饭吗？」', zhT: '媽媽很高興：「你___做飯嗎？」', es: 'Mamá se alegra: «¿Sabes cocinar?»',
+            { zh: '妈妈很高兴：「你___做饭吗？」', zhT: '媽媽很高興：「你___做飯嗎？」', es: 'Mamá se alegra: «¿Sabés cocinar?»',
               opts: [
                 { z: '会', t: '會', p: 'huì', e: 'Saber hacer' },
                 { z: '想', t: '想', p: 'xiǎng', e: 'Querer, pensar' },
@@ -492,7 +492,7 @@
             { zh: '下课后，老师把他叫到办公室。', zhT: '下課後，老師把他叫到辦公室。', es: 'Terminada la clase, lo llamó a la oficina.' },
             { zh: '老师说：「学习重要，身体也重要。」', zhT: '老師說：「學習重要，身體也重要。」', es: 'El maestro dice: «Estudiar es importante, pero la salud también.»' },
             { zh: '李明的脸更红了，他小声说：「对不起。」', zhT: '李明的臉更紅了，他小聲說：「對不起。」', es: 'Liming se puso aún más rojo y murmuró: «Perdón.»' },
-            { zh: '老师笑着说：「以后早点睡，就不会迟到了。」', zhT: '老師笑著說：「以後早點睡，就不會遲到了。」', es: 'El maestro, sonriendo: «Dormí temprano y no llegarás tarde.»' },
+            { zh: '老师笑着说：「以后早点睡，就不会迟到了。」', zhT: '老師笑著說：「以後早點睡，就不會遲到了。」', es: 'El maestro, sonriendo: «Acostate más temprano y no vas a llegar tarde.»' },
             { zh: '从那天起，李明每天十点前睡觉。', zhT: '從那天起，李明每天十點前睡覺。', es: 'Desde ese día, Liming se acuesta antes de las diez.' }
         ],
         quiz: [

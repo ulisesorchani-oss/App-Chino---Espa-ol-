@@ -1,5 +1,5 @@
 // ============================================================
-// exam-practice.js — Práctica tipo examen (piloto: TOCFL Prep, A1 y B1, HSK 1, HSK 3, HSK 4 y HSK 5)
+// exam-practice.js — Práctica tipo examen (piloto: TOCFL Prep, A1 y B1, HSK 1, HSK 2, HSK 3, HSK 4 y HSK 5)
 // ============================================================
 // Sesión de 20 ítems sin tiempo límite. Se arma con las lecciones de cada nivel
 // (window.GRADED_LESSONS) y, si existe, con el banco escrito de exam-items.js
@@ -7,7 +7,8 @@
 //   · 🎧 Escuchar (4): suena una línea y se elige qué dice, entre 3 opciones en
 //     español. Los distractores salen primero de la MISMA lección.
 //   · 🎧 Diálogo (3): suena un diálogo de dos voces y se responde una pregunta.
-//   · 📖 Completar (5): el quiz de las lecciones (hueco + 3 opciones).
+//   · 📖 Completar (5): el quiz de las lecciones (hueco + 3 opciones). HSK 2 y HSK 3 (v274) suman
+//     oraciones escritas para el nivel (exam-items.js, `clozes`): cerca de la mitad de los huecos sale de ahí.
 //   · 📖 Lectura (3): un texto corto y una pregunta.
 //   · 🧩 Ordenar (3): fichas de una oración de UNA cláusula, SOLO del banco escrito y revisado
 //     (nada de las lecciones). Cada ítem trae sus fichas a mano y la lista de órdenes ACEPTADOS
@@ -48,6 +49,7 @@
         { k: 'TOCFL-Prep', name: 'TOCFL Prep', pick: l => l.exam === 'TOCFL' && l.examLvl === 'Prep' },
         { k: 'TOCFL-A1', name: 'TOCFL A1', pick: l => l.exam === 'TOCFL' && l.examLvl === 'A1' },
         { k: 'HSK1', name: 'HSK 1', pick: l => !l.exam && l.hsk === 1 },
+        { k: 'HSK2', name: 'HSK 2', pick: l => !l.exam && l.hsk === 2 }, // v274: banco escrito propio (exam-items.js)
         { k: 'HSK3', name: 'HSK 3', pick: l => !l.exam && l.hsk === 3, reads: 3 },
         { k: 'HSK4', name: 'HSK 4', pick: l => !l.exam && l.hsk === 4, reads: 4 },
         { k: 'HSK5', name: 'HSK 5', pick: l => !l.exam && l.hsk === 5, reads: 5 },
@@ -208,12 +210,23 @@
         return { type: 'order', words: words, chips: shufChips(words, accept), es: o.es, zh: zh, accept: accept };
     }
     const isAcceptedOrder = (it, mine) => (it.accept || [it.words.join('')]).indexOf(mine) !== -1;
+    // v274: oraciones con hueco escritas para el nivel (exam-items.js, `clozes`: HSK 2 y HSK 3), con la
+    // gramática que las lecciones casi no traen (正在, 被, 跟…一样, 越来越, 除了, 为了, 一…就…)
+    const clozesOf = (k) => {
+        const b = window.EXAM_ITEMS && window.EXAM_ITEMS[k];
+        return (b && Array.isArray(b.clozes)) ? b.clozes.filter(q => q && q.zh && Array.isArray(q.opts) && q.opts.length >= 2) : [];
+    };
     function genCloze(P, trad, n, usedEs) {
+        const fresh = (arr, m) => { const f = arr.filter(a => !usedEs.has(a.q.es)); return f.length < m ? arr : f; }; // pocas: se repite alguna frase ya escuchada
         const all = [];
         P.ls.forEach(l => (l.quiz || []).forEach(q => all.push({ lesson: l.id, q })));
-        let pool = all.filter(a => !usedEs.has(a.q.es));
-        if (pool.length < n) pool = all; // pocas: se repite alguna frase ya escuchada
-        return spread(pool, n, Math.ceil(n / Math.max(1, P.ls.length)) + 1, a => a.lesson).map(a => ({
+        const bank = clozesOf(P.lv.k).map(q => ({ lesson: 'banco', q }));
+        // con banco: la mitad (para arriba) sale de él; si las lecciones no alcanzan, el banco completa
+        let nb = bank.length ? Math.min(bank.length, Math.ceil(n / 2)) : 0;
+        const fromLessons = all.length ? spread(fresh(all, n - nb), n - nb, Math.ceil((n - nb) / Math.max(1, P.ls.length)) + 1, a => a.lesson) : [];
+        nb = Math.min(bank.length, n - fromLessons.length);
+        const picked = fromLessons.concat(shuf(fresh(bank, nb)).slice(0, nb));
+        return (bank.length ? shuf(picked) : picked).map(a => ({
             type: 'cloze', es: a.q.es, zhS: a.q.zh, zhT: a.q.zhT || a.q.zh,
             zh: trad ? (a.q.zhT || a.q.zh) : a.q.zh,
             opts: shuf(a.q.opts.map((o, i) => ({ z: o.z, t: o.t || o.z, p: o.p, e: o.e, a: o.a, ok: i === 0 ? 1 : 0 })))

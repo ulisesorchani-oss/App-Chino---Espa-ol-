@@ -33,8 +33,8 @@ const start=async(p,k)=>{await p.click('#btn-exam-practice');await p.waitForTime
   ok(o.consec&&o.dupEs===0,'generador '+k+': las preguntas del texto van juntas al final y en orden; sin escuchar repetidas '+JSON.stringify([o.consec,o.dupEs]));
   ok(Object.keys(o.sig).join()==='cloze+listen+rtext'&&Object.keys(o.reads).length===(k==='HSK5'?5:4),'generador '+k+': mezcla escuchar+completar+texto (sin ordenar) y salen los 4 textos '+JSON.stringify([o.sig,o.reads]));}
  // los niveles con banco no cambian y no llevan texto
- const same=await p.evaluate(()=>['TOCFL-Prep','TOCFL-A1','HSK1'].map(k=>{let bad=0;for(let i=0;i<50;i++){const S=ExamDebug.build(k);if(S.items.length!==20||S.items.some(it=>it.type==='rtext'))bad++;const t={};S.items.forEach(it=>t[it.type]=(t[it.type]||0)+1);if(['listen','dialogue','cloze','reading','order'].map(x=>t[x]||0).join('/')!=='5/3/6/3/3')bad++;}return bad;}));
- ok(same.every(x=>x===0),'Prep, A1 y HSK 1 siguen con la mezcla (fix/ordenar-banco: 5/3/6/3/3) y sin texto '+JSON.stringify(same));
+ const same=await p.evaluate(()=>['TOCFL-Prep','TOCFL-A1','HSK1','HSK2'].map(k=>{let bad=0;for(let i=0;i<50;i++){const S=ExamDebug.build(k);if(S.items.length!==20||S.items.some(it=>it.type==='rtext'))bad++;const t={};S.items.forEach(it=>t[it.type]=(t[it.type]||0)+1);if(['listen','dialogue','cloze','reading','order'].map(x=>t[x]||0).join('/')!=='5/3/6/3/3')bad++;}return bad;}));
+ ok(same.every(x=>x===0),'Prep, A1, HSK 1 y HSK 2 (v274) siguen con la mezcla (fix/ordenar-banco: 5/3/6/3/3) y sin texto '+JSON.stringify(same));
  // rotación: sale primero el texto que hace más tiempo que no aparece
  const rot=await p.evaluate(()=>{const ids=READINGS.filter(r=>r.hsk===3).map(r=>r.id);const res={};
   const set=(h)=>localStorage.setItem('ac_exam_v1',JSON.stringify({HSK3:h.map((id,i)=>({t:i,s:1,n:20,sec:{},rd:[{id:id,s:1,n:3}]}))}));
@@ -53,7 +53,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  // ===== entrada: 5 niveles, los de lecturas lo dicen
  await p.click('#btn-exam-practice');await p.waitForTimeout(300);
  const e=await p.evaluate(()=>({lv:[...document.querySelectorAll('.ex-lv')].map(x=>x.dataset.k+'|'+x.querySelector('.d').textContent),notes:[...document.querySelectorAll('.ex-note')].map(x=>x.textContent),ovf:document.getElementById('ex-body').scrollWidth>document.getElementById('ex-body').clientWidth+1}));
- ok(e.lv.map(x=>x.split('|')[0]).join()==='TOCFL-Prep,TOCFL-A1,HSK1,HSK3,HSK4,HSK5,TOCFL-B3'&&/lecturas/.test(e.lv[3])&&/lecturas/.test(e.lv[4])&&/lecturas/.test(e.lv[5])&&/lecturas/.test(e.lv[6])&&!/lecturas/.test(e.lv[2]),tag+' entrada: 7 niveles (R11: +TOCFL B1; HSK 4) y los de HSK 3, HSK 4, HSK 5 y B1 anuncian «lecturas» '+JSON.stringify(e.lv));
+ ok(e.lv.map(x=>x.split('|')[0]).join()==='TOCFL-Prep,TOCFL-A1,HSK1,HSK2,HSK3,HSK4,HSK5,TOCFL-B3'&&/lecturas/.test(e.lv[4])&&/lecturas/.test(e.lv[5])&&/lecturas/.test(e.lv[6])&&/lecturas/.test(e.lv[7])&&!/lecturas/.test(e.lv[2])&&!/lecturas/.test(e.lv[3]),tag+' entrada: 8 niveles (R11: +TOCFL B1; HSK 4; v274: +HSK 2) y los de HSK 3, HSK 4, HSK 5 y B1 anuncian «lecturas» '+JSON.stringify(e.lv));
  ok(e.notes.some(x=>/texto con varias preguntas/.test(x)&&/no trae «Ordenar»/.test(x))&&!e.ovf,tag+' la entrada aclara que esos niveles traen un texto y no «Ordenar»');
  await p.screenshot({path:OUT+`entrada-${w}-${th}.png`});
  await p.click('#ex-close');await p.waitForTimeout(200);

@@ -8,6 +8,7 @@
   "tools/check-ninos",
   "tools/check-keywords",
   "tools/check-tono-neutro",
+  "tools/check-oraciones-hsk",
   "tools/check-maquinas",
   "tools/check-audio-matriz",
   "tools/check-readings",

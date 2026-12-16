@@ -2,7 +2,7 @@
 // exam-items.js — Banco de ítems escritos de la práctica tipo examen
 // ============================================================
 // Archivo ADITIVO de datos (patrón lessons-tocfl.js): lo lee exam-practice.js.
-// Por nivel (TOCFL-Prep, TOCFL-A1, HSK1):
+// Por nivel (TOCFL-Prep, TOCFL-A1, HSK1, HSK2):
 //   · dialogues (6): { id, lines: [{ who: 'a'|'b', zh, zhT, es }], q: { es, opts } }
 //       4 a 6 líneas de dos voces + una pregunta en español con 3 opciones.
 //   · readings (6):  { id, zh, zhT, es, q: { es, opts } }
@@ -14,13 +14,22 @@
 //       st: 'ok' = revisada y activa · 'pend' = espera la confirmación del revisor: NO sale en las
 //       tandas. Las tandas sacan 3 por nivel con una baraja guardada ('ac_order_deck_v1').
 //       No se toman oraciones de las lecciones.
+//   · clozes (HSK2 y HSK3, v274): { id, zh, zhT, es, opts: [{ z, t, p, e, a? }], g? }
+//       oración con UN hueco (___) para «📖 Completar», mismo formato que el quiz de las lecciones:
+//       opts[0] es la correcta; z / t = palabra en simplificado / tradicional, p = pinyin, e = glosa
+//       (las tres del vocabulario HSK de data-embedded.js), a = alternativas aceptadas. g = el punto
+//       de gramática que practica (正在, 被, 跟…一样, 越来越, 除了, 为了, 一…就…). Sale cerca de la mitad
+//       de «Completar» del nivel; el resto sigue saliendo del quiz de las lecciones.
+//       HSK3 solo trae clozes: su tanda sigue siendo la de lecturas (sin diálogos ni «Ordenar»).
+//       Comprobación: tools/check-oraciones-hsk.js (cobertura de caracteres, hueco, tradicional, voseo).
 // q.opts[0] es la correcta; el orden visible se baraja en cada sesión.
 // zh = simplificado, zhT = tradicional (se muestra el de la escritura de la
 // familia: TOCFL tradicional, HSK simplificado, salvo elección explícita 简/繁).
 // Traducciones al español rioplatense (voseo).
 // Control de nivel: cada ítem se escribió con el vocabulario del nivel (A1 usa
 // Prep + A1) y se verificó que TODOS sus caracteres estén en ese vocabulario
-// (cobertura 100 %). Al sumar ítems, repetir esa verificación.
+// (cobertura 100 %; HSK2 usa HSK 1 + 2 y HSK3 usa HSK 1 a 3). Al sumar ítems, repetir esa verificación.
+// El chino de HSK2 y de los clozes de HSK3 (v274) no tuvo revisión nativa todavía.
 // ============================================================
 window.EXAM_ITEMS = {
  "TOCFL-Prep": {
@@ -2177,6 +2186,2918 @@ window.EXAM_ITEMS = {
      "人"
     ],
     "st": "ok"
+   }
+  ]
+ },
+ "HSK2": {
+  "dialogues": [
+   {
+    "id": "h2-d1",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你今天怎么没来上课？",
+      "zhT": "你今天怎麼沒來上課？",
+      "es": "¿Por qué hoy no viniste a clase?"
+     },
+     {
+      "who": "b",
+      "zh": "我生病了，头很疼。",
+      "zhT": "我生病了，頭很疼。",
+      "es": "Me enfermé, me duele mucho la cabeza."
+     },
+     {
+      "who": "a",
+      "zh": "你去医院了吗？",
+      "zhT": "你去醫院了嗎？",
+      "es": "¿Fuiste al hospital?"
+     },
+     {
+      "who": "b",
+      "zh": "去了，医生说我要多休息。",
+      "zhT": "去了，醫生說我要多休息。",
+      "es": "Sí, el médico dice que tengo que descansar mucho."
+     }
+    ],
+    "q": {
+     "es": "¿Por qué no fue a clase?",
+     "opts": [
+      "Porque se enfermó",
+      "Porque se fue de viaje",
+      "Porque se levantó tarde"
+     ]
+    }
+   },
+   {
+    "id": "h2-d2",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "这件衣服多少钱？",
+      "zhT": "這件衣服多少錢？",
+      "es": "¿Cuánto sale esta ropa?"
+     },
+     {
+      "who": "b",
+      "zh": "两百块。",
+      "zhT": "兩百塊。",
+      "es": "Doscientos yuanes."
+     },
+     {
+      "who": "a",
+      "zh": "太贵了，便宜一点儿吧。",
+      "zhT": "太貴了，便宜一點兒吧。",
+      "es": "Es demasiado cara, dejámela un poco más barata."
+     },
+     {
+      "who": "b",
+      "zh": "好吧，一百八十块。",
+      "zhT": "好吧，一百八十塊。",
+      "es": "Bueno, ciento ochenta."
+     }
+    ],
+    "q": {
+     "es": "¿Cuánto cuesta la ropa al final?",
+     "opts": [
+      "180 yuanes",
+      "200 yuanes",
+      "100 yuanes"
+     ]
+    }
+   },
+   {
+    "id": "h2-d3",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "请问，地铁站离这儿远吗？",
+      "zhT": "請問，地鐵站離這兒遠嗎？",
+      "es": "Disculpá, ¿la estación de subte queda lejos de acá?"
+     },
+     {
+      "who": "b",
+      "zh": "不远，往前走五分钟就到了。",
+      "zhT": "不遠，往前走五分鐘就到了。",
+      "es": "No, caminando derecho llegás en cinco minutos."
+     },
+     {
+      "who": "a",
+      "zh": "在路的左边还是右边？",
+      "zhT": "在路的左邊還是右邊？",
+      "es": "¿Está a la izquierda o a la derecha de la calle?"
+     },
+     {
+      "who": "b",
+      "zh": "在右边，银行的旁边。",
+      "zhT": "在右邊，銀行的旁邊。",
+      "es": "A la derecha, al lado del banco."
+     }
+    ],
+    "q": {
+     "es": "¿Dónde queda la estación de subte?",
+     "opts": [
+      "A la derecha, al lado del banco",
+      "A la izquierda, al lado del banco",
+      "Lejos, a media hora"
+     ]
+    }
+   },
+   {
+    "id": "h2-d4",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "星期六你想做什么？",
+      "zhT": "星期六你想做什麼？",
+      "es": "¿Qué querés hacer el sábado?"
+     },
+     {
+      "who": "b",
+      "zh": "我想去公园玩儿，你跟我一起去吧。",
+      "zhT": "我想去公園玩兒，你跟我一起去吧。",
+      "es": "Quiero ir a pasear al parque, vení conmigo."
+     },
+     {
+      "who": "a",
+      "zh": "好啊。几点见面？",
+      "zhT": "好啊。幾點見面？",
+      "es": "Dale. ¿A qué hora nos encontramos?"
+     },
+     {
+      "who": "b",
+      "zh": "上午十点，在公园门口。",
+      "zhT": "上午十點，在公園門口。",
+      "es": "A las diez de la mañana, en la entrada del parque."
+     }
+    ],
+    "q": {
+     "es": "¿Dónde se van a encontrar?",
+     "opts": [
+      "En la entrada del parque",
+      "En la casa de uno de los dos",
+      "En la estación de tren"
+     ]
+    }
+   },
+   {
+    "id": "h2-d5",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "明天你还去北京吗？",
+      "zhT": "明天你還去北京嗎？",
+      "es": "¿Mañana igual vas a Pekín?"
+     },
+     {
+      "who": "b",
+      "zh": "不去了，听说明天下大雪。",
+      "zhT": "不去了，聽說明天下大雪。",
+      "es": "No, dicen que mañana va a nevar mucho."
+     },
+     {
+      "who": "a",
+      "zh": "那你什么时候去？",
+      "zhT": "那你什麼時候去？",
+      "es": "¿Y cuándo vas a ir?"
+     },
+     {
+      "who": "b",
+      "zh": "下个星期吧。",
+      "zhT": "下個星期吧。",
+      "es": "La semana que viene, supongo."
+     }
+    ],
+    "q": {
+     "es": "¿Cuándo piensa ir a Pekín?",
+     "opts": [
+      "La semana que viene",
+      "Mañana",
+      "Pasado mañana"
+     ]
+    }
+   },
+   {
+    "id": "h2-d6",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你现在在哪儿？",
+      "zhT": "你現在在哪兒？",
+      "es": "¿Dónde estás ahora?"
+     },
+     {
+      "who": "b",
+      "zh": "我正在路上，坐出租车呢。",
+      "zhT": "我正在路上，坐出租車呢。",
+      "es": "Estoy en camino, voy en taxi."
+     },
+     {
+      "who": "a",
+      "zh": "我们已经到饭馆了，你快点儿来。",
+      "zhT": "我們已經到飯館了，你快點兒來。",
+      "es": "Nosotros ya llegamos al restaurante, vení rápido."
+     },
+     {
+      "who": "b",
+      "zh": "好的，再等我十分钟。",
+      "zhT": "好的，再等我十分鐘。",
+      "es": "Bueno, espérenme diez minutos más."
+     }
+    ],
+    "q": {
+     "es": "¿Qué está haciendo la segunda persona?",
+     "opts": [
+      "Está en camino, en taxi",
+      "Ya está en el restaurante",
+      "Está cocinando en casa"
+     ]
+    }
+   }
+  ],
+  "readings": [
+   {
+    "id": "h2-r1",
+    "zh": "我是大学生。我天天早上七点起床，八点去学校。下午没有课的时候，我常常去图书馆看书。晚上我给妈妈打电话。",
+    "zhT": "我是大學生。我天天早上七點起床，八點去學校。下午沒有課的時候，我常常去圖書館看書。晚上我給媽媽打電話。",
+    "es": "Soy estudiante universitario. Todos los días me levanto a las siete de la mañana y a las ocho voy a la facultad. A la tarde, cuando no tengo clase, suelo ir a la biblioteca a leer. A la noche llamo a mi mamá.",
+    "q": {
+     "es": "¿Qué hace a la tarde cuando no tiene clase?",
+     "opts": [
+      "Va a la biblioteca a leer",
+      "Llama a su mamá",
+      "Vuelve a dormir"
+     ]
+    }
+   },
+   {
+    "id": "h2-r2",
+    "zh": "我家离公司很远，坐公共汽车要一个多小时，所以我常常开车去上班。可是路上车太多了，有时候开车也很慢。",
+    "zhT": "我家離公司很遠，坐公共汽車要一個多小時，所以我常常開車去上班。可是路上車太多了，有時候開車也很慢。",
+    "es": "Mi casa queda muy lejos de la empresa: en colectivo tardo más de una hora, por eso suelo ir a trabajar en auto. Pero hay demasiados autos en el camino y a veces manejando también se tarda mucho.",
+    "q": {
+     "es": "¿Por qué suele ir a trabajar en auto?",
+     "opts": [
+      "Porque en colectivo tarda más de una hora",
+      "Porque el colectivo es caro",
+      "Porque en el camino hay pocos autos"
+     ]
+    }
+   },
+   {
+    "id": "h2-r3",
+    "zh": "今天是姐姐的生日。我们给她准备了很多好吃的菜，爸爸还送了她一个新手机。姐姐非常高兴。",
+    "zhT": "今天是姐姐的生日。我們給她準備了很多好吃的菜，爸爸還送了她一個新手機。姐姐非常高興。",
+    "es": "Hoy es el cumpleaños de mi hermana mayor. Le preparamos un montón de comida rica, y además papá le regaló un celular nuevo. Mi hermana está muy contenta.",
+    "q": {
+     "es": "¿Qué le regaló el papá?",
+     "opts": [
+      "Un celular nuevo",
+      "Mucha comida rica",
+      "Un libro"
+     ]
+    }
+   },
+   {
+    "id": "h2-r4",
+    "zh": "这家饭馆的菜很好吃，也不贵，所以来吃饭的人非常多。中午常常要等半个小时。我觉得晚上来更好，人少一点儿。",
+    "zhT": "這家飯館的菜很好吃，也不貴，所以來吃飯的人非常多。中午常常要等半個小時。我覺得晚上來更好，人少一點兒。",
+    "es": "La comida de este restaurante es muy rica y no es cara, por eso viene muchísima gente. Al mediodía muchas veces hay que esperar media hora. Me parece que conviene más venir a la noche, que hay un poco menos de gente.",
+    "q": {
+     "es": "¿Por qué conviene ir a la noche?",
+     "opts": [
+      "Porque hay menos gente",
+      "Porque es más barato",
+      "Porque la comida es más rica"
+     ]
+    }
+   },
+   {
+    "id": "h2-r5",
+    "zh": "小明的汉语越来越好了。他天天听中文歌，看中文电影，还跟中国朋友一起练习说话。",
+    "zhT": "小明的漢語越來越好了。他天天聽中文歌，看中文電影，還跟中國朋友一起練習說話。",
+    "es": "El chino de Xiaoming es cada vez mejor. Todos los días escucha canciones en chino, mira películas en chino y además practica conversación con amigos chinos.",
+    "q": {
+     "es": "¿Cómo practica Xiaoming?",
+     "opts": [
+      "Con canciones, películas y amigos chinos",
+      "Yendo a clase todas las noches",
+      "Leyendo libros en la biblioteca"
+     ]
+    }
+   },
+   {
+    "id": "h2-r6",
+    "zh": "上个星期我生病了，在家休息了三天。老师和同学都来看我，还给我带了水果。现在我身体好了，明天就可以去上课了。",
+    "zhT": "上個星期我生病了，在家休息了三天。老師和同學都來看我，還給我帶了水果。現在我身體好了，明天就可以去上課了。",
+    "es": "La semana pasada me enfermé y descansé tres días en casa. La maestra y los compañeros vinieron a verme y me trajeron fruta. Ahora ya estoy bien y mañana puedo volver a clase.",
+    "q": {
+     "es": "¿Cuántos días descansó en casa?",
+     "opts": [
+      "Tres días",
+      "Una semana",
+      "Dos días"
+     ]
+    }
+   }
+  ],
+  "orders": [
+   {
+    "id": "h2-o1",
+    "zh": "我正在看电视",
+    "zhT": "我正在看電視",
+    "es": "Estoy mirando televisión.",
+    "w": [
+     "我",
+     "正在",
+     "看",
+     "电视"
+    ],
+    "wT": [
+     "我",
+     "正在",
+     "看",
+     "電視"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o2",
+    "zh": "他比我高很多",
+    "zhT": "他比我高很多",
+    "es": "Él es mucho más alto que yo.",
+    "w": [
+     "他",
+     "比我",
+     "高",
+     "很多"
+    ],
+    "wT": [
+     "他",
+     "比我",
+     "高",
+     "很多"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o3",
+    "zh": "我的手机跟你的一样",
+    "zhT": "我的手機跟你的一樣",
+    "es": "Mi celular es igual al tuyo.",
+    "w": [
+     "我的手机",
+     "跟",
+     "你的",
+     "一样"
+    ],
+    "wT": [
+     "我的手機",
+     "跟",
+     "你的",
+     "一樣"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o4",
+    "zh": "天气越来越冷了",
+    "zhT": "天氣越來越冷了",
+    "es": "Hace cada vez más frío.",
+    "w": [
+     "天气",
+     "越来越",
+     "冷",
+     "了"
+    ],
+    "wT": [
+     "天氣",
+     "越來越",
+     "冷",
+     "了"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o5",
+    "zh": "你去过中国吗",
+    "zhT": "你去過中國嗎",
+    "es": "¿Alguna vez fuiste a China?",
+    "w": [
+     "你",
+     "去过",
+     "中国",
+     "吗"
+    ],
+    "wT": [
+     "你",
+     "去過",
+     "中國",
+     "嗎"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o6",
+    "zh": "我家离学校很近",
+    "zhT": "我家離學校很近",
+    "es": "Mi casa queda muy cerca de la escuela.",
+    "w": [
+     "我家",
+     "离",
+     "学校",
+     "很近"
+    ],
+    "wT": [
+     "我家",
+     "離",
+     "學校",
+     "很近"
+    ],
+    "alt": [
+     "学校离我家很近"
+    ],
+    "altT": [
+     "學校離我家很近"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o7",
+    "zh": "他说汉语说得很好",
+    "zhT": "他說漢語說得很好",
+    "es": "Habla muy bien chino.",
+    "w": [
+     "他",
+     "说汉语",
+     "说得",
+     "很好"
+    ],
+    "wT": [
+     "他",
+     "說漢語",
+     "說得",
+     "很好"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o8",
+    "zh": "我们一起去公园玩儿吧",
+    "zhT": "我們一起去公園玩兒吧",
+    "es": "Vamos juntos a pasear al parque.",
+    "w": [
+     "我们",
+     "一起",
+     "去公园",
+     "玩儿",
+     "吧"
+    ],
+    "wT": [
+     "我們",
+     "一起",
+     "去公園",
+     "玩兒",
+     "吧"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o9",
+    "zh": "妈妈让我早点儿回家",
+    "zhT": "媽媽讓我早點兒回家",
+    "es": "Mamá me pide que vuelva temprano a casa.",
+    "w": [
+     "妈妈",
+     "让我",
+     "早点儿",
+     "回家"
+    ],
+    "wT": [
+     "媽媽",
+     "讓我",
+     "早點兒",
+     "回家"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o10",
+    "zh": "我已经吃过饭了",
+    "zhT": "我已經吃過飯了",
+    "es": "Ya comí.",
+    "w": [
+     "我",
+     "已经",
+     "吃过",
+     "饭",
+     "了"
+    ],
+    "wT": [
+     "我",
+     "已經",
+     "吃過",
+     "飯",
+     "了"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o11",
+    "zh": "我没去过北京",
+    "zhT": "我沒去過北京",
+    "es": "Nunca fui a Pekín.",
+    "w": [
+     "我",
+     "没",
+     "去过",
+     "北京"
+    ],
+    "wT": [
+     "我",
+     "沒",
+     "去過",
+     "北京"
+    ],
+    "st": "ok"
+   },
+   {
+    "id": "h2-o12",
+    "zh": "我在等公共汽车",
+    "zhT": "我在等公共汽車",
+    "es": "Estoy esperando el colectivo.",
+    "w": [
+     "我",
+     "在",
+     "等",
+     "公共汽车"
+    ],
+    "wT": [
+     "我",
+     "在",
+     "等",
+     "公共汽車"
+    ],
+    "st": "ok"
+   }
+  ],
+  "clozes": [
+   {
+    "id": "h2-c1",
+    "zh": "请问，去火车站怎么___？",
+    "zhT": "請問，去火車站怎麼___？",
+    "es": "Disculpá, ¿cómo llego a la estación de tren?",
+    "opts": [
+     {
+      "z": "走",
+      "t": "走",
+      "p": "zǒu",
+      "e": "Caminar",
+      "a": [
+       "Ir"
+      ]
+     },
+     {
+      "z": "买",
+      "t": "買",
+      "p": "mǎi",
+      "e": "Comprar",
+      "a": [
+       "Adquirir"
+      ]
+     },
+     {
+      "z": "写",
+      "t": "寫",
+      "p": "xiě",
+      "e": "Escribir",
+      "a": [
+       "Trazar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c2",
+    "zh": "这件衣服太贵了，___一点儿吧。",
+    "zhT": "這件衣服太貴了，___一點兒吧。",
+    "es": "Esta ropa es demasiado cara, dejámela un poco más barata.",
+    "opts": [
+     {
+      "z": "便宜",
+      "t": "便宜",
+      "p": "piányi",
+      "e": "Barato",
+      "a": [
+       "Económico"
+      ]
+     },
+     {
+      "z": "干净",
+      "t": "乾淨",
+      "p": "gānjìng",
+      "e": "Limpio"
+     },
+     {
+      "z": "快",
+      "t": "快",
+      "p": "kuài",
+      "e": "Rápido",
+      "a": [
+       "Pronto"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c3",
+    "zh": "我想买明天上午去北京的___。",
+    "zhT": "我想買明天上午去北京的___。",
+    "es": "Quiero comprar un pasaje de avión a Pekín para mañana a la mañana.",
+    "opts": [
+     {
+      "z": "机票",
+      "t": "機票",
+      "p": "jīpiào",
+      "e": "Billete de avión",
+      "a": [
+       "Pasaje"
+      ]
+     },
+     {
+      "z": "电视",
+      "t": "電視",
+      "p": "diànshì",
+      "e": "Televisión"
+     },
+     {
+      "z": "水果",
+      "t": "水果",
+      "p": "shuǐguǒ",
+      "e": "Fruta"
+     }
+    ]
+   },
+   {
+    "id": "h2-c4",
+    "zh": "对不起，我没___钱，可以给朋友打个电话吗？",
+    "zhT": "對不起，我沒___錢，可以給朋友打個電話嗎？",
+    "es": "Perdón, no traje plata, ¿puedo llamar a un amigo?",
+    "opts": [
+     {
+      "z": "带",
+      "t": "帶",
+      "p": "dài",
+      "e": "Llevar",
+      "a": [
+       "Trasportar"
+      ]
+     },
+     {
+      "z": "听",
+      "t": "聽",
+      "p": "tīng",
+      "e": "Oír",
+      "a": [
+       "Escuchar"
+      ]
+     },
+     {
+      "z": "笑",
+      "t": "笑",
+      "p": "xiào",
+      "e": "Reír",
+      "a": [
+       "Sonreír"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c5",
+    "zh": "今天天气很___，我想喝热茶。",
+    "zhT": "今天天氣很___，我想喝熱茶。",
+    "es": "Hoy hace mucho frío, quiero tomar un té caliente.",
+    "opts": [
+     {
+      "z": "冷",
+      "t": "冷",
+      "p": "lěng",
+      "e": "Frío",
+      "a": [
+       "Helado"
+      ]
+     },
+     {
+      "z": "远",
+      "t": "遠",
+      "p": "yuǎn",
+      "e": "Lejano",
+      "a": [
+       "Distante"
+      ]
+     },
+     {
+      "z": "贵",
+      "t": "貴",
+      "p": "guì",
+      "e": "Caro",
+      "a": [
+       "Valioso"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c6",
+    "zh": "我女儿在学校___汉语，她很喜欢她的老师。",
+    "zhT": "我女兒在學校___漢語，她很喜歡她的老師。",
+    "es": "Mi hija estudia chino en la escuela; le gusta mucho su maestra.",
+    "opts": [
+     {
+      "z": "学习",
+      "t": "學習",
+      "p": "xuéxí",
+      "e": "Estudiar",
+      "a": [
+       "Aprender"
+      ]
+     },
+     {
+      "z": "打开",
+      "t": "打開",
+      "p": "dǎkāi",
+      "e": "Abrir"
+     },
+     {
+      "z": "告诉",
+      "t": "告訴",
+      "p": "gàosu",
+      "e": "Decir"
+     }
+    ]
+   },
+   {
+    "id": "h2-c7",
+    "zh": "我们下午三点去看电影，___去饭馆吃饭。",
+    "zhT": "我們下午三點去看電影，___去飯館吃飯。",
+    "es": "A las tres de la tarde vamos al cine y después vamos a comer a un restaurante.",
+    "opts": [
+     {
+      "z": "然后",
+      "t": "然後",
+      "p": "ránhòu",
+      "e": "Luego",
+      "a": [
+       "Después"
+      ]
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "虽然",
+      "t": "雖然",
+      "p": "suīrán",
+      "e": "Aunque"
+     }
+    ],
+    "g": "然后"
+   },
+   {
+    "id": "h2-c8",
+    "zh": "这本书是我的，那本是你的，两本书___在桌子上。",
+    "zhT": "這本書是我的，那本是你的，兩本書___在桌子上。",
+    "es": "Este libro es mío y ese es tuyo; los dos están sobre la mesa.",
+    "opts": [
+     {
+      "z": "都",
+      "t": "都",
+      "p": "dōu",
+      "e": "Todos"
+     },
+     {
+      "z": "很",
+      "t": "很",
+      "p": "hěn",
+      "e": "Muy",
+      "a": [
+       "Bastante"
+      ]
+     },
+     {
+      "z": "太",
+      "t": "太",
+      "p": "tài",
+      "e": "Demasiado",
+      "a": [
+       "Muy"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c9",
+    "zh": "谢谢你帮我。——___，我们是好朋友。",
+    "zhT": "謝謝你幫我。——___，我們是好朋友。",
+    "es": "Gracias por ayudarme. —De nada, somos buenos amigos.",
+    "opts": [
+     {
+      "z": "不客气",
+      "t": "不客氣",
+      "p": "bù kèqì",
+      "e": "De nada"
+     },
+     {
+      "z": "对不起",
+      "t": "對不起",
+      "p": "duìbuqǐ",
+      "e": "Perdón",
+      "a": [
+       "Disculpe",
+       "Lo siento"
+      ]
+     },
+     {
+      "z": "再见",
+      "t": "再見",
+      "p": "zàijiàn",
+      "e": "Adiós",
+      "a": [
+       "Hasta luego",
+       "Chau"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c10",
+    "zh": "他___看书，我在写作业。",
+    "zhT": "他___看書，我在寫作業。",
+    "es": "Él está leyendo y yo estoy haciendo la tarea.",
+    "opts": [
+     {
+      "z": "正在",
+      "t": "正在",
+      "p": "zhèngzài",
+      "e": "En proceso",
+      "a": [
+       "Actualmente"
+      ]
+     },
+     {
+      "z": "已经",
+      "t": "已經",
+      "p": "yǐjīng",
+      "e": "Ya"
+     },
+     {
+      "z": "以后",
+      "t": "以後",
+      "p": "yǐhòu",
+      "e": "Después"
+     }
+    ],
+    "g": "正在"
+   },
+   {
+    "id": "h2-c11",
+    "zh": "妈妈___做饭，你一会儿再打电话吧。",
+    "zhT": "媽媽___做飯，你一會兒再打電話吧。",
+    "es": "Mamá está cocinando; llamá en un rato.",
+    "opts": [
+     {
+      "z": "正在",
+      "t": "正在",
+      "p": "zhèngzài",
+      "e": "En proceso",
+      "a": [
+       "Actualmente"
+      ]
+     },
+     {
+      "z": "已经",
+      "t": "已經",
+      "p": "yǐjīng",
+      "e": "Ya"
+     },
+     {
+      "z": "一直",
+      "t": "一直",
+      "p": "yīzhí",
+      "e": "Siempre"
+     }
+    ],
+    "g": "正在"
+   },
+   {
+    "id": "h2-c12",
+    "zh": "今天天气很好，我们___去公园吧。",
+    "zhT": "今天天氣很好，我們___去公園吧。",
+    "es": "Hoy hace muy buen tiempo, vamos juntos al parque.",
+    "opts": [
+     {
+      "z": "一起",
+      "t": "一起",
+      "p": "yīqǐ",
+      "e": "Juntos",
+      "a": [
+       "Simultáneamente"
+      ]
+     },
+     {
+      "z": "一样",
+      "t": "一樣",
+      "p": "yīyàng",
+      "e": "Igual",
+      "a": [
+       "Semejante"
+      ]
+     },
+     {
+      "z": "一共",
+      "t": "一共",
+      "p": "yīgòng",
+      "e": "En total"
+     }
+    ]
+   },
+   {
+    "id": "h2-c13",
+    "zh": "这件衣服___贵了，我不买了。",
+    "zhT": "這件衣服___貴了，我不買了。",
+    "es": "Esta ropa es demasiado cara, no la compro.",
+    "opts": [
+     {
+      "z": "太",
+      "t": "太",
+      "p": "tài",
+      "e": "Demasiado",
+      "a": [
+       "Muy"
+      ]
+     },
+     {
+      "z": "最",
+      "t": "最",
+      "p": "zuì",
+      "e": "Más"
+     },
+     {
+      "z": "都",
+      "t": "都",
+      "p": "dōu",
+      "e": "Todos"
+     }
+    ]
+   },
+   {
+    "id": "h2-c14",
+    "zh": "谢谢你___我喝茶。",
+    "zhT": "謝謝你___我喝茶。",
+    "es": "Gracias por invitarme a tomar un té.",
+    "opts": [
+     {
+      "z": "请",
+      "t": "請",
+      "p": "qǐng",
+      "e": "Pedir",
+      "a": [
+       "Invitar"
+      ]
+     },
+     {
+      "z": "让",
+      "t": "讓",
+      "p": "ràng",
+      "e": "Dejar",
+      "a": [
+       "Permitir"
+      ]
+     },
+     {
+      "z": "叫",
+      "t": "叫",
+      "p": "jiào",
+      "e": "Llamar",
+      "a": [
+       "Gritar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c15",
+    "zh": "我觉得汉语___英语难，但是我非常喜欢。",
+    "zhT": "我覺得漢語___英語難，但是我非常喜歡。",
+    "es": "Me parece que el chino es más difícil que el inglés, pero me gusta muchísimo.",
+    "opts": [
+     {
+      "z": "比",
+      "t": "比",
+      "p": "bǐ",
+      "e": "Comparar/más que"
+     },
+     {
+      "z": "跟",
+      "t": "跟",
+      "p": "gēn",
+      "e": "Con/y"
+     },
+     {
+      "z": "和",
+      "t": "和",
+      "p": "hé",
+      "e": "Y",
+      "a": [
+       "Con"
+      ]
+     }
+    ],
+    "g": "比"
+   },
+   {
+    "id": "h2-c16",
+    "zh": "因为下雨了，___我们不去公园了。",
+    "zhT": "因為下雨了，___我們不去公園了。",
+    "es": "Como está lloviendo, no vamos al parque.",
+    "opts": [
+     {
+      "z": "所以",
+      "t": "所以",
+      "p": "suǒyǐ",
+      "e": "Por eso"
+     },
+     {
+      "z": "但是",
+      "t": "但是",
+      "p": "dànshì",
+      "e": "Pero",
+      "a": [
+       "Sin embargo"
+      ]
+     },
+     {
+      "z": "如果",
+      "t": "如果",
+      "p": "rúguǒ",
+      "e": "Si",
+      "a": [
+       "En caso de"
+      ]
+     }
+    ],
+    "g": "因为…所以"
+   },
+   {
+    "id": "h2-c17",
+    "zh": "我身体不___，想去医院看病。",
+    "zhT": "我身體不___，想去醫院看病。",
+    "es": "No me siento bien, quiero ir al hospital a ver al médico.",
+    "opts": [
+     {
+      "z": "舒服",
+      "t": "舒服",
+      "p": "shūfu",
+      "e": "Cómodo"
+     },
+     {
+      "z": "干净",
+      "t": "乾淨",
+      "p": "gānjìng",
+      "e": "Limpio"
+     },
+     {
+      "z": "认真",
+      "t": "認真",
+      "p": "rènzhēn",
+      "e": "Serio",
+      "a": [
+       "Cuidadoso"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c18",
+    "zh": "___这个酒店很便宜，但是房间太小了。",
+    "zhT": "___這個酒店很便宜，但是房間太小了。",
+    "es": "Aunque este hotel es muy barato, la habitación es demasiado chica.",
+    "opts": [
+     {
+      "z": "虽然",
+      "t": "雖然",
+      "p": "suīrán",
+      "e": "Aunque"
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "如果",
+      "t": "如果",
+      "p": "rúguǒ",
+      "e": "Si",
+      "a": [
+       "En caso de"
+      ]
+     }
+    ],
+    "g": "虽然…但是"
+   },
+   {
+    "id": "h2-c19",
+    "zh": "我___准备好了，现在可以考试了吗？",
+    "zhT": "我___準備好了，現在可以考試了嗎？",
+    "es": "Ya estoy listo, ¿podemos dar el examen ahora?",
+    "opts": [
+     {
+      "z": "已经",
+      "t": "已經",
+      "p": "yǐjīng",
+      "e": "Ya"
+     },
+     {
+      "z": "正在",
+      "t": "正在",
+      "p": "zhèngzài",
+      "e": "En proceso",
+      "a": [
+       "Actualmente"
+      ]
+     },
+     {
+      "z": "一起",
+      "t": "一起",
+      "p": "yīqǐ",
+      "e": "Juntos",
+      "a": [
+       "Simultáneamente"
+      ]
+     }
+    ],
+    "g": "已经…了"
+   },
+   {
+    "id": "h2-c20",
+    "zh": "这件红色的衣服真好看，我要买一___。",
+    "zhT": "這件紅色的衣服真好看，我要買一___。",
+    "es": "Esta ropa roja es realmente linda, voy a comprar una.",
+    "opts": [
+     {
+      "z": "件",
+      "t": "件",
+      "p": "jiàn",
+      "e": "Pieza",
+      "a": [
+       "Asunto"
+      ]
+     },
+     {
+      "z": "本",
+      "t": "本",
+      "p": "běn",
+      "e": "Clasificador de libros"
+     },
+     {
+      "z": "口",
+      "t": "口",
+      "p": "kǒu",
+      "e": "Boca",
+      "a": [
+       "Entrada"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c21",
+    "zh": "他天天早上六点___，然后去公司上班。",
+    "zhT": "他天天早上六點___，然後去公司上班。",
+    "es": "Todos los días se levanta a las seis de la mañana y después va a trabajar a la empresa.",
+    "opts": [
+     {
+      "z": "起床",
+      "t": "起床",
+      "p": "qǐchuáng",
+      "e": "Levantarse"
+     },
+     {
+      "z": "睡觉",
+      "t": "睡覺",
+      "p": "shuìjiào",
+      "e": "Dormir"
+     },
+     {
+      "z": "下班",
+      "t": "下班",
+      "p": "xiàbān",
+      "e": "Terminar trabajo",
+      "a": [
+       "Salir del trabajo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c22",
+    "zh": "这家饭馆的面条儿很___，大家都喜欢来这儿吃。",
+    "zhT": "這家飯館的麵條兒很___，大家都喜歡來這兒吃。",
+    "es": "Los fideos de este restaurante son muy ricos; a todos les gusta venir a comer acá.",
+    "opts": [
+     {
+      "z": "好吃",
+      "t": "好吃",
+      "p": "hǎochī",
+      "e": "Sabroso",
+      "a": [
+       "Delicioso"
+      ]
+     },
+     {
+      "z": "好听",
+      "t": "好聽",
+      "p": "hǎotīng",
+      "e": "Agradable",
+      "a": [
+       "Melodioso"
+      ]
+     },
+     {
+      "z": "好看",
+      "t": "好看",
+      "p": "hǎokàn",
+      "e": "Bonito",
+      "a": [
+       "Atractivo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c23",
+    "zh": "昨天我去火车站___朋友，他坐火车回家了。",
+    "zhT": "昨天我去火車站___朋友，他坐火車回家了。",
+    "es": "Ayer fui a la estación de tren a despedir a un amigo; volvió a su casa en tren.",
+    "opts": [
+     {
+      "z": "送",
+      "t": "送",
+      "p": "sòng",
+      "e": "Regalar",
+      "a": [
+       "Enviar"
+      ]
+     },
+     {
+      "z": "找",
+      "t": "找",
+      "p": "zhǎo",
+      "e": "Buscar",
+      "a": [
+       "Encontrar"
+      ]
+     },
+     {
+      "z": "问",
+      "t": "問",
+      "p": "wèn",
+      "e": "Preguntar",
+      "a": [
+       "Interrogar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c24",
+    "zh": "这个问题太难了，我不___，你能告诉我吗？",
+    "zhT": "這個問題太難了，我不___，你能告訴我嗎？",
+    "es": "Esta pregunta es demasiado difícil, no la entiendo, ¿me la podés explicar?",
+    "opts": [
+     {
+      "z": "懂",
+      "t": "懂",
+      "p": "dǒng",
+      "e": "Entender",
+      "a": [
+       "Comprender"
+      ]
+     },
+     {
+      "z": "饿",
+      "t": "餓",
+      "p": "è",
+      "e": "Hambre/hambriento"
+     },
+     {
+      "z": "累",
+      "t": "累",
+      "p": "lèi",
+      "e": "Cansado",
+      "a": [
+       "Fatigado"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c25",
+    "zh": "今天是妹妹的___，我们送了她一个新手机。",
+    "zhT": "今天是妹妹的___，我們送了她一個新手機。",
+    "es": "Hoy es el cumpleaños de mi hermana menor; le regalamos un celular nuevo.",
+    "opts": [
+     {
+      "z": "生日",
+      "t": "生日",
+      "p": "shēngrì",
+      "e": "Cumpleaños"
+     },
+     {
+      "z": "生病",
+      "t": "生病",
+      "p": "shēngbìng",
+      "e": "Enfermarse"
+     },
+     {
+      "z": "新年",
+      "t": "新年",
+      "p": "xīnnián",
+      "e": "Año nuevo",
+      "a": [
+       "Celebración"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c26",
+    "zh": "外面下雪了，天气非常冷，你要多___点儿衣服。",
+    "zhT": "外面下雪了，天氣非常冷，你要多___點兒衣服。",
+    "es": "Afuera está nevando y hace mucho frío; tenés que abrigarte más.",
+    "opts": [
+     {
+      "z": "穿",
+      "t": "穿",
+      "p": "chuān",
+      "e": "Vestir"
+     },
+     {
+      "z": "洗",
+      "t": "洗",
+      "p": "xǐ",
+      "e": "Lavar",
+      "a": [
+       "Limpiar"
+      ]
+     },
+     {
+      "z": "买",
+      "t": "買",
+      "p": "mǎi",
+      "e": "Comprar",
+      "a": [
+       "Adquirir"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c27",
+    "zh": "我来给大家___一下，这是我哥哥，他是公司的经理。",
+    "zhT": "我來給大家___一下，這是我哥哥，他是公司的經理。",
+    "es": "Les presento: este es mi hermano mayor, es gerente de la empresa.",
+    "opts": [
+     {
+      "z": "介绍",
+      "t": "介紹",
+      "p": "jièshào",
+      "e": "Presentar",
+      "a": [
+       "Introducir"
+      ]
+     },
+     {
+      "z": "告诉",
+      "t": "告訴",
+      "p": "gàosu",
+      "e": "Decir"
+     },
+     {
+      "z": "认识",
+      "t": "認識",
+      "p": "rènshi",
+      "e": "Conocer",
+      "a": [
+       "Reconocer"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h2-c28",
+    "zh": "___着急，还有半个小时才开车呢。",
+    "zhT": "___著急，還有半個小時才開車呢。",
+    "es": "No te apures, todavía falta media hora para que salga.",
+    "opts": [
+     {
+      "z": "别",
+      "t": "別",
+      "p": "bié",
+      "e": "No"
+     },
+     {
+      "z": "没",
+      "t": "沒",
+      "p": "méi",
+      "e": "No",
+      "a": [
+       "No haber"
+      ]
+     },
+     {
+      "z": "都",
+      "t": "都",
+      "p": "dōu",
+      "e": "Todos"
+     }
+    ]
+   },
+   {
+    "id": "h2-c29",
+    "zh": "你知道他___没来上课吗？——因为他生病了。",
+    "zhT": "你知道他___沒來上課嗎？——因為他生病了。",
+    "es": "¿Sabés por qué no vino a clase? —Porque se enfermó.",
+    "opts": [
+     {
+      "z": "为什么",
+      "t": "為什麼",
+      "p": "wèi shénme",
+      "e": "Por qué"
+     },
+     {
+      "z": "怎么样",
+      "t": "怎麼樣",
+      "p": "zěnmeyàng",
+      "e": "Cómo"
+     },
+     {
+      "z": "什么时候",
+      "t": "什麼時候",
+      "p": "shénme shíhou",
+      "e": "Cuándo"
+     }
+    ]
+   },
+   {
+    "id": "h2-c30",
+    "zh": "我的手机跟你的___，都是新的。",
+    "zhT": "我的手機跟你的___，都是新的。",
+    "es": "Mi celular es igual al tuyo, los dos son nuevos.",
+    "opts": [
+     {
+      "z": "一样",
+      "t": "一樣",
+      "p": "yīyàng",
+      "e": "Igual",
+      "a": [
+       "Semejante"
+      ]
+     },
+     {
+      "z": "一起",
+      "t": "一起",
+      "p": "yīqǐ",
+      "e": "Juntos",
+      "a": [
+       "Simultáneamente"
+      ]
+     },
+     {
+      "z": "一共",
+      "t": "一共",
+      "p": "yīgòng",
+      "e": "En total"
+     }
+    ],
+    "g": "跟…一样"
+   },
+   {
+    "id": "h2-c31",
+    "zh": "天气___冷了，你要多穿点儿衣服。",
+    "zhT": "天氣___冷了，你要多穿點兒衣服。",
+    "es": "Hace cada vez más frío; abrigate más.",
+    "opts": [
+     {
+      "z": "越来越",
+      "t": "越來越",
+      "p": "yuè lái yuè",
+      "e": "Cada vez más"
+     },
+     {
+      "z": "一点儿",
+      "t": "一點兒",
+      "p": "yīdiǎnr",
+      "e": "Un poco",
+      "a": [
+       "Ligeramente"
+      ]
+     },
+     {
+      "z": "非常",
+      "t": "非常",
+      "p": "fēicháng",
+      "e": "Muy"
+     }
+    ],
+    "g": "越来越"
+   },
+   {
+    "id": "h2-c32",
+    "zh": "她的汉语说得___好了。",
+    "zhT": "她的漢語說得___好了。",
+    "es": "Habla chino cada vez mejor.",
+    "opts": [
+     {
+      "z": "越来越",
+      "t": "越來越",
+      "p": "yuè lái yuè",
+      "e": "Cada vez más"
+     },
+     {
+      "z": "一样",
+      "t": "一樣",
+      "p": "yīyàng",
+      "e": "Igual",
+      "a": [
+       "Semejante"
+      ]
+     },
+     {
+      "z": "最",
+      "t": "最",
+      "p": "zuì",
+      "e": "Más"
+     }
+    ],
+    "g": "越来越"
+   },
+   {
+    "id": "h2-c33",
+    "zh": "我一到家___给你打电话。",
+    "zhT": "我一到家___給你打電話。",
+    "es": "Apenas llegue a casa te llamo.",
+    "opts": [
+     {
+      "z": "就",
+      "t": "就",
+      "p": "jiù",
+      "e": "Entonces",
+      "a": [
+       "Justo"
+      ]
+     },
+     {
+      "z": "才",
+      "t": "才",
+      "p": "cái",
+      "e": "Solo",
+      "a": [
+       "Recién"
+      ]
+     },
+     {
+      "z": "也",
+      "t": "也",
+      "p": "yě",
+      "e": "También",
+      "a": [
+       "Igualmente"
+      ]
+     }
+    ],
+    "g": "一…就"
+   },
+   {
+    "id": "h2-c34",
+    "zh": "他___下课就去图书馆了。",
+    "zhT": "他___下課就去圖書館了。",
+    "es": "Apenas terminó la clase se fue a la biblioteca.",
+    "opts": [
+     {
+      "z": "一",
+      "t": "一",
+      "p": "yī",
+      "e": "Uno"
+     },
+     {
+      "z": "又",
+      "t": "又",
+      "p": "yòu",
+      "e": "Otra vez"
+     },
+     {
+      "z": "也",
+      "t": "也",
+      "p": "yě",
+      "e": "También",
+      "a": [
+       "Igualmente"
+      ]
+     }
+    ],
+    "g": "一…就"
+   },
+   {
+    "id": "h2-c35",
+    "zh": "他跑___很快。",
+    "zhT": "他跑___很快。",
+    "es": "Corre muy rápido.",
+    "opts": [
+     {
+      "z": "得",
+      "t": "得",
+      "p": "dé",
+      "e": "Obtener/conseguir",
+      "a": [
+       "Lograr"
+      ]
+     },
+     {
+      "z": "的",
+      "t": "的",
+      "p": "de",
+      "e": "Partícula"
+     },
+     {
+      "z": "地",
+      "t": "地",
+      "p": "de",
+      "e": "Partícula"
+     }
+    ],
+    "g": "得"
+   },
+   {
+    "id": "h2-c36",
+    "zh": "你去___中国吗？",
+    "zhT": "你去___中國嗎？",
+    "es": "¿Alguna vez fuiste a China?",
+    "opts": [
+     {
+      "z": "过",
+      "t": "過",
+      "p": "guò",
+      "e": "Pasar",
+      "a": [
+       "Cruzar"
+      ]
+     },
+     {
+      "z": "了",
+      "t": "了",
+      "p": "le",
+      "e": "Partícula final",
+      "a": [
+       "Marca aspecto perfecto"
+      ]
+     },
+     {
+      "z": "着",
+      "t": "著",
+      "p": "zhe",
+      "e": "(partícula)",
+      "a": [
+       "(auxiliar)"
+      ]
+     }
+    ],
+    "g": "过"
+   },
+   {
+    "id": "h2-c37",
+    "zh": "你想喝茶___喝水？",
+    "zhT": "你想喝茶___喝水？",
+    "es": "¿Querés tomar té o agua?",
+    "opts": [
+     {
+      "z": "还是",
+      "t": "還是",
+      "p": "háishi",
+      "e": "O",
+      "a": [
+       "Tal vez"
+      ]
+     },
+     {
+      "z": "或者",
+      "t": "或者",
+      "p": "huòzhě",
+      "e": "O bien",
+      "a": [
+       "Tal vez"
+      ]
+     },
+     {
+      "z": "但是",
+      "t": "但是",
+      "p": "dànshì",
+      "e": "Pero",
+      "a": [
+       "Sin embargo"
+      ]
+     }
+    ],
+    "g": "还是"
+   },
+   {
+    "id": "h2-c38",
+    "zh": "我家___学校很近。",
+    "zhT": "我家___學校很近。",
+    "es": "Mi casa queda muy cerca de la escuela.",
+    "opts": [
+     {
+      "z": "离",
+      "t": "離",
+      "p": "lí",
+      "e": "Alejarse",
+      "a": [
+       "Distancia"
+      ]
+     },
+     {
+      "z": "从",
+      "t": "從",
+      "p": "cóng",
+      "e": "Desde"
+     },
+     {
+      "z": "在",
+      "t": "在",
+      "p": "zài",
+      "e": "Estar",
+      "a": [
+       "En"
+      ]
+     }
+    ],
+    "g": "离"
+   },
+   {
+    "id": "h2-c39",
+    "zh": "你___回来？",
+    "zhT": "你___回來？",
+    "es": "¿Cuándo volvés?",
+    "opts": [
+     {
+      "z": "什么时候",
+      "t": "什麼時候",
+      "p": "shénme shíhou",
+      "e": "Cuándo"
+     },
+     {
+      "z": "为什么",
+      "t": "為什麼",
+      "p": "wèi shénme",
+      "e": "Por qué"
+     },
+     {
+      "z": "怎么样",
+      "t": "怎麼樣",
+      "p": "zěnmeyàng",
+      "e": "Cómo"
+     }
+    ],
+    "g": "什么时候"
+   },
+   {
+    "id": "h2-c40",
+    "zh": "___明天下雨，我们就不去了。",
+    "zhT": "___明天下雨，我們就不去了。",
+    "es": "Si mañana llueve, no vamos.",
+    "opts": [
+     {
+      "z": "如果",
+      "t": "如果",
+      "p": "rúguǒ",
+      "e": "Si",
+      "a": [
+       "En caso de"
+      ]
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "虽然",
+      "t": "雖然",
+      "p": "suīrán",
+      "e": "Aunque"
+     }
+    ],
+    "g": "如果…就"
+   },
+   {
+    "id": "h2-c41",
+    "zh": "你明天来，___？",
+    "zhT": "你明天來，___？",
+    "es": "Venís mañana, ¿no?",
+    "opts": [
+     {
+      "z": "是不是",
+      "t": "是不是",
+      "p": "shì bu shì",
+      "e": "Es o no"
+     },
+     {
+      "z": "为什么",
+      "t": "為什麼",
+      "p": "wèi shénme",
+      "e": "Por qué"
+     },
+     {
+      "z": "怎么样",
+      "t": "怎麼樣",
+      "p": "zěnmeyàng",
+      "e": "Cómo"
+     }
+    ],
+    "g": "是不是"
+   }
+  ]
+ },
+ "HSK3": {
+  "clozes": [
+   {
+    "id": "h3-c1",
+    "zh": "我的手机___弟弟拿走了。",
+    "zhT": "我的手機___弟弟拿走了。",
+    "es": "Mi hermano menor se llevó mi celular.",
+    "opts": [
+     {
+      "z": "被",
+      "t": "被",
+      "p": "bèi",
+      "e": "Marca de voz pasiva",
+      "a": [
+       "Por (en pasiva)"
+      ]
+     },
+     {
+      "z": "把",
+      "t": "把",
+      "p": "bǎ",
+      "e": "Partícula que adelanta el objeto",
+      "a": [
+       "Agarrar",
+       "Sostener"
+      ]
+     },
+     {
+      "z": "跟",
+      "t": "跟",
+      "p": "gēn",
+      "e": "Con/y"
+     }
+    ],
+    "g": "被"
+   },
+   {
+    "id": "h3-c2",
+    "zh": "那本书___同学借走了。",
+    "zhT": "那本書___同學借走了。",
+    "es": "Un compañero se llevó prestado ese libro.",
+    "opts": [
+     {
+      "z": "被",
+      "t": "被",
+      "p": "bèi",
+      "e": "Marca de voz pasiva",
+      "a": [
+       "Por (en pasiva)"
+      ]
+     },
+     {
+      "z": "把",
+      "t": "把",
+      "p": "bǎ",
+      "e": "Partícula que adelanta el objeto",
+      "a": [
+       "Agarrar",
+       "Sostener"
+      ]
+     },
+     {
+      "z": "比",
+      "t": "比",
+      "p": "bǐ",
+      "e": "Comparar/más que"
+     }
+    ],
+    "g": "被"
+   },
+   {
+    "id": "h3-c3",
+    "zh": "请___书放在桌子上。",
+    "zhT": "請___書放在桌子上。",
+    "es": "Por favor, dejá el libro sobre la mesa.",
+    "opts": [
+     {
+      "z": "把",
+      "t": "把",
+      "p": "bǎ",
+      "e": "Partícula que adelanta el objeto",
+      "a": [
+       "Agarrar",
+       "Sostener"
+      ]
+     },
+     {
+      "z": "被",
+      "t": "被",
+      "p": "bèi",
+      "e": "Marca de voz pasiva",
+      "a": [
+       "Por (en pasiva)"
+      ]
+     },
+     {
+      "z": "比",
+      "t": "比",
+      "p": "bǐ",
+      "e": "Comparar/más que"
+     }
+    ],
+    "g": "把"
+   },
+   {
+    "id": "h3-c4",
+    "zh": "___汉语以外，他还会说英语。",
+    "zhT": "___漢語以外，他還會說英語。",
+    "es": "Además de chino, también habla inglés.",
+    "opts": [
+     {
+      "z": "除了",
+      "t": "除了",
+      "p": "chúle",
+      "e": "Excepto",
+      "a": [
+       "Salvo"
+      ]
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "为了",
+      "t": "為了",
+      "p": "wèile",
+      "e": "Para",
+      "a": [
+       "Con el fin de"
+      ]
+     }
+    ],
+    "g": "除了…以外"
+   },
+   {
+    "id": "h3-c5",
+    "zh": "___弟弟，大家都来了。",
+    "zhT": "___弟弟，大家都來了。",
+    "es": "Vinieron todos menos mi hermano menor.",
+    "opts": [
+     {
+      "z": "除了",
+      "t": "除了",
+      "p": "chúle",
+      "e": "Excepto",
+      "a": [
+       "Salvo"
+      ]
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "虽然",
+      "t": "雖然",
+      "p": "suīrán",
+      "e": "Aunque"
+     }
+    ],
+    "g": "除了"
+   },
+   {
+    "id": "h3-c6",
+    "zh": "___找到更好的工作，我决定努力提高汉语水平。",
+    "zhT": "___找到更好的工作，我決定努力提高漢語水平。",
+    "es": "Para conseguir un trabajo mejor, decidí esforzarme por subir mi nivel de chino.",
+    "opts": [
+     {
+      "z": "为了",
+      "t": "為了",
+      "p": "wèile",
+      "e": "Para",
+      "a": [
+       "Con el fin de"
+      ]
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "除了",
+      "t": "除了",
+      "p": "chúle",
+      "e": "Excepto",
+      "a": [
+       "Salvo"
+      ]
+     }
+    ],
+    "g": "为了"
+   },
+   {
+    "id": "h3-c7",
+    "zh": "___照顾生病的妈妈，我天天去医院。",
+    "zhT": "___照顧生病的媽媽，我天天去醫院。",
+    "es": "Para cuidar a mi mamá enferma, voy todos los días al hospital.",
+    "opts": [
+     {
+      "z": "为了",
+      "t": "為了",
+      "p": "wèile",
+      "e": "Para",
+      "a": [
+       "Con el fin de"
+      ]
+     },
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "除了",
+      "t": "除了",
+      "p": "chúle",
+      "e": "Excepto",
+      "a": [
+       "Salvo"
+      ]
+     }
+    ],
+    "g": "为了"
+   },
+   {
+    "id": "h3-c8",
+    "zh": "我___喜欢中国文化了。",
+    "zhT": "我___喜歡中國文化了。",
+    "es": "Cada vez me gusta más la cultura china.",
+    "opts": [
+     {
+      "z": "越来越",
+      "t": "越來越",
+      "p": "yuè lái yuè",
+      "e": "Cada vez más"
+     },
+     {
+      "z": "一点儿",
+      "t": "一點兒",
+      "p": "yīdiǎnr",
+      "e": "Un poco",
+      "a": [
+       "Ligeramente"
+      ]
+     },
+     {
+      "z": "比较",
+      "t": "比較",
+      "p": "bǐjiào",
+      "e": "Comparar"
+     }
+    ],
+    "g": "越来越"
+   },
+   {
+    "id": "h3-c9",
+    "zh": "他一回家___开始做作业。",
+    "zhT": "他一回家___開始做作業。",
+    "es": "Apenas llega a casa se pone a hacer la tarea.",
+    "opts": [
+     {
+      "z": "就",
+      "t": "就",
+      "p": "jiù",
+      "e": "Entonces",
+      "a": [
+       "Justo"
+      ]
+     },
+     {
+      "z": "才",
+      "t": "才",
+      "p": "cái",
+      "e": "Solo",
+      "a": [
+       "Recién"
+      ]
+     },
+     {
+      "z": "还",
+      "t": "還",
+      "p": "hái",
+      "e": "Todavía",
+      "a": [
+       "Aún"
+      ]
+     }
+    ],
+    "g": "一…就"
+   },
+   {
+    "id": "h3-c10",
+    "zh": "我___开会，一会儿给你打电话。",
+    "zhT": "我___開會，一會兒給你打電話。",
+    "es": "Estoy en una reunión, te llamo en un rato.",
+    "opts": [
+     {
+      "z": "正在",
+      "t": "正在",
+      "p": "zhèngzài",
+      "e": "En proceso",
+      "a": [
+       "Actualmente"
+      ]
+     },
+     {
+      "z": "已经",
+      "t": "已經",
+      "p": "yǐjīng",
+      "e": "Ya"
+     },
+     {
+      "z": "终于",
+      "t": "終於",
+      "p": "zhōngyú",
+      "e": "Finalmente",
+      "a": [
+       "Al fin"
+      ]
+     }
+    ],
+    "g": "正在"
+   },
+   {
+    "id": "h3-c11",
+    "zh": "妹妹跟妈妈___高。",
+    "zhT": "妹妹跟媽媽___高。",
+    "es": "Mi hermana menor es tan alta como mi mamá.",
+    "opts": [
+     {
+      "z": "一样",
+      "t": "一樣",
+      "p": "yīyàng",
+      "e": "Igual",
+      "a": [
+       "Semejante"
+      ]
+     },
+     {
+      "z": "一起",
+      "t": "一起",
+      "p": "yīqǐ",
+      "e": "Juntos",
+      "a": [
+       "Simultáneamente"
+      ]
+     },
+     {
+      "z": "一边",
+      "t": "一邊",
+      "p": "yībiān",
+      "e": "Lado",
+      "a": [
+       "Mientras"
+      ]
+     }
+    ],
+    "g": "跟…一样"
+   },
+   {
+    "id": "h3-c12",
+    "zh": "他___听音乐，一边做饭。",
+    "zhT": "他___聽音樂，一邊做飯。",
+    "es": "Escucha música mientras cocina.",
+    "opts": [
+     {
+      "z": "一边",
+      "t": "一邊",
+      "p": "yībiān",
+      "e": "Lado",
+      "a": [
+       "Mientras"
+      ]
+     },
+     {
+      "z": "一起",
+      "t": "一起",
+      "p": "yīqǐ",
+      "e": "Juntos",
+      "a": [
+       "Simultáneamente"
+      ]
+     },
+     {
+      "z": "一样",
+      "t": "一樣",
+      "p": "yīyàng",
+      "e": "Igual",
+      "a": [
+       "Semejante"
+      ]
+     }
+    ],
+    "g": "一边…一边"
+   },
+   {
+    "id": "h3-c13",
+    "zh": "这家饭馆的菜不但便宜，___很好吃。",
+    "zhT": "這家飯館的菜不但便宜，___很好吃。",
+    "es": "La comida de este restaurante no solo es barata, sino también muy rica.",
+    "opts": [
+     {
+      "z": "而且",
+      "t": "而且",
+      "p": "érqiě",
+      "e": "Además",
+      "a": [
+       "Y además"
+      ]
+     },
+     {
+      "z": "所以",
+      "t": "所以",
+      "p": "suǒyǐ",
+      "e": "Por eso"
+     },
+     {
+      "z": "但是",
+      "t": "但是",
+      "p": "dànshì",
+      "e": "Pero",
+      "a": [
+       "Sin embargo"
+      ]
+     }
+    ],
+    "g": "不但…而且"
+   },
+   {
+    "id": "h3-c14",
+    "zh": "如果你有问题，可以给经理打电话___发邮件。",
+    "zhT": "如果你有問題，可以給經理打電話___發郵件。",
+    "es": "Si tenés algún problema, podés llamar al gerente o mandarle un correo.",
+    "opts": [
+     {
+      "z": "或者",
+      "t": "或者",
+      "p": "huòzhě",
+      "e": "O bien",
+      "a": [
+       "Tal vez"
+      ]
+     },
+     {
+      "z": "还是",
+      "t": "還是",
+      "p": "háishi",
+      "e": "O",
+      "a": [
+       "Tal vez"
+      ]
+     },
+     {
+      "z": "而且",
+      "t": "而且",
+      "p": "érqiě",
+      "e": "Además",
+      "a": [
+       "Y además"
+      ]
+     }
+    ],
+    "g": "或者"
+   },
+   {
+    "id": "h3-c15",
+    "zh": "___每天坚持运动，身体才会更健康。",
+    "zhT": "___每天堅持運動，身體才會更健康。",
+    "es": "Solo si hacés ejercicio todos los días vas a estar más sano.",
+    "opts": [
+     {
+      "z": "只有",
+      "t": "只有",
+      "p": "zhǐyǒu",
+      "e": "Solo",
+      "a": [
+       "Únicamente"
+      ]
+     },
+     {
+      "z": "只要",
+      "t": "只要",
+      "p": "zhǐyào",
+      "e": "Siempre que"
+     },
+     {
+      "z": "如果",
+      "t": "如果",
+      "p": "rúguǒ",
+      "e": "Si",
+      "a": [
+       "En caso de"
+      ]
+     }
+    ],
+    "g": "只有…才"
+   },
+   {
+    "id": "h3-c16",
+    "zh": "虽然这个问题很难，但是___努力，就一定能解决。",
+    "zhT": "雖然這個問題很難，但是___努力，就一定能解決。",
+    "es": "Aunque este problema es difícil, si te esforzás seguro lo podés resolver.",
+    "opts": [
+     {
+      "z": "只要",
+      "t": "只要",
+      "p": "zhǐyào",
+      "e": "Siempre que"
+     },
+     {
+      "z": "只有",
+      "t": "只有",
+      "p": "zhǐyǒu",
+      "e": "Solo",
+      "a": [
+       "Únicamente"
+      ]
+     },
+     {
+      "z": "为了",
+      "t": "為了",
+      "p": "wèile",
+      "e": "Para",
+      "a": [
+       "Con el fin de"
+      ]
+     }
+    ],
+    "g": "只要…就"
+   },
+   {
+    "id": "h3-c17",
+    "zh": "___我在地铁上看见了以前的同学。",
+    "zhT": "___我在地鐵上看見了以前的同學。",
+    "es": "Hace un rato vi en el subte a un excompañero.",
+    "opts": [
+     {
+      "z": "刚才",
+      "t": "剛才",
+      "p": "gāngcái",
+      "e": "Hace un momento",
+      "a": [
+       "Ahora"
+      ]
+     },
+     {
+      "z": "以后",
+      "t": "以後",
+      "p": "yǐhòu",
+      "e": "Después"
+     },
+     {
+      "z": "马上",
+      "t": "馬上",
+      "p": "mǎshàng",
+      "e": "Inmediatamente",
+      "a": [
+       "Al instante"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c18",
+    "zh": "这件衬衫的颜色跟那条裤子不太___，你换一件吧。",
+    "zhT": "這件襯衫的顏色跟那條褲子不太___，你換一件吧。",
+    "es": "El color de esta camisa no combina con ese pantalón; cambiala por otra.",
+    "opts": [
+     {
+      "z": "一样",
+      "t": "一樣",
+      "p": "yīyàng",
+      "e": "Igual",
+      "a": [
+       "Semejante"
+      ]
+     },
+     {
+      "z": "一起",
+      "t": "一起",
+      "p": "yīqǐ",
+      "e": "Juntos",
+      "a": [
+       "Simultáneamente"
+      ]
+     },
+     {
+      "z": "一点儿",
+      "t": "一點兒",
+      "p": "yīdiǎnr",
+      "e": "Un poco",
+      "a": [
+       "Ligeramente"
+      ]
+     }
+    ],
+    "g": "跟…一样"
+   },
+   {
+    "id": "h3-c19",
+    "zh": "请帮我___一下那个瓶子，太高了，我拿不到。",
+    "zhT": "請幫我___一下那個瓶子，太高了，我拿不到。",
+    "es": "Por favor, alcanzame esa botella; está muy alta y no llego.",
+    "opts": [
+     {
+      "z": "拿",
+      "t": "拿",
+      "p": "ná",
+      "e": "Tomar",
+      "a": [
+       "Agarrar"
+      ]
+     },
+     {
+      "z": "送",
+      "t": "送",
+      "p": "sòng",
+      "e": "Regalar",
+      "a": [
+       "Enviar"
+      ]
+     },
+     {
+      "z": "换",
+      "t": "換",
+      "p": "huàn",
+      "e": "Cambiar",
+      "a": [
+       "Intercambiar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c20",
+    "zh": "昨天我去银行___了钱，准备周末去旅游。",
+    "zhT": "昨天我去銀行___了錢，準備週末去旅遊。",
+    "es": "Ayer fui al banco a cambiar plata, porque el fin de semana me voy de viaje.",
+    "opts": [
+     {
+      "z": "换",
+      "t": "換",
+      "p": "huàn",
+      "e": "Cambiar",
+      "a": [
+       "Intercambiar"
+      ]
+     },
+     {
+      "z": "送",
+      "t": "送",
+      "p": "sòng",
+      "e": "Regalar",
+      "a": [
+       "Enviar"
+      ]
+     },
+     {
+      "z": "借",
+      "t": "借",
+      "p": "jiè",
+      "e": "Prestar",
+      "a": [
+       "Pedir"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c21",
+    "zh": "你觉得这个___怎么样？能不能解决这个问题？",
+    "zhT": "你覺得這個___怎麼樣？能不能解決這個問題？",
+    "es": "¿Qué te parece esta idea? ¿Sirve para resolver el problema?",
+    "opts": [
+     {
+      "z": "办法",
+      "t": "辦法",
+      "p": "bànfǎ",
+      "e": "Método",
+      "a": [
+       "Solución"
+      ]
+     },
+     {
+      "z": "地方",
+      "t": "地方",
+      "p": "dìfang",
+      "e": "Lugar"
+     },
+     {
+      "z": "关系",
+      "t": "關係",
+      "p": "guānxì",
+      "e": "Relación",
+      "a": [
+       "Asunto"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c22",
+    "zh": "他本来打算坐飞机，___因为天气不好，改坐火车了。",
+    "zhT": "他本來打算坐飛機，___因為天氣不好，改坐火車了。",
+    "es": "Al principio pensaba ir en avión, pero después, por el mal tiempo, cambió al tren.",
+    "opts": [
+     {
+      "z": "后来",
+      "t": "後來",
+      "p": "hòulái",
+      "e": "Después",
+      "a": [
+       "Luego"
+      ]
+     },
+     {
+      "z": "然后",
+      "t": "然後",
+      "p": "ránhòu",
+      "e": "Luego",
+      "a": [
+       "Después"
+      ]
+     },
+     {
+      "z": "以后",
+      "t": "以後",
+      "p": "yǐhòu",
+      "e": "Después"
+     }
+    ],
+    "g": "后来"
+   },
+   {
+    "id": "h3-c23",
+    "zh": "这家饭馆的菜太多了，我吃了一点儿就___了。",
+    "zhT": "這家飯館的菜太多了，我吃了一點兒就___了。",
+    "es": "En este restaurante sirven mucha comida; comí un poco y ya estoy lleno.",
+    "opts": [
+     {
+      "z": "饱",
+      "t": "飽",
+      "p": "bǎo",
+      "e": "Lleno",
+      "a": [
+       "Saciado"
+      ]
+     },
+     {
+      "z": "饿",
+      "t": "餓",
+      "p": "è",
+      "e": "Hambre/hambriento"
+     },
+     {
+      "z": "渴",
+      "t": "渴",
+      "p": "kě",
+      "e": "Sediento",
+      "a": [
+       "Árido"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c24",
+    "zh": "请你___，明天以前我一定做完。",
+    "zhT": "請你___，明天以前我一定做完。",
+    "es": "Quedate tranquilo: antes de mañana lo termino sin falta.",
+    "opts": [
+     {
+      "z": "放心",
+      "t": "放心",
+      "p": "fàngxīn",
+      "e": "Tranquilizarse",
+      "a": [
+       "No preocuparse"
+      ]
+     },
+     {
+      "z": "关心",
+      "t": "關心",
+      "p": "guānxīn",
+      "e": "Preocuparse",
+      "a": [
+       "Importar"
+      ]
+     },
+     {
+      "z": "小心",
+      "t": "小心",
+      "p": "xiǎoxīn",
+      "e": "Cuidado"
+     }
+    ]
+   },
+   {
+    "id": "h3-c25",
+    "zh": "我___这里的空气比北京干净多了。",
+    "zhT": "我___這裡的空氣比北京乾淨多了。",
+    "es": "Me di cuenta de que acá el aire es mucho más limpio que en Pekín.",
+    "opts": [
+     {
+      "z": "发现",
+      "t": "發現",
+      "p": "fāxiàn",
+      "e": "Descubrir",
+      "a": [
+       "Notar"
+      ]
+     },
+     {
+      "z": "告诉",
+      "t": "告訴",
+      "p": "gàosu",
+      "e": "Decir"
+     },
+     {
+      "z": "帮助",
+      "t": "幫助",
+      "p": "bāngzhù",
+      "e": "Ayudar",
+      "a": [
+       "Auxiliar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c26",
+    "zh": "虽然我很累，但是我还是每天去医院___生病的妈妈。",
+    "zhT": "雖然我很累，但是我還是每天去醫院___生病的媽媽。",
+    "es": "Aunque estoy muy cansado, igual voy todos los días al hospital a cuidar a mi mamá enferma.",
+    "opts": [
+     {
+      "z": "照顾",
+      "t": "照顧",
+      "p": "zhàogù",
+      "e": "Cuidar"
+     },
+     {
+      "z": "认识",
+      "t": "認識",
+      "p": "rènshi",
+      "e": "Conocer",
+      "a": [
+       "Reconocer"
+      ]
+     },
+     {
+      "z": "介绍",
+      "t": "介紹",
+      "p": "jièshào",
+      "e": "Presentar",
+      "a": [
+       "Introducir"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c27",
+    "zh": "___做完了所有的作业，我可以休息一下了。",
+    "zhT": "___做完了所有的作業，我可以休息一下了。",
+    "es": "Por fin terminé toda la tarea; puedo descansar un rato.",
+    "opts": [
+     {
+      "z": "终于",
+      "t": "終於",
+      "p": "zhōngyú",
+      "e": "Finalmente",
+      "a": [
+       "Al fin"
+      ]
+     },
+     {
+      "z": "突然",
+      "t": "突然",
+      "p": "tūrán",
+      "e": "Repentino",
+      "a": [
+       "Inesperado"
+      ]
+     },
+     {
+      "z": "一直",
+      "t": "一直",
+      "p": "yīzhí",
+      "e": "Siempre"
+     }
+    ]
+   },
+   {
+    "id": "h3-c28",
+    "zh": "___路上车太多，我上班晚了半个小时。",
+    "zhT": "___路上車太多，我上班晚了半個小時。",
+    "es": "Como había muchos autos en el camino, llegué media hora tarde al trabajo.",
+    "opts": [
+     {
+      "z": "因为",
+      "t": "因為",
+      "p": "yīnwèi",
+      "e": "Porque"
+     },
+     {
+      "z": "为了",
+      "t": "為了",
+      "p": "wèile",
+      "e": "Para",
+      "a": [
+       "Con el fin de"
+      ]
+     },
+     {
+      "z": "除了",
+      "t": "除了",
+      "p": "chúle",
+      "e": "Excepto",
+      "a": [
+       "Salvo"
+      ]
+     }
+    ],
+    "g": "因为"
+   },
+   {
+    "id": "h3-c29",
+    "zh": "最近天气变化很大，你要多___身体。",
+    "zhT": "最近天氣變化很大，你要多___身體。",
+    "es": "Últimamente el tiempo cambia mucho; cuidate.",
+    "opts": [
+     {
+      "z": "注意",
+      "t": "注意",
+      "p": "zhùyì",
+      "e": "Prestar atención",
+      "a": [
+       "Fijarse"
+      ]
+     },
+     {
+      "z": "认真",
+      "t": "認真",
+      "p": "rènzhēn",
+      "e": "Serio",
+      "a": [
+       "Cuidadoso"
+      ]
+     },
+     {
+      "z": "放心",
+      "t": "放心",
+      "p": "fàngxīn",
+      "e": "Tranquilizarse",
+      "a": [
+       "No preocuparse"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c30",
+    "zh": "我___明年可以去中国旅游，看看长城。",
+    "zhT": "我___明年可以去中國旅遊，看看長城。",
+    "es": "Espero poder viajar a China el año que viene y conocer la Gran Muralla.",
+    "opts": [
+     {
+      "z": "希望",
+      "t": "希望",
+      "p": "xīwàng",
+      "e": "Esperar",
+      "a": [
+       "Desear"
+      ]
+     },
+     {
+      "z": "觉得",
+      "t": "覺得",
+      "p": "juéde",
+      "e": "Sentir",
+      "a": [
+       "Pensar"
+      ]
+     },
+     {
+      "z": "发现",
+      "t": "發現",
+      "p": "fāxiàn",
+      "e": "Descubrir",
+      "a": [
+       "Notar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "h3-c31",
+    "zh": "他___喜欢中国文化，常常去图书馆看中文书。",
+    "zhT": "他___喜歡中國文化，常常去圖書館看中文書。",
+    "es": "Le gusta muchísimo la cultura china y va seguido a la biblioteca a leer libros en chino.",
+    "opts": [
+     {
+      "z": "特别",
+      "t": "特別",
+      "p": "tèbié",
+      "e": "Especial"
+     },
+     {
+      "z": "一共",
+      "t": "一共",
+      "p": "yīgòng",
+      "e": "En total"
+     },
+     {
+      "z": "已经",
+      "t": "已經",
+      "p": "yǐjīng",
+      "e": "Ya"
+     }
+    ]
+   },
+   {
+    "id": "h3-c32",
+    "zh": "你___门关上吧，外面风很大。",
+    "zhT": "你___門關上吧，外面風很大。",
+    "es": "Cerrá la puerta, que afuera hay mucho viento.",
+    "opts": [
+     {
+      "z": "把",
+      "t": "把",
+      "p": "bǎ",
+      "e": "Partícula que adelanta el objeto",
+      "a": [
+       "Agarrar",
+       "Sostener"
+      ]
+     },
+     {
+      "z": "被",
+      "t": "被",
+      "p": "bèi",
+      "e": "Marca de voz pasiva",
+      "a": [
+       "Por (en pasiva)"
+      ]
+     },
+     {
+      "z": "给",
+      "t": "給",
+      "p": "gěi",
+      "e": "Dar/con"
+     }
+    ],
+    "g": "把"
    }
   ]
  }

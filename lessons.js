@@ -622,7 +622,7 @@ window.GRADED_LESSONS = [
    {
     "zh": "王老师说：「不客气，你是我的朋友。」",
     "zhT": "王老師說：「不客氣，你是我的朋友。」",
-    "es": "El maestro Wang dice: «De nada, eres mi amigo.»"
+    "es": "El maestro Wang dice: «De nada, sos mi amigo.»"
    },
    {
     "zh": "下午四点，小明回家。他今天很高兴。",
@@ -894,7 +894,7 @@ window.GRADED_LESSONS = [
    {
     "zh": "王老师说：「不客气，你是我的___。」",
     "zhT": "王老師說：「不客氣，你是我的___。」",
-    "es": "El maestro Wang dice: «De nada, eres mi amigo.»",
+    "es": "El maestro Wang dice: «De nada, sos mi amigo.»",
     "opts": [
      {
       "z": "朋友",
@@ -993,7 +993,7 @@ window.GRADED_LESSONS = [
    {
     "zh": "奶奶很高兴：「你们都来了！」",
     "zhT": "奶奶很高興：「你們都來了！」",
-    "es": "La abuela está feliz: «¡Ya llegaron los dos!»"
+    "es": "La abuela está feliz: «¡Vinieron todos!»"
    },
    {
     "zh": "小美说：「奶奶，这是给您的水果。」",
@@ -1116,7 +1116,7 @@ window.GRADED_LESSONS = [
    {
     "zh": "奶奶很高兴：「你们___来了！」",
     "zhT": "奶奶很高興：「你們___來了！」",
-    "es": "La abuela está feliz: «¡Ya llegaron los dos!»",
+    "es": "La abuela está feliz: «¡Vinieron todos!»",
     "opts": [
      {
       "z": "都",
@@ -1870,7 +1870,7 @@ window.GRADED_LESSONS = [
    {
     "zh": "医生说：「不行，你要在家休息两天。」",
     "zhT": "醫生說：「不行，你要在家休息兩天。」",
-    "es": "El médico dice: «No, tienes que descansar dos días en casa.»"
+    "es": "El médico dice: «No, tenés que descansar dos días en casa.»"
    },
    {
     "zh": "小丽说：「好的，谢谢医生。」",
@@ -2246,7 +2246,7 @@ window.GRADED_LESSONS = [
    {
     "zh": "小张说：「行，你拿去吧。」",
     "zhT": "小張說：「行，你拿去吧。」",
-    "es": "Xiaozhang dice: «Va, tómalo.»"
+    "es": "Xiaozhang dice: «Dale, llevátelo.»"
    },
    {
     "zh": "打电话的时候，手机突然掉到地上了。",

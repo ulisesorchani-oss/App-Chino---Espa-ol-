@@ -116,8 +116,8 @@ const OUT = shots('practica-hsk4'); require('fs').mkdirSync(OUT, { recursive: tr
             const { ctx, p, errs } = await page(w, th, sc);
             await p.click('#btn-exam-practice'); await p.waitForTimeout(300);
             const e = await p.evaluate(() => ({ lv: [...document.querySelectorAll('.ex-lv')].map(x => x.dataset.k + '|' + x.querySelector('.d').textContent), ovf: document.documentElement.scrollWidth > innerWidth + 1 }));
-            ok(e.lv.map(x => x.split('|')[0]).join() === 'TOCFL-Prep,TOCFL-A1,HSK1,HSK3,HSK4,HSK5,TOCFL-B3', tag + '/' + sc + ' entrada: HSK 4 entre HSK 3 y HSK 5 ' + JSON.stringify(e.lv));
-            ok(/4 lecciones/.test(e.lv[4]) && /lecturas/.test(e.lv[4]) && !e.ovf, tag + '/' + sc + ' entrada: HSK 4 dice «lecturas» y no desborda ' + e.lv[4]);
+            ok(e.lv.map(x => x.split('|')[0]).join() === 'TOCFL-Prep,TOCFL-A1,HSK1,HSK2,HSK3,HSK4,HSK5,TOCFL-B3', tag + '/' + sc + ' entrada: HSK 4 entre HSK 3 y HSK 5 (v274: +HSK 2) ' + JSON.stringify(e.lv));
+            ok(/4 lecciones/.test(e.lv[5]) && /lecturas/.test(e.lv[5]) && !e.ovf, tag + '/' + sc + ' entrada: HSK 4 dice «lecturas» y no desborda ' + e.lv[5]);
             await p.click('.ex-lv[data-k="HSK4"]'); await p.waitForTimeout(500);
             // recorre la tanda acertando todo salvo la primera pregunta del texto, que se falla a propósito
             let sawWrong = false, textoTocable = false, ovf = false;
