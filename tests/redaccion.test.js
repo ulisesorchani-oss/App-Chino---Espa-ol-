@@ -195,11 +195,13 @@ const OUT = shots('redaccion');
         }));
         ok(A2.st.res[1] === 0 && A2.bad === 1 && A2.right === 1 && A2.fbad && A2.es.length > 5 && A2.num === '2/10', 'g · error: marca la elegida y la correcta, muestra la traducción ' + JSON.stringify(A2));
         ok(/ok/.test(A2.segs[0]) && /bad/.test(A2.segs[1]), 'g · los segmentos muestran acierto y error ' + JSON.stringify(A2.segs));
-        // el resto, contestadas con la correcta
+        // el resto (3.ª a 10.ª), contestadas con la correcta; el último «Siguiente» es «Ver resultado»
         for (let k = 2; k < 10; k++) {
-            await p.evaluate(() => { const s = RedaccionDebug.conState(); const it = CONECTORES.items.find(i => i.id === s.ids[s.idx]); RedaccionDebug.conAnswer(it.ok); });
             await p.click('#red-cnext'); await p.waitForTimeout(60);
+            await p.evaluate(() => { const s = RedaccionDebug.conState(); const it = CONECTORES.items.find(i => i.id === s.ids[s.idx]); RedaccionDebug.conAnswer(it.ok); });
         }
+        ok(await p.evaluate(() => /resultado/.test(document.getElementById('red-cnext').textContent)), 'g · en la última, el botón dice «Ver resultado»');
+        await p.click('#red-cnext'); await p.waitForTimeout(100);
         const R = await p.evaluate(() => ({
             v: RedaccionDebug.conState().view, num: document.getElementById('red-num').textContent,
             score: document.getElementById('red-cscore').textContent, wrong: document.querySelectorAll('#red-body .red-cwrong li').length
