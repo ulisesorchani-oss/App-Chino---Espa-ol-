@@ -233,7 +233,7 @@ ok(R.repartir(['x', 'y'], 4, {}).filter(p => p.suites.length).length === 2 && R.
     ok(!malDeclaradas.length && sc.size === mapa['solo-completa'].suites.length, 'F11 ninguna suite de `solo-completa` es alcanzable por un PR (si lo fuera, el motivo sería falso)' + (malDeclaradas.length ? ': ' + malDeclaradas.join(', ') : ''));
     ok([...sc].every(s => String((mapa['solo-completa'].motivos || {})[s] || '').trim().length >= 40), 'F13 cada suite de `solo-completa` tiene su motivo escrito (' + [...sc].length + ' suites)');
     // las suites «-mutaciones» corren al editar la suite hermana que lanzan como subproceso
-    for (const [sib, mut] of [['pinyin-particulas', 'pinyin-particulas-mutaciones'], ['escuchar-todo-oro', 'escuchar-todo-mutaciones'], ['lector-oro', 'lector-mutaciones'], ['velocidad-05', 'velocidad-05-mutaciones']]) {
+    for (const [sib, mut] of [['pinyin-particulas', 'pinyin-particulas-mutaciones'], ['pinyin-neutro', 'pinyin-neutro-mutaciones'], ['escuchar-todo-oro', 'escuchar-todo-mutaciones'], ['lector-oro', 'lector-mutaciones'], ['velocidad-05', 'velocidad-05-mutaciones']]) {
         x = d(['tests/' + sib + '.test.js']);
         ok(x.modo === 'selectiva' && x.suites.includes(sib) && x.suites.includes(mut), 'F14 editar tests/' + sib + '.test.js corre también ' + mut);
     }

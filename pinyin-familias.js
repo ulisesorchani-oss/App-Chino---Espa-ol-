@@ -145,7 +145,10 @@ const PINYIN_PALABRAS = [
     ['受得了', 'shòu de liǎo'],
     // V + 不得 / 得出 potencial, neutras en el vocabulario (舍不得 «shěbude», 怪不得, 恨不得, 看得出): las cubren 不得 / 得出 de la lista de «dé» de C (不得入内, 得出结论), así que van por palabra.
     // 不得 suelto sigue «bù dé» (任何人不得入内); otros V + 不得 (看不得, 吃不得) quedan como pinyin-pro, igual que antes.
-    ['舍不得', 'shě bu de'], ['怪不得', 'guài bu de'], ['恨不得', 'hèn bu de'], ['看得出', 'kàn de chū']
+    ['舍不得', 'shě bu de'], ['怪不得', 'guài bu de'], ['恨不得', 'hèn bu de'], ['看得出', 'kàn de chū'],
+    // 收拾: HSK (continente) «shōu shi» con 拾 neutro (el vocabulario HSK5 trae «shōushi»); TOCFL (Taiwán) «shōu shí», como la lista TOCFL B2/B4: es una diferencia REGIONAL
+    // real, no un error (por eso no va al docente). 拾 suelto o en otra palabra (拾起, 拾金不昧, 拾取) NO se toca: sigue «shí»; la entrada es solo para la palabra 收拾.
+    ['收拾', 'shōu shi', null, 'shōu shí']
 ];
 const _pinyinPalabrasMax = PINYIN_PALABRAS.reduce((m, e) => Math.max(m, Array.from(e[0]).length), 0);
 const _pinyinPalabrasMapa = new Map(PINYIN_PALABRAS.map((e) => [e[0], e]));
@@ -181,8 +184,32 @@ const PINYIN_DE_PALABRAS = ('不得 不得不 不得了 不得已 不得而知 �
 const PINYIN_ZHU_PALABRAS = ('显著 著名 著作 名著 专著 著称 著述 著录 著书立说 卓著 昭著 巨著 论著 译著 编著 合著 遗著 原著 新著 拙著 大著 ' +
     '著稱 著錄 著書立說 論著 譯著 編著 遺著 專著 顯著').split(' ');
 const PINYIN_DI_MEDIDAS = '块片亩座处带';   // clasificadores: 这块地, 一片地, 一亩地 (地 es el sustantivo)
+// D. 子 sufijo → NEUTRO («zi»): 桌子, 孩子, 虫子, 鞋子, 饺子, 肚子, 箱子, 日子, 样子, 种子 (zhǒngzi). pinyin-pro lee «zǐ» en muchas de esas palabras. Medido sobre el vocabulario HSK 1-9 (132 palabras
+//    terminadas en 子): hoy 85 bien y 47 mal (todas mal por «zǐ»); con la regla, 132 bien. Como pinyinFor recibe TEXTO LIBRE, la regla es «por defecto + lista cerrada de excepciones», NO una tabla de
+//    palabras neutras: probado con retención (reglas con el vocabulario HSK 1-6, evaluadas en HSK 7-9, palabras que «no están en los datos»), la tabla no mejora nada y la regla acierta casi todo.
+//    · 子 → «zi» si pinyin-pro lo da «zǐ», el carácter anterior es chino y 子 NO es parte de una palabra de PINYIN_ZI_PALABRAS. 子 al principio del texto o después de un signo
+//      (子曰, «子不学») queda como pinyin-pro: sin palabra a la izquierda no es sufijo.
+//    · Lista cerrada = las palabras donde 子 SÍ es «zǐ»: 子 «semilla / pieza» (瓜子, 莲子, 棋子, 精子…) y 子 de persona culta, maestro o hijo (君子, 孔子, 弟子, 学子, 长子…).
+//      La lista cubre TAMBIÉN las palabras que EMPIEZAN con 子 cuando las precede otro carácter: 我的子女, 他们的子孙, 这些子弹, 的子夜 → «zǐ» (se mira cada palabra de la lista que
+//      contenga el 子, no solo las que terminan en él; ver _pyCubierto).
+//    · Ante la duda NO se corrige (queda como pinyin-pro): 老子 (lǎozi «papá» / Lǎozǐ el filósofo) va en la lista, así que sigue «zǐ». Para el docente: 老子, 小子, 孙子 (ver docs/pendientes-app.md).
+//    · Límites conocidos: un 子 sufijo seguido de una palabra de la lista que empieza con 子 queda «zǐ» como hoy (孩子弹钢琴: 子弹); en nombres propios (山田花子) la regla da «zi» aunque el nombre se lea «zǐ»; y las palabras con 子 inicial que no están en la lista (子公司, 子集) detrás de un carácter chino salen «zi».
+//    La lista salió del vocabulario HSK/TOCFL de la app y de palabras comunes que no están en los datos. Estática a propósito: el resultado no depende del orden de carga ni de que el vocabulario esté.
+const PINYIN_ZI_PALABRAS = (
+    // 子 «semilla / pieza / célula»
+    '瓜子 莲子 松子 棋子 精子 卵子 孢子 ' +
+    // 子 de persona culta, maestro, noble o hijo (君子, 孔子…): «zǐ»
+    '君子 夫子 孔子 孟子 庄子 荀子 墨子 曾子 老子 孙子兵法 韩非子 列子 晏子 鬼谷子 淮南子 抱朴子 诸子 弟子 学子 才子 士子 孺子 天子 太子 王子 公子 皇子 骄子 游子 赤子 孝子 浪子 仙子 ' +
+    '男子 女子 父子 母子 长子 次子 幼子 独子 养子 爱子 亲子 嫡子 庶子 继子 逆子 世子 嗣子 ' +
+    // 子 científico (电子, 原子, 分子…); 知识分子 ya lo cubre 分子 y va igual por claridad
+    '电子 原子 分子 知识分子 量子 粒子 因子 离子 质子 中子 光子 ' +
+    // 子 como rama terrestre (甲子 y los otros años del ciclo con 子, 子时, 子夜, 子午)
+    '甲子 丙子 戊子 庚子 壬子 子时 子夜 子午 ' +
+    // palabras que EMPIEZAN con 子 (se miran también cuando las precede otro carácter)
+    '子女 子孙 子弟 子弹 子宫 子曰 子路 子贡').split(' ');
 const _pySet = (a) => ({ set: new Set(a), max: a.reduce((m, w) => Math.max(m, Array.from(w).length), 0) });
 const _pyDI = _pySet(PINYIN_DI_PALABRAS), _pyDE = _pySet(PINYIN_DE_PALABRAS), _pyZHU = _pySet(PINYIN_ZHU_PALABRAS);
+const _pyZI = _pySet(PINYIN_ZI_PALABRAS);
 const _PY_HAN = /[㐀-鿿豈-﫿]/;
 // ¿el carácter i está dentro de alguna palabra de la lista?
 function _pyCubierto(chars, i, L) {
@@ -242,6 +269,10 @@ function pinyinArrayFor(text, ref) {
             } else if (c === '得' && arr[i] === 'dé') {
                 if (_PY_HAN.test(chars[i - 1]) && _PY_HAN.test(chars[i + 1]) && chars[i + 1] !== '了' && !_pyCubierto(chars, i, _pyDE)) arr[i] = 'de';
             }
+        }
+        // D. 子 sufijo → «zi» salvo la lista cerrada (ver el comentario de PINYIN_ZI_PALABRAS)
+        for (let i = 1; i < chars.length; i++) {
+            if (chars[i] === '子' && arr[i] === 'zǐ' && _PY_HAN.test(chars[i - 1]) && !_pyCubierto(chars, i, _pyZI)) arr[i] = 'zi';
         }
     }
     if (T && arr.length === chars.length) {
