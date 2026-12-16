@@ -14,6 +14,14 @@
 // Borradores en 'ac_redaccion_v1' = { v: 1, d: { [id de consigna]: { t: texto, s: segundos usados, u: fecha, ok: hecha } } }:
 // se guardan solos (al escribir, al pausar, al salir), viajan con el respaldo (/^ac_/) y NO los borra «Borrar progreso»
 // (son textos del alumno, como «Mis lecturas»).
+// 🔗 Conectores (datos: window.CONECTORES de conectores-items.js; botón en la lista, solo si hay datos):
+//   · menú con lo practicado y lo que queda para repasar;
+//   · tanda de 10 oraciones con hueco y 4 opciones (una sola correcta): al responder se ve la oración completa, el pinyin,
+//     la traducción y la nota de por qué; primero salen las falladas la última vez, después las nunca vistas, después las
+//     vistas hace más tiempo, y en lo posible un solo ítem por conector;
+//   · ficha de conectores por grupos (significado, cómo se arma, ejemplo).
+//   Progreso en 'ac_conectores_v1' = { v: 1, d: { [id de oración]: { n: vistas, e: errores, w: 1 si la última fue error, u: fecha } } }:
+//   viaja con el respaldo (/^ac_/) y no lo borra «Borrar progreso» (como ac_exam_v1).
 // Sin audio (no suma fuentes a docs/matriz-de-audio.md). Solo en «aprendo chino»: app.js oculta la tarjeta en cn-es.
 // Script clásico, después de app.js. No toca el SRS ni checkAnswer.
 // ============================================================
@@ -27,8 +35,10 @@
         c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     let pop = null, body = null, numEl = null, segEl = null, opener = null;
-    // view: 'list' | 'item' | 'guia'; cur: consigna abierta; T: reloj de la consigna abierta
+    // view: 'list' | 'item' | 'guia' | 'con' | 'cq' | 'cres' | 'cficha'; cur: consigna abierta; T: reloj de la consigna abierta
     let view = 'list', cur = null, T = null, saveT = 0, lastId = null;
+    // Q: tanda de conectores en curso = { items, order: opciones barajadas por ítem, idx, res: 1 | 0 | null, answered }
+    let Q = null;
 
     // ── datos ──
     function lotes() {
@@ -114,7 +124,7 @@
     // ── lista ──
     function renderList(focusId) {
         stopTimer(true);
-        view = 'list'; cur = null; T = null;
+        view = 'list'; cur = null; T = null; Q = null;
         const L = lotes();
         let done = 0, total = 0;
         L.forEach(l => l.consignas.forEach(c => { total++; const d = draftOf(c.id); if (d && d.ok) done++; }));
@@ -128,6 +138,7 @@
             '<p class="ex-sub">Preguntas abiertas como las de una prueba escrita para docentes de chino. Elegí una consigna, poné el reloj y escribí. ' +
             'El escrito del examen es a mano: si podés, hacelo en papel y usá el cuadro para pasarlo.</p>' +
             '<button type="button" class="lq-btn lq-ghost red-guia-btn" id="red-guia">📐 Estructuras y frases docentes</button>' +
+            (conData() ? '<button type="button" class="lq-btn lq-ghost red-guia-btn" id="red-conectores">🔗 Conectores HSK 4–5 <span lang="zh">关联词</span></button>' : '') +
             L.map(l =>
                 '<h3 class="ex-sec red-lote">' + esc(l.titulo || l.id) + (l.sub ? ' · ' + esc(l.sub) : '') + '</h3>' +
                 (l.revision === 'pendiente' ? '<p class="red-rev">El chino de estas consignas está pendiente de revisión.</p>' : '') +
@@ -147,7 +158,7 @@
     // ── guía: estructuras y frases ──
     function renderGuia() {
         stopTimer(true);
-        view = 'guia'; cur = null; T = null;
+        view = 'guia'; cur = null; T = null; Q = null;
         const seen = new Set(), E = [], F = [];
         lotes().forEach(l => {
             (l.estructuras || []).forEach(e => { if (e && !seen.has(e.id)) { seen.add(e.id); E.push(e); } });
@@ -167,6 +178,170 @@
             (e.es ? ' <span class="red-estr-es">' + esc(e.es) + '</span>' : '') + '</div><ol class="red-pasos">' +
             (e.pasos || []).map(p => '<li><span lang="zh">' + esc(p.zh) + '</span>' + (p.es ? '<span class="es">' + esc(p.es) + '</span>' : '') + '</li>').join('') +
             '</ol></div>';
+    }
+
+
+    // ── 🔗 conectores (datos: conectores-items.js) ──
+    const CKEY = 'ac_conectores_v1';
+    const TANDA = 10;
+    const BLANK = '＿＿';
+    function conData() {
+        const C = window.CONECTORES;
+        return (C && Array.isArray(C.items) && C.items.length && Array.isArray(C.fichas) && Array.isArray(C.grupos)) ? C : null;
+    }
+    function fichaOf(id) { const C = conData(); return C ? C.fichas.find(f => f && f.id === id) || null : null; }
+    function conRead() {
+        try {
+            const o = JSON.parse(localStorage.getItem(CKEY) || '{}');
+            return (o && typeof o === 'object' && o.d && typeof o.d === 'object') ? o : { v: 1, d: {} };
+        } catch (e) { return { v: 1, d: {} }; }
+    }
+    function conMark(id, good) {
+        const db = conRead();
+        const p = (db.d[id] && typeof db.d[id] === 'object') ? db.d[id] : {};
+        db.d[id] = { n: (Number(p.n) || 0) + 1, e: (Number(p.e) || 0) + (good ? 0 : 1), w: good ? 0 : 1, u: Date.now() };
+        db.v = 1;
+        try { localStorage.setItem(CKEY, JSON.stringify(db)); } catch (e) { /* sin storage: sigue sin guardar */ }
+    }
+    function shuffle(a, rnd) {
+        a = a.slice(); rnd = rnd || Math.random;
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+    }
+    // la tanda: primero las falladas la última vez, después las nunca vistas, después las vistas hace más tiempo;
+    // en lo posible un solo ítem por conector (dos del mismo en la misma tanda se delatan). Se devuelve barajada.
+    function pickTanda(items, d, n, rnd) {
+        d = (d && typeof d === 'object') ? d : {};
+        const failed = [], fresh = [], seen = [];
+        shuffle(items || [], rnd).forEach(it => {
+            const r = d[it.id];
+            if (r && r.w) failed.push(it); else if (!r || !r.n) fresh.push(it); else seen.push(it);
+        });
+        seen.sort((a, b) => (Number(d[a.id].u) || 0) - (Number(d[b.id].u) || 0));
+        const queue = failed.concat(fresh, seen), out = [], cons = new Set();
+        queue.forEach(it => { if (out.length < n && !cons.has(it.con)) { out.push(it); cons.add(it.con); } });
+        queue.forEach(it => { if (out.length < n && out.indexOf(it) === -1) out.push(it); });
+        return shuffle(out, rnd);
+    }
+    const pyOf = (t) => { try { return typeof pinyinFor === 'function' ? pinyinFor(t, 'hsk') : ''; } catch (e) { return ''; } };
+    const focusEl = (el) => { if (el) { try { el.focus({ preventScroll: true }); } catch (e) { /* noop */ } } };
+
+    function renderCon(focusId) {
+        stopTimer(true);
+        view = 'con'; cur = null; T = null; Q = null;
+        const C = conData();
+        if (!C) { renderList(); return; }
+        const d = conRead().d;
+        const seen = C.items.filter(it => d[it.id] && d[it.id].n).length;
+        const rep = C.items.filter(it => d[it.id] && d[it.id].w).length;
+        shell('🔗', null,
+            '<button type="button" class="red-back" id="red-back">‹ Consignas</button>' +
+            '<span class="ex-pill">Práctica · HSK 4–5</span>' +
+            '<h2 class="ex-title">Conectores <span lang="zh">关联词</span></h2>' +
+            '<p class="ex-sub">Los conectores que ordenan un texto escrito. Completá cada oración con el que va: al responder ves la oración entera y por qué.</p>' +
+            '<div class="red-meta" id="red-cstats"><span>' + C.fichas.length + ' conectores</span>' +
+            '<span>' + seen + '/' + C.items.length + ' oraciones practicadas</span>' +
+            (rep ? '<span class="red-crep">' + rep + ' para repasar</span>' : '') + '</div>' +
+            '<div class="ex-actions col">' +
+            '<button type="button" class="lq-btn lq-primary" id="red-cgo">▶ Practicar ' + Math.min(TANDA, C.items.length) + ' oraciones</button>' +
+            '<button type="button" class="lq-btn lq-ghost" id="red-cficha">📋 Ficha de conectores</button></div>' +
+            (C.revision === 'pendiente' ? '<p class="red-rev red-crev">El chino de esta práctica está pendiente de revisión.</p>' : '') +
+            '<p class="ex-note">Primero salen las que fallaste la última vez y las que todavía no viste. El progreso queda en este dispositivo y viaja con el respaldo.</p>');
+        focusEl((focusId && $(focusId)) || $('red-cgo'));
+    }
+
+    function startTanda() {
+        const C = conData();
+        if (!C) return;
+        const items = pickTanda(C.items, conRead().d, TANDA);
+        Q = { items, order: items.map(it => shuffle(it.opts)), idx: 0, res: items.map(() => null), answered: false };
+        renderQ();
+    }
+    function qSegs() {
+        return Q.res.map((r, i) => [r === 1 ? 'ok' : r === 0 ? 'bad' : '', i === Q.idx ? 'red-cur' : ''].filter(Boolean).join(' '));
+    }
+    function renderQ() {
+        view = 'cq';
+        const it = Q.items[Q.idx], parts = String(it.zh).split(BLANK);
+        Q.answered = false;
+        shell((Q.idx + 1) + '/' + Q.items.length, qSegs(),
+            '<button type="button" class="red-back" id="red-cback">‹ Conectores</button>' +
+            '<p class="ex-q">Elegí el conector que va en el hueco</p>' +
+            '<div class="ex-cz red-cz" lang="zh">' + esc(parts[0]) + '<span class="lq-blank" id="red-cblank">？</span>' + esc(parts[1] || '') + '</div>' +
+            '<div class="lq-opts" id="red-copts">' + Q.order[Q.idx].map((o, i) =>
+                '<button type="button" class="lq-opt red-copt" data-o="' + esc(o) + '"><span class="lq-opt-letter">' + 'ABCD'[i] +
+                '</span><span class="lq-opt-zh" lang="zh">' + esc(o) + '</span></button>').join('') + '</div>' +
+            '<div id="red-cfb" class="ex-fbwrap" aria-live="polite"></div>');
+        focusEl(body.querySelector('.red-copt'));
+    }
+    function answerQ(o) {
+        if (!Q || Q.answered || view !== 'cq') return;
+        const it = Q.items[Q.idx], good = o === it.ok;
+        Q.answered = true;
+        Q.res[Q.idx] = good ? 1 : 0;
+        conMark(it.id, good);
+        body.querySelectorAll('.red-copt').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.o === it.ok) b.classList.add('is-right'); else if (b.dataset.o === o) b.classList.add('is-wrong');
+        });
+        const bl = $('red-cblank');
+        if (bl) { bl.textContent = it.ok; bl.classList.add(good ? 'fill-ok' : 'fill-bad'); }
+        const full = String(it.zh).replace(BLANK, it.ok), py = pyOf(full), f = fichaOf(it.con);
+        const last = Q.idx === Q.items.length - 1;
+        $('red-cfb').innerHTML =
+            (good ? '<div class="lq-verdict ok">✓ ¡Correcto!</div>' : '<div class="lq-verdict bad">✗ Iba <span lang="zh">' + esc(it.ok) + '</span></div>') +
+            '<div class="ex-fb' + (good ? ' ok' : ' bad') + '"><span class="ex-fb-zh" lang="zh">' + esc(full) + '</span>' +
+            (py ? '<span class="py">' + esc(py) + '</span>' : '') + '<span class="es">' + esc(it.es) + '</span></div>' +
+            '<p class="red-cnota">' + esc(it.nota) + '</p>' +
+            (f ? '<p class="red-cfi"><span lang="zh">' + esc(f.zh) + '</span> · ' + esc(f.es) + '</p>' : '') +
+            '<button type="button" class="lq-btn lq-primary ex-next" id="red-cnext">' + (last ? 'Ver resultado 🏁' : 'Siguiente ›') + '</button>';
+        segEl.innerHTML = qSegs().map(s => '<span class="lq-seg' + (s ? ' ' + s : '') + '"></span>').join('');
+        const nx = $('red-cnext');
+        focusEl(nx);
+        if (nx && nx.scrollIntoView) nx.scrollIntoView({ block: 'nearest' });
+    }
+    function nextQ() {
+        if (!Q || !Q.answered) return;
+        if (Q.idx < Q.items.length - 1) { Q.idx++; renderQ(); } else renderRes();
+    }
+    function renderRes() {
+        view = 'cres';
+        const good = Q.res.filter(r => r === 1).length, tot = Q.items.length;
+        const wrong = Q.items.filter((it, i) => Q.res[i] !== 1);
+        shell(good + '/' + tot, Q.res.map(r => r === 1 ? 'ok' : 'bad'),
+            '<h2 class="ex-title">Conectores <span lang="zh">关联词</span></h2>' +
+            '<div class="ex-score" id="red-cscore">' + good + '<span>/' + tot + '</span></div>' +
+            (wrong.length
+                ? '<h3 class="ex-sec">Para repasar</h3><ul class="red-cwrong">' + wrong.map(it =>
+                    '<li><span lang="zh">' + esc(String(it.zh).replace(BLANK, '【' + it.ok + '】')) + '</span><span class="es">' + esc(it.es) + '</span></li>').join('') +
+                    '</ul><p class="ex-note">Estas salen primero en la próxima tanda.</p>'
+                : '<p class="ex-sub red-cperfect">Todas bien.</p>') +
+            '<div class="ex-actions col"><button type="button" class="lq-btn lq-primary" id="red-cgo">▶ Otra tanda</button>' +
+            '<button type="button" class="lq-btn lq-ghost" id="red-cback">‹ Conectores</button></div>');
+        focusEl($('red-cgo'));
+    }
+    function fichaHtml(f) {
+        return '<div class="red-estr-box red-ficha" data-id="' + esc(f.id) + '"><div class="red-estr-t"><span lang="zh">' + esc(f.zh) + '</span>' +
+            (f.py ? ' <span class="red-fpy">' + esc(f.py) + '</span>' : '') +
+            '<span class="red-estr-es">' + esc(f.es) + '</span></div>' +
+            '<p class="red-fuso">' + esc(f.uso) + '</p>' +
+            '<p class="red-fej"><span lang="zh">' + esc(f.ej) + '</span><span class="es">' + esc(f.ejEs) + '</span></p></div>';
+    }
+    function renderFicha() {
+        const C = conData();
+        if (!C) { renderList(); return; }
+        stopTimer(true);
+        view = 'cficha'; cur = null; T = null; Q = null;
+        shell('📋', null,
+            '<button type="button" class="red-back" id="red-cback">‹ Conectores</button>' +
+            '<h2 class="ex-title">Ficha de conectores</h2>' +
+            '<p class="ex-sub">Qué significa cada uno, cómo se arma y un ejemplo. Para tenerla a mano antes de escribir.</p>' +
+            C.grupos.map(g => {
+                const fs = C.fichas.filter(f => f && f.grupo === g.id);
+                return fs.length ? '<h3 class="ex-sec">' + esc(g.es) + ' <span lang="zh">' + esc(g.zh) + '</span></h3>' + fs.map(fichaHtml).join('') : '';
+            }).join('') +
+            (C.revision === 'pendiente' ? '<p class="red-rev red-crev">El chino de esta ficha está pendiente de revisión.</p>' : ''));
+        focusEl($('red-cback'));
     }
 
     // ── consigna ──
@@ -322,7 +497,7 @@
         if (!pop || pop.classList.contains('hidden')) return;
         stopTimer(true);
         pop.classList.add('hidden');
-        view = 'list'; cur = null; T = null;
+        view = 'list'; cur = null; T = null; Q = null;
         if (body) body.innerHTML = ''; // sin tarjetas .ex-lv ocultas que confundan a otras vistas
         if (typeof syncBodyScroll === 'function') syncBodyScroll();
         if (opener && opener.isConnected && typeof opener.focus === 'function') { try { opener.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
@@ -337,10 +512,22 @@
         $('red-close').addEventListener('click', close);
         body.addEventListener('click', (e) => {
             const t = e.target;
+            const co = t.closest('.red-copt');
+            if (co) { answerQ(co.dataset.o); return; }
+            if (t.closest('#red-cnext')) { nextQ(); return; }
+            if (t.closest('#red-conectores')) { renderCon(); return; }
+            if (t.closest('#red-cgo')) { startTanda(); return; }
+            if (t.closest('#red-cficha')) { renderFicha(); return; }
+            if (t.closest('#red-cback')) { renderCon(view === 'cficha' ? 'red-cficha' : null); return; }
             const it = t.closest('.red-item');
             if (it) { renderItem(it.dataset.id); return; }
             if (t.closest('#red-guia')) { renderGuia(); return; }
-            if (t.closest('#red-back')) { renderList(view === 'item' ? lastId : null); return; }
+            if (t.closest('#red-back')) {
+                const from = view;
+                renderList(from === 'item' ? lastId : null);
+                if (from === 'con') focusEl($('red-conectores'));
+                return;
+            }
             if (t.closest('#red-tgo')) { if (T && T.iv) stopTimer(false); else startTimer(); return; }
             if (t.closest('#red-treset')) { resetTimer(); return; }
             if (t.closest('#red-copy')) { flush(); copyText(); return; }
@@ -386,6 +573,9 @@
     window.RedaccionDebug = {
         open, close, item: renderItem, list: renderList, guia: renderGuia, copy: copyText,
         state: () => ({ view, id: cur ? cur.id : null, running: !!(T && T.iv), elapsed: elapsed(), total: T ? T.total : 0 }),
-        count: countChars, used: connectorUsed, range: rangeOf, key: KEY
+        count: countChars, used: connectorUsed, range: rangeOf, key: KEY,
+        con: renderCon, conGo: startTanda, conAnswer: answerQ, conNext: nextQ, conFicha: renderFicha,
+        conPick: pickTanda, conKey: CKEY, conTanda: TANDA,
+        conState: () => ({ view, idx: Q ? Q.idx : -1, ids: Q ? Q.items.map(i => i.id) : [], res: Q ? Q.res.slice() : [], answered: !!(Q && Q.answered) })
     };
 })();

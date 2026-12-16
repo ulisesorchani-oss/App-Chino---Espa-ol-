@@ -5,6 +5,9 @@
 //   d) reloj: ▶ / ⏸, pasado el tiempo sigue en «+m:ss» y avisa; el tiempo usado se guarda; ↺ lo reinicia
 //   e) «Marcar como hecha», «Borrar» (con confirmación) y «Copiar para corregir» (consigna + texto)
 //   f) guía de estructuras y frases; Escape y Atrás cierran; sin desborde horizontal a 320 px en los tres temas
+//   g) 🔗 Conectores (conectores-items.js): botón en la lista, menú, tanda de 10 con hueco y 4 opciones (acierto y error,
+//      hueco completado, oración entera con traducción, progreso en ac_conectores_v1), resultado con lo fallado, la
+//      fallada sale en la tanda siguiente, ficha por grupos, Atrás vuelve paso a paso, sin desborde a 320 px
 const { chromium, LAUNCH, APP_URL, shots } = require('./lib/env');
 const OUT = shots('redaccion');
 (async () => {
@@ -149,6 +152,93 @@ const OUT = shots('redaccion');
         }
         await p.screenshot({ path: OUT + 'consigna-320-' + th + '.png' });
         ok(errs.length === 0, '320/' + th + ' sin errores ' + errs);
+        await ctx.close();
+    }
+
+    // ===== g) 🔗 conectores, 360 px claro y 320 px en los tres temas
+    {
+        const { ctx, p, errs } = await page(360, 'light');
+        await p.click('#btn-redaccion'); await p.waitForTimeout(250);
+        ok(await p.evaluate(() => !!document.getElementById('red-conectores')), 'g · la lista ofrece 🔗 Conectores');
+        await p.click('#red-conectores'); await p.waitForTimeout(150);
+        const M = await p.evaluate(() => ({
+            v: RedaccionDebug.conState().view, go: !!document.getElementById('red-cgo'), fi: !!document.getElementById('red-cficha'),
+            stats: document.getElementById('red-cstats').textContent, focus: document.activeElement && document.activeElement.id
+        }));
+        ok(M.v === 'con' && M.go && M.fi && /0\/\d+ oraciones/.test(M.stats) && M.focus === 'red-cgo', 'g · menú de conectores ' + JSON.stringify(M));
+        await p.click('#red-cgo'); await p.waitForTimeout(150);
+        const Q0 = await p.evaluate(() => ({
+            st: RedaccionDebug.conState(), num: document.getElementById('red-num').textContent,
+            segs: document.querySelectorAll('#red-seg .lq-seg').length, opts: document.querySelectorAll('#red-body .red-copt').length,
+            blank: document.getElementById('red-cblank').textContent
+        }));
+        ok(Q0.st.view === 'cq' && Q0.st.ids.length === 10 && Q0.num === '1/10' && Q0.segs === 10 && Q0.opts === 4 && Q0.blank === '？', 'g · tanda de 10, la primera con 4 opciones ' + JSON.stringify(Q0));
+        // primera: la correcta; segunda: una equivocada
+        const right = await p.evaluate(() => { const id = RedaccionDebug.conState().ids[0]; return CONECTORES.items.find(i => i.id === id).ok; });
+        await p.click('#red-body .red-copt[data-o="' + right + '"]'); await p.waitForTimeout(120);
+        const A1 = await p.evaluate(() => ({
+            st: RedaccionDebug.conState(), blank: document.getElementById('red-cblank').className + '|' + document.getElementById('red-cblank').textContent,
+            ok: document.querySelectorAll('#red-body .red-copt.is-right').length, dis: [...document.querySelectorAll('#red-body .red-copt')].every(b => b.disabled),
+            fb: document.getElementById('red-cfb').textContent, next: document.activeElement && document.activeElement.id,
+            db: JSON.parse(localStorage.getItem('ac_conectores_v1') || 'null')
+        }));
+        ok(A1.st.res[0] === 1 && /fill-ok/.test(A1.blank) && A1.blank.endsWith('|' + right) && A1.ok === 1 && A1.dis && /Correcto/.test(A1.fb) && A1.next === 'red-cnext', 'g · acierto: hueco completado, opciones bloqueadas, foco en Siguiente ' + JSON.stringify(A1).slice(0, 300));
+        ok(A1.db && A1.db.d && A1.db.d[A1.st.ids[0]] && A1.db.d[A1.st.ids[0]].n === 1 && A1.db.d[A1.st.ids[0]].w === 0, 'g · el acierto queda en ac_conectores_v1');
+        await p.click('#red-cnext'); await p.waitForTimeout(120);
+        const wrongId = await p.evaluate(() => RedaccionDebug.conState().ids[1]);
+        const wrong = await p.evaluate((id) => { const it = CONECTORES.items.find(i => i.id === id); return it.opts.find(o => o !== it.ok); }, wrongId);
+        await p.click('#red-body .red-copt[data-o="' + wrong + '"]'); await p.waitForTimeout(120);
+        const A2 = await p.evaluate(() => ({
+            st: RedaccionDebug.conState(), bad: document.querySelectorAll('#red-body .red-copt.is-wrong').length, right: document.querySelectorAll('#red-body .red-copt.is-right').length,
+            fbad: document.getElementById('red-cblank').classList.contains('fill-bad'), es: (document.querySelector('#red-cfb .es') || {}).textContent || '',
+            num: document.getElementById('red-num').textContent, segs: [...document.querySelectorAll('#red-seg .lq-seg')].slice(0, 2).map(x => x.className)
+        }));
+        ok(A2.st.res[1] === 0 && A2.bad === 1 && A2.right === 1 && A2.fbad && A2.es.length > 5 && A2.num === '2/10', 'g · error: marca la elegida y la correcta, muestra la traducción ' + JSON.stringify(A2));
+        ok(/ok/.test(A2.segs[0]) && /bad/.test(A2.segs[1]), 'g · los segmentos muestran acierto y error ' + JSON.stringify(A2.segs));
+        // el resto, contestadas con la correcta
+        for (let k = 2; k < 10; k++) {
+            await p.evaluate(() => { const s = RedaccionDebug.conState(); const it = CONECTORES.items.find(i => i.id === s.ids[s.idx]); RedaccionDebug.conAnswer(it.ok); });
+            await p.click('#red-cnext'); await p.waitForTimeout(60);
+        }
+        const R = await p.evaluate(() => ({
+            v: RedaccionDebug.conState().view, num: document.getElementById('red-num').textContent,
+            score: document.getElementById('red-cscore').textContent, wrong: document.querySelectorAll('#red-body .red-cwrong li').length
+        }));
+        ok(R.v === 'cres' && R.num === '9/10' && R.score === '9/10' && R.wrong === 1, 'g · resultado 9/10 con la fallada para repasar ' + JSON.stringify(R));
+        await p.screenshot({ path: OUT + 'conectores-resultado-360.png' });
+        await p.click('#red-cgo'); await p.waitForTimeout(120);
+        ok(await p.evaluate((id) => RedaccionDebug.conState().ids.indexOf(id) > -1, wrongId), 'g · la fallada vuelve en la tanda siguiente');
+        // Atrás de a un paso: tanda → menú → lista
+        await p.click('#red-cback'); await p.waitForTimeout(100);
+        const back1 = await p.evaluate(() => ({ v: RedaccionDebug.conState().view, rep: (document.querySelector('#red-cstats .red-crep') || {}).textContent || '' }));
+        ok(back1.v === 'con' && /1 para repasar/.test(back1.rep), 'g · ‹ Conectores vuelve al menú, que cuenta 1 para repasar ' + JSON.stringify(back1));
+        await p.click('#red-cficha'); await p.waitForTimeout(120);
+        const F = await p.evaluate(() => ({ n: CONECTORES.fichas.length, v: RedaccionDebug.conState().view, boxes: document.querySelectorAll('#red-body .red-ficha').length, secs: document.querySelectorAll('#red-body h3.ex-sec').length }));
+        ok(F.v === 'cficha' && F.boxes === F.n && F.secs >= 8, 'g · la ficha muestra todos los conectores por grupo ' + JSON.stringify(F));
+        await p.click('#red-cback'); await p.waitForTimeout(100);
+        ok(await p.evaluate(() => RedaccionDebug.conState().view === 'con' && document.activeElement && document.activeElement.id === 'red-cficha'), 'g · desde la ficha vuelve al menú con foco en la ficha');
+        await p.click('#red-back'); await p.waitForTimeout(100);
+        ok(await p.evaluate(() => RedaccionDebug.conState().view === 'list' && document.activeElement && document.activeElement.id === 'red-conectores'), 'g · ‹ Consignas vuelve a la lista con foco en Conectores');
+        await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+        ok(await p.evaluate(() => document.getElementById('red-pop').classList.contains('hidden')), 'g · Escape cierra');
+        ok(errs.length === 0, 'g · sin errores ' + errs);
+        await ctx.close();
+    }
+    for (const th of ['light', 'dark', 'paper']) {
+        const { ctx, p, errs } = await page(320, th);
+        await p.click('#btn-redaccion'); await p.waitForTimeout(250);
+        await p.evaluate(() => RedaccionDebug.con()); await p.waitForTimeout(100);
+        let o = await overflow(p);
+        ok(!o.pop && !o.cut.length, '320/' + th + ' menú de conectores sin desborde ' + JSON.stringify(o));
+        await p.evaluate(() => { RedaccionDebug.conGo(); const s = RedaccionDebug.conState(); const it = CONECTORES.items.find(i => i.id === s.ids[0]); RedaccionDebug.conAnswer(it.opts.find(x => x !== it.ok)); });
+        await p.waitForTimeout(120);
+        o = await overflow(p);
+        ok(!o.pop && !o.cut.length, '320/' + th + ' oración respondida sin desborde ' + JSON.stringify(o));
+        await p.screenshot({ path: OUT + 'conectores-320-' + th + '.png' });
+        await p.evaluate(() => RedaccionDebug.conFicha()); await p.waitForTimeout(100);
+        o = await overflow(p);
+        ok(!o.pop && !o.cut.length, '320/' + th + ' ficha sin desborde ' + JSON.stringify(o));
+        ok(errs.length === 0, '320/' + th + ' conectores sin errores ' + errs);
         await ctx.close();
     }
 
