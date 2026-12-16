@@ -72,7 +72,7 @@
    "un-solo-audio-srs"
   ],
   "motivos": {
-   "entrenar-grilla": "Prueba la grilla de las 5 tarjetas de Entrenar (1/2 columnas, última a ancho completo, sin superposición) en 320-600 px y en los dos modos. Qué tarjeta se ve lo decide app.js (setMode / show) y cómo se acomoda, style.css; los botones están en index.html. exam-practice.js, podcast.js, minimal-pairs.js y free-talk.js solo les enganchan el clic y la suite no hace clic. Revisado a mano el 2026-12-04, no solo por menciones.",
+   "entrenar-grilla": "Prueba la grilla de las 6 tarjetas de Entrenar (1/2 columnas, sin hueco ni superposición) en 320-600 px y en los dos modos. Qué tarjeta se ve lo decide app.js (setMode / show) y cómo se acomoda, style.css; los botones están en index.html. exam-practice.js, redaccion.js, podcast.js, minimal-pairs.js y free-talk.js solo les enganchan el clic y la suite no hace clic. Revisado a mano el 2026-12-04, no solo por menciones.",
    "racha-singular": "Modal de estadísticas (stats.js: .st-hero) y chip 🔥 de la cabecera (app.js), con ac_stats_v1 sembrado. No abre nada de ningún módulo de área; la mención de #header-streak en onboarding.js es un comentario sobre una lista blanca. Revisado a mano el 2026-12-04.",
    "reset-progreso": "«Borrar progreso» (app.js: #btn-reset, ac_session_v1, anillo y tarjeta del día) y ac_stats_v1 (stats.js). No usa lecciones, lector ni otro módulo; classics-reader.js nombra #sentence-card, pero la suite solo lee/oculta esa tarjeta ella misma. Revisado a mano el 2026-12-04.",
    "un-solo-audio-srs": "Repaso (srs.js: srsSpeak, doGrade, srsClose) y el audio compartido (audio-tts.js), con el TTS simulado. La «voz ajena» (la del Lector) la simula el propio test con speechSynthesis.speak: no ejercita reader.js (stopReader() está protegido con typeof en srs.js). Revisado a mano el 2026-12-04."
@@ -247,6 +247,22 @@
     "un-solo-audio-clasicos-lecciones-examen",
     "navegacion-tanda2",
     "ordenar-banco"
+   ]
+  },
+  {
+   "n": "redacción",
+   "archivos": [
+    "redaccion.js",
+    "redaccion-consignas.js",
+    "conectores-items.js",
+    "tools/check-redaccion.js"
+   ],
+   "suites": [
+    "redaccion",
+    "tools/check-redaccion",
+    "entrenar",
+    "practica-atras",
+    "hover-tactil"
    ]
   },
   {
