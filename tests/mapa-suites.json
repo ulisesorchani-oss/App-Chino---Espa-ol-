@@ -253,6 +253,7 @@
    "archivos": [
     "redaccion.js",
     "redaccion-consignas.js",
+    "conectores-items.js",
     "tools/check-redaccion.js"
    ],
    "suites": [

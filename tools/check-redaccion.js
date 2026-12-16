@@ -11,6 +11,11 @@
 //   3) El registro en la app: los dos scripts en index.html (después de app.js, datos antes que la pantalla) y en el PRECACHE
 //      de sw.js, la capa red-pop en nav.js, la tarjeta oculta en «aprendo español» (app.js) y la tarjeta y el popup en index.html.
 //   4) Autoprueba: el validador tiene que dar error con 10 mutaciones de los datos (si no, la herramienta está rota).
+//   5) 🔗 Conectores (conectores-items.js, window.CONECTORES): grupos, fichas y oraciones con hueco. Cada oración tiene un
+//      solo «＿＿», 4 opciones distintas con la correcta adentro, una ficha que existe y, ya completada, uno de los patrones
+//      de su ficha (marca); cada ficha tiene al menos una oración y su ejemplo cumple su patrón; ids estables y únicos;
+//      voseo en lo que le habla al usuario (uso de la ficha y nota de la oración). La elección de la tanda de redaccion.js (lo fallado primero, después lo nuevo, un ítem por
+//      conector), el registro (script antes de redaccion.js, PRECACHE) y una autoprueba con 10 mutaciones.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -160,6 +165,125 @@ ok(!!l1 && l1.revision === 'pendiente', 'lote 1: el chino queda pendiente de rev
         ['español con tuteo', d => { d[0].consejo = 'Escribe una por día.'; }]
     ];
     MUT.forEach(([name, f]) => { const d = clone(); f(d); ok(validate(d).length > 0, 'autoprueba: el validador detecta «' + name + '»'); });
+}
+
+// ── 5) 🔗 conectores ──
+function loadCon() {
+    const sb = { window: {} };
+    vm.createContext(sb);
+    vm.runInContext(read('conectores-items.js'), sb, { filename: 'conectores-items.js' });
+    return sb.window.CONECTORES;
+}
+// «尽管…但» → cada parte en orden dentro de la oración
+const fits = (pat, txt) => {
+    let at = 0;
+    for (const part of String(pat).split('…').filter(Boolean)) { const i = txt.indexOf(part, at); if (i < 0) return false; at = i + part.length; }
+    return true;
+};
+function validateCon(C) {
+    const E = [];
+    if (!C || typeof C !== 'object') return ['window.CONECTORES no está'];
+    if (REV.indexOf(C.revision) === -1) E.push('revision tiene que ser ' + REV.join(' | '));
+    const G = Array.isArray(C.grupos) ? C.grupos : [], F = Array.isArray(C.fichas) ? C.fichas : [], I = Array.isArray(C.items) ? C.items : [];
+    if (!G.length || !F.length || !I.length) return E.concat(['faltan grupos, fichas u oraciones']);
+    const gIds = new Set(), fIds = new Map(), iIds = new Set(), used = new Set();
+    G.forEach((g, gi) => {
+        if (!g || typeof g.id !== 'string' || !g.id) { E.push('grupo #' + gi + ': sin id'); return; }
+        if (gIds.has(g.id)) E.push('grupo ' + g.id + ': id repetido'); gIds.add(g.id);
+        if (!g.es || !HAN.test(g.zh || '')) E.push('grupo ' + g.id + ': falta el nombre en español o en chino');
+    });
+    F.forEach((f, fi) => {
+        const t = 'ficha ' + (f && f.id || '#' + fi);
+        if (!f || typeof f.id !== 'string' || !/^[a-z0-9-]+$/.test(f.id)) { E.push(t + ': id vacío o con caracteres raros'); return; }
+        if (fIds.has(f.id)) E.push(t + ': id repetido'); fIds.set(f.id, f);
+        if (!gIds.has(f.grupo)) E.push(t + ': grupo que no existe (' + f.grupo + ')');
+        if (!HAN.test(f.zh || '') || !HAN.test(f.ej || '')) E.push(t + ': el conector o el ejemplo no tienen chino');
+        if (/\.\.\./.test(f.zh || '')) E.push(t + ': usa «...» en vez de «…»');
+        ['py', 'es', 'uso', 'ejEs'].forEach(k => { if (typeof f[k] !== 'string' || !f[k].trim()) E.push(t + ': falta «' + k + '»'); });
+        // voseo solo en lo que le habla al usuario (uso, nota): las traducciones pueden decir «escribe» en tercera persona
+        if (f.uso && TUTEO.test(f.uso)) E.push(t + ': «uso» no está en voseo: ' + f.uso);
+        if (!Array.isArray(f.marca) || !f.marca.length || f.marca.some(m => typeof m !== 'string' || !HAN.test(m))) E.push(t + ': marca tiene que ser una lista de patrones en chino');
+        else if (!f.marca.some(m => fits(m, f.ej || ''))) E.push(t + ': el ejemplo no cumple ningún patrón de marca');
+    });
+    I.forEach((it, ii) => {
+        const t = 'oración ' + (it && it.id || '#' + ii);
+        if (!it || typeof it.id !== 'string' || !/^cn-\d{3}$/.test(it.id)) { E.push(t + ': id tiene que ser cn-NNN'); return; }
+        if (iIds.has(it.id)) E.push(t + ': id repetido'); iIds.add(it.id);
+        const f = fIds.get(it.con);
+        if (!f) E.push(t + ': ficha que no existe (' + it.con + ')'); else used.add(it.con);
+        const zh = String(it.zh || '');
+        if (zh.split('＿＿').length !== 2) E.push(t + ': tiene que tener un solo hueco «＿＿»');
+        if (!HAN.test(it.ok || '')) E.push(t + ': falta la respuesta en chino');
+        const o = Array.isArray(it.opts) ? it.opts : [];
+        if (o.length !== 4 || new Set(o).size !== 4 || o.some(x => typeof x !== 'string' || !HAN.test(x))) E.push(t + ': tiene que tener 4 opciones distintas en chino');
+        else if (o.indexOf(it.ok) === -1) E.push(t + ': la respuesta no está entre las opciones');
+        if (f && Array.isArray(f.marca) && !f.marca.some(m => fits(m, zh.replace('＿＿', it.ok || '')))) E.push(t + ': completada, no cumple ningún patrón de su ficha');
+        ['es', 'nota'].forEach(k => {
+            if (typeof it[k] !== 'string' || !it[k].trim()) E.push(t + ': falta «' + k + '»');
+            else if (k === 'nota' && TUTEO.test(it[k])) E.push(t + ': «nota» no está en voseo: ' + it[k]);
+        });
+    });
+    F.forEach(f => { if (f && f.id && !used.has(f.id)) E.push('ficha ' + f.id + ': no tiene ninguna oración para practicar'); });
+    return E;
+}
+const CON = loadCon();
+{
+    const ce = validateCon(CON);
+    ce.forEach(e => ok(false, 'conectores: ' + e));
+    ok(!ce.length, 'datos de conectores-items.js en regla');
+    const I = (CON && CON.items) || [], F = (CON && CON.fichas) || [];
+    ok(I.length >= 50 && F.length >= 30, 'conectores: al menos 30 fichas y 50 oraciones (' + F.length + ' / ' + I.length + ')');
+    ['jinguan', 'youyu', 'suizhe', 'jiran'].forEach(id => ok(I.some(it => it.con === id), 'conectores: practica ' + id + ' (los que faltaban en la app)'));
+    ok(CON && CON.revision === 'pendiente', 'conectores: el chino queda pendiente de revisión');
+
+    // la tanda de redaccion.js
+    const win = {};
+    const doc = { readyState: 'complete', getElementById: () => null, addEventListener() {}, querySelectorAll: () => [] };
+    const sb = { window: win, document: doc, localStorage: { getItem: () => null, setItem() {} }, setTimeout, clearTimeout, setInterval, clearInterval, console };
+    vm.createContext(sb);
+    vm.runInContext(read('redaccion.js'), sb, { filename: 'redaccion.js' });
+    const D = win.RedaccionDebug;
+    ok(!!D && typeof D.conPick === 'function', 'redaccion.js expone la elección de la tanda');
+    if (D && I.length) {
+        let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+        ok(D.conKey === 'ac_conectores_v1' && D.conTanda === 10, 'progreso en ac_conectores_v1 (viaja con el respaldo); tandas de 10');
+        const t0 = D.conPick(I, {}, 10, rnd);
+        ok(t0.length === 10 && new Set(t0.map(i => i.id)).size === 10, 'tanda: 10 oraciones sin repetir');
+        ok(new Set(t0.map(i => i.con)).size === 10, 'tanda: un conector distinto por oración cuando alcanza');
+        const d = {}; I.forEach((it, k) => { d[it.id] = { n: 1, e: 0, w: 0, u: 1000 + k }; });
+        d[I[40].id] = { n: 2, e: 1, w: 1, u: 9e12 }; d[I[3].id] = { n: 1, e: 1, w: 1, u: 9e12 };
+        delete d[I[20].id];
+        const t1 = D.conPick(I, d, 10, rnd).map(i => i.id);
+        ok(t1.indexOf(I[40].id) > -1 && t1.indexOf(I[3].id) > -1, 'tanda: entran las falladas la última vez aunque sean recientes');
+        ok(t1.indexOf(I[20].id) > -1, 'tanda: entra la nunca vista');
+        const all = I.map(it => it.id); I.forEach(it => { d[it.id] = { n: 1, e: 0, w: 0, u: 5000 }; }); d[I[0].id].u = 1;
+        ok(D.conPick(I, d, 10, rnd).some(i => i.id === all[0]), 'tanda: entre las vistas, primero la más vieja');
+        ok(D.conPick(I.slice(0, 3), {}, 10, rnd).length === 3, 'tanda: con menos oraciones que 10, salen todas');
+    }
+
+    // registro
+    const html = read('index.html'), sw = read('sw.js');
+    const iData = html.indexOf('src="conectores-items.js'), iUi = html.indexOf('src="redaccion.js');
+    ok(iData > html.indexOf('src="app.js') && iUi > iData, 'index.html carga conectores-items.js antes de redaccion.js');
+    ok(/src="conectores-items\.js\?v=\d{8}[a-z]"/.test(html), 'conectores-items.js lleva ?v=AAAAMMDDx');
+    const pre = (sw.match(/const PRECACHE = \[([\s\S]*?)\n\];/) || [])[1] || '';
+    ok(/'\.\/conectores-items\.js'/.test(pre), 'conectores-items.js está en el PRECACHE de sw.js');
+
+    // autoprueba
+    const cc = () => JSON.parse(JSON.stringify(CON));
+    const MUTC = [
+        ['dos huecos', d => { d.items[0].zh = d.items[0].zh.replace('＿＿', '＿＿，＿＿'); }],
+        ['sin hueco', d => { d.items[0].zh = d.items[0].zh.replace('＿＿', d.items[0].ok); }],
+        ['respuesta fuera de las opciones', d => { d.items[0].opts = d.items[0].opts.map(o => o === d.items[0].ok ? '因此' + o : o); }],
+        ['opción repetida', d => { d.items[0].opts[1] = d.items[0].opts[0]; }],
+        ['ficha inexistente', d => { d.items[0].con = 'no-existe'; }],
+        ['respuesta que no cumple el patrón', d => { const it = d.items[0]; const alt = it.opts.find(o => o !== it.ok); it.ok = alt; }],
+        ['id repetido', d => { d.items[1].id = d.items[0].id; }],
+        ['ficha sin oraciones', d => { const id = d.items[0].con; d.items = d.items.filter(i => i.con !== id); }],
+        ['nota con tuteo', d => { d.items[0].nota = 'Elige el que marca causa.'; }],
+        ['grupo inexistente', d => { d.fichas[0].grupo = 'otro'; }]
+    ];
+    MUTC.forEach(([name, f]) => { const d = cc(); f(d); ok(validateCon(d).length > 0, 'autoprueba conectores: el validador detecta «' + name + '»'); });
 }
 
 console.log(total + ' consignas · comprobaciones ' + n + ' · FALLAS: ' + fails);
