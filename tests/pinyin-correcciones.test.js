@@ -103,13 +103,15 @@ const EXCLUSIONES = [['認定為什麼會這樣', 'rèn dìng wèi shén me huì
     // + las entradas de palabra que sumó fix/pinyin-particulas (一针见血 «xiě», 非得 / 总得 «děi», 受得了 / 舍不得 / 怪不得 / 恨不得 / 看得出 neutras) y los tres caracteres con regla de contexto
     const CLAVES = ['理发', '心脏', '肝脏', '说干就干', '干嘛', '干吗', '变为', '列为', '视为', '尤为', '身为', '还款', '载体', '卷入', '钻空子', '一针见血', '非得', '总得', '受得了', '舍不得', '怪不得', '恨不得', '看得出'];
     const sinClave = (t) => { const s = simpForPinyin(t); return !/[髮臟幹地得著]/.test(t) && !/[地得著]/.test(s) && !CLAVES.some((c) => s.indexOf(c) !== -1); };
+    const NEU = _pySet(PINYIN_NEUTROS.map((e) => e[0])), sinTono = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     let comp = 0, conZi = 0, dif = [];
     for (const t of corpus) {
       if (!sinClave(t)) continue; comp++;
       const sp = simpForPinyin(t), ch = Array.from(sp), a = pinyinArrayFor(t, 'hsk'), bs = pinyinPro.pinyin(sp, { type: 'array' });
       if (/[子拾]/.test(sp)) conZi++;
       // fix/pinyin-neutro: 子 y 拾 cambian a propósito (neutro); todo lo demás de la línea tiene que dar lo mismo que pinyin-pro
-      let d = a.length !== bs.length; for (let i = 0; !d && i < a.length; i++) if (a[i] !== bs[i] && ch[i] !== '子' && ch[i] !== '拾') d = true;
+      // feat/pinyin-tono-neutro: una sílaba dentro de una palabra de PINYIN_NEUTROS (谢谢, 朋友…) puede cambiar SOLO de tono (misma sílaba sin tono)
+      let d = a.length !== bs.length; for (let i = 0; !d && i < a.length; i++) if (a[i] !== bs[i] && ch[i] !== '子' && ch[i] !== '拾' && !(_pyCubierto(ch, i, NEU) && sinTono(a[i]) === sinTono(bs[i]))) d = true;
       if (d) dif.push(t.slice(0, 30));
     }
     return { total: corpus.length, comp, conZi, dif: dif.slice(0, 5), nd: dif.length };

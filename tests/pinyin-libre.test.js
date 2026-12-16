@@ -18,8 +18,8 @@ const ok = (c, m) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fa
 
 // [texto transcripto (tradicional), pinyin esperado con la convención de la app: una sílaba por carácter, separadas por espacio]
 const TABLA = [
-  ['你什麼東西?我才問你,你還是問我', 'nǐ shén me dōng xi ? wǒ cái wèn nǐ , nǐ hái shì wèn wǒ'], // la evidencia
-  ['什麼', 'shén me'], ['為什麼', 'wèi shén me'], ['還是', 'hái shì'], ['還有', 'hái yǒu'],
+  ['你什麼東西?我才問你,你還是問我', 'nǐ shén me dōng xi ? wǒ cái wèn nǐ , nǐ hái shi wèn wǒ'], // la evidencia
+  ['什麼', 'shén me'], ['為什麼', 'wèi shén me'], ['還是', 'hái shi'], ['還有', 'hái yǒu'],
   ['東西', 'dōng xi'], ['好像', 'hǎo xiàng'], ['重要', 'zhòng yào'], ['行李', 'xíng li'],
   ['長大', 'zhǎng dà'], ['生長', 'shēng zhǎng'], ['長輩', 'zhǎng bèi'],
   ['銀行', 'yín háng'], ['睡覺', 'shuì jiào'], ['覺得', 'jué de'], ['音樂', 'yīn yuè'],

@@ -75,6 +75,7 @@
  "tools/check-maquinas": 0,
  "tools/check-ninos": 0,
  "tools/check-readings": 3,
+ "tools/check-tono-neutro": 1,
  "tools/check-undef": 3,
  "tools/test-classics-cq": 8,
  "tools/test-dele-layout": 63,
