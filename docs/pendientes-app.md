@@ -295,6 +295,15 @@ La revisión informativa de Gemini en #166 dejó dos observaciones menores (no b
 - **Qué falta:** corregir la línea 249 a «別著急…» (y revisar si otros textos tradicionales de staging tienen conversiones de OpenCC por frase). Sin urgencia.
 - **Estado:** pendiente. No se corrigió.
 
+## Oraciones HSK 2 y 3 (v274): el chino no tuvo revisión nativa — `exam-items.js`
+
+- **Qué hay**: HSK 2 tiene banco escrito propio (6 diálogos, 6 lecturas, 12 para ordenar, 41 oraciones para completar) y HSK 3 suma 32 oraciones
+  para completar que se mezclan con las de sus lecciones. Cubren 正在, 被, 跟…一样, 越来越, 除了, 为了 y 一…就.
+- **De dónde salen**: se partió de las oraciones de `data/exams/hsk1-3.json` que la app nunca cargaba; las que usaban palabras de HSK 4 o más
+  se reescribieron o se dejaron afuera, y se corrigieron las que sonaban forzadas. Ese archivo sigue igual (staging, sin uso).
+- **Lo que mide `tools/check-oraciones-hsk.js`**: vocabulario del nivel, tradicional, opciones, gramática, voseo y el reparto de las tandas.
+  **No mide** si una oración suena natural: eso pide una pasada de un hablante nativo o del docente.
+
 ## Diferido (nada de esto está aprobado todavía)
 
 Cada punto empieza con una Fase 1 de solo lectura y el OK del usuario antes de implementar.

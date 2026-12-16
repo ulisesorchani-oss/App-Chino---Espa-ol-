@@ -22,7 +22,11 @@ const EXPECT={
   'h1-o9':['这杯茶很热','這杯茶很熱',[],[],'ok'],'h1-o10':['我的手机很新','我的手機很新',[],[],'ok'],'h1-o11':['这个杯子很大','這個杯子很大',[],[],'ok'],'h1-o12':['学校的书店很大','學校的書店很大',[],[],'ok'],
   'h1-o13':['你的名字很好听','你的名字很好聽',[],[],'ok'],'h1-o14':['书包里有三本书','書包裡有三本書',[],[],'ok'],'h1-o15':['你的书包很重','你的書包很重',[],[],'ok'],
   'h1-o16':['我有三个朋友','我有三個朋友',[],[],'ok'],'h1-o17':['桌子上有两杯茶','桌子上有兩杯茶',[],[],'ok'],'h1-o18':['请你坐在这儿','請你坐在這兒',[],[],'ok'],
-  'h1-o19':['请你等一下儿','請你等一下兒',[],[],'ok'],'h1-o20':['我是从北京来的','我是從北京來的',[],[],'ok'],'h1-o21':['我家有四口人','我家有四口人',[],[],'ok']}};
+  'h1-o19':['请你等一下儿','請你等一下兒',[],[],'ok'],'h1-o20':['我是从北京来的','我是從北京來的',[],[],'ok'],'h1-o21':['我家有四口人','我家有四口人',[],[],'ok']},
+ 'HSK2':{ // v274: escrita a mano a la par del banco (sin revisión nativa todavía)
+  'h2-o1':['我正在看电视','我正在看電視',[],[],'ok'],'h2-o2':['他比我高很多','他比我高很多',[],[],'ok'],'h2-o3':['我的手机跟你的一样','我的手機跟你的一樣',[],[],'ok'],'h2-o4':['天气越来越冷了','天氣越來越冷了',[],[],'ok'],
+  'h2-o5':['你去过中国吗','你去過中國嗎',[],[],'ok'],'h2-o6':['我家离学校很近','我家離學校很近',['学校离我家很近'],['學校離我家很近'],'ok'],'h2-o7':['他说汉语说得很好','他說漢語說得很好',[],[],'ok'],'h2-o8':['我们一起去公园玩儿吧','我們一起去公園玩兒吧',[],[],'ok'],
+  'h2-o9':['妈妈让我早点儿回家','媽媽讓我早點兒回家',[],[],'ok'],'h2-o10':['我已经吃过饭了','我已經吃過飯了',[],[],'ok'],'h2-o11':['我没去过北京','我沒去過北京',[],[],'ok'],'h2-o12':['我在等公共汽车','我在等公共汽車',[],[],'ok']}};
 const RETIRED=['prep-o1','prep-o6','a1-o1','a1-o6','h1-o1']; // las 5 dudosas: ya no están
 (async()=>{const b=await chromium.launch({...LAUNCH});let fails=0,n=0;const ok=(c,m)=>{n++;if(!c){fails++;console.log('FAIL '+m);}};
 const ctx=await b.newContext({viewport:{width:360,height:740},serviceWorkers:'block'});
@@ -34,7 +38,7 @@ await p.addScriptTag({content:fs.readFileSync(__dirname+'/lib/vocabcheck-lib.js'
 const D=await p.evaluate((EXPECT)=>{const out={};const TU=/\b(tú|tienes|quieres|puedes|eres|haces|piensas|prefieres|sabes|necesitas)\b/i;
  const strip=s=>s.replace(/[。！？!?.，,、；：「」『』…\s]/g,'');const les=[];GRADED_LESSONS.forEach(l=>l.lines.forEach(x=>{les.push(strip(x.zh));if(x.zhT)les.push(strip(x.zhT));}));
  const allZh=[];const ids=new Set();
- for(const k of Object.keys(EXPECT)){const trad=k!=='HSK1';const O=EXPECT_ITEMS=EXAM_ITEMS[k].orders;const o={n:O.length,ids:O.map(x=>x.id),bad:[],active:O.filter(x=>x.st==='ok').length,pend:O.filter(x=>x.st==='pend').length};
+ for(const k of Object.keys(EXPECT)){const trad=!/^HSK/.test(k);const O=EXPECT_ITEMS=EXAM_ITEMS[k].orders;const o={n:O.length,ids:O.map(x=>x.id),bad:[],active:O.filter(x=>x.st==='ok').length,pend:O.filter(x=>x.st==='pend').length};
   O.forEach(x=>{ if(ids.has(x.id))o.bad.push('id repetido '+x.id);ids.add(x.id);
    if(x.w.join('')!==x.zh||x.wT.join('')!==x.zhT)o.bad.push('fichas≠oración '+x.id);
    if(x.w.length<3||x.w.length>9||x.w.length!==x.wT.length)o.bad.push('fichas '+x.id);
@@ -54,8 +58,8 @@ for(const k of Object.keys(EXPECT)){const o=D[k];const want=Object.keys(EXPECT[k
  ok(o.bad.length===0,'datos '+k+': fichas, variantes = permutación de fichas, nivel 100 %, sin lecciones ni repetidas, sin tuteo '+JSON.stringify(o.bad.slice(0,6)));
  ok(o.active===want.filter(i=>EXPECT[k][i][4]==='ok').length&&o.pend===want.filter(i=>EXPECT[k][i][4]==='pend').length,'datos '+k+': activas/pendientes = '+o.active+'/'+o.pend);
  ok(o.n>=9&&o.n<=20,'datos '+k+': banco de 9 a 20 = '+o.n);}
-ok(D['TOCFL-Prep'].active===17&&D['TOCFL-A1'].active===20&&D.HSK1.active===20&&D['TOCFL-Prep'].pend+D['TOCFL-A1'].pend+D.HSK1.pend===0,'activas: Prep 17, A1 20, HSK 1 20 (ninguna pendiente)');
-ok(await p.evaluate((R)=>R.every(id=>!Object.values(EXAM_ITEMS).some(l=>l.orders.some(o=>o.id===id))),RETIRED),'las 5 dudosas ya no están en el banco');
+ok(D['TOCFL-Prep'].active===17&&D['TOCFL-A1'].active===20&&D.HSK1.active===20&&D.HSK2.active===12&&D['TOCFL-Prep'].pend+D['TOCFL-A1'].pend+D.HSK1.pend+D.HSK2.pend===0,'activas: Prep 17, A1 20, HSK 1 20, HSK 2 12 (ninguna pendiente)');
+ok(await p.evaluate((R)=>R.every(id=>!Object.values(EXAM_ITEMS).some(l=>(l.orders||[]).some(o=>o.id===id))),RETIRED),'las 5 dudosas ya no están en el banco');
 
 // ===== B. TODAS las permutaciones: se aceptan el original y las variantes, se rechaza el resto
 const B=await p.evaluate((EXPECT)=>{const perm=(a)=>a.length<=1?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
@@ -68,8 +72,8 @@ const B=await p.evaluate((EXPECT)=>{const perm=(a)=>a.length<=1?[a]:a.flatMap((x
  return res;},EXPECT);
 const bad=B.filter(r=>r.wrongAcc.length||r.missed.length||r.acc!==r.want||r.shownOk||r.accept!==r.want);
 ok(bad.length===0,'permutaciones: en cada oración y escritura se aceptan SOLO el original y las variantes y se rechaza todo lo demás '+JSON.stringify(bad.slice(0,3)));
-const totPerm=B.reduce((s,r)=>s+r.tot,0);ok(B.length===114&&B.every(r=>r.tot>=6),'se probaron las '+totPerm.toLocaleString('es')+' permutaciones de '+B.length+' combinaciones (oración × escritura)');
-ok(B.filter(r=>r.want===2).length===16,'8 oraciones con variante × 2 escrituras aceptan exactamente 2 órdenes');
+const totPerm=B.reduce((s,r)=>s+r.tot,0);ok(B.length===138&&B.every(r=>r.tot>=6),'se probaron las '+totPerm.toLocaleString('es')+' permutaciones de '+B.length+' combinaciones (oración × escritura)');
+ok(B.filter(r=>r.want===2).length===18,'9 oraciones con variante × 2 escrituras aceptan exactamente 2 órdenes');
 
 // ===== C. tandas: banco solo, 3 de «Ordenar», mezcla 5/3/6/3/3, 20 ítems
 const C=await p.evaluate(()=>{const out={};for(const k of ['TOCFL-Prep','TOCFL-A1','HSK1']){localStorage.removeItem('ac_order_deck_v1');const o={bad:[],sig:{},seqs:[],cnt:{}};const act=EXAM_ITEMS[k].orders.filter(x=>x.st==='ok');const actEs=new Set(act.map(x=>x.es));const les=new Set();GRADED_LESSONS.forEach(l=>l.lines.forEach(x=>les.add(x.es)));
