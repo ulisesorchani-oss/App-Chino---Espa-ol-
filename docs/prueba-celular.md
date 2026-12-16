@@ -126,7 +126,7 @@ Dos cambios: en la **escena de la Diaria** (Aprender → Diaria → una situaci�
 
 | # | Dónde | Qué hacer | Tiene que pasar |
 |---|---|---|---|
-| y | **Pronunciación libre** (🎤 de Practicar), modo es→zh | Grabá en voz alta «你什麼東西？我才問你，你還是問我» (o «為什麼», «銀行», «睡覺») | El pinyin de la burbuja sale **«nǐ shén me dōng xi ? wǒ cái wèn nǐ , nǐ hái shì wèn wǒ»** (con «shén **me**», «**hái** shì»; antes «shén mó», «huán shì»). Anotá **qué texto escribió la IA** (tradicional o simplificado) y cualquier palabra cuyo pinyin te suene mal |
+| y | **Pronunciación libre** (🎤 de Practicar), modo es→zh | Grabá en voz alta «你什麼東西？我才問你，你還是問我» (o «為什麼», «銀行», «睡覺») | El pinyin de la burbuja sale **«nǐ shén me dōng xi ? wǒ cái wèn nǐ , nǐ hái shi wèn wǒ»** (con «shén **me**», «**hái** shi»; antes «shén mó», «huán shì»). Anotá **qué texto escribió la IA** (tradicional o simplificado) y cualquier palabra cuyo pinyin te suene mal |
 
 ## Clásicos, lecciones y práctica tipo examen cortan al Lector (`fix/un-solo-audio-clasicos-lecciones-examen`)
 

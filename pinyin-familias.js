@@ -210,6 +210,38 @@ const PINYIN_ZI_PALABRAS = (
 const _pySet = (a) => ({ set: new Set(a), max: a.reduce((m, w) => Math.max(m, Array.from(w).length), 0) });
 const _pyDI = _pySet(PINYIN_DI_PALABRAS), _pyDE = _pySet(PINYIN_DE_PALABRAS), _pyZHU = _pySet(PINYIN_ZHU_PALABRAS);
 const _pyZI = _pySet(PINYIN_ZI_PALABRAS);
+// E. Tono NEUTRO por PALABRA (solo HSK; TOCFL sigue su propia lista): 谢谢 «xiè xie», 朋友 «péng you», 名字 «míng zi», 晚上 «wǎn shang», 时候 «shí hou»… pinyin-pro
+//    les da tono pleno a la segunda sílaba. Las palabras salen del vocabulario HSK 1-6 de la app: son las que su pinyin oficial difiere de pinyinFor SOLO en el tono neutro.
+//    Fila = [palabra, sílabas, «no seguida de» (caracteres), «no precedida de» (caracteres)]. Las dos guardias evitan cruces entre palabras: 多少年 (多 + 少年),
+//    马上边 (马上 + 边), 首先生 (首先 + 生), 晚上车 (晚 + 上车), 多多少少, 老婆婆, 意想不到, 故事天明 (孝经: 故 + 事天). Se aplica la más larga primero y SOLO si cada sílaba coincide sin tono con lo que ya había (si pinyin-pro
+//    leyó otra cosa, p. ej. 还 «huán», la palabra no se toca).
+//    Quedan afuera a propósito: V + 上/下/里 y N + 上 compositivos (关上, 坐下, 车上, 家里), palabras con dos lecturas según el sentido (地方 dìfāng / dìfang, 大人, 爱人,
+//    大方, 人家, 买卖, 自在), 了不起 (除了不起床), 打发 (fijado «dǎ fā» en pinyin-correcciones), lo terminado en 子 (lo cubre D), 收拾 (está en B) y HSK 7-9.
+const PINYIN_NEUTROS = [
+    // HSK 1
+    ['北边', 'běi bian'], ['东边', 'dōng bian'], ['南边', 'nán bian'], ['西边', 'xī bian'], ['后边', 'hòu bian'], ['前边', 'qián bian'], ['里边', 'lǐ bian', null, '公'], ['外边', 'wài bian'],
+    ['上边', 'shàng bian', null, '马一往向'], ['下边', 'xià bian', null, '马一往向'], ['左边', 'zuǒ bian'], ['右边', 'yòu bian'], ['对不起', 'duì bu qǐ'], ['多少', 'duō shao', '年女爷林数', '多'], ['告诉', 'gào su'],
+    ['还是', 'hái shi'], ['没关系', 'méi guān xi'], ['名字', 'míng zi'], ['明白', 'míng bai'], ['朋友', 'péng you'], ['时候', 'shí hou', '选车补诊机审'], ['晚上', 'wǎn shang', '车班学课网台楼山市'],
+    ['早上', 'zǎo shang', '车班学课网台楼山市'], ['先生', 'xiān sheng', null, '首原事优领预抢争率祖'], ['谢谢', 'xiè xie'],
+    // HSK 2
+    ['差不多', 'chà bu duō'], ['故事', 'gù shi', '天地'], ['清楚', 'qīng chu'], ['商量', 'shāng liang'], ['事情', 'shì qing', '况节绪感报', '董理军刑领执'], ['舒服', 'shū fu'], ['太太', 'tài tai'], ['笑话', 'xiào hua'],
+    ['星星', 'xīng xing'], ['眼睛', 'yǎn jing'], ['意思', 'yì si'], ['月亮', 'yuè liang'], ['早晨', 'zǎo chen'],
+    // HSK 3
+    ['本事', 'běn shi', null, '基根日资成样剧书文版原'], ['打听', 'dǎ ting'], ['底下', 'dǐ xia', null, '到彻'], ['工夫', 'gōng fu'], ['功夫', 'gōng fu'], ['姑娘', 'gū niang'], ['困难', 'kùn nan'], ['麻烦', 'má fan'],
+    ['生意', 'shēng yi', '外义见识', '发学产出民人卫先后派衍催新再复滋'], ['消息', 'xiāo xi'], ['主意', 'zhǔ yi', '识志义向', '民君自地业公'],
+    // HSK 4
+    ['窗户', 'chuāng hu'], ['大爷', 'dà ye'], ['对付', 'duì fu'], ['恶心', 'ě xin'], ['护士', 'hù shi'], ['讲究', 'jiǎng jiu'], ['看不起', 'kàn bu qǐ'], ['口袋', 'kǒu dai'], ['来不及', 'lái bu jí'],
+    ['老婆', 'lǎo po', '婆'], ['老实', 'lǎo shi'], ['离不开', 'lí bu kāi'], ['粮食', 'liáng shi'], ['脑袋', 'nǎo dai'], ['热闹', 'rè nao'], ['受不了', 'shòu bu liǎo'], ['说不定', 'shuō bu dìng'],
+    ['学问', 'xué wen', '题', '数化文科哲医大中小同'], ['运气', 'yùn qi'], ['在乎', 'zài hu'], ['招呼', 'zhāo hu'], ['上个月', 'shàng ge yuè'], ['下个月', 'xià ge yuè'],
+    // HSK 5
+    ['比方', 'bǐ fang', '法式案向面位程', '对类相无'], ['玻璃', 'bō li'], ['打扮', 'dǎ ban'], ['快活', 'kuài huo'], ['厉害', 'lì hai'], ['脾气', 'pí qi'], ['葡萄', 'pú tao'], ['情形', 'qíng xing'],
+    ['忍不住', 'rěn bu zhù'], ['月饼', 'yuè bing'], ['指甲', 'zhǐ jia'],
+    // HSK 6
+    ['赶不上', 'gǎn bu shàng'], ['官司', 'guān si'], ['欺负', 'qī fu'], ['岁数', 'suì shu'], ['想不到', 'xiǎng bu dào', null, '意'], ['薪水', 'xīn shui']
+];
+const _pyNeutrosMapa = new Map(PINYIN_NEUTROS.map((e) => [e[0], e]));
+const _pyNeutrosMax = PINYIN_NEUTROS.reduce((m, e) => Math.max(m, Array.from(e[0]).length), 0);
+const _pySinTono = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
 const _PY_HAN = /[㐀-鿿豈-﫿]/;
 // ¿el carácter i está dentro de alguna palabra de la lista?
 function _pyCubierto(chars, i, L) {
@@ -273,6 +305,27 @@ function pinyinArrayFor(text, ref) {
         // D. 子 sufijo → «zi» salvo la lista cerrada (ver el comentario de PINYIN_ZI_PALABRAS)
         for (let i = 1; i < chars.length; i++) {
             if (chars[i] === '子' && arr[i] === 'zǐ' && _PY_HAN.test(chars[i - 1]) && !_pyCubierto(chars, i, _pyZI)) arr[i] = 'zi';
+        }
+        // E. tono neutro por palabra (solo HSK; ver el comentario de PINYIN_NEUTROS)
+        if (fam !== 'tocfl') {
+            for (let i = 0; i < chars.length;) {
+                let hit = 0;
+                for (let L = Math.min(_pyNeutrosMax, chars.length - i); L >= 2; L--) {
+                    const e = _pyNeutrosMapa.get(chars.slice(i, i + L).join(''));
+                    if (!e) continue;
+                    if (e[2] && i + L < chars.length && e[2].indexOf(chars[i + L]) !== -1) continue;
+                    if (e[3] && i > 0 && e[3].indexOf(chars[i - 1]) !== -1) continue;
+                    const syl = e[1].split(' ');
+                    if (syl.length !== L) continue;
+                    let igual = true;
+                    for (let j = 0; j < L; j++) if (_pySinTono(arr[i + j]) !== _pySinTono(syl[j])) { igual = false; break; }
+                    if (!igual) continue;
+                    for (let j = 0; j < L; j++) arr[i + j] = syl[j];
+                    hit = L;
+                    break;
+                }
+                i += hit || 1;
+            }
         }
     }
     if (T && arr.length === chars.length) {
