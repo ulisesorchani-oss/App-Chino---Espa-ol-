@@ -9,6 +9,7 @@
 //   c. Los textos v2 que NO las traen (HSK 4) siguen en español. La nota del texto se ve junto a «Nivel aproximado» y en Entrenar.
 const fs = require('fs'), path = require('path');
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
+const { responderItem } = require('./lib/examen-responder');
 const GOLD = path.join(__dirname, 'data', 'lecturas-hsk5-v1-oro.json');
 const REC = !!process.env.GOLDEN_RECORD;
 const V1 = ['rd-h5-celular', 'rd-h5-carta', 'rd-h5-sueno', 'rd-h5-libros'];
@@ -143,7 +144,7 @@ const V1 = ['rd-h5-celular', 'rd-h5-carta', 'rd-h5-sueno', 'rd-h5-libros'];
     await p.evaluate(() => { window.READINGS = []; });
     await p.click('#btn-exam-practice'); await p.waitForTimeout(300); await p.click('.ex-lv[data-k="HSK5"]'); await p.waitForTimeout(500);
     for (let g2 = 0; g2 < 20; g2++) { const t = await p.evaluate(() => ExamDebug.state().items[ExamDebug.state().idx].type); if (t === 'rtext') break;
-      const r = await p.evaluate(() => ExamDebug.state().items[ExamDebug.state().idx].opts.findIndex(o => o.ok)); await p.click('#ex-opts .lq-opt[data-i="' + r + '"]'); await p.waitForTimeout(50); await p.click('#ex-next'); await p.waitForTimeout(50); }
+      await responderItem(p, 'right'); await p.click('#ex-next'); await p.waitForTimeout(50); } // v277: también hay «Ordenar» en el camino
     const e = await p.evaluate(() => ({ zh: (document.querySelector('.rd-q-zh') || {}).textContent || '', btn: !!document.getElementById('ex-rd-es'), esOculto: document.getElementById('rd-q-es').classList.contains('hidden'),
       nota: (document.querySelector('.rd-nota') || {}).textContent || '', ovf: document.documentElement.scrollWidth > innerWidth + 1 }));
     ok(e.zh && e.btn && e.esOculto && e.nota === 'Texto original; los datos son ilustrativos' && !e.ovf, 'b. Entrenar/' + sc + ' pantalla: pregunta en chino, «Ver en español» y la nota ' + JSON.stringify(e));

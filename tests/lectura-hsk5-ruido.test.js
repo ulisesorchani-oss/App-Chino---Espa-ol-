@@ -6,6 +6,7 @@
 //   b. Exámenes (320/360 px, 简/繁): tarjeta en HSK 5 con la nota, preguntas en chino con «Ver en español», cadena comprensión → banco → parecidas → resumen
 //   c. Entrenar: HSK 5 pasa a 5 textos; el v2 sale con sus 5 preguntas en chino, el botón y la nota; los 4 v1 siguen saliendo
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
+const { responderItem } = require('./lib/examen-responder');
 const NOTA = 'Texto original; los datos son ilustrativos';
 (async () => {
   const b = await chromium.launch({ ...LAUNCH });
@@ -109,7 +110,7 @@ const NOTA = 'Texto original; los datos son ilustrativos';
     await p.evaluate(() => { for (const id of ['rd-h5-celular', 'rd-h5-carta', 'rd-h5-sueno', 'rd-h5-libros']) { const i = LECTURAS.findIndex(r => r.id === id); if (i >= 0) LECTURAS.splice(i, 1); } window.READINGS = []; });
     await p.click('#btn-exam-practice'); await p.waitForTimeout(300); await p.click('.ex-lv[data-k="HSK5"]'); await p.waitForTimeout(500);
     for (let k = 0; k < 20; k++) { const t = await p.evaluate(() => ExamDebug.state().items[ExamDebug.state().idx].type); if (t === 'rtext') break;
-      const r = await p.evaluate(() => ExamDebug.state().items[ExamDebug.state().idx].opts.findIndex(o => o.ok)); await p.click('#ex-opts .lq-opt[data-i="' + r + '"]'); await p.waitForTimeout(40); await p.click('#ex-next'); await p.waitForTimeout(40); }
+      await responderItem(p, 'right'); await p.click('#ex-next'); await p.waitForTimeout(40); } // v277: también hay «Ordenar» en el camino
     const e = await p.evaluate(() => ({ zh: (document.querySelector('.rd-q-zh') || {}).textContent || '', btn: !!document.getElementById('ex-rd-es'), nota: (document.querySelector('.rd-nota') || {}).textContent || '', ovf: document.documentElement.scrollWidth > innerWidth + 1 }));
     ok(e.zh && e.btn && e.nota === NOTA && !e.ovf, 'c. Entrenar/' + sc + ' pantalla: pregunta en chino, «Ver en español» y la nota ' + JSON.stringify(e));
     ok(errs.length === 0, 'c. Entrenar/' + sc + ' sin errores JS ' + errs); await ctx.close();

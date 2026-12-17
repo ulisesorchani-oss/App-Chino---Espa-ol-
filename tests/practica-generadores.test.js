@@ -11,7 +11,7 @@ const cuts=(p)=>p.evaluate(()=>[...document.querySelectorAll('#ex-body button, #
 // ===== generadores =====
 {let {ctx,p,errs}=await page(360,'light','es-cn');
  const g=await p.evaluate(()=>{const out={};const B=window.EXAM_ITEMS;for(const lv of ExamDebug.levels){const o={min:99,bad:[],types:{},dupEs:0,scriptBad:0,fromBank:{dlg:0,rd:0,ord:0},ordKinds:0};
-  const bank=B[lv.k];if(!bank||!bank.orders)continue; /* R9: HSK 3/5 sin banco escrito completo (HSK 3 solo trae clozes, v274): se prueban en r9/practica-lecturas-test.js y tools/check-oraciones-hsk.js */const bankOrdEs=new Set(bank.orders.map(x=>x.es));
+  const bank=B[lv.k];if(!bank||!bank.orders||lv.reads)continue; /* R9: HSK 3 sin banco escrito completo (solo clozes, v274); v277: HSK 4 y 5 mezclan banco + texto (MIX_TX): se prueban en practica-hsk4/practica-lecturas y tools/check-oraciones-hsk.js */const bankOrdEs=new Set(bank.orders.map(x=>x.es));
   for(let i=0;i<200;i++){const S=ExamDebug.build(lv.k);o.min=Math.min(o.min,S.items.length);if(S.items.length!==20)o.bad.push('largo '+S.items.length);
    const t={};S.items.forEach(it=>t[it.type]=(t[it.type]||0)+1);const sig=['listen','dialogue','cloze','reading','order'].map(k=>t[k]||0).join('/');o.types[sig]=(o.types[sig]||0)+1;
    const es=new Set();let dup=false;

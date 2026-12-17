@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/check-oraciones-hsk.js — valida las oraciones de HSK 2 y HSK 3 de la práctica tipo examen (v274). Solo Node, sin navegador.
+// tools/check-oraciones-hsk.js — valida las oraciones de HSK 2 a HSK 5 de la práctica tipo examen (v274, v277). Solo Node, sin navegador.
 //   node tools/check-oraciones-hsk.js
 // Qué revisa (exam-items.js: el banco de HSK2 y los `clozes` de HSK2 y HSK3):
 //   1) Forma: ids únicos; HSK2 con 6 diálogos, 6 lecturas, de 9 a 20 oraciones para ordenar y clozes; HSK3 SOLO con clozes
@@ -16,6 +16,10 @@
 //      HSK3 = tanda de lecturas (texto + escuchar + completar) con al menos la mitad de los huecos del banco;
 //      HSK1 = sin cambios (todos los huecos salen de sus lecciones).
 //   7) Autoprueba: sin el banco de clozes, las tandas ya no traen huecos del banco (si no, la herramienta está rota).
+//   8) HSK4 y HSK5 (v277): banco completo (12 diálogos, 10 lecturas, 15 para ordenar, ≥ 30 clozes) con 4 opciones,
+//      todo dentro de HSK 1-4 / 1-5, tradicional cotejado, voseo; en HSK5 la pregunta y las opciones en chino
+//      (q.zh/zhT, optsZh/optsZhT) alineadas con las españolas. Tandas: 20 ítems = 3 Escuchar + 3 Diálogo + 2 Lectura
+//      + 3 Ordenar + el texto largo + Completar (al menos 2/3 del banco), con una sola correcta por ítem.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
@@ -35,7 +39,7 @@ Object.keys(D).forEach((k) => (Array.isArray(D[k]) ? D[k] : []).forEach((r) => {
     const t = r[1] || r[0];
     if (t.length === r[0].length) for (let i = 0; i < t.length; i++) PARES.add(r[0][i] + '|' + t[i]);
 }));
-[1, 2, 3].forEach((lv) => D['HSK' + lv].forEach((r) => {
+[1, 2, 3, 4, 5].forEach((lv) => D['HSK' + lv].forEach((r) => {
     if (!VOC[r[0]]) VOC[r[0]] = { n: lv, t: r[1] || r[0], p: r[2], e: r[3] };
 }));
 const charsHasta = (N) => {
@@ -43,7 +47,7 @@ const charsHasta = (N) => {
     for (let lv = 1; lv <= N; lv++) D['HSK' + lv].forEach((r) => Array.from(r[0]).forEach((c) => s.add(c)));
     return s;
 };
-const CH = { 2: charsHasta(2), 3: charsHasta(3) };
+const CH = { 2: charsHasta(2), 3: charsHasta(3), 4: charsHasta(4), 5: charsHasta(5) };
 // locuciones de opción que no son UNA entrada del vocabulario (sus caracteres sí lo son)
 const LOCUCIONES = { '什么时候': { t: '什麼時候', p: 'shénme shíhou' } };
 const HAN = /[㐀-鿿]/;
@@ -59,7 +63,7 @@ function cargarApp(mutar) {
     };
     ctx.window = ctx;
     vm.createContext(ctx);
-    ['lessons.js', 'lessons-extra.js', 'readings-pilot.js', 'exam-items.js'].forEach((f) => vm.runInContext(leer(f), ctx, { filename: f }));
+    ['lessons.js', 'lessons-extra.js', 'readings-pilot.js', 'readings-examen.js', 'readings-unify.js', 'exam-items.js'].forEach((f) => vm.runInContext(leer(f), ctx, { filename: f }));
     if (mutar) mutar(ctx);
     vm.runInContext(leer('exam-practice.js'), ctx, { filename: 'exam-practice.js' });
     return ctx;
@@ -130,13 +134,14 @@ H2.orders.forEach((o) => {
 
 // 3) clozes
 const vistosZh = new Set(), vistosEs = new Set(), tags = {};
-[['HSK2', 2], ['HSK3', 3]].forEach(([k, N]) => E[k].clozes.forEach((c) => {
+[['HSK2', 2], ['HSK3', 3], ['HSK4', 4], ['HSK5', 5]].forEach(([k, N]) => E[k].clozes.forEach((c) => {
     const tag = c.id;
     ok(c.zh.split('___').length === 2 && c.zhT.split('___').length === 2 && c.zh.indexOf('___') === c.zhT.indexOf('___'), tag + ': un solo hueco, en el mismo lugar en zh y zhT');
-    ok(Array.isArray(c.opts) && c.opts.length === 3 && new Set(c.opts.map((o) => o.z)).size === 3, tag + ': 3 opciones distintas');
+    const nOp = N >= 4 ? 4 : 3;
+    ok(Array.isArray(c.opts) && c.opts.length === nOp && new Set(c.opts.map((o) => o.z)).size === nOp, tag + ': ' + nOp + ' opciones distintas');
     c.opts.forEach((o, i) => {
         const v = VOC[o.z], loc = LOCUCIONES[o.z];
-        ok(!!(v || loc), tag + ': la opción ' + o.z + ' no está en el vocabulario HSK 1-3');
+        ok(!!(v || loc), tag + ': la opción ' + o.z + ' no está en el vocabulario HSK 1-' + N);
         if (v) {
             ok(v.n <= N, tag + ': la opción ' + o.z + ' es de HSK ' + v.n + ' (nivel ' + N + ')');
             ok(o.t === v.t && o.p === v.p && o.e === v.e, tag + ': la opción ' + o.z + ' no copia tradicional/pinyin/glosa del vocabulario');
@@ -196,11 +201,69 @@ for (let i = 0; i < 100; i++) APP.ExamDebug.build('HSK1').items.filter((it) => i
 ok(fueraH1 === 0, 'HSK1: todos los huecos siguen saliendo de sus lecciones (' + fueraH1 + ' fuera)');
 
 // 7) autoprueba: sin clozes, la medición tiene que dar 0 del banco
-const SIN = cargarApp((ctx) => { ctx.__guard = [delBanco(ctx, 'HSK2'), delBanco(ctx, 'HSK3')]; ctx.EXAM_ITEMS.HSK2.clozes = []; ctx.EXAM_ITEMS.HSK3.clozes = []; });
+const SIN = cargarApp((ctx) => { ctx.__guard = ['HSK2', 'HSK3', 'HSK4', 'HSK5'].map((k) => delBanco(ctx, k)); ['HSK2', 'HSK3', 'HSK4', 'HSK5'].forEach((k) => { ctx.EXAM_ITEMS[k].clozes = []; }); });
 let colados = 0;
-for (let i = 0; i < 50; i++) ['HSK2', 'HSK3'].forEach((k, j) => SIN.ExamDebug.build(k).items.forEach((it) => { if (it.type === 'cloze' && SIN.__guard[j].has(it.zhS)) colados++; }));
+for (let i = 0; i < 50; i++) ['HSK2', 'HSK3', 'HSK4', 'HSK5'].forEach((k, j) => SIN.ExamDebug.build(k).items.forEach((it) => { if (it.type === 'cloze' && SIN.__guard[j].has(it.zhS)) colados++; }));
 ok(colados === 0, 'autoprueba: sin el banco no sale ningún hueco del banco (' + colados + ')');
 ok(medir(SIN, 'HSK2', 20).minBanco < 0, 'autoprueba: sin el banco la medición «mitad del banco» falla');
 
-console.log((H2.clozes.length + H3.clozes.length) + ' oraciones con hueco · HSK2 ' + H2.dialogues.length + ' diálogos, ' + H2.readings.length + ' lecturas, ' + H2.orders.length + ' para ordenar · comprobaciones ' + n + ' · FALLAS: ' + fails);
+// 8) HSK4 y HSK5 (v277)
+[['HSK4', 4], ['HSK5', 5]].forEach(([k, N]) => {
+    const B = E[k];
+    ok(B && B.dialogues.length === 12 && B.readings.length === 10 && B.orders.length === 15 && B.clozes.length >= 30,
+        k + ': 12 diálogos, 10 lecturas, 15 para ordenar y al menos 30 clozes');
+    const preg = (q, tag) => {
+        ok(q && q.opts.length === 4 && new Set(q.opts).size === 4, tag + ': 4 opciones distintas');
+        esOk(q.es, tag); q.opts.forEach((o, i) => esOk(o, tag + i));
+        if (N === 5) {
+            ok(typeof q.zh === 'string' && Array.isArray(q.optsZh) && q.optsZh.length === 4 && new Set(q.optsZh).size === 4 &&
+                Array.isArray(q.optsZhT) && q.optsZhT.length === 4, tag + ': pregunta y 4 opciones en chino (simplificado y tradicional)');
+            if (q.zh) { nivelOk(q.zh, N, tag + '.zh'); tradOk(q.zh, q.zhT, tag + '.zh'); }
+            (q.optsZh || []).forEach((z, i) => { nivelOk(z, N, tag + '.zh' + i); tradOk(z, (q.optsZhT || [])[i], tag + '.zh' + i); });
+        } else ok(!q.zh && !q.optsZh, tag + ': HSK4 pregunta solo en español');
+    };
+    B.dialogues.forEach((d) => {
+        ok(d.lines.length >= 4 && d.lines.length <= 6 && d.lines.every((l) => l.who === 'a' || l.who === 'b'), d.id + ': 4 a 6 líneas de dos voces');
+        d.lines.forEach((l, i) => { nivelOk(l.zh, N, d.id + '.' + i); tradOk(l.zh, l.zhT, d.id + '.' + i); esOk(l.es, d.id + '.' + i); });
+        preg(d.q, d.id + '.q');
+    });
+    B.readings.forEach((r) => { nivelOk(r.zh, N, r.id); tradOk(r.zh, r.zhT, r.id); esOk(r.es, r.id); preg(r.q, r.id + '.q'); });
+    B.orders.forEach((o) => {
+        nivelOk(o.zh, N, o.id); tradOk(o.zh, o.zhT, o.id); esOk(o.es, o.id);
+        ok(o.w.join('') === o.zh && o.wT.join('') === o.zhT && o.w.length === o.wT.length && o.w.length >= 3 && o.w.length <= 9, o.id + ': las fichas arman la oración');
+        o.w.forEach((w, i) => tradOk(w, o.wT[i], o.id + '.ficha' + i));
+        const esPermutacion = (frase, fichas) => { // la variante se arma con las MISMAS fichas (no solo los mismos caracteres)
+            const resto = fichas.slice(); let pos = 0;
+            while (pos < frase.length) { const j = resto.findIndex((f) => frase.startsWith(f, pos)); if (j < 0) return false; pos += resto[j].length; resto.splice(j, 1); }
+            return !resto.length;
+        };
+        (o.alt || []).forEach((a, i) => ok(a !== o.zh && esPermutacion(a, o.w) && o.altT && typeof o.altT[i] === 'string' &&
+            esPermutacion(o.altT[i], o.wT), o.id + ': alt ' + i + ' usa las mismas fichas'));
+        ok(!/[，、；：「」。！？,.]/.test(o.zh + o.zhT), o.id + ': sin puntuación');
+        ok(o.st === 'ok', o.id + ': activa');
+        ok(todasOrdenes.filter((z) => z === o.zh).length === 1, o.id + ': oración repetida en el banco');
+        ok(![...LINEAS].some((s) => s === o.zh || (s.length >= 4 && s.includes(o.zh))), o.id + ': está en una lección');
+    });
+});
+const MEZ_TX = (mix) => { const [l, d, c, r, o, t] = mix.split('/').map(Number); return l === 3 && d === 3 && r === 2 && o === 3 && t >= 1 && c === 20 - 11 - t; };
+['HSK4', 'HSK5'].forEach((k) => {
+    const R = medir(APP, k, 200);
+    ok(R.n20 === 200 && R.texto === 200 && Object.keys(R.mezclas).every(MEZ_TX), k + ': 20 ítems = banco 3/3/2/3 + texto + Completar ' + JSON.stringify(R.mezclas));
+    ok(R.malOk === 0 && R.minCloze >= 3, k + ': cada hueco con una sola correcta ' + JSON.stringify(R));
+    let pocos = 0, malas = 0, sinZh = 0;
+    for (let i = 0; i < 100; i++) {
+        const S = APP.ExamDebug.build(k), B = delBanco(APP, k);
+        const cz = S.items.filter((it) => it.type === 'cloze');
+        if (cz.filter((it) => B.has(it.zhS)).length < Math.ceil(cz.length * 2 / 3)) pocos++;
+        S.items.filter((it) => it.type === 'dialogue' || it.type === 'reading').forEach((it) => {
+            if (it.opts.length !== 4 || it.opts.filter((o) => o.ok).length !== 1) malas++;
+            if ((k === 'HSK5') !== !!(it.qzh && it.opts.every((o) => o.zh))) sinZh++;
+        });
+    }
+    ok(pocos === 0, k + ': al menos 2/3 de Completar sale del banco (' + pocos + ' tandas con menos)');
+    ok(malas === 0, k + ': diálogos y lecturas con 4 opciones y una sola correcta (' + malas + ')');
+    ok(sinZh === 0, k + ': pregunta en chino solo en HSK5 (' + sinZh + ')');
+});
+
+console.log(['HSK2', 'HSK3', 'HSK4', 'HSK5'].reduce((a, k) => a + E[k].clozes.length, 0) + ' oraciones con hueco · HSK4/HSK5 ' + E.HSK4.orders.length + '/' + E.HSK5.orders.length + ' para ordenar · HSK2 ' + H2.dialogues.length + ' diálogos, ' + H2.readings.length + ' lecturas, ' + H2.orders.length + ' para ordenar · comprobaciones ' + n + ' · FALLAS: ' + fails);
 process.exit(fails ? 1 : 0);
