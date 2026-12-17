@@ -32,7 +32,7 @@
                     </div>
                 </div>
                 <!-- racha en vivo (HuayuStats.getSummary) — solo lectura · toca → estadísticas -->
-                <button id="header-streak" class="header-streak hidden" type="button" title="Tu racha: días seguidos practicando. Toca para ver tu calendario y progreso" aria-label="Racha de días practicando — abrir estadísticas">🔥 <span id="header-streak-n">0</span></button>
+                <button id="header-streak" class="header-streak hidden" type="button" title="Tu racha: días seguidos practicando. Tocá para ver tu calendario y progreso" aria-label="Racha de días practicando — abrir estadísticas">🔥 <span id="header-streak-n">0</span></button>
             </div>
         </header>
 
@@ -139,7 +139,7 @@
                 <!-- Input para respuesta -->
                 <div class="answer-section" id="answer-section">
                     <label for="answer-input" class="sr-only">Tu respuesta</label>
-                    <input type="text" id="answer-input" placeholder="Escribe la palabra faltante..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" id="answer-input" placeholder="Escribí la palabra faltante..." autocomplete="off" autocapitalize="off" spellcheck="false">
                     <button id="btn-handwrite" class="btn-secondary btn-handwrite hidden" type="button"
                             title="Escribir a mano (trazar con el dedo)" aria-label="Escribir la respuesta a mano">✍️</button>
                     <button id="btn-check" class="btn-primary" data-i18n="btnCheck">Verificar</button>
@@ -272,8 +272,8 @@
                 <!-- Panel Exámenes -->
                 <div class="tab-panel section-exams hidden" id="panel-exams" role="tabpanel" aria-labelledby="tab-exams">
                     <h3 class="section-title" data-i18n="examsTitle">🎓 EXÁMENES INTERNACIONALES</h3>
-                    <!-- R3: los exámenes y niveles se eligen en la hoja de módulos (botón del módulo, en Hoy) -->
-                    <p class="lessons-intro" data-i18n="examsIntro">¿En qué nivel estás? Hacé el test de colocación: palabras reales del HSK 3.0, 4 opciones, sube de a un nivel. Para practicar un examen, tocá el botón del módulo arriba de la tarjeta, en Hoy.</p>
+                    <!-- R3: los exámenes y niveles se eligen en la hoja de módulos (botón del módulo, en Repasar); la práctica tipo examen está en Practicar (R7) -->
+                    <p class="lessons-intro" data-i18n="examsIntro">¿En qué nivel estás? Hacé el test de colocación: palabras reales del HSK 3.0, 4 opciones, sube de a un nivel. Para responder preguntas tipo examen, andá a Practicar. Para repasar el vocabulario de un examen, elegilo con el botón del módulo, arriba de la tarjeta, en Repasar.</p>
                     <!-- v10: único punto de entrada al test de colocación -->
                     <button id="btn-placement" class="placement-btn" type="button"
                             title="2 aciertos por nivel y subimos: descubrí en qué nivel HSK estás hoy"
@@ -926,7 +926,7 @@
     <script src="pinyin-pro.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/pinyin-pro';document.head.appendChild(s);"></script>
     <script src="config.js?v=20260921a"></script>
     <script src="text-utils.js?v=20260919c"></script>
-    <script src="VoiceRecorder.js?v=20261121a"></script>
+    <script src="VoiceRecorder.js?v=20261217a"></script>
     <script src="voice-evaluator.js?v=20261009a"></script>
     <script src="dict-mini.js?v=20261014a"></script>
     <script src="lessons.js?v=20261216a"></script>
@@ -941,10 +941,10 @@
     <script src="onboarding.js?v=20261201a"></script>
     <script src="stats.js?v=20261120a"></script>
     <script src="audio-tts.js?v=20261122a"></script>
-    <script src="data-embedded.js?v=20261216a"></script>
+    <script src="data-embedded.js?v=20261217a"></script>
     <script src="classics-chengyu.js?v=20261204a"></script>
     <script src="feature-tips.js?v=20261009b"></script>
-    <script src="app.js?v=20261215a"></script>
+    <script src="app.js?v=20261217a"></script>
     <script src="module-sheet.js?v=20261015b"></script>
     <script src="exam-items.js?v=20261216a"></script>
     <script src="exam-practice.js?v=20261216a"></script>
