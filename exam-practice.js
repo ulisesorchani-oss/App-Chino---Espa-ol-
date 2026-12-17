@@ -23,8 +23,12 @@
 //   mientras se responde (es un examen) y al responder se vuelve tocable, con pinyin y
 //   traducción (window.LQ_TEXT de lessons-graduated.js). El historial suma rd: [{ id, s, n }].
 //   Rota los textos: sale primero el que hace más tiempo que no aparece.
-//   HSK 4: sin banco escrito ni «Ordenar»/«Diálogo» (no hay material revisado); los textos v2 traen
-//   sus preguntas ya normalizadas (opción correcta = índice `ok`; V/F con opciones fijas Verdadero/Falso).
+//   Los textos v2 de HSK 4 traen sus preguntas ya normalizadas (opción correcta = índice `ok`; V/F con
+//   opciones fijas Verdadero/Falso).
+//   v277 — HSK 4 y HSK 5 tienen banco escrito propio (exam-items.js) Y lecturas: la tanda mezcla las dos cosas
+//   (MIX_TX): 3 Escuchar + 3 Diálogo + 2 Lectura corta + 3 Ordenar + Completar (9 − preguntas del texto, cerca de
+//   2/3 del banco) + el texto con sus preguntas al final. Siempre 20. En HSK 5 la pregunta y las opciones de
+//   diálogos y lecturas cortas van en chino, con «Ver en español» (como los textos de HSK 5).
 // Es PRÁCTICA, no un examen oficial: no copia ítems de exámenes reales ni
 // predice un puntaje. Misma piel que las lecciones (.lq-pop) y los mismos
 // criterios de escritura/voz por familia (scriptFor / voiceZhFor).
@@ -39,6 +43,7 @@
     const KEEP = 10;
     const N_LISTEN = 6, N_CLOZE = 8, N_ORDER = 6;            // sin banco escrito
     const MIX = { listen: 5, dialogue: 3, cloze: 6, reading: 3, order: 3 }; // con banco (suma 20)
+    const MIX_TX = { listen: 3, dialogue: 3, reading: 2, order: 3 };        // v277: banco + texto (Completar = lo que falta para 20)
     const DECK_KEY = 'ac_order_deck_v1';
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g,
@@ -51,8 +56,8 @@
         { k: 'HSK1', name: 'HSK 1', pick: l => !l.exam && l.hsk === 1 },
         { k: 'HSK2', name: 'HSK 2', pick: l => !l.exam && l.hsk === 2 }, // v274: banco escrito propio (exam-items.js)
         { k: 'HSK3', name: 'HSK 3', pick: l => !l.exam && l.hsk === 3, reads: 3 },
-        { k: 'HSK4', name: 'HSK 4', pick: l => !l.exam && l.hsk === 4, reads: 4 },
-        { k: 'HSK5', name: 'HSK 5', pick: l => !l.exam && l.hsk === 5, reads: 5 },
+        { k: 'HSK4', name: 'HSK 4', pick: l => !l.exam && l.hsk === 4, reads: 4, czBank: 2 / 3 }, // v277: banco + texto
+        { k: 'HSK5', name: 'HSK 5', pick: l => !l.exam && l.hsk === 5, reads: 5, czBank: 2 / 3 },
         // TOCFL B1 (módulo 'TOCFL-B3' en la app): lecturas de readings-tocfl.js
         { k: 'TOCFL-B3', name: 'TOCFL B1', pick: l => l.exam === 'TOCFL' && l.examLvl === 'B1', reads: { exam: 'TOCFL', lvl: 'B1' } }
     ];
@@ -221,8 +226,8 @@
         const all = [];
         P.ls.forEach(l => (l.quiz || []).forEach(q => all.push({ lesson: l.id, q })));
         const bank = clozesOf(P.lv.k).map(q => ({ lesson: 'banco', q }));
-        // con banco: la mitad (para arriba) sale de él; si las lecciones no alcanzan, el banco completa
-        let nb = bank.length ? Math.min(bank.length, Math.ceil(n / 2)) : 0;
+        // con banco: la mitad (para arriba) sale de él (HSK 4 y 5: 2/3, sus lecciones son pocas); si las lecciones no alcanzan, el banco completa
+        let nb = bank.length ? Math.min(bank.length, Math.ceil(n * (P.lv.czBank || 0.5))) : 0;
         const fromLessons = all.length ? spread(fresh(all, n - nb), n - nb, Math.ceil((n - nb) / Math.max(1, P.ls.length)) + 1, a => a.lesson) : [];
         nb = Math.min(bank.length, n - fromLessons.length);
         const picked = fromLessons.concat(shuf(fresh(bank, nb)).slice(0, nb));
@@ -238,16 +243,21 @@
         return (b && Array.isArray(b.dialogues) && Array.isArray(b.readings) && Array.isArray(b.orders)) ? b : null;
     };
     const zhPick = (o, trad) => (trad ? (o.zhT || o.zh) : o.zh);
-    const choices = (q) => shuf(q.opts.map((t, i) => ({ es: t, ok: i === 0 ? 1 : 0 })));
+    // v277: si la pregunta trae chino (HSK 5: q.zh / q.optsZh, alineadas con q.opts), cada opción lleva su chino
+    const choices = (q, trad) => {
+        const zs = q.zh ? ((trad && q.optsZhT) || q.optsZh || []) : null;
+        return shuf(q.opts.map((t, i) => ({ es: t, zh: zs ? (zs[i] || '') : '', ok: i === 0 ? 1 : 0 })));
+    };
+    const qZhOf = (q, trad) => (q.zh ? ((trad && q.zhT) || q.zh) : '');
     function genDialogue(B, trad, n) {
         return shuf(B.dialogues).slice(0, n).map(d => ({
-            type: 'dialogue', id: d.id, q: d.q.es, opts: choices(d.q),
+            type: 'dialogue', id: d.id, q: d.q.es, qzh: qZhOf(d.q, trad), opts: choices(d.q, trad),
             lines: d.lines.map(l => ({ who: l.who, zh: zhPick(l, trad), es: l.es }))
         }));
     }
     function genReading(B, trad, n) {
         return shuf(B.readings).slice(0, n).map(r => ({
-            type: 'reading', id: r.id, zh: zhPick(r, trad), es: r.es, q: r.q.es, opts: choices(r.q)
+            type: 'reading', id: r.id, zh: zhPick(r, trad), es: r.es, q: r.q.es, qzh: qZhOf(r.q, trad), opts: choices(r.q, trad)
         }));
     }
     // ── lecturas con varias preguntas (R9) ──
@@ -299,7 +309,18 @@
         const P = poolOf(k);
         const trad = P.ref ? scriptFor(P.ref) === 'trad' : false;
         const B = bankOf(k);
-        const R = B ? null : pickReading(k);
+        const R = pickReading(k);
+        if (R && B) { // v277 (HSK 4 y 5): banco escrito + un texto con sus preguntas al final
+            const texto = genRText(R, trad), used = new Set();
+            const order = drawOrders(k, B, MIX_TX.order).map(o => makeBankOrder(o, trad)).filter(Boolean);
+            order.forEach(o => used.add(o.es));
+            const deficit = MIX_TX.order - order.length;
+            const nCloze = Math.max(0, 20 - texto.length - MIX_TX.listen - MIX_TX.dialogue - MIX_TX.reading - MIX_TX.order);
+            const listen = genListen(P, trad, MIX_TX.listen + Math.ceil(deficit / 2), used);
+            listen.forEach(i => used.add(i.es));
+            const cloze = genCloze(P, trad, nCloze + Math.floor(deficit / 2), used);
+            return { k, P, trad, rd: R, items: listen.concat(genDialogue(B, trad, MIX_TX.dialogue), cloze, genReading(B, trad, MIX_TX.reading), order, texto) };
+        }
         if (R) {
             const texto = genRText(R, trad);
             const rest = 20 - texto.length, used = new Set();
@@ -460,7 +481,7 @@
             }).join('') +
             '<p class="ex-note">Los ítems se arman con las lecciones y el vocabulario de cada nivel.</p>' +
             (LEVELS.some(lv => readingsOf(lv.k).length)
-                ? '<p class="ex-note">En los niveles con «lecturas» la tanda trae un texto con varias preguntas (nivel aproximado) y, por ahora, no trae «Ordenar».</p>' : ''));
+                ? '<p class="ex-note">En los niveles con «lecturas» la tanda trae un texto con varias preguntas (nivel aproximado). HSK 4 y HSK 5 suman diálogos, lecturas cortas y «Ordenar»; HSK 3 y TOCFL B1 todavía no traen «Ordenar».</p>' : ''));
     }
 
     async function startSession(k, items) {
@@ -477,6 +498,21 @@
         S = Object.assign(sess, { idx: 0, res: new Array(sess.items.length).fill(null), answered: false, retry: !!items, placed: [] });
         window.acScriptRef = S.P.ref;
         renderItem();
+    }
+
+    // pregunta + opciones de Diálogo y Lectura corta; con chino (HSK 5) usa la misma piel que las preguntas del texto
+    function qBlock(it) {
+        if (!it.qzh) {
+            return '<p class="ex-qtext">' + esc(it.q) + '</p>' +
+                '<div class="lq-opts" id="ex-opts">' + it.opts.map((o, i) =>
+                    '<button type="button" class="lq-opt" data-i="' + i + '"><span class="lq-opt-letter">' + 'ABCD'[i] +
+                    '</span><span class="ex-opt-es">' + esc(o.es) + '</span></button>').join('') + '</div>';
+        }
+        return '<div class="rd-q"><div class="rd-q-zh" lang="zh">' + esc(it.qzh) + '</div><div class="rd-q-es hidden" id="rd-q-es">' + esc(it.q) + '</div>' +
+            '<button type="button" class="lq-btn lq-ghost lq-mini" id="ex-rd-es">🇪🇸 Ver en español</button>' +
+            '<div class="lq-opts rd-opts" id="ex-opts">' + it.opts.map((o, i) =>
+                '<button type="button" class="lq-opt rd-opt" data-i="' + i + '"><span class="lq-opt-letter">' + 'ABCD'[i] + '</span><span class="rd-opt-body">' +
+                '<span class="rd-opt-zh" lang="zh">' + esc(o.zh) + '</span><span class="rd-opt-es hidden">' + esc(o.es) + '</span></span></button>').join('') + '</div></div>';
     }
 
     function renderItem() {
@@ -499,17 +535,11 @@
             shell(num, S.res, head + '<p class="ex-q">Escuchá el diálogo y respondé</p>' +
                 '<div class="ex-play"><button class="big" id="ex-play" type="button" aria-label="Escuchar el diálogo">🔊</button>' +
                 '<span class="again">Dos voces, ' + it.lines.length + ' líneas · podés repetir</span></div>' +
-                '<p class="ex-qtext">' + esc(it.q) + '</p>' +
-                '<div class="lq-opts" id="ex-opts">' + it.opts.map((o, i) =>
-                    '<button type="button" class="lq-opt" data-i="' + i + '"><span class="lq-opt-letter">' + 'ABC'[i] +
-                    '</span><span class="ex-opt-es">' + esc(o.es) + '</span></button>').join('') + '</div>' +
+                qBlock(it) +
                 '<div id="ex-fb" class="ex-fbwrap" aria-live="polite"></div>');
         } else if (it.type === 'reading') {
             shell(num, S.res, head + '<div class="ex-text" lang="zh">' + esc(it.zh) + '</div>' +
-                '<p class="ex-qtext">' + esc(it.q) + '</p>' +
-                '<div class="lq-opts" id="ex-opts">' + it.opts.map((o, i) =>
-                    '<button type="button" class="lq-opt" data-i="' + i + '"><span class="lq-opt-letter">' + 'ABC'[i] +
-                    '</span><span class="ex-opt-es">' + esc(o.es) + '</span></button>').join('') + '</div>' +
+                qBlock(it) +
                 '<div id="ex-fb" class="ex-fbwrap" aria-live="polite"></div>');
         } else if (it.type === 'rtext') {
             const zhQ = !!it.qzh;
@@ -533,7 +563,7 @@
             shell(num, S.res, head +
                 '<div class="ex-cz" id="ex-cz">' + esc(parts[0]) + '<span class="lq-blank" id="ex-blank">？</span>' + esc(parts[1] || '') + '</div>' +
                 '<div class="lq-opts" id="ex-opts">' + it.opts.map((o, i) =>
-                    '<button type="button" class="lq-opt" data-i="' + i + '"><span class="lq-opt-letter">' + 'ABC'[i] +
+                    '<button type="button" class="lq-opt" data-i="' + i + '"><span class="lq-opt-letter">' + 'ABCD'[i] +
                     '</span><span class="lq-opt-zh">' + esc(S.trad ? o.t : o.z) + '</span></button>').join('') + '</div>' +
                 '<div id="ex-fb" class="ex-fbwrap" aria-live="polite"></div>');
         } else {
@@ -568,6 +598,10 @@
             b.disabled = true;
             if (bi === right) b.classList.add('is-right'); else if (bi === i) b.classList.add('is-wrong');
         });
+        if ((it.type === 'dialogue' || it.type === 'reading') && it.qzh) { // v277: tras responder, también en español
+            document.querySelectorAll('#rd-q-es, .rd-opt-es').forEach(el => el.classList.remove('hidden'));
+            const eb = $('ex-rd-es'); if (eb) eb.classList.add('hidden');
+        }
         if (it.type === 'listen') {
             stopAudio();
             const py = pinyinOf(it.zh);

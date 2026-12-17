@@ -1,4 +1,5 @@
 const { chromium, LAUNCH, APP_URL, shots } = require('./lib/env');
+const { responderItem } = require('./lib/examen-responder');
 const OUT=shots('practica-lecturas');require('fs').mkdirSync(OUT,{recursive:true});
 const URL=APP_URL;
 async function pixCr(p,el){const buf=await el.screenshot();return p.evaluate(async(b64)=>{const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height).data;const L=(r,g,b)=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)};const cnt=new Map();for(let i=0;i<d.length;i+=4){const k=d[i]+','+d[i+1]+','+d[i+2];cnt.set(k,(cnt.get(k)||0)+1);}const bg=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0][0].split(',').map(Number);const lb=L(...bg);let best=1;for(let i=0;i<d.length;i+=4){const l=L(d[i],d[i+1],d[i+2]);const cr=(Math.max(l,lb)+0.05)/(Math.min(l,lb)+0.05);if(cr>best)best=cr;}return Math.round(best*100)/100;},buf.toString('base64'));}
@@ -7,8 +8,7 @@ async function page(w,th,extra){const ctx=await b.newContext({viewport:{width:w,
  await ctx.addInitScript(([th,extra])=>{if(!sessionStorage.getItem('_i')){sessionStorage.setItem('_i','1');localStorage.setItem('ac_onboarding_done_v2','1');localStorage.setItem('ac_seen_modsheet','1');localStorage.setItem('theme',th);localStorage.setItem('ac_view_v1','entrenar');Object.entries(extra||{}).forEach(([k,v])=>localStorage.setItem(k,v));}},[th,extra]);
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(URL);await p.waitForTimeout(1300);return {ctx,p,errs};}
 const st=(p)=>p.evaluate(()=>{const S=ExamDebug.state();return S?{idx:S.idx,n:S.items.length,type:S.items[S.idx].type,answered:S.answered,res:S.res.slice()}:null;});
-const answer=async(p,mode)=>{const s=await st(p);const r=await p.evaluate(()=>{const S=ExamDebug.state();return S.items[S.idx].opts.findIndex(o=>o.ok);});const nOpt=await p.evaluate(()=>document.querySelectorAll('#ex-opts .lq-opt').length);
- const pick=mode==='right'?r:[...Array(nOpt).keys()].find(x=>x!==r);await p.click(`#ex-opts .lq-opt[data-i="${pick}"]`);await p.waitForTimeout(60);return s;};
+const answer=async(p,mode)=>{const s=await st(p);await responderItem(p,mode);return s;}; // v277: también responde «Ordenar» (HSK 5 mezcla banco + texto)
 const next=async(p)=>{await p.click('#ex-next');await p.waitForTimeout(60);};
 const toType=async(p,type,mode)=>{for(let g=0;g<30;g++){const s=await st(p);if(!s)return false;if(s.type===type)return true;await answer(p,mode||'right');await next(p);}return false;};
 const start=async(p,k)=>{await p.click('#btn-exam-practice');await p.waitForTimeout(300);await p.click(`.ex-lv[data-k="${k}"]`);await p.waitForTimeout(500);};
@@ -26,12 +26,13 @@ const start=async(p,k)=>{await p.click('#btn-exam-practice');await p.waitForTime
     if(it.opts.find(x=>x.ok).es!==d.opts[dok])o.bad.push('correcta '+R.id+q);if(!!it.qzh!==want.zhq)o.bad.push('qzh '+R.id+q);if(want.zhq&&(it.qzh!==(S.trad?d.qZhT:d.qZh)||it.opts.some(x=>!x.zh)))o.bad.push('chino '+R.id+q);if(d.type==='vf'&&it.opts.map(x=>x.es).join()!=='Verdadero,Falso')o.bad.push('V/F fijo '+R.id+q);
     const wrong=it.opts.filter(x=>!x.ok);if(d.type!=='vf'&&wrong.some(x=>!x.whyNot))o.bad.push('whyNot '+R.id+q);if(!it.why)o.bad.push('why '+R.id+q);});
    const es=new Set();let dup=false;S.items.forEach(it=>{if(it.type==='listen'){if(es.has(it.es))dup=true;es.add(it.es);}});if(dup)o.dupEs++;
-   if(S.items.some(it=>it.type==='order'||it.type==='dialogue'||it.type==='reading'))o.bad.push('tipo inesperado');
-   if(S.items.filter(it=>it.type==='listen').length<7)o.bad.push('pocas de escuchar');}
+   if(k==='HSK3'&&S.items.some(it=>it.type==='order'||it.type==='dialogue'||it.type==='reading'))o.bad.push('tipo inesperado');
+   if(k==='HSK3'&&S.items.filter(it=>it.type==='listen').length<7)o.bad.push('pocas de escuchar');
+   if(k==='HSK5'&&['listen','dialogue','reading','order'].map(x=>t[x]||0).join('/')!=='3/3/2/3')o.bad.push('banco HSK5 '+JSON.stringify(t));}
   out[k]=o;}return out;});
  for(const k of ['HSK3','HSK5']){const o=g[k];ok(o.min===20&&o.bad.length===0,'generador '+k+': 20 ítems válidos, un texto con sus preguntas '+JSON.stringify([o.min,o.bad.slice(0,4)]));
   ok(o.consec&&o.dupEs===0,'generador '+k+': las preguntas del texto van juntas al final y en orden; sin escuchar repetidas '+JSON.stringify([o.consec,o.dupEs]));
-  ok(Object.keys(o.sig).join()==='cloze+listen+rtext'&&Object.keys(o.reads).length===(k==='HSK5'?5:4),'generador '+k+': mezcla escuchar+completar+texto (sin ordenar) y salen los 4 textos '+JSON.stringify([o.sig,o.reads]));}
+  ok(Object.keys(o.sig).join()===(k==='HSK5'?'cloze+dialogue+listen+order+reading+rtext':'cloze+listen+rtext')&&Object.keys(o.reads).length===(k==='HSK5'?5:4),'generador '+k+': HSK 3 escuchar+completar+texto (sin ordenar); HSK 5 (v277) suma diálogos, lecturas cortas y «Ordenar» del banco; salen todos los textos '+JSON.stringify([o.sig,o.reads]));}
  // los niveles con banco no cambian y no llevan texto
  const same=await p.evaluate(()=>['TOCFL-Prep','TOCFL-A1','HSK1','HSK2'].map(k=>{let bad=0;for(let i=0;i<50;i++){const S=ExamDebug.build(k);if(S.items.length!==20||S.items.some(it=>it.type==='rtext'))bad++;const t={};S.items.forEach(it=>t[it.type]=(t[it.type]||0)+1);if(['listen','dialogue','cloze','reading','order'].map(x=>t[x]||0).join('/')!=='5/3/6/3/3')bad++;}return bad;}));
  ok(same.every(x=>x===0),'Prep, A1, HSK 1 y HSK 2 (v274) siguen con la mezcla (fix/ordenar-banco: 5/3/6/3/3) y sin texto '+JSON.stringify(same));
@@ -54,7 +55,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  await p.click('#btn-exam-practice');await p.waitForTimeout(300);
  const e=await p.evaluate(()=>({lv:[...document.querySelectorAll('.ex-lv')].map(x=>x.dataset.k+'|'+x.querySelector('.d').textContent),notes:[...document.querySelectorAll('.ex-note')].map(x=>x.textContent),ovf:document.getElementById('ex-body').scrollWidth>document.getElementById('ex-body').clientWidth+1}));
  ok(e.lv.map(x=>x.split('|')[0]).join()==='TOCFL-Prep,TOCFL-A1,HSK1,HSK2,HSK3,HSK4,HSK5,TOCFL-B3'&&/lecturas/.test(e.lv[4])&&/lecturas/.test(e.lv[5])&&/lecturas/.test(e.lv[6])&&/lecturas/.test(e.lv[7])&&!/lecturas/.test(e.lv[2])&&!/lecturas/.test(e.lv[3]),tag+' entrada: 8 niveles (R11: +TOCFL B1; HSK 4; v274: +HSK 2) y los de HSK 3, HSK 4, HSK 5 y B1 anuncian «lecturas» '+JSON.stringify(e.lv));
- ok(e.notes.some(x=>/texto con varias preguntas/.test(x)&&/no trae «Ordenar»/.test(x))&&!e.ovf,tag+' la entrada aclara que esos niveles traen un texto y no «Ordenar»');
+ ok(e.notes.some(x=>/texto con varias preguntas/.test(x)&&/HSK 4 y HSK 5 suman diálogos, lecturas cortas y «Ordenar»/.test(x)&&/HSK 3 y TOCFL B1 todavía no traen «Ordenar»/.test(x))&&!e.ovf,tag+' la entrada aclara que esos niveles traen un texto, que HSK 4 y 5 suman «Ordenar» (v277) y que HSK 3 y B1 todavía no');
  await p.screenshot({path:OUT+`entrada-${w}-${th}.png`});
  await p.click('#ex-close');await p.waitForTimeout(200);
  if(th==='dark'&&w===320){ok(errs.length===0,tag+' sin errores '+errs);await ctx.close();continue;}

@@ -304,6 +304,19 @@ La revisión informativa de Gemini en #166 dejó dos observaciones menores (no b
 - **Lo que mide `tools/check-oraciones-hsk.js`**: vocabulario del nivel, tradicional, opciones, gramática, voseo y el reparto de las tandas.
   **No mide** si una oración suena natural: eso pide una pasada de un hablante nativo o del docente.
 
+## Práctica tipo examen HSK 4 y 5 (v277): el chino no tuvo revisión nativa — `exam-items.js`
+
+- **Qué hay**: HSK 4 y HSK 5 tienen banco escrito propio (por nivel: 12 diálogos, 10 lecturas cortas, 15 oraciones para ordenar y 31 para
+  completar, con 4 opciones como el examen). La tanda los mezcla con el texto largo del nivel (3 escuchar + 3 diálogos + 2 lecturas cortas
+  + 3 ordenar + completar + las preguntas del texto = 20). En HSK 5 la pregunta y las opciones de diálogos y lecturas van en chino, con
+  «Ver en español». Temas de escuela, estudio y vida cotidiana.
+- **De dónde salen**: escritas para la app (no copian exámenes reales). Todo carácter está en el vocabulario HSK 1-4 / 1-5 de la app; el
+  tradicional se pasó con opencc (cn→tw) y se cotejó con el vocabulario. Las oraciones para ordenar aceptan el orden original y las variantes
+  que figuran en `alt`, cada una pensada a mano; puede faltar alguna variante natural.
+- **Lo que mide `tools/check-oraciones-hsk.js`** (y `tests/ordenar-banco.test.js` para las permutaciones): vocabulario del nivel, tradicional,
+  opciones, voseo y el reparto de las tandas. **No mide** si una oración suena natural ni si un orden no listado también es correcto: eso
+  pide una pasada de un hablante nativo o del docente.
+
 ## Diferido (nada de esto está aprobado todavía)
 
 Cada punto empieza con una Fase 1 de solo lectura y el OK del usuario antes de implementar.

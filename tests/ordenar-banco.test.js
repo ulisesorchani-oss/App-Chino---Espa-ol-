@@ -26,7 +26,17 @@ const EXPECT={
  'HSK2':{ // v274: escrita a mano a la par del banco (sin revisión nativa todavía)
   'h2-o1':['我正在看电视','我正在看電視',[],[],'ok'],'h2-o2':['他比我高很多','他比我高很多',[],[],'ok'],'h2-o3':['我的手机跟你的一样','我的手機跟你的一樣',[],[],'ok'],'h2-o4':['天气越来越冷了','天氣越來越冷了',[],[],'ok'],
   'h2-o5':['你去过中国吗','你去過中國嗎',[],[],'ok'],'h2-o6':['我家离学校很近','我家離學校很近',['学校离我家很近'],['學校離我家很近'],'ok'],'h2-o7':['他说汉语说得很好','他說漢語說得很好',[],[],'ok'],'h2-o8':['我们一起去公园玩儿吧','我們一起去公園玩兒吧',[],[],'ok'],
-  'h2-o9':['妈妈让我早点儿回家','媽媽讓我早點兒回家',[],[],'ok'],'h2-o10':['我已经吃过饭了','我已經吃過飯了',[],[],'ok'],'h2-o11':['我没去过北京','我沒去過北京',[],[],'ok'],'h2-o12':['我在等公共汽车','我在等公共汽車',[],[],'ok']}};
+  'h2-o9':['妈妈让我早点儿回家','媽媽讓我早點兒回家',[],[],'ok'],'h2-o10':['我已经吃过饭了','我已經吃過飯了',[],[],'ok'],'h2-o11':['我没去过北京','我沒去過北京',[],[],'ok'],'h2-o12':['我在等公共汽车','我在等公共汽車',[],[],'ok']},
+ 'HSK4':{ // v277: escrita a mano a la par del banco (sin revisión nativa todavía)
+  'h4-o1':['请把这份材料交给校长','請把這份材料交給校長',[],[],'ok'],'h4-o2':['他的汉语说得越来越流利了','他的漢語說得越來越流利了',[],[],'ok'],'h4-o3':['我的自行车被弟弟骑走了','我的自行車被弟弟騎走了',[],[],'ok'],'h4-o4':['这次考试比上次难得多','這次考試比上次難得多',[],[],'ok'],
+  'h4-o5':['我对中国历史特别感兴趣','我對中國歷史特別感興趣',['我特别对中国历史感兴趣'],['我特別對中國歷史感興趣'],'ok'],'h4-o6':['这本书是我去年在北京买的','這本書是我去年在北京買的',['这本书我去年是在北京买的','我去年是在北京买的这本书'],['這本書我去年是在北京買的','我去年是在北京買的這本書'],'ok'],'h4-o7':['这件事连他都不知道','這件事連他都不知道',['连他都不知道这件事'],['連他都不知道這件事'],'ok'],'h4-o8':['学校为学生们准备了一个新教室','學校為學生們準備了一個新教室',[],[],'ok'],
+  'h4-o9':['往前走两百米就到了','往前走兩百米就到了',[],[],'ok'],'h4-o10':['这个消息让大家非常吃惊','這個消息讓大家非常吃驚',[],[],'ok'],'h4-o11':['请你把窗户打开一下','請你把窗戶打開一下',[],[],'ok'],'h4-o12':['他已经把作业写完了','他已經把作業寫完了',['他把作业已经写完了'],['他把作業已經寫完了'],'ok'],
+  'h4-o13':['我们正在讨论下学期的计划','我們正在討論下學期的計劃',[],[],'ok'],'h4-o14':['这件事给我留下了很深的印象','這件事給我留下了很深的印象',[],[],'ok'],'h4-o15':['我差点儿把护照忘在家里','我差點兒把護照忘在家裡',['我把护照差点儿忘在家里'],['我把護照差點兒忘在家裡'],'ok']},
+ 'HSK5':{ // v277: escrita a mano a la par del banco (sin revisión nativa todavía)
+  'h5-o1':['这个办法对解决问题没有任何帮助','這個辦法對解決問題沒有任何幫助',[],[],'ok'],'h5-o2':['他把会议的时间推迟到了下周一','他把會議的時間推遲到了下週一',[],[],'ok'],'h5-o3':['她被这个故事深深地感动了','她被這個故事深深地感動了',['她深深地被这个故事感动了'],['她深深地被這個故事感動了'],'ok'],'h5-o4':['这部电影给观众留下了深刻的印象','這部電影給觀眾留下了深刻的印象',[],[],'ok'],
+  'h5-o5':['你应该把精力放在学习上','你應該把精力放在學習上',[],[],'ok'],'h5-o6':['他的建议受到了大家的欢迎','他的建議受到了大家的歡迎',[],[],'ok'],'h5-o7':['这个问题值得我们认真思考','這個問題值得我們認真思考',[],[],'ok'],'h5-o8':['他从来没有对别人发过脾气','他從來沒有對別人發過脾氣',['他对别人从来没有发过脾气'],['他對別人從來沒有發過脾氣'],'ok'],
+  'h5-o9':['老师要求我们每天写一篇日记','老師要求我們每天寫一篇日記',['老师每天要求我们写一篇日记'],['老師每天要求我們寫一篇日記'],'ok'],'h5-o10':['这家公司的产品主要出口到国外','這家公司的產品主要出口到國外',[],[],'ok'],'h5-o11':['他终于意识到了自己的错误','他終於意識到了自己的錯誤',[],[],'ok'],'h5-o12':['请大家按照顺序排队上车','請大家按照順序排隊上車',[],[],'ok'],
+  'h5-o13':['我对这次比赛的结果非常满意','我對這次比賽的結果非常滿意',[],[],'ok'],'h5-o14':['保护环境是每个人的责任','保護環境是每個人的責任',['环境保护是每个人的责任'],['環境保護是每個人的責任'],'ok'],'h5-o15':['他一直把这位老师当作自己的朋友','他一直把這位老師當作自己的朋友',['他把这位老师一直当作自己的朋友'],['他把這位老師一直當作自己的朋友'],'ok']}};
 const RETIRED=['prep-o1','prep-o6','a1-o1','a1-o6','h1-o1']; // las 5 dudosas: ya no están
 (async()=>{const b=await chromium.launch({...LAUNCH});let fails=0,n=0;const ok=(c,m)=>{n++;if(!c){fails++;console.log('FAIL '+m);}};
 const ctx=await b.newContext({viewport:{width:360,height:740},serviceWorkers:'block'});
@@ -58,7 +68,7 @@ for(const k of Object.keys(EXPECT)){const o=D[k];const want=Object.keys(EXPECT[k
  ok(o.bad.length===0,'datos '+k+': fichas, variantes = permutación de fichas, nivel 100 %, sin lecciones ni repetidas, sin tuteo '+JSON.stringify(o.bad.slice(0,6)));
  ok(o.active===want.filter(i=>EXPECT[k][i][4]==='ok').length&&o.pend===want.filter(i=>EXPECT[k][i][4]==='pend').length,'datos '+k+': activas/pendientes = '+o.active+'/'+o.pend);
  ok(o.n>=9&&o.n<=20,'datos '+k+': banco de 9 a 20 = '+o.n);}
-ok(D['TOCFL-Prep'].active===17&&D['TOCFL-A1'].active===20&&D.HSK1.active===20&&D.HSK2.active===12&&D['TOCFL-Prep'].pend+D['TOCFL-A1'].pend+D.HSK1.pend+D.HSK2.pend===0,'activas: Prep 17, A1 20, HSK 1 20, HSK 2 12 (ninguna pendiente)');
+ok(D['TOCFL-Prep'].active===17&&D['TOCFL-A1'].active===20&&D.HSK1.active===20&&D.HSK2.active===12&&D.HSK4.active===15&&D.HSK5.active===15&&D['TOCFL-Prep'].pend+D['TOCFL-A1'].pend+D.HSK1.pend+D.HSK2.pend+D.HSK4.pend+D.HSK5.pend===0,'activas: Prep 17, A1 20, HSK 1 20, HSK 2 12, HSK 4 15, HSK 5 15 (ninguna pendiente)');
 ok(await p.evaluate((R)=>R.every(id=>!Object.values(EXAM_ITEMS).some(l=>(l.orders||[]).some(o=>o.id===id))),RETIRED),'las 5 dudosas ya no están en el banco');
 
 // ===== B. TODAS las permutaciones: se aceptan el original y las variantes, se rechaza el resto
@@ -72,8 +82,8 @@ const B=await p.evaluate((EXPECT)=>{const perm=(a)=>a.length<=1?[a]:a.flatMap((x
  return res;},EXPECT);
 const bad=B.filter(r=>r.wrongAcc.length||r.missed.length||r.acc!==r.want||r.shownOk||r.accept!==r.want);
 ok(bad.length===0,'permutaciones: en cada oración y escritura se aceptan SOLO el original y las variantes y se rechaza todo lo demás '+JSON.stringify(bad.slice(0,3)));
-const totPerm=B.reduce((s,r)=>s+r.tot,0);ok(B.length===138&&B.every(r=>r.tot>=6),'se probaron las '+totPerm.toLocaleString('es')+' permutaciones de '+B.length+' combinaciones (oración × escritura)');
-ok(B.filter(r=>r.want===2).length===18,'9 oraciones con variante × 2 escrituras aceptan exactamente 2 órdenes');
+const totPerm=B.reduce((s,r)=>s+r.tot,0);ok(B.length===198&&B.every(r=>r.tot>=6),'se probaron las '+totPerm.toLocaleString('es')+' permutaciones de '+B.length+' combinaciones (oración × escritura)');
+ok(B.filter(r=>r.want===2).length===36&&B.filter(r=>r.want===3).length===2,'18 oraciones con una variante × 2 escrituras aceptan exactamente 2 órdenes; h4-o6 (dos variantes) acepta 3');
 
 // ===== C. tandas: banco solo, 3 de «Ordenar», mezcla 5/3/6/3/3, 20 ítems
 const C=await p.evaluate(()=>{const out={};for(const k of ['TOCFL-Prep','TOCFL-A1','HSK1']){localStorage.removeItem('ac_order_deck_v1');const o={bad:[],sig:{},seqs:[],cnt:{}};const act=EXAM_ITEMS[k].orders.filter(x=>x.st==='ok');const actEs=new Set(act.map(x=>x.es));const les=new Set();GRADED_LESSONS.forEach(l=>l.lines.forEach(x=>les.add(x.es)));
