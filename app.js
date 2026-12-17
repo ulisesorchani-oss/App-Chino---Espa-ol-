@@ -739,7 +739,7 @@ const UI_STRINGS = {
     examsTitle: '🎓 EXÁMENES INTERNACIONALES',
     lessonsTitle: '📖 LECCIONES GRADUADAS', classicsTitle: '📜 CLÁSICOS ANTIGUOS',
     srsIdle: 'Repaso inteligente', srsDue: 'Repaso del día', srsOk: 'Repaso · todo al día',
-    inputPlaceholder: 'Escribe la palabra faltante...',
+    inputPlaceholder: 'Escribí la palabra faltante...',
     btnCheck: 'Verificar', btnReveal: 'No la sé, mostrar respuesta', btnKnow: 'Fácil', btnRepeat: 'Otra vez', btnGood: 'Bien', btnPrev: '‹ Anterior',
     // v10 UX: navegación, vistas, sesión, pistas
     navHoy: 'Repasar', navAprender: 'Aprender', navEntrenar: 'Practicar', navYo: 'Ajustes',
@@ -792,7 +792,7 @@ const UI_STRINGS = {
     interOn: '🔀 Práctica intercalada: orden mezclado',
     interOff: '📚 Orden original del módulo',
     toolsGearTitle: 'Herramientas de estudio: 简/繁 · pinyin · tonos · velocidad · voces…',
-    needAnswer: 'Escribe una respuesta antes de verificar.',
+    needAnswer: 'Escribí una respuesta antes de verificar.',
     correctWord: '✅ ¡Correcto! ', validWrong: '❌ Respuestas válidas: ', validReveal: '💡 Respuestas válidas: ',
     modAllDaily: 'Diaria · todas',
     // v9.47: contador de intentos por tarjeta (chip 🎯)
@@ -2311,11 +2311,11 @@ function renderCurrentSentence() {
     if (s.w) {
         input.placeholder = learningChinese
             ? 'Escribí el significado en español...'
-            : 'Escribe en chino (' + charLabel + ')...';
+            : 'Escribí en chino (' + charLabel + ')...';
     } else if (learningChinese) {
-        input.placeholder = 'Escribe en chino (' + charLabel + ')...';
+        input.placeholder = 'Escribí en chino (' + charLabel + ')...';
     } else {
-        input.placeholder = 'Escribe en español (conjugado)... 用西班牙语写';
+        input.placeholder = 'Escribí en español (conjugado)... 用西班牙语写';
     }
 
     // v9.34: ✍️ "respuesta a mano" — visible SOLO cuando la respuesta

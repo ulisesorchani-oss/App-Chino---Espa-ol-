@@ -114,7 +114,7 @@ las ve Ulises antes de tocar código de la app.
 ## Pinyin: lo que `fix/pinyin-correcciones` NO corrige (para el docente)
 
 - **Dudosas, fuera de la tabla (decide el docente):**
-  - **盡可能:** los datos de HSK5 dicen «jìn kěnéng»; pinyin-pro dice «jǐn kěnéng», que es lo estándar. **El error probablemente está en los datos de HSK5.**
+  - **盡可能:** ~~los datos de HSK5 dicen «jìn kěnéng»~~ **Resuelto (dic 2026):** los datos de HSK5 pasan a «jǐn kěnéng», como pinyin-pro.
   - **處在:** «chǔ zài» como en 處在困境, pero 好處在於 y 到處在找 se leen distinto; una entrada por palabra rompería esas frases. Quedan como pinyin-pro.
   - **為人 / 有為 / 為師:** «wéi» en 為人 (conducta), 有為, 為師; pero 為人民 es «wèi rénmín» (una entrada 為人 necesitaría la exclusión «民»).
   - **轉動:** existen «zhuǎndòng» y «zhuàndòng» con sentidos distintos; los datos dicen «zhuǎn», pinyin-pro «zhuàn».
@@ -223,7 +223,7 @@ Los puntos 1-6 salen de `fix/pinyin-correcciones` (#164), el 7-12 de `fix/pinyin
 
 1. **為人 / 有為 / 為師:** ¿«wéi» (conducta, «ser maestro»)? Ojo: 為人民 es «wèi rénmín»; una entrada 為人 necesitaría una exclusión («民»).
 2. **轉動:** ¿«zhuǎndòng» o «zhuàndòng»? Los datos dicen «zhuǎn»; pinyin-pro dice «zhuàn».
-3. **盡可能:** los datos de HSK5 dicen «jìn kěnéng»; pinyin-pro dice «jǐn kěnéng», que es lo estándar. **Probable error en los datos de HSK5.**
+3. **盡可能:** resuelto (dic 2026): los datos de HSK5 pasan a «jǐn kěnéng», como pinyin-pro.
 4. **處在:** «chǔ zài» en 處在困境, pero 好處在於 y 到處在找 se leen distinto (¿se puede decidir por contexto?).
 5. **定為:** «wèi» (por, para) en 一定為你 / 決定為你 / 肯定為你, y «wéi» (como) en 被定為國家公園, 被認定為英雄, 設定為預設. Con la palabra sola no se distingue; hoy sale «wèi» siempre y los «wéi» siguen mal. ¿Hay una regla simple (qué sigue a 為)?
 6. **髮 en TOCFL: «fǎ» frente a «fà».** Hoy TOCFL usa «fǎ» (lista TOCFL y estándar de Taiwán) y HSK «fà»; cambia 理髮, 千鈞一髮 y 銀髮族 en TOCFL. Si el docente prefiere «fà» también en TOCFL, hay que sacar `'髮': 'fǎ'` de `PINYIN_CARACTERES_TRAD.tocfl` y el «lǐ fǎ» de 理发 (los dos tienen mutación en `tests/pinyin-correcciones.test.js`).

@@ -108,9 +108,9 @@ const T = {
     // v9.30 — el análisis se puede CANCELAR (antes el botón quedaba
     // intocable hasta 2 min en la 1.ª descarga del motor → "no funciona
     // como stop"). Ticker de segundos en el hint + cancel con un toque.
-    hintCancelEs: '🧠 Analizando… 正在分析 · toca el botón para cancelar / 點按按鈕取消',
+    hintCancelEs: '🧠 Analizando… 正在分析 · tocá el botón para cancelar / 點按按鈕取消',
     cancelEs: '✋ Análisis cancelado — tocá 🎤 para grabar de nuevo / 已取消，可重新錄音',
-    procSecEs: (s) => '🧠 Analizando… ' + s + ' s 正在分析 · toca para cancelar / 點按取消'
+    procSecEs: (s) => '🧠 Analizando… ' + s + ' s 正在分析 · tocá para cancelar / 點按取消'
 };
 
 /* ============================================================
@@ -798,7 +798,7 @@ const VR = {
         this._setBtn('', 'is-processing');      // spinner CSS (texto vacío)
         this.hint.textContent = !this._veActive() ? T.hintProc
             : (this._targetLang === 'es' ? T.hintProcLocalEs : T.hintProcLocal);
-        this._startProcTicker(this.hint.textContent + ' · toca para cancelar / 點按取消'); // v9.30
+        this._startProcTicker(this.hint.textContent + ' · tocá para cancelar / 點按取消'); // v9.30
 
         // ── v7.6: motor local Whisper WASM (voice-evaluator.js) ──
         // stopAndEvaluate SIEMPRE devuelve el objeto estandarizado
