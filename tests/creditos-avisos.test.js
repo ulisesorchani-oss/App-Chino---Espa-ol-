@@ -81,7 +81,7 @@ ok(bloques.includes(MIT), 'el texto MIT de nar-ran es el proporcionado, palabra 
 ok(MIT.includes('Copyright (c) 2026 nar-ran (Nikol)') && av.includes('Copyright (c) 2026 nar-ran (Nikol)'), 'el titular «Copyright (c) 2026 nar-ran (Nikol)» está en el archivo');
 ok(av.includes('https://github.com/nar-ran/hsk-vocab-es'), 'enlace al proyecto nar-ran/hsk-vocab-es');
 const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/MANIFIESTO.json'), 'utf8'));
-for (const q of ['traducciones ES: HSK1-3 vía nar-ran/hsk-vocab-es (MIT)', 'hanzi/pinyin: HSK1-3 confirmado contra GF0025-2021 vía nar-ran/hsk-vocab-es']) {
+for (const q of ['traducciones ES: HSK1-3 vía nar-ran/hsk-vocab-es (MIT)', 'hanzi/pinyin: HSK1-3 confirmado contra GF0025-2021 vía nar-ran/hsk-vocab-es', 'con unas 70 glosas y alternativas corregidas a mano (dic 2026; ver PR de glosas HSK 1–3)']) {
     ok(String(man.licencias).includes(q) && av.includes(q), 'cita del manifiesto, literal en la fuente y en el archivo: «' + q + '»');
 }
 ok(!/elkmovie|ivankra/i.test(av), 'no se nombran fuentes que el manifiesto no atribuye (elkmovie / ivankra)');

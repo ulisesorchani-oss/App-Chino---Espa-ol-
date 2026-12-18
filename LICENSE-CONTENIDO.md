@@ -19,25 +19,30 @@ Según lo declarado por el titular, es contenido original escrito para la app, s
 |---|---|
 | `lessons-tocfl.js`, `lessons-extra.js`, `lessons-dele.js` | Los textos y datos de las lecciones (mini-dramas, vocabulario y ejercicios). En `lessons-dele.js`, los de `DRAMAS` |
 | `daily-stories.js` | Los diálogos de `DAILY_STORIES` |
-| `exam-items.js` | El banco de ítems (`EXAM_ITEMS`) |
+| `exam-items.js` | El banco de ítems (`EXAM_ITEMS`), incluidos los bancos de HSK 2 a 5 |
 | `minimal-pairs.js` | Los pares mínimos (`MP_DATA`) |
 | `ninos-sonidos.js` | Los textos y datos de `NINOS_SONIDOS` |
 | `lessons-ninos.js` | Las lecciones para niños (`NINOS_LESSONS`) |
 | `readings-pilot.js`, `readings-tocfl.js`, `readings-examen.js` | Las lecturas. `readings-examen.js` se genera desde sus fuentes `tools/lecturas-examen/fuente-hsk4.json` y `tools/lecturas-examen/fuente-hsk5.json`, que también están cubiertas |
+| `conectores-items.js`, `redaccion-consignas.js` | Las fichas de conectores, las oraciones de práctica y las consignas de escritura. Sus cabeceras declaran redacción propia, no copiada de exámenes reales. `redaccion.js` es código de pantalla (MIT) |
 | `lessons.js` | **Solo** `GRADED_LESSONS` (las 10 historias graduadas con sus ítems de práctica). No cubre `LESSONS_DATA` |
-| `data-embedded.js` | **Solo** las oraciones de práctica: `EMBEDDED_SENTENCES` y, en `EMBEDDED_MODULE_DATA`, los módulos de oraciones de Práctica Diaria (`todas`, los temas sueltos, `Saludos`, `Migraciones`, `Supermercado` y las 8 situaciones), `TOCFL`, `DELE-A1-Escolares` y `DELE-A2B1-Escolares`. No cubre el resto del archivo |
+| `data-embedded.js` | **Solo** las oraciones de práctica: `EMBEDDED_SENTENCES` y, en `EMBEDDED_MODULE_DATA`, los módulos de oraciones de Práctica Diaria (`todas`, los temas sueltos, `Saludos`, `Migraciones`, `Supermercado` y las 8 situaciones), `TOCFL`, `DELE-A1-Escolares` y `DELE-A2B1-Escolares`. Y **solo el texto de las glosas y alternativas en español** (4.º y 5.º elemento de cada tupla) de `HSK4` a `HSK9` y de `TOCFL-Prep` a `TOCFL-C`, **excepto** las glosas de TOCFL que coinciden palabra por palabra con la de la misma palabra en `HSK1` a `HSK3` (esas son de nar-ran, MIT). No cubre el chino ni el pinyin de esas tuplas (son de las listas oficiales), las glosas de `HSK1` a `HSK3` ni el resto del archivo |
 | `data/sentences.json`, `data/data/sentences.json`, `data/exams/dele.json`, `data/exams/tocfl.json` | Copias viejas de esas mismas oraciones: siguen el estado de su contenido (cubierto lo cubierto, no cubierto lo no cubierto) |
+| `data/exams/hsk1.json` a `data/exams/hsk5.json` | Oraciones de examen de HSK 1 a 5, versión vieja que la app no carga |
+| `data/hsk4.json` a `data/hsk9.json` | **Solo** los campos `es` y `alts` (glosa y alternativas en español). No cubre `h`, `t` ni `p` (chino y pinyin de la lista oficial) |
 
 ## 3. Generado con asistencia de inteligencia artificial
 
 Parte de este contenido fue generado con asistencia de inteligencia artificial (primero GLM, luego Claude). Se licencia **en la medida en que sea protegible**. Este archivo no afirma titularidad sobre lo que no pueda ser objeto de protección.
 
 - **Práctica Diaria, `TOCFL` y `DELE-*`** (los módulos de oraciones de `data-embedded.js`): generados con asistencia de IA; según el autor, sin copia ni adaptación de ítems de exámenes publicados. Es una declaración del autor, no una garantía. Los niveles son estimaciones, no oficiales.
+- **Bancos y lecciones agregados después** (`conectores-items.js`, `redaccion-consignas.js` y los bancos de `exam-items.js` de HSK 2 a 5) y **`data/exams/hsk1.json` a `hsk5.json`:** generados con asistencia de IA, según el autor.
+- **Glosas en español de `HSK4` a `HSK9` y de `TOCFL-*`** (con la excepción indicada en la sección 2): generadas con asistencia de IA, según el autor. Para `HSK4` a `HSK9`, el autor las había descrito como generadas con IA y auditadas con nar-ran, con autoría compartida. Según `data/MANIFIESTO.json`, unas 126 glosas de HSK 4–5 y unas 857 de HSK 6–9 fueron corregidas a mano (dic 2026).
 - **Pinyin de los clásicos** (`Clasicos-*`): generado con asistencia de IA, según el autor.
 
 ## 4. Archivos que mezclan código y contenido
 
-En los archivos que mezclan código y contenido, el **código** (funciones, lógica y pantallas) va bajo MIT y el **contenido** descrito en la sección 2 va bajo CC BY-SA 4.0. Los textos de interfaz de `app.js` van con el código (MIT). `lessons-graduated.js` es código de pantalla (MIT): no contiene los textos de las lecciones.
+En los archivos que mezclan código y contenido, el **código** (funciones, lógica y pantallas) va bajo MIT y el **contenido** descrito en la sección 2 va bajo CC BY-SA 4.0. Los textos de interfaz de `app.js` van con el código (MIT). `lessons-graduated.js` y `lessons-listen.js` son código de pantalla (MIT): no contienen textos de lecciones.
 
 ## 5. Contenido NO cubierto
 
@@ -51,10 +56,9 @@ Estos contenidos **no** se ofrecen bajo CC BY-SA 4.0 en este archivo:
 | Las traducciones al español de los clásicos (`classics.js` y los módulos `Clasicos-*` de `data-embedded.js`) | No cubierto: procedencia a confirmar |
 | `LESSONS_DATA` de `lessons.js` | Los clásicos chinos de dominio público y entradas sin contenido; no cubierto |
 | `lessons-familia.js` y `tools/lecciones-familia/` | Material del Instituto Guó Fēng, con permiso de uso (no es una licencia) |
-| Las listas oficiales HSK (GF0025-2021) y TOCFL (華語八千詞表 2023) | De terceros: las claves de vocabulario de `EMBEDDED_MODULE_DATA` (`HSK1` a `HSK9`, `TOCFL-Prep` a `TOCFL-C`) y sus tuplas en `data-embedded.js`, además de `pinyin-tocfl.js` y los listados `data/hsk1.json` a `data/hsk9.json` |
+| Las listas oficiales HSK (GF0025-2021) y TOCFL (華語八千詞表 2023) | De terceros: las claves de vocabulario de `EMBEDDED_MODULE_DATA` (`HSK1` a `HSK9`, `TOCFL-Prep` a `TOCFL-C`) y sus tuplas en `data-embedded.js`, además de `pinyin-tocfl.js` y los listados `data/hsk1.json` a `data/hsk9.json` (salvo las glosas en español cubiertas en la sección 2) |
 | `dict-mini.js` | CC-BY-SA 4.0 por su propia cabecera; contenido de terceros (CC-CEDICT) |
-| Las glosas de HSK 1–3 de nar-ran/hsk-vocab-es | Bajo la licencia MIT de ese proyecto (ver `THIRD-PARTY-NOTICES.md`) |
-| Las glosas de HSK 4–9 | Generadas con asistencia de IA y auditoría de nar-ran: autoría compartida |
+| Las glosas de HSK 1–3 de nar-ran/hsk-vocab-es | Bajo la licencia MIT de ese proyecto, con unas 70 correcciones a mano según el manifiesto (ver `THIRD-PARTY-NOTICES.md`) |
 | `icons/` | Reservado (ver sección 6) |
 
 Cualquier otro contenido que no figure en la sección 2 como cubierto **no** se ofrece bajo CC BY-SA 4.0 en este archivo.
