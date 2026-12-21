@@ -18,7 +18,7 @@ C["Clasicos-Chengyu"] = {
  "badge": "chengyu",
  "badgeTxt": "expresiones de cuatro caracteres",
  "badgeCard": "chengyu",
- "meta": "6 temas · 30 chengyu",
+ "meta": "6 temas · 60 chengyu",
  "intro": "Un chengyu es una expresión fija de cuatro caracteres, con una imagen o una historia detrás. Abrí la ficha de cada uno: qué dice al pie de la letra, qué significa y un ejemplo para escuchar. Después practicalos con huecos en Repasar.",
  "zh": "成语",
  "zhT": "成語",
@@ -27,6 +27,10 @@ C["Clasicos-Chengyu"] = {
   {
    "n": "🌿 人生与命运 · La vida y el destino",
    "l": [
+    [
+     "左右为难",
+     "estar en un dilema, sin poder elegir sin perder algo"
+    ],
     [
      "塞翁失马",
      "un revés puede ocultar un beneficio (la frase sigue 焉知非福)"
@@ -46,12 +50,32 @@ C["Clasicos-Chengyu"] = {
     [
      "如愿以偿",
      "conseguir por fin lo que se anhelaba"
+    ],
+    [
+     "一帆风顺",
+     "que todo marche sin tropiezos"
+    ],
+    [
+     "相依为命",
+     "vivir dos personas apoyándose del todo una en la otra"
+    ],
+    [
+     "化险为夷",
+     "salir bien de una situación peligrosa"
+    ],
+    [
+     "走投无路",
+     "quedarse sin salida y sin ninguna opción"
     ]
    ]
   },
   {
    "n": "😮 惊讶与情感 · Sorpresas y emociones",
    "l": [
+    [
+     "一见钟情",
+     "enamorarse de alguien nada más verlo"
+    ],
     [
      "大惊小怪",
      "alarmarse o exagerar por algo sin importancia"
@@ -67,12 +91,32 @@ C["Clasicos-Chengyu"] = {
     [
      "依依不舍",
      "sentir pena al despedirse y querer quedarse"
+    ],
+    [
+     "目瞪口呆",
+     "quedarse pasmado de asombro"
+    ],
+    [
+     "喜出望外",
+     "alegrarse al recibir algo mejor de lo que se esperaba"
+    ],
+    [
+     "哭笑不得",
+     "no saber si reír o llorar ante algo absurdo"
+    ],
+    [
+     "恼羞成怒",
+     "enfurecerse de pura vergüenza al ser descubierto en una falta"
     ]
    ]
   },
   {
    "n": "🤔 学习与努力 · Aprender y esforzarse",
    "l": [
+    [
+     "三心二意",
+     "no tener la mente puesta en una sola cosa; ser indeciso o poco constante"
+    ],
     [
      "囫囵吞枣",
      "asimilar algo de golpe, sin analizarlo ni comprenderlo"
@@ -92,12 +136,32 @@ C["Clasicos-Chengyu"] = {
     [
      "星火燎原",
      "un comienzo pequeño que termina volviéndose enorme"
+    ],
+    [
+     "持之以恒",
+     "perseverar con constancia hasta lograrlo"
+    ],
+    [
+     "举一反三",
+     "deducir varias cosas a partir de una sola"
+    ],
+    [
+     "精益求精",
+     "esforzarse por perfeccionar lo que ya está bien"
+    ],
+    [
+     "愚公移山",
+     "con perseverancia se logra lo que parece imposible"
     ]
    ]
   },
   {
    "n": "⚠️ 警示 · Advertencias",
    "l": [
+    [
+     "自作自受",
+     "sufrir uno mismo las consecuencias de lo que hizo"
+    ],
     [
      "缘木求鱼",
      "intentar lograr algo con un método que no puede funcionar"
@@ -113,12 +177,32 @@ C["Clasicos-Chengyu"] = {
     [
      "小心翼翼",
      "actuar con extrema cautela y atención"
+    ],
+    [
+     "守株待兔",
+     "esperar a que la suerte se repita en vez de esforzarse"
+    ],
+    [
+     "刻舟求剑",
+     "aferrarse a lo que ya cambió y actuar con rigidez"
+    ],
+    [
+     "画蛇添足",
+     "echar a perder algo por agregarle de más"
+    ],
+    [
+     "亡羊补牢",
+     "tomar medidas aunque sea tarde para evitar males mayores"
     ]
    ]
   },
   {
    "n": "🗣️ 说话与看法 · Hablar y opinar",
    "l": [
+    [
+     "开门见山",
+     "ir directo al grano, sin rodeos"
+    ],
     [
      "胡说八道",
      "hablar sin fundamento, soltar tonterías"
@@ -138,12 +222,32 @@ C["Clasicos-Chengyu"] = {
     [
      "一本正经",
      "con aire muy serio y formal (a veces con ironía)"
+    ],
+    [
+     "自相矛盾",
+     "decir o hacer cosas que se contradicen entre sí"
+    ],
+    [
+     "异口同声",
+     "decir todos lo mismo al mismo tiempo"
+    ],
+    [
+     "众所周知",
+     "como es de conocimiento general"
+    ],
+    [
+     "滔滔不绝",
+     "hablar sin parar y con fluidez"
     ]
    ]
   },
   {
    "n": "👀 描写人与事 · Describir personas y cosas",
    "l": [
+    [
+     "人山人海",
+     "una multitud enorme"
+    ],
     [
      "独一无二",
      "irrepetible: no existe otro igual"
@@ -171,15 +275,47 @@ C["Clasicos-Chengyu"] = {
     [
      "狼吞虎咽",
      "comer a toda prisa y con ansia"
+    ],
+    [
+     "鹤立鸡群",
+     "destacar claramente entre los demás"
+    ],
+    [
+     "津津有味",
+     "hacer algo con mucho gusto e interés"
+    ],
+    [
+     "络绎不绝",
+     "gente que llega sin parar, uno detrás de otro"
+    ],
+    [
+     "风和日丽",
+     "un día de tiempo agradable, soleado y templado"
     ]
    ]
   }
  ]
 };
-T.line["Clasicos-Chengyu"] = ["塞翁失馬","順其自然","雪上加霜","力不從心","如願以償","大驚小怪","不翼而飛","迫不及待","依依不捨","囫圇吞棗","廢寢忘食","全心全意","輕而易舉","星火燎原","緣木求魚","亦步亦趨","對牛彈琴","小心翼翼","胡說八道","一針見血","不以為然","理直氣壯","一本正經","獨一無二","與眾不同","彬彬有禮","沉魚落雁","亂七八糟","成千上萬","狼吞虎嚥"];
+T.line["Clasicos-Chengyu"] = ["左右為難","塞翁失馬","順其自然","雪上加霜","力不從心","如願以償","一帆風順","相依為命","化險為夷","走投無路","一見鍾情","大驚小怪","不翼而飛","迫不及待","依依不捨","目瞪口呆","喜出望外","哭笑不得","惱羞成怒","三心二意","囫圇吞棗","廢寢忘食","全心全意","輕而易舉","星火燎原","持之以恆","舉一反三","精益求精","愚公移山","自作自受","緣木求魚","亦步亦趨","對牛彈琴","小心翼翼","守株待兔","刻舟求劍","畫蛇添足","亡羊補牢","開門見山","胡說八道","一針見血","不以為然","理直氣壯","一本正經","自相矛盾","異口同聲","眾所周知","滔滔不絕","人山人海","獨一無二","與眾不同","彬彬有禮","沉魚落雁","亂七八糟","成千上萬","狼吞虎嚥","鶴立雞群","津津有味","絡繹不絕","風和日麗"];
 T.label["Clasicos-Chengyu"] = ["🌿 人生與命運 · La vida y el destino","😮 驚訝與情感 · Sorpresas y emociones","🤔 學習與努力 · Aprender y esforzarse","⚠️ 警示 · Advertencias","🗣️ 說話與看法 · Hablar y opinar","👀 描寫人與事 · Describir personas y cosas"];
 window.CLASSIC_FICHA = window.CLASSIC_FICHA || {};
 window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
+ {
+  "py": "zuǒ yòu wéi nán",
+  "nivel": "aprox",
+  "literal": "difícil por la izquierda y difícil por la derecha",
+  "significado": "estar en un dilema, sin poder elegir sin perder algo",
+  "origen": null,
+  "equivalente": "estar entre la espada y la pared",
+  "ej": {
+   "zh": "两份工作都很好，他不知道选哪一份，真是左右为难。",
+   "zhT": "兩份工作都很好，他不知道選哪一份，真是左右為難。",
+   "py": "liǎng fèn gōng zuò dōu hěn hǎo ， tā bù zhī dào xuǎn nǎ yí fèn ， zhēn shì zuǒ yòu wéi nán 。",
+   "es": "Los dos empleos eran buenos y no sabía cuál elegir: estaba en un dilema."
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
  {
   "py": "sài wēng shī mǎ",
   "nivel": "aprox",
@@ -261,6 +397,86 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "revision": "pendiente"
  },
  {
+  "py": "yì fān fēng shùn",
+  "nivel": "HSK 9",
+  "literal": "una vela y viento favorable",
+  "significado": "que todo marche sin tropiezos",
+  "origen": null,
+  "equivalente": "viento en popa",
+  "ej": {
+   "zh": "祝你们的新生意一帆风顺！",
+   "zhT": "祝你們的新生意一帆風順！",
+   "py": "zhù nǐ men de xīn shēng yì yì fān fēng shùn ！",
+   "es": "¡Que el nuevo negocio les vaya viento en popa!"
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xiāng yī wéi mìng",
+  "nivel": "HSK 9",
+  "literal": "depender el uno del otro para vivir",
+  "significado": "vivir dos personas apoyándose del todo una en la otra",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "奶奶和孙子相依为命，生活很不容易。",
+   "zhT": "奶奶和孫子相依為命，生活很不容易。",
+   "py": "nǎi nai hé sūn zi xiāng yī wéi mìng ， shēng huó hěn bù róng yì 。",
+   "es": "La abuela y su nieto dependen el uno del otro, y la vida no es fácil."
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "huà xiǎn wéi yí",
+  "nivel": "HSK 7",
+  "literal": "convertir el peligro en terreno llano",
+  "significado": "salir bien de una situación peligrosa",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他们遇到了危险，但最后化险为夷。",
+   "zhT": "他們遇到了危險，但最後化險為夷。",
+   "py": "tā men yù dào le wēi xiǎn ， dàn zuì hòu huà xiǎn wéi yí 。",
+   "es": "Se vieron en peligro, pero al final salieron airosos."
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "zǒu tóu wú lù",
+  "nivel": "HSK 9",
+  "literal": "caminar y no tener camino",
+  "significado": "quedarse sin salida y sin ninguna opción",
+  "origen": null,
+  "equivalente": "estar contra las cuerdas",
+  "ej": {
+   "zh": "公司破产后，他走投无路，只好回老家。",
+   "zhT": "公司破產後，他走投無路，只好回老家。",
+   "py": "gōng sī pò chǎn hòu ， tā zǒu tóu wú lù ， zhǐ hǎo huí lǎo jiā 。",
+   "es": "Tras la quiebra de la empresa, se quedó sin salida y tuvo que volver a su pueblo."
+  },
+  "tema": 1,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yí jiàn zhōng qíng",
+  "nivel": "aprox",
+  "literal": "verse una vez y enamorarse",
+  "significado": "enamorarse de alguien nada más verlo",
+  "origen": null,
+  "equivalente": "amor a primera vista",
+  "ej": {
+   "zh": "他们在朋友的婚礼上一见钟情。",
+   "zhT": "他們在朋友的婚禮上一見鍾情。",
+   "py": "tā men zài péng you de hūn lǐ shàng yí jiàn zhōng qíng 。",
+   "es": "Se enamoraron a primera vista en la boda de un amigo."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
   "py": "dà jīng xiǎo guài",
   "nivel": "HSK 7",
   "literal": "sobresaltarse mucho, extrañarse por poco",
@@ -322,6 +538,86 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "es": "Al irse, miró a sus viejos compañeros sin querer separarse."
   },
   "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "mù dèng kǒu dāi",
+  "nivel": "HSK 8",
+  "literal": "ojos fijos y boca abierta",
+  "significado": "quedarse pasmado de asombro",
+  "origen": null,
+  "equivalente": "quedarse con la boca abierta",
+  "ej": {
+   "zh": "看到那么多礼物，孩子们都目瞪口呆。",
+   "zhT": "看到那麼多禮物，孩子們都目瞪口呆。",
+   "py": "kàn dào nà me duō lǐ wù ， hái zi men dōu mù dèng kǒu dāi 。",
+   "es": "Al ver tantos regalos, los niños se quedaron con la boca abierta."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "xǐ chū wàng wài",
+  "nivel": "HSK 9",
+  "literal": "la alegría sale más allá de lo esperado",
+  "significado": "alegrarse al recibir algo mejor de lo que se esperaba",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "收到录取通知书，她喜出望外。",
+   "zhT": "收到錄取通知書，她喜出望外。",
+   "py": "shōu dào lù qǔ tōng zhī shū ， tā xǐ chū wàng wài 。",
+   "es": "Al recibir la carta de admisión, se llevó una alegría inesperada."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "kū xiào bù dé",
+  "nivel": "HSK 8",
+  "literal": "no poder ni llorar ni reír",
+  "significado": "no saber si reír o llorar ante algo absurdo",
+  "origen": null,
+  "equivalente": "no saber si reír o llorar",
+  "ej": {
+   "zh": "妹妹把盐当成糖放进了咖啡里，大家都哭笑不得。",
+   "zhT": "妹妹把鹽當成糖放進了咖啡裡，大家都哭笑不得。",
+   "py": "mèi mei bǎ yán dàng chéng táng fàng jìn le kā fēi lǐ ， dà jiā dōu kū xiào bù dé 。",
+   "es": "La hermana menor puso sal en el café creyendo que era azúcar, y nadie sabía si reír o llorar."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "nǎo xiū chéng nù",
+  "nivel": "HSK 8",
+  "literal": "la vergüenza se vuelve rabia",
+  "significado": "enfurecerse de pura vergüenza al ser descubierto en una falta",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "被大家发现了错误，他恼羞成怒，大声吵了起来。",
+   "zhT": "被大家發現了錯誤，他惱羞成怒，大聲吵了起來。",
+   "py": "bèi dà jiā fā xiàn le cuò wù ， tā nǎo xiū chéng nù ， dà shēng chǎo le qǐ lái 。",
+   "es": "Cuando todos notaron su error, se enfureció de pura vergüenza y empezó a gritar."
+  },
+  "tema": 2,
+  "revision": "pendiente"
+ },
+ {
+  "py": "sān xīn èr yì",
+  "nivel": "aprox",
+  "literal": "tres corazones y dos ideas",
+  "significado": "no tener la mente puesta en una sola cosa; ser indeciso o poco constante",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "他做事三心二意，所以什么都做不好。",
+   "zhT": "他做事三心二意，所以什麼都做不好。",
+   "py": "tā zuò shì sān xīn èr yì ， suǒ yǐ shén me dōu zuò bù hǎo 。",
+   "es": "Trabaja sin poner el corazón en nada, y por eso nada le sale bien."
+  },
+  "tema": 3,
   "revision": "pendiente"
  },
  {
@@ -405,6 +701,86 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
   "revision": "pendiente"
  },
  {
+  "py": "chí zhī yǐ héng",
+  "nivel": "HSK 7",
+  "literal": "sostenerlo con constancia",
+  "significado": "perseverar con constancia hasta lograrlo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "学外语只要持之以恒，一定会进步。",
+   "zhT": "學外語只要持之以恆，一定會進步。",
+   "py": "xué wài yǔ zhǐ yào chí zhī yǐ héng ， yí dìng huì jìn bù 。",
+   "es": "Para aprender un idioma solo hay que ser constante: seguro vas a mejorar."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "jǔ yī fǎn sān",
+  "nivel": "HSK 8",
+  "literal": "levantar una y volver con tres",
+  "significado": "deducir varias cosas a partir de una sola",
+  "origen": "Viene de los Analectas (Lunyu, capítulo «Shu er»): Confucio dice que, si al mostrarle una esquina el alumno no deduce las otras tres, no repite la lección.",
+  "equivalente": "a partir de una cosa, entender muchas",
+  "ej": {
+   "zh": "这位老师教得好，学生们都能举一反三。",
+   "zhT": "這位老師教得好，學生們都能舉一反三。",
+   "py": "zhè wèi lǎo shī jiào de hǎo ， xué shēng men dōu néng jǔ yī fǎn sān 。",
+   "es": "La profesora enseña tan bien que los alumnos deducen mucho a partir de un ejemplo."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "jīng yì qiú jīng",
+  "nivel": "HSK 8",
+  "literal": "lo bueno, buscar lo mejor",
+  "significado": "esforzarse por perfeccionar lo que ya está bien",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "这位师傅的木工活已经很好了，可他还是精益求精。",
+   "zhT": "這位師傅的木工活已經很好了，可他還是精益求精。",
+   "py": "zhè wèi shī fu de mù gōng huó yǐ jīng hěn hǎo le ， kě tā hái shi jīng yì qiú jīng 。",
+   "es": "El carpintero ya trabajaba muy bien, pero aun así seguía buscando la perfección."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yú gōng yí shān",
+  "nivel": "HSK 9",
+  "literal": "el viejo necio mueve la montaña",
+  "significado": "con perseverancia se logra lo que parece imposible",
+  "origen": "Viene del Liezi (capítulo «Tang wen»): un anciano quiere allanar dos montañas que le tapan la casa y dice que sus hijos y nietos seguirán la tarea; conmovidos por su constancia, los dioses terminan por mover las montañas.",
+  "equivalente": null,
+  "ej": {
+   "zh": "他每天跑步，像愚公移山一样，慢慢地瘦了二十斤。",
+   "zhT": "他每天跑步，像愚公移山一樣，慢慢地瘦了二十斤。",
+   "py": "tā měi tiān pǎo bù ， xiàng yú gōng yí shān yí yàng ， màn màn de shòu le èr shí jīn 。",
+   "es": "Corre todos los días como quien mueve montañas y, de a poco, bajó diez kilos."
+  },
+  "tema": 3,
+  "revision": "pendiente"
+ },
+ {
+  "py": "zì zuò zì shòu",
+  "nivel": "aprox",
+  "literal": "uno lo hace, uno lo sufre",
+  "significado": "sufrir uno mismo las consecuencias de lo que hizo",
+  "origen": null,
+  "equivalente": "quien siembra vientos recoge tempestades",
+  "ej": {
+   "zh": "他总是熬夜，现在生病了，真是自作自受。",
+   "zhT": "他總是熬夜，現在生病了，真是自作自受。",
+   "py": "tā zǒng shì áo yè ， xiàn zài shēng bìng le ， zhēn shì zì zuò zì shòu 。",
+   "es": "Siempre se acuesta tarde y ahora está enfermo: se lo buscó."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
   "py": "yuán mù qiú yú",
   "nivel": "aprox",
   "literal": "trepar a un árbol para buscar peces",
@@ -466,6 +842,86 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "es": "Caminó sobre el hielo con muchísimo cuidado."
   },
   "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "shǒu zhū dài tù",
+  "nivel": "HSK 9",
+  "literal": "guardar el tocón esperando una liebre",
+  "significado": "esperar a que la suerte se repita en vez de esforzarse",
+  "origen": "Viene del Hanfeizi (capítulo «Wudu»): un labrador ve cómo una liebre choca contra un tocón y muere; deja el arado y se queda junto al tocón esperando otra, y todo el reino se ríe de él.",
+  "equivalente": "esperar sentado a que caiga del cielo",
+  "ej": {
+   "zh": "不去找工作，只在家里等机会，那就是守株待兔。",
+   "zhT": "不去找工作，只在家裡等機會，那就是守株待兔。",
+   "py": "bú qù zhǎo gōng zuò ， zhī zài jiā lǐ děng jī huì ， nà jiù shì shǒu zhū dài tù 。",
+   "es": "No buscar trabajo y quedarse en casa es esperar la suerte sentado."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "kè zhōu qiú jiàn",
+  "nivel": "HSK 8",
+  "literal": "marcar el barco para buscar la espada",
+  "significado": "aferrarse a lo que ya cambió y actuar con rigidez",
+  "origen": "Viene del Lüshi chunqiu (capítulo «Cha jin»): a un hombre se le cae la espada al río desde la barca, hace una marca en el borde y, cuando la barca llega, se zambulle donde está la marca: la barca avanzó, la espada no.",
+  "equivalente": null,
+  "ej": {
+   "zh": "世界变化这么快，还用老办法，就是刻舟求剑。",
+   "zhT": "世界變化這麼快，還用老辦法，就是刻舟求劍。",
+   "py": "shì jiè biàn huà zhè me kuài ， hái yòng lǎo bàn fǎ ， jiù shì kè zhōu qiú jiàn 。",
+   "es": "Con un mundo que cambia tan rápido, seguir con los métodos viejos es aferrarse a lo pasado."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "huà shé tiān zú",
+  "nivel": "HSK 7",
+  "literal": "dibujar la serpiente y añadirle patas",
+  "significado": "echar a perder algo por agregarle de más",
+  "origen": "Viene de un relato de los Zhanguo ce (Registro de los Reinos Combatientes): en una apuesta para ver quién dibujaba antes una serpiente, el primero en terminar le pintó patas por sobrarle tiempo y perdió el premio.",
+  "equivalente": "pasarse de rosca",
+  "ej": {
+   "zh": "这篇文章已经很好了，再加一段就是画蛇添足。",
+   "zhT": "這篇文章已經很好了，再加一段就是畫蛇添足。",
+   "py": "zhè piān wén zhāng yǐ jīng hěn hǎo le ， zài jiā yí duàn jiù shì huà shé tiān zú 。",
+   "es": "El artículo ya está muy bien: ponerle un párrafo más sería pasarse de rosca."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "wáng yáng bǔ láo",
+  "nivel": "HSK 9",
+  "literal": "perdida la oveja, arreglar el corral",
+  "significado": "tomar medidas aunque sea tarde para evitar males mayores",
+  "origen": "Viene de los Zhanguo ce (Registro de los Reinos Combatientes): un consejero le dice al rey de Chu que, aunque ya se hayan perdido ovejas, todavía no es tarde para arreglar el corral.",
+  "equivalente": "más vale tarde que nunca",
+  "ej": {
+   "zh": "出了事故以后，公司马上检查所有机器，这是亡羊补牢。",
+   "zhT": "出了事故以後，公司馬上檢查所有機器，這是亡羊補牢。",
+   "py": "chū liǎo shì gù yǐ hòu ， gōng sī mǎ shàng jiǎn chá suǒ yǒu jī qì ， zhè shì wáng yáng bǔ láo 。",
+   "es": "Después del accidente, la empresa revisó enseguida todas las máquinas: más vale tarde que nunca."
+  },
+  "tema": 4,
+  "revision": "pendiente"
+ },
+ {
+  "py": "kāi mén jiàn shān",
+  "nivel": "aprox",
+  "literal": "abrir la puerta y ver la montaña",
+  "significado": "ir directo al grano, sin rodeos",
+  "origen": null,
+  "equivalente": "ir al grano",
+  "ej": {
+   "zh": "我开门见山，直接说：这个方案我不同意。",
+   "zhT": "我開門見山，直接說：這個方案我不同意。",
+   "py": "wǒ kāi mén jiàn shān ， zhí jiē shuō ： zhè ge fāng àn wǒ bù tóng yì 。",
+   "es": "Voy a ir directo al grano: no estoy de acuerdo con este plan."
+  },
+  "tema": 5,
   "revision": "pendiente"
  },
  {
@@ -546,6 +1002,86 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "es": "Dijo con toda seriedad que era un extraterrestre, y todos se rieron."
   },
   "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "zì xiāng máo dùn",
+  "nivel": "HSK 9",
+  "literal": "la lanza y el escudo se contradicen",
+  "significado": "decir o hacer cosas que se contradicen entre sí",
+  "origen": "Viene del Hanfeizi (capítulo «Nanshi»): un vendedor de lanzas y escudos alaba su escudo como imposible de perforar y su lanza como capaz de perforarlo todo; alguien le pregunta qué pasaría con su lanza contra su escudo, y no puede responder.",
+  "equivalente": null,
+  "ej": {
+   "zh": "他一会儿说要去，一会儿说不去，说话自相矛盾。",
+   "zhT": "他一會兒說要去，一會兒說不去，說話自相矛盾。",
+   "py": "tā yí huì er shuō yào qù ， yí huì er shuō bú qù ， shuō huà zì xiāng máo dùn 。",
+   "es": "Dice que va y enseguida que no va: se contradice a sí mismo."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "yì kǒu tóng shēng",
+  "nivel": "HSK 9",
+  "literal": "bocas distintas, una misma voz",
+  "significado": "decir todos lo mismo al mismo tiempo",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "老师问谁想去公园，学生们异口同声地说想去。",
+   "zhT": "老師問誰想去公園，學生們異口同聲地說想去。",
+   "py": "lǎo shī wèn shuí xiǎng qù gōng yuán ， xué shēng men yì kǒu tóng shēng de shuō xiǎng qù 。",
+   "es": "La maestra preguntó quién quería ir al parque y los alumnos respondieron a coro que sí."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "zhòng suǒ zhōu zhī",
+  "nivel": "HSK 9",
+  "literal": "lo que todos saben",
+  "significado": "como es de conocimiento general",
+  "origen": null,
+  "equivalente": "como todo el mundo sabe",
+  "ej": {
+   "zh": "众所周知，多喝水对身体好。",
+   "zhT": "眾所周知，多喝水對身體好。",
+   "py": "zhòng suǒ zhōu zhī ， duō hē shuǐ duì shēn tǐ hǎo 。",
+   "es": "Como todo el mundo sabe, beber mucha agua es bueno para la salud."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "tāo tāo bù jué",
+  "nivel": "HSK 9",
+  "literal": "como las olas, sin cortarse",
+  "significado": "hablar sin parar y con fluidez",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "一说起足球，他就滔滔不绝。",
+   "zhT": "一說起足球，他就滔滔不絕。",
+   "py": "yì shuō qǐ zú qiú ， tā jiù tāo tāo bù jué 。",
+   "es": "En cuanto se habla de fútbol, él no para de hablar."
+  },
+  "tema": 5,
+  "revision": "pendiente"
+ },
+ {
+  "py": "rén shān rén hǎi",
+  "nivel": "aprox",
+  "literal": "montañas de gente, mares de gente",
+  "significado": "una multitud enorme",
+  "origen": null,
+  "equivalente": "un mar de gente",
+  "ej": {
+   "zh": "节日那天，广场上人山人海。",
+   "zhT": "節日那天，廣場上人山人海。",
+   "py": "jié rì nà tiān ， guǎng chǎng shàng rén shān rén hǎi 。",
+   "es": "En la plaza, el día de la fiesta, había un mar de gente."
+  },
+  "tema": 6,
   "revision": "pendiente"
  },
  {
@@ -656,6 +1192,70 @@ window.CLASSIC_FICHA["Clasicos-Chengyu"] = [
    "zhT": "他餓壞了，狼吞虎嚥地吃了三碗飯。",
    "py": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。",
    "es": "Estaba muerto de hambre y se comió tres tazones de arroz como un desaforado."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "hè lì jī qún",
+  "nivel": "HSK 7",
+  "literal": "una grulla entre las gallinas",
+  "significado": "destacar claramente entre los demás",
+  "origen": null,
+  "equivalente": "destacar entre la multitud",
+  "ej": {
+   "zh": "他个子很高，站在孩子们中间，真是鹤立鸡群。",
+   "zhT": "他個子很高，站在孩子們中間，真是鶴立雞群。",
+   "py": "tā gè zi hěn gāo ， zhàn zài hái zi men zhōng jiān ， zhēn shì hè lì jī qún 。",
+   "es": "Es tan alto que, entre los niños, destaca sobre todos."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "jīn jīn yǒu wèi",
+  "nivel": "HSK 8",
+  "literal": "con sabor y con gusto",
+  "significado": "hacer algo con mucho gusto e interés",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "她吃得津津有味，一碗饭很快就没了。",
+   "zhT": "她吃得津津有味，一碗飯很快就沒了。",
+   "py": "tā chī de jīn jīn yǒu wèi ， yì wǎn fàn hěn kuài jiù méi le 。",
+   "es": "Comía con muchísimo gusto, y el plato de arroz se acabó enseguida."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "luò yì bù jué",
+  "nivel": "HSK 8",
+  "literal": "uno tras otro, sin cortarse",
+  "significado": "gente que llega sin parar, uno detrás de otro",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "节日期间，来参观的游客络绎不绝。",
+   "zhT": "節日期間，來參觀的遊客絡繹不絕。",
+   "py": "jié rì qī jiān ， lái cān guān de yóu kè luò yì bù jué 。",
+   "es": "Durante la fiesta, los turistas llegaban uno tras otro, sin parar."
+  },
+  "tema": 6,
+  "revision": "pendiente"
+ },
+ {
+  "py": "fēng hé rì lì",
+  "nivel": "HSK 7",
+  "literal": "viento suave y sol brillante",
+  "significado": "un día de tiempo agradable, soleado y templado",
+  "origen": null,
+  "equivalente": null,
+  "ej": {
+   "zh": "今天风和日丽，我们去公园野餐吧。",
+   "zhT": "今天風和日麗，我們去公園野餐吧。",
+   "py": "jīn tiān fēng hé rì lì ， wǒ men qù gōng yuán yě cān ba 。",
+   "es": "Hoy hace un día espléndido: vamos a hacer un picnic al parque."
   },
   "tema": 6,
   "revision": "pendiente"
@@ -1236,6 +1836,576 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
   "chinese_trad_answer": "狼吞虎嚥",
   "pinyin": "tā è huài le ， láng tūn hǔ yàn de chī le sān wǎn fàn 。",
   "id": "chengyu_30"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Los dos empleos eran buenos y no sabía cuál elegir: estaba en un dilema.",
+  "spanish_cloze": "Los dos empleos eran buenos y no sabía cuál elegir: ___.",
+  "spanish_answer": "estaba en un dilema",
+  "spanish_alternatives": [
+   "estaba entre la espada y la pared",
+   "no sabía qué hacer"
+  ],
+  "chinese_simp_full": "两份工作都很好，他不知道选哪一份，真是左右为难。",
+  "chinese_simp_cloze": "两份工作都很好，他不知道选哪一份，真是___。",
+  "chinese_simp_answer": "左右为难",
+  "chinese_trad_full": "兩份工作都很好，他不知道選哪一份，真是左右為難。",
+  "chinese_trad_cloze": "兩份工作都很好，他不知道選哪一份，真是___。",
+  "chinese_trad_answer": "左右為難",
+  "pinyin": "liǎng fèn gōng zuò dōu hěn hǎo ， tā bù zhī dào xuǎn nǎ yí fèn ， zhēn shì zuǒ yòu wéi nán 。",
+  "id": "chengyu_31"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "¡Que el nuevo negocio les vaya viento en popa!",
+  "spanish_cloze": "¡Que el nuevo negocio les vaya ___!",
+  "spanish_answer": "viento en popa",
+  "spanish_alternatives": [
+   "sin ningún tropiezo",
+   "sobre ruedas"
+  ],
+  "chinese_simp_full": "祝你们的新生意一帆风顺！",
+  "chinese_simp_cloze": "祝你们的新生意___！",
+  "chinese_simp_answer": "一帆风顺",
+  "chinese_trad_full": "祝你們的新生意一帆風順！",
+  "chinese_trad_cloze": "祝你們的新生意___！",
+  "chinese_trad_answer": "一帆風順",
+  "pinyin": "zhù nǐ men de xīn shēng yì yì fān fēng shùn ！",
+  "id": "chengyu_32"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "La abuela y su nieto dependen el uno del otro, y la vida no es fácil.",
+  "spanish_cloze": "La abuela y su nieto ___, y la vida no es fácil.",
+  "spanish_answer": "dependen el uno del otro",
+  "spanish_alternatives": [
+   "se tienen solo el uno al otro",
+   "viven el uno para el otro"
+  ],
+  "chinese_simp_full": "奶奶和孙子相依为命，生活很不容易。",
+  "chinese_simp_cloze": "奶奶和孙子___，生活很不容易。",
+  "chinese_simp_answer": "相依为命",
+  "chinese_trad_full": "奶奶和孫子相依為命，生活很不容易。",
+  "chinese_trad_cloze": "奶奶和孫子___，生活很不容易。",
+  "chinese_trad_answer": "相依為命",
+  "pinyin": "nǎi nai hé sūn zi xiāng yī wéi mìng ， shēng huó hěn bù róng yì 。",
+  "id": "chengyu_33"
+ },
+ {
+  "level": 7,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Se vieron en peligro, pero al final salieron airosos.",
+  "spanish_cloze": "Se vieron en peligro, pero al final ___.",
+  "spanish_answer": "salieron airosos",
+  "spanish_alternatives": [
+   "salieron bien parados",
+   "lo superaron sin daño"
+  ],
+  "chinese_simp_full": "他们遇到了危险，但最后化险为夷。",
+  "chinese_simp_cloze": "他们遇到了危险，但最后___。",
+  "chinese_simp_answer": "化险为夷",
+  "chinese_trad_full": "他們遇到了危險，但最後化險為夷。",
+  "chinese_trad_cloze": "他們遇到了危險，但最後___。",
+  "chinese_trad_answer": "化險為夷",
+  "pinyin": "tā men yù dào le wēi xiǎn ， dàn zuì hòu huà xiǎn wéi yí 。",
+  "id": "chengyu_34"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Tras la quiebra de la empresa, se quedó sin salida y tuvo que volver a su pueblo.",
+  "spanish_cloze": "Tras la quiebra de la empresa, ___ y tuvo que volver a su pueblo.",
+  "spanish_answer": "se quedó sin salida",
+  "spanish_alternatives": [
+   "no tenía adónde ir",
+   "quedó contra las cuerdas"
+  ],
+  "chinese_simp_full": "公司破产后，他走投无路，只好回老家。",
+  "chinese_simp_cloze": "公司破产后，他___，只好回老家。",
+  "chinese_simp_answer": "走投无路",
+  "chinese_trad_full": "公司破產後，他走投無路，只好回老家。",
+  "chinese_trad_cloze": "公司破產後，他___，只好回老家。",
+  "chinese_trad_answer": "走投無路",
+  "pinyin": "gōng sī pò chǎn hòu ， tā zǒu tóu wú lù ， zhǐ hǎo huí lǎo jiā 。",
+  "id": "chengyu_35"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Se enamoraron a primera vista en la boda de un amigo.",
+  "spanish_cloze": "___ en la boda de un amigo.",
+  "spanish_answer": "se enamoraron a primera vista",
+  "spanish_alternatives": [
+   "fue amor a primera vista",
+   "se enamoraron nada más verse"
+  ],
+  "chinese_simp_full": "他们在朋友的婚礼上一见钟情。",
+  "chinese_simp_cloze": "他们在朋友的婚礼上___。",
+  "chinese_simp_answer": "一见钟情",
+  "chinese_trad_full": "他們在朋友的婚禮上一見鍾情。",
+  "chinese_trad_cloze": "他們在朋友的婚禮上___。",
+  "chinese_trad_answer": "一見鍾情",
+  "pinyin": "tā men zài péng you de hūn lǐ shàng yí jiàn zhōng qíng 。",
+  "id": "chengyu_36"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Al ver tantos regalos, los niños se quedaron con la boca abierta.",
+  "spanish_cloze": "Al ver tantos regalos, los niños se quedaron ___.",
+  "spanish_answer": "con la boca abierta",
+  "spanish_alternatives": [
+   "pasmados",
+   "boquiabiertos"
+  ],
+  "chinese_simp_full": "看到那么多礼物，孩子们都目瞪口呆。",
+  "chinese_simp_cloze": "看到那么多礼物，孩子们都___。",
+  "chinese_simp_answer": "目瞪口呆",
+  "chinese_trad_full": "看到那麼多禮物，孩子們都目瞪口呆。",
+  "chinese_trad_cloze": "看到那麼多禮物，孩子們都___。",
+  "chinese_trad_answer": "目瞪口呆",
+  "pinyin": "kàn dào nà me duō lǐ wù ， hái zi men dōu mù dèng kǒu dāi 。",
+  "id": "chengyu_37"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Al recibir la carta de admisión, se llevó una alegría inesperada.",
+  "spanish_cloze": "Al recibir la carta de admisión, se llevó ___.",
+  "spanish_answer": "una alegría inesperada",
+  "spanish_alternatives": [
+   "una alegría desbordante",
+   "una sorpresa enorme y feliz"
+  ],
+  "chinese_simp_full": "收到录取通知书，她喜出望外。",
+  "chinese_simp_cloze": "收到录取通知书，她___。",
+  "chinese_simp_answer": "喜出望外",
+  "chinese_trad_full": "收到錄取通知書，她喜出望外。",
+  "chinese_trad_cloze": "收到錄取通知書，她___。",
+  "chinese_trad_answer": "喜出望外",
+  "pinyin": "shōu dào lù qǔ tōng zhī shū ， tā xǐ chū wàng wài 。",
+  "id": "chengyu_38"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "La hermana menor puso sal en el café creyendo que era azúcar, y nadie sabía si reír o llorar.",
+  "spanish_cloze": "La hermana menor puso sal en el café creyendo que era azúcar, y nadie sabía ___.",
+  "spanish_answer": "si reír o llorar",
+  "spanish_alternatives": [
+   "si había que reír o llorar",
+   "si reírse o llorar"
+  ],
+  "chinese_simp_full": "妹妹把盐当成糖放进了咖啡里，大家都哭笑不得。",
+  "chinese_simp_cloze": "妹妹把盐当成糖放进了咖啡里，大家都___。",
+  "chinese_simp_answer": "哭笑不得",
+  "chinese_trad_full": "妹妹把鹽當成糖放進了咖啡裡，大家都哭笑不得。",
+  "chinese_trad_cloze": "妹妹把鹽當成糖放進了咖啡裡，大家都___。",
+  "chinese_trad_answer": "哭笑不得",
+  "pinyin": "mèi mei bǎ yán dàng chéng táng fàng jìn le kā fēi lǐ ， dà jiā dōu kū xiào bù dé 。",
+  "id": "chengyu_39"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Cuando todos notaron su error, se enfureció de pura vergüenza y empezó a gritar.",
+  "spanish_cloze": "Cuando todos notaron su error, ___ y empezó a gritar.",
+  "spanish_answer": "se enfureció de pura vergüenza",
+  "spanish_alternatives": [
+   "se enojó por la vergüenza",
+   "montó en cólera de vergüenza"
+  ],
+  "chinese_simp_full": "被大家发现了错误，他恼羞成怒，大声吵了起来。",
+  "chinese_simp_cloze": "被大家发现了错误，他___，大声吵了起来。",
+  "chinese_simp_answer": "恼羞成怒",
+  "chinese_trad_full": "被大家發現了錯誤，他惱羞成怒，大聲吵了起來。",
+  "chinese_trad_cloze": "被大家發現了錯誤，他___，大聲吵了起來。",
+  "chinese_trad_answer": "惱羞成怒",
+  "pinyin": "bèi dà jiā fā xiàn le cuò wù ， tā nǎo xiū chéng nù ， dà shēng chǎo le qǐ lái 。",
+  "id": "chengyu_40"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Trabaja sin poner el corazón en nada, y por eso nada le sale bien.",
+  "spanish_cloze": "Trabaja ___ en nada, y por eso nada le sale bien.",
+  "spanish_answer": "sin poner el corazón",
+  "spanish_alternatives": [
+   "con la cabeza en otra parte",
+   "con poca convicción"
+  ],
+  "chinese_simp_full": "他做事三心二意，所以什么都做不好。",
+  "chinese_simp_cloze": "他做事___，所以什么都做不好。",
+  "chinese_simp_answer": "三心二意",
+  "chinese_trad_full": "他做事三心二意，所以什麼都做不好。",
+  "chinese_trad_cloze": "他做事___，所以什麼都做不好。",
+  "chinese_trad_answer": "三心二意",
+  "pinyin": "tā zuò shì sān xīn èr yì ， suǒ yǐ shén me dōu zuò bù hǎo 。",
+  "id": "chengyu_41"
+ },
+ {
+  "level": 7,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Para aprender un idioma solo hay que ser constante: seguro vas a mejorar.",
+  "spanish_cloze": "Para aprender un idioma solo hay que ___: seguro vas a mejorar.",
+  "spanish_answer": "ser constante",
+  "spanish_alternatives": [
+   "perseverar",
+   "insistir con constancia"
+  ],
+  "chinese_simp_full": "学外语只要持之以恒，一定会进步。",
+  "chinese_simp_cloze": "学外语只要___，一定会进步。",
+  "chinese_simp_answer": "持之以恒",
+  "chinese_trad_full": "學外語只要持之以恆，一定會進步。",
+  "chinese_trad_cloze": "學外語只要___，一定會進步。",
+  "chinese_trad_answer": "持之以恆",
+  "pinyin": "xué wài yǔ zhǐ yào chí zhī yǐ héng ， yí dìng huì jìn bù 。",
+  "id": "chengyu_42"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "La profesora enseña tan bien que los alumnos deducen mucho a partir de un ejemplo.",
+  "spanish_cloze": "La profesora enseña tan bien que los alumnos deducen mucho ___.",
+  "spanish_answer": "a partir de un ejemplo",
+  "spanish_alternatives": [
+   "generalizan a partir de un caso",
+   "pasan de un ejemplo a muchos"
+  ],
+  "chinese_simp_full": "这位老师教得好，学生们都能举一反三。",
+  "chinese_simp_cloze": "这位老师教得好，学生们都能___。",
+  "chinese_simp_answer": "举一反三",
+  "chinese_trad_full": "這位老師教得好，學生們都能舉一反三。",
+  "chinese_trad_cloze": "這位老師教得好，學生們都能___。",
+  "chinese_trad_answer": "舉一反三",
+  "pinyin": "zhè wèi lǎo shī jiào de hǎo ， xué shēng men dōu néng jǔ yī fǎn sān 。",
+  "id": "chengyu_43"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "El carpintero ya trabajaba muy bien, pero aun así seguía buscando la perfección.",
+  "spanish_cloze": "El carpintero ya trabajaba muy bien, pero aun así ___.",
+  "spanish_answer": "seguía buscando la perfección",
+  "spanish_alternatives": [
+   "seguía perfeccionándose",
+   "buscaba mejorar aún más"
+  ],
+  "chinese_simp_full": "这位师傅的木工活已经很好了，可他还是精益求精。",
+  "chinese_simp_cloze": "这位师傅的木工活已经很好了，可他还是___。",
+  "chinese_simp_answer": "精益求精",
+  "chinese_trad_full": "這位師傅的木工活已經很好了，可他還是精益求精。",
+  "chinese_trad_cloze": "這位師傅的木工活已經很好了，可他還是___。",
+  "chinese_trad_answer": "精益求精",
+  "pinyin": "zhè wèi shī fu de mù gōng huó yǐ jīng hěn hǎo le ， kě tā hái shi jīng yì qiú jīng 。",
+  "id": "chengyu_44"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Corre todos los días como quien mueve montañas y, de a poco, bajó diez kilos.",
+  "spanish_cloze": "Corre todos los días ___ y, de a poco, bajó diez kilos.",
+  "spanish_answer": "como quien mueve montañas",
+  "spanish_alternatives": [
+   "con la tenacidad de quien mueve montañas",
+   "con perseverancia infinita"
+  ],
+  "chinese_simp_full": "他每天跑步，像愚公移山一样，慢慢地瘦了二十斤。",
+  "chinese_simp_cloze": "他每天跑步，像___一样，慢慢地瘦了二十斤。",
+  "chinese_simp_answer": "愚公移山",
+  "chinese_trad_full": "他每天跑步，像愚公移山一樣，慢慢地瘦了二十斤。",
+  "chinese_trad_cloze": "他每天跑步，像___一樣，慢慢地瘦了二十斤。",
+  "chinese_trad_answer": "愚公移山",
+  "pinyin": "tā měi tiān pǎo bù ， xiàng yú gōng yí shān yí yàng ， màn màn de shòu le èr shí jīn 。",
+  "id": "chengyu_45"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Siempre se acuesta tarde y ahora está enfermo: se lo buscó.",
+  "spanish_cloze": "Siempre se acuesta tarde y ahora está enfermo: ___.",
+  "spanish_answer": "se lo buscó",
+  "spanish_alternatives": [
+   "lo tiene bien merecido",
+   "quien siembra vientos recoge tempestades"
+  ],
+  "chinese_simp_full": "他总是熬夜，现在生病了，真是自作自受。",
+  "chinese_simp_cloze": "他总是熬夜，现在生病了，真是___。",
+  "chinese_simp_answer": "自作自受",
+  "chinese_trad_full": "他總是熬夜，現在生病了，真是自作自受。",
+  "chinese_trad_cloze": "他總是熬夜，現在生病了，真是___。",
+  "chinese_trad_answer": "自作自受",
+  "pinyin": "tā zǒng shì áo yè ， xiàn zài shēng bìng le ， zhēn shì zì zuò zì shòu 。",
+  "id": "chengyu_46"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "No buscar trabajo y quedarse en casa es esperar la suerte sentado.",
+  "spanish_cloze": "No buscar trabajo y quedarse en casa es ___.",
+  "spanish_answer": "esperar la suerte sentado",
+  "spanish_alternatives": [
+   "esperar un golpe de suerte",
+   "esperar a que la suerte caiga del cielo"
+  ],
+  "chinese_simp_full": "不去找工作，只在家里等机会，那就是守株待兔。",
+  "chinese_simp_cloze": "不去找工作，只在家里等机会，那就是___。",
+  "chinese_simp_answer": "守株待兔",
+  "chinese_trad_full": "不去找工作，只在家裡等機會，那就是守株待兔。",
+  "chinese_trad_cloze": "不去找工作，只在家裡等機會，那就是___。",
+  "chinese_trad_answer": "守株待兔",
+  "pinyin": "bú qù zhǎo gōng zuò ， zhī zài jiā lǐ děng jī huì ， nà jiù shì shǒu zhū dài tù 。",
+  "id": "chengyu_47"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Con un mundo que cambia tan rápido, seguir con los métodos viejos es aferrarse a lo pasado.",
+  "spanish_cloze": "Con un mundo que cambia tan rápido, seguir con los métodos viejos es ___.",
+  "spanish_answer": "aferrarse a lo pasado",
+  "spanish_alternatives": [
+   "empeñarse en lo que ya cambió",
+   "no ver que todo cambió"
+  ],
+  "chinese_simp_full": "世界变化这么快，还用老办法，就是刻舟求剑。",
+  "chinese_simp_cloze": "世界变化这么快，还用老办法，就是___。",
+  "chinese_simp_answer": "刻舟求剑",
+  "chinese_trad_full": "世界變化這麼快，還用老辦法，就是刻舟求劍。",
+  "chinese_trad_cloze": "世界變化這麼快，還用老辦法，就是___。",
+  "chinese_trad_answer": "刻舟求劍",
+  "pinyin": "shì jiè biàn huà zhè me kuài ， hái yòng lǎo bàn fǎ ， jiù shì kè zhōu qiú jiàn 。",
+  "id": "chengyu_48"
+ },
+ {
+  "level": 7,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "El artículo ya está muy bien: ponerle un párrafo más sería pasarse de rosca.",
+  "spanish_cloze": "El artículo ya está muy bien: ponerle un párrafo más sería ___.",
+  "spanish_answer": "pasarse de rosca",
+  "spanish_alternatives": [
+   "añadir de más",
+   "echarlo a perder por agregar"
+  ],
+  "chinese_simp_full": "这篇文章已经很好了，再加一段就是画蛇添足。",
+  "chinese_simp_cloze": "这篇文章已经很好了，再加一段就是___。",
+  "chinese_simp_answer": "画蛇添足",
+  "chinese_trad_full": "這篇文章已經很好了，再加一段就是畫蛇添足。",
+  "chinese_trad_cloze": "這篇文章已經很好了，再加一段就是___。",
+  "chinese_trad_answer": "畫蛇添足",
+  "pinyin": "zhè piān wén zhāng yǐ jīng hěn hǎo le ， zài jiā yí duàn jiù shì huà shé tiān zú 。",
+  "id": "chengyu_49"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Después del accidente, la empresa revisó enseguida todas las máquinas: más vale tarde que nunca.",
+  "spanish_cloze": "Después del accidente, la empresa revisó enseguida todas las máquinas: ___.",
+  "spanish_answer": "más vale tarde que nunca",
+  "spanish_alternatives": [
+   "tomar medidas aunque sea tarde",
+   "reparar el corral tras perder la oveja"
+  ],
+  "chinese_simp_full": "出了事故以后，公司马上检查所有机器，这是亡羊补牢。",
+  "chinese_simp_cloze": "出了事故以后，公司马上检查所有机器，这是___。",
+  "chinese_simp_answer": "亡羊补牢",
+  "chinese_trad_full": "出了事故以後，公司馬上檢查所有機器，這是亡羊補牢。",
+  "chinese_trad_cloze": "出了事故以後，公司馬上檢查所有機器，這是___。",
+  "chinese_trad_answer": "亡羊補牢",
+  "pinyin": "chū liǎo shì gù yǐ hòu ， gōng sī mǎ shàng jiǎn chá suǒ yǒu jī qì ， zhè shì wáng yáng bǔ láo 。",
+  "id": "chengyu_50"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Voy a ir directo al grano: no estoy de acuerdo con este plan.",
+  "spanish_cloze": "Voy a ___: no estoy de acuerdo con este plan.",
+  "spanish_answer": "ir directo al grano",
+  "spanish_alternatives": [
+   "ir al grano",
+   "hablar sin rodeos"
+  ],
+  "chinese_simp_full": "我开门见山，直接说：这个方案我不同意。",
+  "chinese_simp_cloze": "我___，直接说：这个方案我不同意。",
+  "chinese_simp_answer": "开门见山",
+  "chinese_trad_full": "我開門見山，直接說：這個方案我不同意。",
+  "chinese_trad_cloze": "我___，直接說：這個方案我不同意。",
+  "chinese_trad_answer": "開門見山",
+  "pinyin": "wǒ kāi mén jiàn shān ， zhí jiē shuō ： zhè ge fāng àn wǒ bù tóng yì 。",
+  "id": "chengyu_51"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Dice que va y enseguida que no va: se contradice a sí mismo.",
+  "spanish_cloze": "Dice que va y enseguida que no va: ___.",
+  "spanish_answer": "se contradice a sí mismo",
+  "spanish_alternatives": [
+   "es contradictorio",
+   "se contradice"
+  ],
+  "chinese_simp_full": "他一会儿说要去，一会儿说不去，说话自相矛盾。",
+  "chinese_simp_cloze": "他一会儿说要去，一会儿说不去，说话___。",
+  "chinese_simp_answer": "自相矛盾",
+  "chinese_trad_full": "他一會兒說要去，一會兒說不去，說話自相矛盾。",
+  "chinese_trad_cloze": "他一會兒說要去，一會兒說不去，說話___。",
+  "chinese_trad_answer": "自相矛盾",
+  "pinyin": "tā yí huì er shuō yào qù ， yí huì er shuō bú qù ， shuō huà zì xiāng máo dùn 。",
+  "id": "chengyu_52"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "La maestra preguntó quién quería ir al parque y los alumnos respondieron a coro que sí.",
+  "spanish_cloze": "La maestra preguntó quién quería ir al parque y los alumnos respondieron ___ que sí.",
+  "spanish_answer": "a coro",
+  "spanish_alternatives": [
+   "todos a la vez",
+   "al unísono"
+  ],
+  "chinese_simp_full": "老师问谁想去公园，学生们异口同声地说想去。",
+  "chinese_simp_cloze": "老师问谁想去公园，学生们___地说想去。",
+  "chinese_simp_answer": "异口同声",
+  "chinese_trad_full": "老師問誰想去公園，學生們異口同聲地說想去。",
+  "chinese_trad_cloze": "老師問誰想去公園，學生們___地說想去。",
+  "chinese_trad_answer": "異口同聲",
+  "pinyin": "lǎo shī wèn shuí xiǎng qù gōng yuán ， xué shēng men yì kǒu tóng shēng de shuō xiǎng qù 。",
+  "id": "chengyu_53"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Como todo el mundo sabe, beber mucha agua es bueno para la salud.",
+  "spanish_cloze": "___, beber mucha agua es bueno para la salud.",
+  "spanish_answer": "Como todo el mundo sabe",
+  "spanish_alternatives": [
+   "Como es sabido",
+   "Como se sabe"
+  ],
+  "chinese_simp_full": "众所周知，多喝水对身体好。",
+  "chinese_simp_cloze": "___，多喝水对身体好。",
+  "chinese_simp_answer": "众所周知",
+  "chinese_trad_full": "眾所周知，多喝水對身體好。",
+  "chinese_trad_cloze": "___，多喝水對身體好。",
+  "chinese_trad_answer": "眾所周知",
+  "pinyin": "zhòng suǒ zhōu zhī ， duō hē shuǐ duì shēn tǐ hǎo 。",
+  "id": "chengyu_54"
+ },
+ {
+  "level": 9,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "En cuanto se habla de fútbol, él no para de hablar.",
+  "spanish_cloze": "En cuanto se habla de fútbol, él ___.",
+  "spanish_answer": "no para de hablar",
+  "spanish_alternatives": [
+   "habla sin parar",
+   "habla sin cesar"
+  ],
+  "chinese_simp_full": "一说起足球，他就滔滔不绝。",
+  "chinese_simp_cloze": "一说起足球，他就___。",
+  "chinese_simp_answer": "滔滔不绝",
+  "chinese_trad_full": "一說起足球，他就滔滔不絕。",
+  "chinese_trad_cloze": "一說起足球，他就___。",
+  "chinese_trad_answer": "滔滔不絕",
+  "pinyin": "yì shuō qǐ zú qiú ， tā jiù tāo tāo bù jué 。",
+  "id": "chengyu_55"
+ },
+ {
+  "level": 0,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "En la plaza, el día de la fiesta, había un mar de gente.",
+  "spanish_cloze": "En la plaza, el día de la fiesta, había ___.",
+  "spanish_answer": "un mar de gente",
+  "spanish_alternatives": [
+   "una multitud enorme",
+   "muchísima gente"
+  ],
+  "chinese_simp_full": "节日那天，广场上人山人海。",
+  "chinese_simp_cloze": "节日那天，广场上___。",
+  "chinese_simp_answer": "人山人海",
+  "chinese_trad_full": "節日那天，廣場上人山人海。",
+  "chinese_trad_cloze": "節日那天，廣場上___。",
+  "chinese_trad_answer": "人山人海",
+  "pinyin": "jié rì nà tiān ， guǎng chǎng shàng rén shān rén hǎi 。",
+  "id": "chengyu_56"
+ },
+ {
+  "level": 7,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Es tan alto que, entre los niños, destaca sobre todos.",
+  "spanish_cloze": "Es tan alto que, entre los niños, ___.",
+  "spanish_answer": "destaca sobre todos",
+  "spanish_alternatives": [
+   "sobresale",
+   "se hace notar entre todos"
+  ],
+  "chinese_simp_full": "他个子很高，站在孩子们中间，真是鹤立鸡群。",
+  "chinese_simp_cloze": "他个子很高，站在孩子们中间，真是___。",
+  "chinese_simp_answer": "鹤立鸡群",
+  "chinese_trad_full": "他個子很高，站在孩子們中間，真是鶴立雞群。",
+  "chinese_trad_cloze": "他個子很高，站在孩子們中間，真是___。",
+  "chinese_trad_answer": "鶴立雞群",
+  "pinyin": "tā gè zi hěn gāo ， zhàn zài hái zi men zhōng jiān ， zhēn shì hè lì jī qún 。",
+  "id": "chengyu_57"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Comía con muchísimo gusto, y el plato de arroz se acabó enseguida.",
+  "spanish_cloze": "Comía ___, y el plato de arroz se acabó enseguida.",
+  "spanish_answer": "con muchísimo gusto",
+  "spanish_alternatives": [
+   "con mucho gusto",
+   "disfrutando cada bocado"
+  ],
+  "chinese_simp_full": "她吃得津津有味，一碗饭很快就没了。",
+  "chinese_simp_cloze": "她吃得___，一碗饭很快就没了。",
+  "chinese_simp_answer": "津津有味",
+  "chinese_trad_full": "她吃得津津有味，一碗飯很快就沒了。",
+  "chinese_trad_cloze": "她吃得___，一碗飯很快就沒了。",
+  "chinese_trad_answer": "津津有味",
+  "pinyin": "tā chī de jīn jīn yǒu wèi ， yì wǎn fàn hěn kuài jiù méi le 。",
+  "id": "chengyu_58"
+ },
+ {
+  "level": 8,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Durante la fiesta, los turistas llegaban uno tras otro, sin parar.",
+  "spanish_cloze": "Durante la fiesta, los turistas llegaban ___, sin parar.",
+  "spanish_answer": "uno tras otro",
+  "spanish_alternatives": [
+   "en un flujo constante",
+   "sin interrupción"
+  ],
+  "chinese_simp_full": "节日期间，来参观的游客络绎不绝。",
+  "chinese_simp_cloze": "节日期间，来参观的游客___。",
+  "chinese_simp_answer": "络绎不绝",
+  "chinese_trad_full": "節日期間，來參觀的遊客絡繹不絕。",
+  "chinese_trad_cloze": "節日期間，來參觀的遊客___。",
+  "chinese_trad_answer": "絡繹不絕",
+  "pinyin": "jié rì qī jiān ， lái cān guān de yóu kè luò yì bù jué 。",
+  "id": "chengyu_59"
+ },
+ {
+  "level": 7,
+  "module": "Clasicos-Chengyu",
+  "spanish_full": "Hoy hace un día espléndido: vamos a hacer un picnic al parque.",
+  "spanish_cloze": "Hoy hace ___: vamos a hacer un picnic al parque.",
+  "spanish_answer": "un día espléndido",
+  "spanish_alternatives": [
+   "un día soleado y agradable",
+   "buen tiempo"
+  ],
+  "chinese_simp_full": "今天风和日丽，我们去公园野餐吧。",
+  "chinese_simp_cloze": "今天___，我们去公园野餐吧。",
+  "chinese_simp_answer": "风和日丽",
+  "chinese_trad_full": "今天風和日麗，我們去公園野餐吧。",
+  "chinese_trad_cloze": "今天___，我們去公園野餐吧。",
+  "chinese_trad_answer": "風和日麗",
+  "pinyin": "jīn tiān fēng hé rì lì ， wǒ men qù gōng yuán yě cān ba 。",
+  "id": "chengyu_60"
  }
 ];
 })();

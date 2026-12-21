@@ -1,12 +1,12 @@
 // tests/clasico-chengyu.test.js — el módulo «成语 Chengyu» de Aprender → 📜 Clásicos (classics-chengyu.js + classics-reader.js + app.js).
 // Los valores esperados salen de tools/chengyu/fuente.json (no del archivo generado): lo que se ve tiene que ser lo que dice la fuente.
-//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 30 tarjetas (6 temas)
+//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 60 tarjetas (6 temas)
 //   · lista de Clásicos: tarjeta 🧩 con su propio rótulo; las otras no cambian (mismo rótulo y «N bloques · M líneas»)
-//   · lector: un bloque por TEMA (6: 5+4+5+4+5+7 líneas), título «emoji 中文 · español», una ficha por chengyu (cerrada al abrir): nivel o «nivel aproximado», literal, significado,
+//   · lector: un bloque por TEMA (6: 10+9+10+9+10+12 líneas), título «emoji 中文 · español», una ficha por chengyu (cerrada al abrir): nivel o «nivel aproximado», literal, significado,
 //     origen y equivalente solo si hay, y un ejemplo con 🔊; pinyin ON/OFF con el pinyin GUARDADO (el de pinyinFor); 简/繁
 //   · los otros clásicos no dibujan ninguna ficha (regresión de 大學)
 //   · Hoy: en español el hueco es hueco_es (y sus alternativas); en chino, el chengyu entero (simplificado o tradicional); level 7/8/0
-//   · «Leer lección» (CR_open con la oración) salta a la línea del chengyu; el quiz del lector usa los 30 chengyu como opciones
+//   · «Leer lección» (CR_open con la oración) salta a la línea del chengyu; el quiz del lector usa los 60 chengyu como opciones
 //   · sin desborde a 320/360 px en los 3 temas visuales (y la navegación entre bloques, con los 6 títulos, a 320 px); sin errores JS
 const fs = require('fs'), path = require('path');
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
@@ -18,8 +18,9 @@ const EP = E.slice().sort((a, b) => a.id < b.id ? -1 : 1);   // en orden de id: 
 const TIT = [['🌿 人生与命运 · La vida y el destino', '🌿 人生與命運 · La vida y el destino'], ['😮 惊讶与情感 · Sorpresas y emociones', '😮 驚訝與情感 · Sorpresas y emociones'],
     ['🤔 学习与努力 · Aprender y esforzarse', '🤔 學習與努力 · Aprender y esforzarse'], ['⚠️ 警示 · Advertencias', '⚠️ 警示 · Advertencias'],
     ['🗣️ 说话与看法 · Hablar y opinar', '🗣️ 說話與看法 · Hablar y opinar'], ['👀 描写人与事 · Describir personas y cosas', '👀 描寫人與事 · Describir personas y cosas']];
-const REP = ['塞翁失马 顺其自然 雪上加霜 力不从心 如愿以偿', '大惊小怪 不翼而飞 迫不及待 依依不舍', '囫囵吞枣 废寝忘食 全心全意 轻而易举 星火燎原', '缘木求鱼 亦步亦趋 对牛弹琴 小心翼翼',
-    '胡说八道 一针见血 不以为然 理直气壮 一本正经', '独一无二 与众不同 彬彬有礼 沉鱼落雁 乱七八糟 成千上万 狼吞虎咽'].map(t => t.split(' '));
+const REP = ['左右为难 塞翁失马 顺其自然 雪上加霜 力不从心 如愿以偿 一帆风顺 相依为命 化险为夷 走投无路', '一见钟情 大惊小怪 不翼而飞 迫不及待 依依不舍 目瞪口呆 喜出望外 哭笑不得 恼羞成怒',
+    '三心二意 囫囵吞枣 废寝忘食 全心全意 轻而易举 星火燎原 持之以恒 举一反三 精益求精 愚公移山', '自作自受 缘木求鱼 亦步亦趋 对牛弹琴 小心翼翼 守株待兔 刻舟求剑 画蛇添足 亡羊补牢',
+    '开门见山 胡说八道 一针见血 不以为然 理直气壮 一本正经 自相矛盾 异口同声 众所周知 滔滔不绝', '人山人海 独一无二 与众不同 彬彬有礼 沉鱼落雁 乱七八糟 成千上万 狼吞虎咽 鹤立鸡群 津津有味 络绎不绝 风和日丽'].map(t => t.split(' '));
 const N_GOLD = [0, 2, 3, 1, 4, 2];
 const N = REP.flat().length;   // total (agregar un chengyu = su zh en REP, en su tema y en su lugar)
 const APROX = E.filter(e => e.nivel === 'aprox').map(e => e.zh);
@@ -198,7 +199,7 @@ const GOLD = {
         const { ctx, p, errs } = await pagina({ mode: 'cn-es' });
         await p.evaluate(() => setModule('Clasicos-Chengyu')); await p.waitForTimeout(900);
         const base = await p.evaluate(() => ({ n: getFiltered().length, mods: [...new Set(getFiltered().map(s => s.module))], levels: EMBEDDED_MODULE_DATA['Clasicos-Chengyu'].map(s => s.level), ids: EMBEDDED_MODULE_DATA['Clasicos-Chengyu'].map(s => s.id) }));
-        ok(JSON.stringify(base.ids) === JSON.stringify(Array.from({ length: N }, (_, i) => 'chengyu_' + String(i + 1).padStart(2, '0'))), 'Hoy: la práctica va en orden de id, chengyu_01…30 (igual que en main), no en el del lector');
+        ok(JSON.stringify(base.ids) === JSON.stringify(Array.from({ length: N }, (_, i) => 'chengyu_' + String(i + 1).padStart(2, '0'))), 'Hoy: la práctica va en orden de id, chengyu_01…60 (igual que en main), no en el del lector');
         ok(base.n === E.length && base.mods.join() === K, 'Hoy: ' + E.length + ' tarjetas del módulo (los datos embebidos; sin data/classics/*.json)');
         ok(JSON.stringify(base.levels) === JSON.stringify(EP.map(e => ({ 'HSK 7': 7, 'HSK 8': 8, 'HSK 9': 9, aprox: 0 })[e.nivel])) && base.levels.filter(x => x === 0).length === APROX.length, 'level 7/8/9 según la fuente y 0 para los «aprox»: ' + base.levels.join(','));
         const resp = (id, txt) => p.evaluate(([id, txt]) => { const f = getFiltered(); state.currentIndex = f.findIndex(s => s.id === id); renderCurrentSentence();
