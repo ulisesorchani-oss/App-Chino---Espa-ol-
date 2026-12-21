@@ -8,12 +8,12 @@
 - **Del libro se tomó sólo el índice**: qué chengyu es el relato N y de qué obra clásica sale. Son datos, no expresión protegida.
 - **Las reseñas son propias**, escritas en español a partir del texto chino clásico que muestra el escaneo (no de la traducción al inglés). Nada está copiado ni parafraseado de la traducción del libro ni de sus notas al pie.
 - El libro cita en la 参考书目 antologías modernas de relatos de chengyu: el texto chino de cada relato puede ser una adaptación del editor. Antes de publicar nada conviene **contrastar cada reseña con la obra original** (edición de dominio público).
-- Los relatos 1 a 57 están en las partes 1 y 2 del libro, que no vi.
+- Los relatos 1 a 27 (y la tabla de contenidos de los 100) están en `docs/chengyu-indice-100-parte1.md`; los relatos 28 a 57 son de la parte 2 del libro, que no vi.
 
 ## Límites de esta lectura
 
-- El escaneo no trae el texto chino del relato 58 (la página 152 quedó fuera de esta parte): su reseña sale de la tradición del 说苑, no del escaneo. El título chino es una suposición mía.
-- El texto chino del relato 95 está borroso en el escaneo; lo completé por el idioma conocido. Los datos de las obras (autores, dinastías) los transcribí del libro y son **datos de la edición**: verificalos.
+- El escaneo no trae el texto chino del relato 58 (la página 152 quedó fuera de esta parte): su reseña sale de la tradición del 说苑, no del escaneo. El título (危如累卵) y la obra (说苑) **quedaron confirmados** por la tabla de contenidos del libro (ver parte 1).
+- El texto chino del relato 95 está borroso en el escaneo; lo completé por el idioma conocido. El título (只许州官放火) y la obra (老学庵笔记) coinciden con la tabla de contenidos. Los nombres de obras coinciden con esa tabla; los autores y las dinastías de la tabla de arriba **no** salen del libro sino de uso general: verificalos.
 - Los títulos están en simplificado, transcriptos a mano desde el escaneo (que está en tradicional).
 - Pinyin: salió de `pinyinFor` y lo corregí a mano donde falla. Cuatro casos que `pinyinFor` hoy lee mal (ver abajo): 曲突徙薪, 为虎作伥, 一蟹不如一蟹 y 近水楼台先得月.
 
