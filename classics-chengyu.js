@@ -1,5 +1,5 @@
 /* ============================================================
-   classics-chengyu.js — 成语 Chengyu: módulo de Aprender → 📜 Clásicos (lector con una ficha por chengyu + práctica de huecos en Hoy).
+   classics-chengyu.js — 成语 Chengyu: módulo de Aprender → 🧩 Refranes (lector con una ficha por chengyu + práctica de huecos en Hoy).
    GENERADO por tools/build-chengyu.js desde tools/chengyu/fuente.json: NO editar a mano
    (tools/check-chengyu.js lo vuelve a calcular y falla si no coincide).
    · Solo chengyu de 4 caracteres. El nivel sale de data/hsk7.json, hsk8.json y hsk9.json ('aprox' si no está en esa lista).
