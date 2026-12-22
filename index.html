@@ -364,7 +364,9 @@
                         <button type="button" class="choice-go">▶ Ir a Repasar</button>
                     </div>
                     <h4 class="cread-head" data-i18n="refranesLargas">谚语 Frases largas</h4>
-                    <p class="lessons-intro refr-soon" id="refranes-largas" data-i18n="refranesLargasSoon">Próximamente: refranes de cinco caracteres o más, con su ficha y su práctica.</p>
+                    <!-- v281: frases largas (refranes-largas.js, generado por tools/build-refranes.js): misma ficha y práctica que los chengyu -->
+                    <div class="cread-list" id="refranes-largas-list" role="group" aria-label="Fichas de frases largas"></div>
+                    <button type="button" class="placement-btn refr-practice" data-module="Clasicos-Refranes" data-i18n="refranesPracticeLargas">🎯 Practicar las frases largas</button>
                 </div>
 
                 <!-- Panel Personales (v9.7x): textos propios pegados en el Lector,
@@ -934,8 +936,9 @@
     <script src="audio-tts.js?v=20261122a"></script>
     <script src="data-embedded.js?v=20261217b"></script>
     <script src="classics-chengyu.js?v=20261222a"></script>
+    <script src="refranes-largas.js?v=20261222a"></script>
     <script src="feature-tips.js?v=20261009b"></script>
-    <script src="app.js?v=20261222b"></script>
+    <script src="app.js?v=20261222c"></script>
     <script src="module-sheet.js?v=20261222b"></script>
     <script src="exam-items.js?v=20261217c"></script>
     <script src="exam-practice.js?v=20261217c"></script>
@@ -949,7 +952,7 @@
     <script src="state-machine.js?v=20261116c"></script>
     <script src="reader.js?v=20261117a"></script>
     <script src="karaoke.js?v=20260926a"></script>
-    <script src="classics-reader.js?v=20261222a"></script>
+    <script src="classics-reader.js?v=20261222b"></script>
     <script src="readings-pilot.js?v=20261017a"></script>
     <script src="readings-tocfl.js?v=20261019a"></script>
     <script src="readings-examen.js?v=20261117a"></script>

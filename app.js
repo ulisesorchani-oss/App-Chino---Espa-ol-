@@ -90,7 +90,8 @@ const MODULE_LABELS = {
     'Clasicos-Daodejing': 'Tao Te King 道德经',
     'Clasicos-Xinjing': 'Sutra del Corazón 心经',
     'Clasicos-Jingangjing': 'Sutra del Diamante 金刚经',
-    'Clasicos-Chengyu': 'Chengyu 成语' // módulo de chengyu (classics-chengyu.js); sin ruta en DATA_SOURCES: viaja embebido
+    'Clasicos-Chengyu': 'Chengyu 成语', // módulo de chengyu (classics-chengyu.js); sin ruta en DATA_SOURCES: viaja embebido
+    'Clasicos-Refranes': 'Frases largas 谚语' // v281: frases largas de 🧩 Refranes (refranes-largas.js); viaja embebido
 };
 
 // Módulos diarios (filtran el lote de práctica) y módulos clásicos
@@ -110,7 +111,7 @@ const CLASSICS_MODULES = ['Clasicos-Daxue', 'Clasicos-Lunyu', 'Clasicos-Zhongyon
 // v280: 🧩 Refranes — los chengyu salen de Clásicos a su propia pestaña. El id
 // del módulo sigue siendo 'Clasicos-Chengyu' (repaso y estadísticas intactos);
 // su entrada en CLASSICS_INFO queda para los nombres (zh/zhT/es).
-const REFRANES_MODULES = ['Clasicos-Chengyu'];
+const REFRANES_MODULES = ['Clasicos-Chengyu', 'Clasicos-Refranes']; // v281: + frases largas (refranes-largas.js)
 
 // Datos de los 9 clásicos para el dropdown: nombres en simplificado (zh) y
 // tradicional (zhT) — el switch 简/繁 los actualiza en vivo (v7.0)
@@ -124,7 +125,8 @@ const CLASSICS_INFO = {
     'Clasicos-Daodejing':   { zh: '道德经', zhT: '道德經', py: 'Dàodéjīng',   es: 'Tao Te King' },
     'Clasicos-Xinjing':     { zh: '心经',   zhT: '心經',   py: 'Xīnjīng',     es: 'Sutra del Corazón' },
     'Clasicos-Jingangjing': { zh: '金刚经', zhT: '金剛經', py: 'Jīngāngjīng', es: 'Sutra del Diamante' },
-    'Clasicos-Chengyu':     { zh: '成语',   zhT: '成語',   py: 'chéngyǔ',     es: 'Chengyu' }
+    'Clasicos-Chengyu':     { zh: '成语',   zhT: '成語',   py: 'chéngyǔ',     es: 'Chengyu' },
+    'Clasicos-Refranes':    { zh: '谚语', zhT: '諺語', py: 'yànyǔ', es: 'Frases largas' }
 };
 
 // Info de los exámenes DELE para el dropdown (v7.4): badge del botón
@@ -746,7 +748,7 @@ const UI_STRINGS = {
     examsTitle: '🎓 EXÁMENES INTERNACIONALES',
     lessonsTitle: '📖 LECCIONES GRADUADAS', classicsTitle: '📜 CLÁSICOS ANTIGUOS',
     refranesTitle: '🧩 REFRANES', refranesIntro: 'Expresiones fijas del chino: los chengyu, de cuatro caracteres, y frases más largas, de cinco caracteres o más. Abrí las fichas y después practicalas con huecos en Repasar.',
-    refranesChengyu: '成语 Chengyu', refranesLargas: '谚语 Frases largas', refranesLargasSoon: 'Próximamente: refranes de cinco caracteres o más, con su ficha y su práctica.',
+    refranesChengyu: '成语 Chengyu', refranesLargas: '谚语 Frases largas', refranesPracticeLargas: '🎯 Practicar las frases largas',
     refranesPractice: '🎯 Practicar los chengyu',
     srsIdle: 'Repaso inteligente', srsDue: 'Repaso del día', srsOk: 'Repaso · todo al día',
     inputPlaceholder: 'Escribí la palabra faltante...',
@@ -838,7 +840,7 @@ const UI_STRINGS = {
     examsTitle: '🎓 国际考试',
     lessonsTitle: '📖 分级课文', classicsTitle: '📜 古代经典',
     refranesTitle: '🧩 成语俗语', refranesIntro: '汉语的固定说法：四个字的成语，以及五个字以上的长句俗语。先看卡片，再到“复习”里做填空练习。',
-    refranesChengyu: '成语', refranesLargas: '谚语 · 长句', refranesLargasSoon: '即将推出：五个字以上的俗语，附卡片和练习。',
+    refranesChengyu: '成语', refranesLargas: '谚语 · 长句', refranesPracticeLargas: '🎯 练习长句俗语',
     refranesPractice: '🎯 练习成语',
     srsIdle: '智能复习', srsDue: '今日复习', srsOk: '复习 · 全部完成',
     inputPlaceholder: '请输入缺少的词语…',
