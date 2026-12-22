@@ -3299,7 +3299,11 @@ body.dark-mode .mode-btn.active b {
 /* ===== Tabs de módulos (debajo de la práctica) ===== */
 .module-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* v279: columnas que se acomodan al ancho (antes 4 fijas). Con 4 o 5 pestañas
+       y celdas «1fr» (= minmax(auto, 1fr)) la palabra más larga de cada columna
+       empujaba la grilla más allá de 320 px. Ahora: 3 por fila en celulares
+       chicos y todas en una fila cuando entran. */
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
     gap: 8px;
     margin: 4px 0 14px;
 }
