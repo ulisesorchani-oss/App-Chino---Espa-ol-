@@ -27,7 +27,7 @@
 // preferencia 'ac_lq_es'), TTS por línea (fetchTTS + fallback sistema) y
 // navegación entre bloques. Datos: classics.js (window.CLASSIC_TEXTS +
 // window.CLASSIC_T con tradicional horneado vía opencc).
-// Entradas: (a) lista directa en la pestaña Clásicos (#cread-list);
+// Entradas: (a) lista directa en la pestaña Clásicos (#cread-list) y, en 🧩 Refranes, los chengyu (#refranes-list, v280) y las frases largas (#refranes-largas-list, v281);
 //           (b) botón 📖 Leer lección de la tarjeta → window.CR_open(mod, oración)
 //               que salta al bloque/línea donde vive la frase practicada;
 //           (c) Biblioteca del Lector (entradas de clásicos).
@@ -664,11 +664,21 @@
     }
 
     // ── lista directa en la pestaña Clásicos ──
+    // v280: los módulos de 🧩 Refranes (REFRANES_MODULES de app.js) van en su pestaña;
+    // el resto, en #cread-list como siempre. v281: los chengyu en #refranes-list y las
+    // frases largas (Clasicos-Refranes, refranes-largas.js) en #refranes-largas-list.
+    const isRefran = (mod) => typeof REFRANES_MODULES !== 'undefined' && REFRANES_MODULES.indexOf(mod) !== -1;
+    const REFRANES_LARGAS = 'Clasicos-Refranes';
     function renderCrList() {
-        const wrap = $('cread-list');
+        renderCrListInto('cread-list', mod => !isRefran(mod));
+        renderCrListInto('refranes-list', mod => isRefran(mod) && mod !== REFRANES_LARGAS);
+        renderCrListInto('refranes-largas-list', mod => mod === REFRANES_LARGAS);
+    }
+    function renderCrListInto(id, keep) {
+        const wrap = $(id);
         if (!wrap) return;
         wrap.innerHTML = '';
-        Object.keys(DATA).forEach(mod => {
+        Object.keys(DATA).filter(keep).forEach(mod => {
             const info = DATA[mod];
             const trad = zhKeyFor(mod) === 'trad';
             const cinfo = (typeof CLASSICS_INFO !== 'undefined') ? CLASSICS_INFO[mod] : null;
@@ -692,7 +702,10 @@
         });
     }
     function bindCrList() {
-        const wrap = $('cread-list');
+        ['cread-list', 'refranes-list', 'refranes-largas-list'].forEach(bindCrListOn);
+    }
+    function bindCrListOn(id) {
+        const wrap = $(id);
         if (!wrap) return;
         wrap.addEventListener('click', (e) => {
             const card = e.target.closest('.cr-card');

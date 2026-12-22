@@ -15,12 +15,14 @@ El lector muestra **un bloque por tema** (hoy 6), en el orden de la lista `temas
 
 | Tema | Título | Chengyu |
 |---|---|---|
-| 1 | 🌿 人生与命运 · La vida y el destino | 5 |
-| 2 | 😮 惊讶与情感 · Sorpresas y emociones | 4 |
-| 3 | 🤔 学习与努力 · Aprender y esforzarse | 5 |
-| 4 | ⚠️ 警示 · Advertencias | 4 |
-| 5 | 🗣️ 说话与看法 · Hablar y opinar | 5 |
-| 6 | 👀 描写人与事 · Describir personas y cosas | 7 |
+| 1 | 🌿 人生与命运 · La vida y el destino | 10 |
+| 2 | 😮 惊讶与情感 · Sorpresas y emociones | 9 |
+| 3 | 🤔 学习与努力 · Aprender y esforzarse | 10 |
+| 4 | ⚠️ 警示 · Advertencias | 9 |
+| 5 | 🗣️ 说话与看法 · Hablar y opinar | 10 |
+| 6 | 👀 描写人与事 · Describir personas y cosas | 12 |
+
+(60 en total: los 30 primeros y la tanda 2, `chengyu_31` a `chengyu_60`. Cada tema abre con un chengyu **básico** de la tanda 2 —de HSK 1–2 en los caracteres, no listado como chengyu en HSK 1–6—, seguido de los 30 de siempre y de los 4–5 restantes de la tanda 2.)
 
 Cada entrada de `entradas` lleva dos campos de agrupación:
 
@@ -32,7 +34,7 @@ El orden de las entradas dentro de `fuente.json` es el orden **dentro de cada bl
 
 ## Agregar un chengyu nuevo
 
-1. **Elegí el `id`**: el siguiente libre. Hoy el último es `chengyu_30`, así que el nuevo es `chengyu_31`. (Mirá el mayor `id` de `fuente.json`; no reutilices uno viejo.)
+1. **Elegí el `id`**: el siguiente libre. Hoy el último es `chengyu_60`, así que el nuevo es `chengyu_61`. (Mirá el mayor `id` de `fuente.json`; no reutilices uno viejo.)
 2. **Agregá UNA entrada** en `tools/chengyu/fuente.json`, dentro de `entradas`, con su `tema` (1–6), **al lugar que querés que ocupe dentro de su bloque**. Campos:
 
    | Campo | Qué lleva |

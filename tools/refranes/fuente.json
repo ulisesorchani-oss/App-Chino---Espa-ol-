@@ -1,0 +1,1016 @@
+{
+ "_nota": "Fuente de las frases largas (谚语 y frases hechas de 5 caracteres o más) de Aprender → 🧩 Refranes; las de 4 caracteres son los chengyu (tools/chengyu). Mismo formato que tools/chengyu/fuente.json: id EXPLÍCITO (refran_NN, el número de docs/refranes-candidatos.md), tema, zh/zhT, py (lo que da pinyinFor(zh, 'hsk')), nivel 'aprox', literal, significado, origen (solo donde se pudo dar con seguridad; lo dudoso va en origen_nota), equivalente en español si hay, frase de ejemplo (simp./trad./español), hueco_es (el fragmento de ejemplo_es que traduce la frase: la respuesta en español de la práctica de huecos) y alternativas_es. El tradicional está escrito a mano siguiendo OpenCC s2tw; tools/check-refranes.js lo verifica con OpenCC cuando está instalado. Todo el chino, el pinyin, los ejemplos y los títulos de los temas están PENDIENTES de revisión nativa.",
+ "temas": [
+  {
+   "n": 1,
+   "emoji": "💪",
+   "es": "Esfuerzo y constancia",
+   "zh": "努力与坚持",
+   "zhT": "努力與堅持"
+  },
+  {
+   "n": 2,
+   "emoji": "📚",
+   "es": "Aprender y saber",
+   "zh": "学习与知识",
+   "zhT": "學習與知識"
+  },
+  {
+   "n": 3,
+   "emoji": "🤝",
+   "es": "La gente y los vínculos",
+   "zh": "人与人",
+   "zhT": "人與人"
+  },
+  {
+   "n": 4,
+   "emoji": "🌦️",
+   "es": "La vida y la suerte",
+   "zh": "生活与命运",
+   "zhT": "生活與命運"
+  },
+  {
+   "n": 5,
+   "emoji": "⚠️",
+   "es": "Advertencias",
+   "zh": "警示",
+   "zhT": "警示"
+  },
+  {
+   "n": 6,
+   "emoji": "🗣️",
+   "es": "Decir y hacer",
+   "zh": "说与做",
+   "zhT": "說與做"
+  }
+ ],
+ "entradas": [
+  {
+   "id": "refran_01",
+   "tema": 1,
+   "zh": "千里之行，始于足下",
+   "zhT": "千里之行，始於足下",
+   "py": "qiān lǐ zhī xíng ， shǐ yú zú xià",
+   "nivel": "aprox",
+   "literal": "un viaje de mil li empieza bajo los pies",
+   "significado": "todo lo grande empieza con un primer paso",
+   "origen": "Es una línea del Dàodéjīng (capítulo 64), el libro atribuido a Laozi.",
+   "equivalente": null,
+   "ejemplo_zh": "别急，千里之行，始于足下，每天学一点就好。",
+   "ejemplo_zhT": "別急，千里之行，始於足下，每天學一點就好。",
+   "ejemplo_es": "No te apures: todo gran viaje empieza con un paso, y alcanza con aprender un poco cada día.",
+   "hueco_es": "todo gran viaje empieza con un paso",
+   "alternativas_es": [
+    "un viaje de mil li empieza con un paso",
+    "todo empieza con un primer paso"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_02",
+   "tema": 1,
+   "zh": "只要功夫深，铁杵磨成针",
+   "zhT": "只要功夫深，鐵杵磨成針",
+   "py": "zhǐ yào gōng fu shēn ， tiě chǔ mó chéng zhēn",
+   "nivel": "aprox",
+   "literal": "con suficiente esfuerzo, una barra de hierro se vuelve aguja",
+   "significado": "la constancia logra lo que parece imposible",
+   "origen": "Se asocia con una leyenda del poeta Li Bai: de chico vio a una anciana que limaba una barra de hierro para hacer una aguja y decidió volver a estudiar.",
+   "equivalente": null,
+   "ejemplo_zh": "练书法很难，但只要功夫深，铁杵磨成针。",
+   "ejemplo_zhT": "練書法很難，但只要功夫深，鐵杵磨成針。",
+   "ejemplo_es": "La caligrafía es difícil, pero con constancia, el hierro se vuelve aguja.",
+   "hueco_es": "con constancia, el hierro se vuelve aguja",
+   "alternativas_es": [
+    "con esfuerzo todo se logra",
+    "la constancia lo logra todo"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_03",
+   "tema": 1,
+   "zh": "冰冻三尺，非一日之寒",
+   "zhT": "冰凍三尺，非一日之寒",
+   "py": "bīng dòng sān chǐ ， fēi yí rì zhī hán",
+   "nivel": "aprox",
+   "literal": "tres pies de hielo no son el frío de un solo día",
+   "significado": "los problemas (y los logros) grandes vienen de mucho tiempo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他们的问题不是今天才有的，冰冻三尺，非一日之寒。",
+   "ejemplo_zhT": "他們的問題不是今天才有的，冰凍三尺，非一日之寒。",
+   "ejemplo_es": "Sus problemas no empezaron hoy: el hielo grueso no se forma en un día.",
+   "hueco_es": "el hielo grueso no se forma en un día",
+   "alternativas_es": [
+    "esto viene de hace mucho",
+    "no pasó de un día para el otro"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_04",
+   "tema": 1,
+   "zh": "世上无难事，只怕有心人",
+   "zhT": "世上無難事，只怕有心人",
+   "py": "shì shàng wú nán shì ， zhǐ pà yǒu xīn rén",
+   "nivel": "aprox",
+   "literal": "no hay nada difícil en el mundo para quien pone el corazón",
+   "significado": "con voluntad se puede todo",
+   "origen": null,
+   "equivalente": "querer es poder",
+   "ejemplo_zh": "你一定能学会，世上无难事，只怕有心人。",
+   "ejemplo_zhT": "你一定能學會，世上無難事，只怕有心人。",
+   "ejemplo_es": "Seguro que vas a aprender: querer es poder.",
+   "hueco_es": "querer es poder",
+   "alternativas_es": [
+    "nada es difícil para quien se empeña",
+    "con voluntad todo se puede"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_05",
+   "tema": 1,
+   "zh": "一口吃不成胖子",
+   "zhT": "一口吃不成胖子",
+   "py": "yì kǒu chī bù chéng pàng zi",
+   "nivel": "aprox",
+   "literal": "de un bocado no se engorda",
+   "significado": "las cosas se logran de a poco",
+   "origen": null,
+   "equivalente": "Roma no se hizo en un día",
+   "ejemplo_zh": "别想一个月就学会汉语，一口吃不成胖子。",
+   "ejemplo_zhT": "別想一個月就學會漢語，一口吃不成胖子。",
+   "ejemplo_es": "No pretendas aprender chino en un mes: Roma no se hizo en un día.",
+   "hueco_es": "Roma no se hizo en un día",
+   "alternativas_es": [
+    "de un bocado no se engorda",
+    "todo lleva su tiempo"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_06",
+   "tema": 1,
+   "zh": "少壮不努力，老大徒伤悲",
+   "zhT": "少壯不努力，老大徒傷悲",
+   "py": "shào zhuàng bù nǔ lì ， lǎo dà tú shāng bēi",
+   "nivel": "aprox",
+   "literal": "si de joven no te esforzás, de viejo solo te lamentás",
+   "significado": "aprovechá la juventud para esforzarte",
+   "origen": "Es el final del poema «Cháng gē xíng», un yuefu anónimo de la dinastía Han.",
+   "equivalente": null,
+   "ejemplo_zh": "爷爷常常提醒我，少壮不努力，老大徒伤悲。",
+   "ejemplo_zhT": "爺爺常常提醒我，少壯不努力，老大徒傷悲。",
+   "ejemplo_es": "Mi abuelo siempre me dice: de joven esforzate, o de viejo te lamentás.",
+   "hueco_es": "de joven esforzate, o de viejo te lamentás",
+   "alternativas_es": [
+    "hay que aprovechar la juventud"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_07",
+   "tema": 1,
+   "zh": "不怕慢，就怕站",
+   "zhT": "不怕慢，就怕站",
+   "py": "bú pà màn ， jiù pà zhàn",
+   "nivel": "aprox",
+   "literal": "no hay que temer ir lento, sino quedarse quieto",
+   "significado": "lo importante es no detenerse",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "学汉语不怕慢，就怕站，每天坚持就好。",
+   "ejemplo_zhT": "學漢語不怕慢，就怕站，每天堅持就好。",
+   "ejemplo_es": "Con el chino, ir lento no importa, lo malo es detenerse: alcanza con seguir todos los días.",
+   "hueco_es": "ir lento no importa, lo malo es detenerse",
+   "alternativas_es": [
+    "lo importante es no parar"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_08",
+   "tema": 1,
+   "zh": "书山有路勤为径，学海无涯苦作舟",
+   "zhT": "書山有路勤為徑，學海無涯苦作舟",
+   "py": "shū shān yǒu lù qín wèi jìng ， xué hǎi wú yá kǔ zuò zhōu",
+   "nivel": "aprox",
+   "literal": "la montaña de libros tiene un sendero: la diligencia; el mar del estudio no tiene orilla: el esfuerzo es la barca",
+   "significado": "estudiar pide trabajo constante",
+   "origen": null,
+   "origen_nota": "Se suele atribuir a Han Yu (dinastía Tang), pero no encontré la fuente: a confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "老师在黑板上写了一句话：书山有路勤为径，学海无涯苦作舟。",
+   "ejemplo_zhT": "老師在黑板上寫了一句話：書山有路勤為徑，學海無涯苦作舟。",
+   "ejemplo_es": "La maestra escribió en el pizarrón: el estudio se recorre con diligencia y esfuerzo.",
+   "hueco_es": "el estudio se recorre con diligencia y esfuerzo",
+   "alternativas_es": [
+    "estudiar pide esfuerzo constante"
+   ],
+   "revision": "pendiente",
+   "py_corr": "shū shān yǒu lù qín wéi jìng ， xué hǎi wú yá kǔ zuò zhōu",
+   "ej_py_corr": "lǎo shī zài hēi bǎn shàng xiě le yí jù huà ： shū shān yǒu lù qín wéi jìng ， xué hǎi wú yá kǔ zuò zhōu 。"
+  },
+  {
+   "id": "refran_09",
+   "tema": 2,
+   "zh": "三人行，必有我师",
+   "zhT": "三人行，必有我師",
+   "py": "sān rén xíng ， bì yǒu wǒ shī",
+   "nivel": "aprox",
+   "literal": "si caminan tres personas, una es mi maestro",
+   "significado": "de todos se puede aprender algo",
+   "origen": "Viene de las Analectas (7.22), donde Confucio dice «三人行，必有我师焉»: entre tres personas que caminan juntas hay seguro un maestro para mí.",
+   "equivalente": null,
+   "ejemplo_zh": "我常常向同学学习，三人行，必有我师。",
+   "ejemplo_zhT": "我常常向同學學習，三人行，必有我師。",
+   "ejemplo_es": "Aprendo mucho de mis compañeros: de todos se puede aprender algo.",
+   "hueco_es": "de todos se puede aprender algo",
+   "alternativas_es": [
+    "siempre hay alguien de quien aprender"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_10",
+   "tema": 2,
+   "zh": "活到老，学到老",
+   "zhT": "活到老，學到老",
+   "py": "huó dào lǎo ， xué dào lǎo",
+   "nivel": "aprox",
+   "literal": "vivir hasta viejo, aprender hasta viejo",
+   "significado": "nunca se deja de aprender",
+   "origen": null,
+   "equivalente": "nunca es tarde para aprender",
+   "ejemplo_zh": "奶奶七十岁开始学电脑，真是活到老，学到老。",
+   "ejemplo_zhT": "奶奶七十歲開始學電腦，真是活到老，學到老。",
+   "ejemplo_es": "Mi abuela empezó a aprender computación a los setenta: nunca es tarde para aprender.",
+   "hueco_es": "nunca es tarde para aprender",
+   "alternativas_es": [
+    "se aprende toda la vida"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_11",
+   "tema": 2,
+   "zh": "读万卷书，行万里路",
+   "zhT": "讀萬卷書，行萬里路",
+   "py": "dú wàn juàn shū ， xíng wàn lǐ lù",
+   "nivel": "aprox",
+   "literal": "leer diez mil libros, recorrer diez mil li",
+   "significado": "se aprende leyendo y también viajando",
+   "origen": null,
+   "origen_nota": "Se suele atribuir a Dong Qichang (dinastía Ming): a confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "他喜欢读万卷书，行万里路，去过很多国家。",
+   "ejemplo_zhT": "他喜歡讀萬卷書，行萬里路，去過很多國家。",
+   "ejemplo_es": "Le gusta leer mucho y viajar mucho, y conoce muchos países.",
+   "hueco_es": "leer mucho y viajar mucho",
+   "alternativas_es": [
+    "leer y viajar"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_12",
+   "tema": 2,
+   "zh": "知之为知之，不知为不知",
+   "zhT": "知之為知之，不知為不知",
+   "py": "zhī zhī wèi zhī zhī ， bù zhī wèi bù zhī",
+   "nivel": "aprox",
+   "literal": "lo que sabés, decí que lo sabés; lo que no, decí que no",
+   "significado": "ser honesto sobre lo que uno sabe",
+   "origen": "Es de las Analectas (2.17): Confucio se lo dice a su discípulo Zilu, y la frase sigue «是知也», «eso es saber».",
+   "equivalente": null,
+   "ejemplo_zh": "不懂就问，知之为知之，不知为不知。",
+   "ejemplo_zhT": "不懂就問，知之為知之，不知為不知。",
+   "ejemplo_es": "Si no entendés, preguntá: decí lo que sabés y lo que no.",
+   "hueco_es": "decí lo que sabés y lo que no",
+   "alternativas_es": [
+    "hay que ser honesto con lo que uno sabe"
+   ],
+   "revision": "pendiente",
+   "py_corr": "zhī zhī wéi zhī zhī ， bù zhī wéi bù zhī",
+   "ej_py_corr": "bù dǒng jiù wèn ， zhī zhī wéi zhī zhī ， bù zhī wéi bù zhī 。"
+  },
+  {
+   "id": "refran_13",
+   "tema": 2,
+   "zh": "学而不思则罔，思而不学则殆",
+   "zhT": "學而不思則罔，思而不學則殆",
+   "py": "xué ér bù sī zé wǎng ， sī ér bù xué zé dài",
+   "nivel": "aprox",
+   "literal": "aprender sin pensar confunde; pensar sin aprender es peligroso",
+   "significado": "hay que estudiar y también reflexionar",
+   "origen": "Es de las Analectas (2.15).",
+   "equivalente": null,
+   "ejemplo_zh": "光背单词不够，学而不思则罔，思而不学则殆。",
+   "ejemplo_zhT": "光背單詞不夠，學而不思則罔，思而不學則殆。",
+   "ejemplo_es": "Memorizar palabras no alcanza: estudiar y pensar van juntos.",
+   "hueco_es": "estudiar y pensar van juntos",
+   "alternativas_es": [
+    "hay que estudiar y también reflexionar"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_14",
+   "tema": 2,
+   "zh": "温故而知新",
+   "zhT": "溫故而知新",
+   "py": "wēn gù ér zhī xīn",
+   "nivel": "aprox",
+   "literal": "repasar lo viejo y entender lo nuevo",
+   "significado": "repasar ayuda a aprender cosas nuevas",
+   "origen": "Es de las Analectas (2.11): «温故而知新，可以为师矣», quien repasa lo viejo y entiende lo nuevo puede ser maestro.",
+   "equivalente": null,
+   "ejemplo_zh": "考试前复习一下吧，温故而知新。",
+   "ejemplo_zhT": "考試前複習一下吧，溫故而知新。",
+   "ejemplo_es": "Repasá antes del examen: repasando lo viejo se entiende lo nuevo.",
+   "hueco_es": "repasando lo viejo se entiende lo nuevo",
+   "alternativas_es": [
+    "repasar ayuda a aprender"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_15",
+   "tema": 2,
+   "zh": "百闻不如一见",
+   "zhT": "百聞不如一見",
+   "py": "bǎi wén bù rú yī jiàn",
+   "nivel": "aprox",
+   "literal": "oír cien veces no vale lo que ver una vez",
+   "significado": "verlo con tus propios ojos es mejor que oír hablar de algo",
+   "origen": "Viene del Hànshū (biografía de Zhao Chongguo).",
+   "equivalente": "ver para creer",
+   "ejemplo_zh": "长城真漂亮，百闻不如一见！",
+   "ejemplo_zhT": "長城真漂亮，百聞不如一見！",
+   "ejemplo_es": "¡La Gran Muralla es hermosísima! Verlo vale más que oírlo cien veces.",
+   "hueco_es": "verlo vale más que oírlo cien veces",
+   "alternativas_es": [
+    "ver para creer"
+   ],
+   "revision": "pendiente",
+   "py_corr": "bǎi wén bù rú yí jiàn",
+   "ej_py_corr": "cháng chéng zhēn piào liang ， bǎi wén bù rú yí jiàn ！"
+  },
+  {
+   "id": "refran_16",
+   "tema": 2,
+   "zh": "好记性不如烂笔头",
+   "zhT": "好記性不如爛筆頭",
+   "py": "hǎo jì xìng bù rú làn bǐ tóu",
+   "nivel": "aprox",
+   "literal": "una buena memoria no vale lo que un lápiz gastado",
+   "significado": "conviene anotar las cosas",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "把生词写下来吧，好记性不如烂笔头。",
+   "ejemplo_zhT": "把生詞寫下來吧，好記性不如爛筆頭。",
+   "ejemplo_es": "Anotá las palabras nuevas: escribir vale más que la mejor memoria.",
+   "hueco_es": "escribir vale más que la mejor memoria",
+   "alternativas_es": [
+    "conviene anotar las cosas"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_17",
+   "tema": 3,
+   "zh": "己所不欲，勿施于人",
+   "zhT": "己所不欲，勿施於人",
+   "py": "jǐ suǒ bú yù ， wù shī yú rén",
+   "nivel": "aprox",
+   "literal": "lo que no querés para vos, no se lo hagas a otros",
+   "significado": "trata a los demás como querés que te traten",
+   "origen": "Es de las Analectas (15.24): Confucio lo da como la regla para toda la vida.",
+   "equivalente": "no hagas a los demás lo que no querés que te hagan",
+   "ejemplo_zh": "你不喜欢别人这样对你，就别这样对别人，己所不欲，勿施于人。",
+   "ejemplo_zhT": "你不喜歡別人這樣對你，就別這樣對別人，己所不欲，勿施於人。",
+   "ejemplo_es": "Si no te gusta que te traten así, no trates así a los demás: no hagas lo que no querés que te hagan.",
+   "hueco_es": "no hagas lo que no querés que te hagan",
+   "alternativas_es": [
+    "no hagas a otros lo que no querés para vos"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_18",
+   "tema": 3,
+   "zh": "远亲不如近邻",
+   "zhT": "遠親不如近鄰",
+   "py": "yuǎn qīn bù rú jìn lín",
+   "nivel": "aprox",
+   "literal": "un pariente lejano no vale lo que un vecino cercano",
+   "significado": "quien está cerca puede ayudarte más",
+   "origen": null,
+   "equivalente": "más vale un vecino cerca que un pariente lejos",
+   "ejemplo_zh": "我生病的时候，是邻居帮了我，真是远亲不如近邻。",
+   "ejemplo_zhT": "我生病的時候，是鄰居幫了我，真是遠親不如近鄰。",
+   "ejemplo_es": "Cuando me enfermé, me ayudó el vecino: más vale un vecino cerca que un pariente lejos.",
+   "hueco_es": "más vale un vecino cerca que un pariente lejos",
+   "alternativas_es": [
+    "un buen vecino vale más que un pariente lejano"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_19",
+   "tema": 3,
+   "zh": "在家靠父母，出门靠朋友",
+   "zhT": "在家靠父母，出門靠朋友",
+   "py": "zài jiā kào fù mǔ ， chū mén kào péng you",
+   "nivel": "aprox",
+   "literal": "en casa te apoyás en tus padres; afuera, en tus amigos",
+   "significado": "lejos de casa, los amigos son tu familia",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "在国外生活不容易，在家靠父母，出门靠朋友。",
+   "ejemplo_zhT": "在國外生活不容易，在家靠父母，出門靠朋友。",
+   "ejemplo_es": "Vivir en otro país no es fácil: lejos de casa, te apoyás en los amigos.",
+   "hueco_es": "lejos de casa, te apoyás en los amigos",
+   "alternativas_es": [
+    "lejos de casa, los amigos son tu familia"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_20",
+   "tema": 3,
+   "zh": "路遥知马力，日久见人心",
+   "zhT": "路遙知馬力，日久見人心",
+   "py": "lù yáo zhī mǎ lì ， rì jiǔ jiàn rén xīn",
+   "nivel": "aprox",
+   "literal": "en un camino largo se conoce la fuerza del caballo; con el tiempo, el corazón de la gente",
+   "significado": "el tiempo muestra cómo es cada uno",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "认识他三年了，才知道他是好人，路遥知马力，日久见人心。",
+   "ejemplo_zhT": "認識他三年了，才知道他是好人，路遙知馬力，日久見人心。",
+   "ejemplo_es": "Lo conozco hace tres años y recién ahora sé que es buena persona: el tiempo muestra cómo es cada uno.",
+   "hueco_es": "el tiempo muestra cómo es cada uno",
+   "alternativas_es": [
+    "con el tiempo se conoce a la gente"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_21",
+   "tema": 3,
+   "zh": "有朋自远方来，不亦乐乎",
+   "zhT": "有朋自遠方來，不亦樂乎",
+   "py": "yǒu péng zì yuǎn fāng lái ， bú yì lè hū",
+   "nivel": "aprox",
+   "literal": "tener un amigo que viene de lejos, ¿no es una alegría?",
+   "significado": "la alegría de recibir a un amigo",
+   "origen": "Es la primera página de las Analectas (1.1).",
+   "equivalente": null,
+   "ejemplo_zh": "老同学来看我，有朋自远方来，不亦乐乎！",
+   "ejemplo_zhT": "老同學來看我，有朋自遠方來，不亦樂乎！",
+   "ejemplo_es": "Me vino a visitar un viejo compañero: ¡qué alegría que venga un amigo de lejos!",
+   "hueco_es": "qué alegría que venga un amigo de lejos",
+   "alternativas_es": [
+    "qué alegría recibir a un amigo"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_22",
+   "tema": 3,
+   "zh": "君子之交淡如水",
+   "zhT": "君子之交淡如水",
+   "py": "jūn zǐ zhī jiāo dàn rú shuǐ",
+   "nivel": "aprox",
+   "literal": "la amistad entre personas nobles es simple como el agua",
+   "significado": "la amistad verdadera no necesita interés ni adornos",
+   "origen": "Viene del Zhuangzi (capítulo «Shan mu»), que dice «君子之交淡若水».",
+   "equivalente": null,
+   "ejemplo_zh": "我们不常见面，可是感情很好，君子之交淡如水。",
+   "ejemplo_zhT": "我們不常見面，可是感情很好，君子之交淡如水。",
+   "ejemplo_es": "No nos vemos seguido, pero nos queremos mucho: la amistad verdadera es simple como el agua.",
+   "hueco_es": "la amistad verdadera es simple como el agua",
+   "alternativas_es": [
+    "la buena amistad no necesita adornos"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_23",
+   "tema": 3,
+   "zh": "一个巴掌拍不响",
+   "zhT": "一個巴掌拍不響",
+   "py": "yí gè bā zhǎng pāi bù xiǎng",
+   "nivel": "aprox",
+   "literal": "una sola mano no aplaude",
+   "significado": "en una pelea, la culpa suele ser de los dos",
+   "origen": null,
+   "equivalente": "dos no pelean si uno no quiere",
+   "ejemplo_zh": "你们吵架，两个人都有错，一个巴掌拍不响。",
+   "ejemplo_zhT": "你們吵架，兩個人都有錯，一個巴掌拍不響。",
+   "ejemplo_es": "Si se pelearon, los dos tienen la culpa: dos no pelean si uno no quiere.",
+   "hueco_es": "dos no pelean si uno no quiere",
+   "alternativas_es": [
+    "una sola mano no aplaude"
+   ],
+   "revision": "pendiente",
+   "py_corr": "yí gè bā zhang pāi bù xiǎng",
+   "ej_py_corr": "nǐ men chǎo jià ， liǎng gè rén dōu yǒu cuò ， yí gè bā zhang pāi bù xiǎng 。"
+  },
+  {
+   "id": "refran_24",
+   "tema": 3,
+   "zh": "三个臭皮匠，顶个诸葛亮",
+   "zhT": "三個臭皮匠，頂個諸葛亮",
+   "py": "sān gè chòu pí jiàng ， dǐng gè zhū gě liàng",
+   "nivel": "aprox",
+   "literal": "tres zapateros juntos valen un Zhuge Liang",
+   "significado": "varias cabezas piensan mejor que una",
+   "origen": null,
+   "equivalente": "cuatro ojos ven más que dos",
+   "ejemplo_zh": "我们一起想办法吧，三个臭皮匠，顶个诸葛亮。",
+   "ejemplo_zhT": "我們一起想辦法吧，三個臭皮匠，頂個諸葛亮。",
+   "ejemplo_es": "Pensemos juntos una solución: cuatro ojos ven más que dos.",
+   "hueco_es": "cuatro ojos ven más que dos",
+   "alternativas_es": [
+    "varias cabezas piensan mejor que una"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_25",
+   "tema": 3,
+   "zh": "人心齐，泰山移",
+   "zhT": "人心齊，泰山移",
+   "py": "rén xīn qí ， tài shān yí",
+   "nivel": "aprox",
+   "literal": "si los corazones están unidos, se mueve el monte Tai",
+   "significado": "unidos se logra lo imposible",
+   "origen": null,
+   "equivalente": "la unión hace la fuerza",
+   "ejemplo_zh": "只要大家一起努力，人心齐，泰山移。",
+   "ejemplo_zhT": "只要大家一起努力，人心齊，泰山移。",
+   "ejemplo_es": "Si todos nos esforzamos juntos, unidos movemos montañas.",
+   "hueco_es": "unidos movemos montañas",
+   "alternativas_es": [
+    "la unión hace la fuerza"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_26",
+   "tema": 4,
+   "zh": "塞翁失马，焉知非福",
+   "zhT": "塞翁失馬，焉知非福",
+   "py": "sài wēng shī mǎ ， yān zhī fēi fú",
+   "nivel": "aprox",
+   "literal": "el viejo de la frontera perdió su caballo: ¿quién sabe si no es una suerte?",
+   "significado": "una desgracia puede traer algo bueno",
+   "origen": "Viene de una historia del Huainanzi (capítulo «Renjian xun»): a un anciano de la frontera se le escapa un caballo, y lo que parece una desgracia termina trayéndole algo bueno. El chengyu 塞翁失马 es la primera mitad.",
+   "equivalente": "no hay mal que por bien no venga",
+   "ejemplo_zh": "没考上那所大学也没关系，塞翁失马，焉知非福。",
+   "ejemplo_zhT": "沒考上那所大學也沒關係，塞翁失馬，焉知非福。",
+   "ejemplo_es": "No pasa nada si no entraste en esa universidad: no hay mal que por bien no venga.",
+   "hueco_es": "no hay mal que por bien no venga",
+   "alternativas_es": [
+    "una desgracia puede traer algo bueno"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_27",
+   "tema": 4,
+   "zh": "天下没有不散的筵席",
+   "zhT": "天下沒有不散的筵席",
+   "py": "tiān xià méi yǒu bú sàn de yán xí",
+   "nivel": "aprox",
+   "literal": "no hay banquete en el mundo que no termine",
+   "significado": "todo lo bueno se termina alguna vez",
+   "origen": null,
+   "equivalente": "todo lo bueno se termina",
+   "ejemplo_zh": "毕业了，大家要分开了，天下没有不散的筵席。",
+   "ejemplo_zhT": "畢業了，大家要分開了，天下沒有不散的筵席。",
+   "ejemplo_es": "Nos recibimos y cada uno se va por su lado: todo lo bueno se termina.",
+   "hueco_es": "todo lo bueno se termina",
+   "alternativas_es": [
+    "no hay banquete que no termine"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_28",
+   "tema": 4,
+   "zh": "车到山前必有路",
+   "zhT": "車到山前必有路",
+   "py": "chē dào shān qián bì yǒu lù",
+   "nivel": "aprox",
+   "literal": "cuando el carro llega a la montaña, siempre hay un camino",
+   "significado": "las dificultades se resuelven cuando llegan",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "别太担心，车到山前必有路。",
+   "ejemplo_zhT": "別太擔心，車到山前必有路。",
+   "ejemplo_es": "No te preocupes tanto: cuando llegue el momento, va a aparecer la salida.",
+   "hueco_es": "cuando llegue el momento, va a aparecer la salida",
+   "alternativas_es": [
+    "siempre hay una salida"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_29",
+   "tema": 4,
+   "zh": "船到桥头自然直",
+   "zhT": "船到橋頭自然直",
+   "py": "chuán dào qiáo tóu zì rán zhí",
+   "nivel": "aprox",
+   "literal": "cuando el barco llega al puente, se endereza solo",
+   "significado": "no hay que preocuparse antes de tiempo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "问题总会解决的，船到桥头自然直。",
+   "ejemplo_zhT": "問題總會解決的，船到橋頭自然直。",
+   "ejemplo_es": "El problema se va a resolver: las cosas se acomodan solas.",
+   "hueco_es": "las cosas se acomodan solas",
+   "alternativas_es": [
+    "todo se arregla a su tiempo"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_30",
+   "tema": 4,
+   "zh": "种瓜得瓜，种豆得豆",
+   "zhT": "種瓜得瓜，種豆得豆",
+   "py": "zhòng guā de guā ， zhòng dòu de dòu",
+   "nivel": "aprox",
+   "literal": "quien siembra melones cosecha melones; quien siembra porotos, porotos",
+   "significado": "cada uno recibe lo que hace",
+   "origen": null,
+   "equivalente": "cada uno cosecha lo que siembra",
+   "ejemplo_zh": "你努力了，就会有好结果，种瓜得瓜，种豆得豆。",
+   "ejemplo_zhT": "你努力了，就會有好結果，種瓜得瓜，種豆得豆。",
+   "ejemplo_es": "Si te esforzás, vas a tener buenos resultados: cada uno cosecha lo que siembra.",
+   "hueco_es": "cada uno cosecha lo que siembra",
+   "alternativas_es": [
+    "se cosecha lo que se siembra"
+   ],
+   "revision": "pendiente",
+   "py_corr": "zhòng guā dé guā ， zhòng dòu dé dòu",
+   "ej_py_corr": "nǐ nǔ lì le ， jiù huì yǒu hǎo jié guǒ ， zhòng guā dé guā ， zhòng dòu dé dòu 。"
+  },
+  {
+   "id": "refran_31",
+   "tema": 4,
+   "zh": "好事不出门，坏事传千里",
+   "zhT": "好事不出門，壞事傳千里",
+   "py": "hǎo shì bù chū mén ， huài shì chuán qiān lǐ",
+   "nivel": "aprox",
+   "literal": "lo bueno no sale de la puerta; lo malo viaja mil li",
+   "significado": "las malas noticias corren rápido",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他才迟到了一次，大家就都知道了，好事不出门，坏事传千里。",
+   "ejemplo_zhT": "他才遲到了一次，大家就都知道了，好事不出門，壞事傳千里。",
+   "ejemplo_es": "Llegó tarde una sola vez y ya lo sabe todo el mundo: lo malo corre rápido.",
+   "hueco_es": "lo malo corre rápido",
+   "alternativas_es": [
+    "las malas noticias vuelan"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_32",
+   "tema": 4,
+   "zh": "一年之计在于春",
+   "zhT": "一年之計在於春",
+   "py": "yì nián zhī jì zài yú chūn",
+   "nivel": "aprox",
+   "literal": "el plan del año está en la primavera",
+   "significado": "hay que empezar bien para que todo salga bien",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "新年开始了，一年之计在于春，我们来做计划吧。",
+   "ejemplo_zhT": "新年開始了，一年之計在於春，我們來做計劃吧。",
+   "ejemplo_es": "Empezó el año, y todo se planea al principio: hagamos un plan.",
+   "hueco_es": "todo se planea al principio",
+   "alternativas_es": [
+    "hay que empezar bien"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_33",
+   "tema": 4,
+   "zh": "人无远虑，必有近忧",
+   "zhT": "人無遠慮，必有近憂",
+   "py": "rén wú yuǎn lǜ ， bì yǒu jìn yōu",
+   "nivel": "aprox",
+   "literal": "quien no piensa en lo lejano tendrá problemas cercanos",
+   "significado": "hay que planear a futuro",
+   "origen": "Es de las Analectas (15.12).",
+   "equivalente": null,
+   "ejemplo_zh": "存点钱吧，人无远虑，必有近忧。",
+   "ejemplo_zhT": "存點錢吧，人無遠慮，必有近憂。",
+   "ejemplo_es": "Ahorrá un poco: quien no piensa en el futuro tiene problemas pronto.",
+   "hueco_es": "quien no piensa en el futuro tiene problemas pronto",
+   "alternativas_es": [
+    "hay que planear a futuro"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_34",
+   "tema": 5,
+   "zh": "病从口入，祸从口出",
+   "zhT": "病從口入，禍從口出",
+   "py": "bìng cóng kǒu rù ， huò cóng kǒu chū",
+   "nivel": "aprox",
+   "literal": "la enfermedad entra por la boca; la desgracia sale por la boca",
+   "significado": "cuidá lo que comés y lo que decís",
+   "origen": null,
+   "equivalente": "en boca cerrada no entran moscas",
+   "ejemplo_zh": "吃东西要小心，说话也要小心，病从口入，祸从口出。",
+   "ejemplo_zhT": "吃東西要小心，說話也要小心，病從口入，禍從口出。",
+   "ejemplo_es": "Cuidá lo que comés y lo que decís: la boca trae enfermedades y desgracias.",
+   "hueco_es": "la boca trae enfermedades y desgracias",
+   "alternativas_es": [
+    "en boca cerrada no entran moscas"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_35",
+   "tema": 5,
+   "zh": "一朝被蛇咬，十年怕井绳",
+   "zhT": "一朝被蛇咬，十年怕井繩",
+   "py": "yì cháo bèi shé yǎo ， shí nián pà jǐng shéng",
+   "nivel": "aprox",
+   "literal": "mordido una vez por una serpiente, diez años con miedo a la soga del pozo",
+   "significado": "después de una mala experiencia, uno desconfía de todo",
+   "origen": null,
+   "equivalente": "gato escaldado del agua fría huye",
+   "ejemplo_zh": "他被骗过一次，现在谁都不相信，一朝被蛇咬，十年怕井绳。",
+   "ejemplo_zhT": "他被騙過一次，現在誰都不相信，一朝被蛇咬，十年怕井繩。",
+   "ejemplo_es": "Lo estafaron una vez y ahora no confía en nadie: gato escaldado del agua fría huye.",
+   "hueco_es": "gato escaldado del agua fría huye",
+   "alternativas_es": [
+    "después de una mala experiencia, uno desconfía de todo"
+   ],
+   "revision": "pendiente",
+   "py_corr": "yì zhāo bèi shé yǎo ， shí nián pà jǐng shéng",
+   "ej_py_corr": "tā bèi piàn guò yí cì ， xiàn zài shuí dōu bù xiāng xìn ， yì zhāo bèi shé yǎo ， shí nián pà jǐng shéng 。"
+  },
+  {
+   "id": "refran_36",
+   "tema": 5,
+   "zh": "不入虎穴，焉得虎子",
+   "zhT": "不入虎穴，焉得虎子",
+   "py": "bú rù hǔ xué ， yān de hǔ zi",
+   "nivel": "aprox",
+   "literal": "sin entrar en la cueva del tigre, ¿cómo conseguir sus cachorros?",
+   "significado": "quien no arriesga no gana",
+   "origen": "Viene del Hòu Hànshū (biografía de Ban Chao).",
+   "equivalente": "el que no arriesga no gana",
+   "ejemplo_zh": "想成功就要冒险，不入虎穴，焉得虎子。",
+   "ejemplo_zhT": "想成功就要冒險，不入虎穴，焉得虎子。",
+   "ejemplo_es": "Para tener éxito hay que arriesgarse: el que no arriesga no gana.",
+   "hueco_es": "el que no arriesga no gana",
+   "alternativas_es": [
+    "sin riesgo no hay premio"
+   ],
+   "revision": "pendiente",
+   "py_corr": "bú rù hǔ xué ， yān dé hǔ zǐ",
+   "ej_py_corr": "xiǎng chéng gōng jiù yào mào xiǎn ， bú rù hǔ xué ， yān dé hǔ zǐ 。"
+  },
+  {
+   "id": "refran_37",
+   "tema": 5,
+   "zh": "欲速则不达",
+   "zhT": "欲速則不達",
+   "py": "yù sù zé bù dá",
+   "nivel": "aprox",
+   "literal": "querer ir rápido hace que no se llegue",
+   "significado": "la prisa es mala consejera",
+   "origen": "Es de las Analectas (13.17).",
+   "equivalente": "vísteme despacio, que tengo prisa",
+   "ejemplo_zh": "慢慢写，别急，欲速则不达。",
+   "ejemplo_zhT": "慢慢寫，別急，欲速則不達。",
+   "ejemplo_es": "Escribí despacio, sin apurarte: vísteme despacio, que tengo prisa.",
+   "hueco_es": "vísteme despacio, que tengo prisa",
+   "alternativas_es": [
+    "la prisa es mala consejera"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_38",
+   "tema": 5,
+   "zh": "当局者迷，旁观者清",
+   "zhT": "當局者迷，旁觀者清",
+   "py": "dāng jú zhě mí ， páng guān zhě qīng",
+   "nivel": "aprox",
+   "literal": "el que juega se confunde; el que mira ve claro",
+   "significado": "desde afuera se ven mejor las cosas",
+   "origen": null,
+   "origen_nota": "Se suele citar el Jiù Tángshū (biografía de Yuan Xingchong): a confirmar.",
+   "equivalente": null,
+   "ejemplo_zh": "你问问朋友的意见吧，当局者迷，旁观者清。",
+   "ejemplo_zhT": "你問問朋友的意見吧，當局者迷，旁觀者清。",
+   "ejemplo_es": "Preguntale a un amigo qué opina: desde afuera se ven mejor las cosas.",
+   "hueco_es": "desde afuera se ven mejor las cosas",
+   "alternativas_es": [
+    "el que mira de afuera ve más claro"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_39",
+   "tema": 5,
+   "zh": "小不忍则乱大谋",
+   "zhT": "小不忍則亂大謀",
+   "py": "xiǎo bù rěn zé luàn dà móu",
+   "nivel": "aprox",
+   "literal": "no aguantar lo pequeño arruina el gran plan",
+   "significado": "la impaciencia en lo chico echa a perder lo importante",
+   "origen": "Es de las Analectas (15.27).",
+   "equivalente": null,
+   "ejemplo_zh": "先别生气，小不忍则乱大谋。",
+   "ejemplo_zhT": "先別生氣，小不忍則亂大謀。",
+   "ejemplo_es": "No te enojes todavía: no aguantar lo pequeño arruina lo importante.",
+   "hueco_es": "no aguantar lo pequeño arruina lo importante",
+   "alternativas_es": [
+    "la impaciencia arruina los planes"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_40",
+   "tema": 5,
+   "zh": "吃一堑，长一智",
+   "zhT": "吃一塹，長一智",
+   "py": "chī yí qiàn ， cháng yí zhì",
+   "nivel": "aprox",
+   "literal": "caer en una zanja te hace un poco más sabio",
+   "significado": "de los errores se aprende",
+   "origen": null,
+   "equivalente": "de los errores se aprende",
+   "ejemplo_zh": "这次错了没关系，吃一堑，长一智。",
+   "ejemplo_zhT": "這次錯了沒關係，吃一塹，長一智。",
+   "ejemplo_es": "No importa que esta vez te hayas equivocado: de los errores se aprende.",
+   "hueco_es": "de los errores se aprende",
+   "alternativas_es": [
+    "los errores enseñan"
+   ],
+   "revision": "pendiente",
+   "py_corr": "chī yí qiàn ， zhǎng yí zhì",
+   "ej_py_corr": "zhè cì cuò le méi guān xi ， chī yí qiàn ， zhǎng yí zhì 。"
+  },
+  {
+   "id": "refran_41",
+   "tema": 6,
+   "zh": "说曹操，曹操到",
+   "zhT": "說曹操，曹操到",
+   "py": "shuō cáo cāo ， cáo cāo dào",
+   "nivel": "aprox",
+   "literal": "hablás de Cao Cao y aparece Cao Cao",
+   "significado": "hablando del rey de Roma…",
+   "origen": null,
+   "equivalente": "hablando del rey de Roma, por la puerta asoma",
+   "ejemplo_zh": "我们正在说他，他就来了，真是说曹操，曹操到。",
+   "ejemplo_zhT": "我們正在說他，他就來了，真是說曹操，曹操到。",
+   "ejemplo_es": "Justo estábamos hablando de él y llegó: hablando del rey de Roma, por la puerta asoma.",
+   "hueco_es": "hablando del rey de Roma, por la puerta asoma",
+   "alternativas_es": [
+    "hablando del rey de Roma"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_42",
+   "tema": 6,
+   "zh": "君子一言，驷马难追",
+   "zhT": "君子一言，駟馬難追",
+   "py": "jūn zǐ yì yán ， sì mǎ nán zhuī",
+   "nivel": "aprox",
+   "literal": "la palabra de una persona noble no la alcanzan ni cuatro caballos",
+   "significado": "lo prometido se cumple",
+   "origen": null,
+   "origen_nota": "Se relaciona con las Analectas (12.8, «驷不及舌»): a confirmar.",
+   "equivalente": "lo prometido es deuda",
+   "ejemplo_zh": "你答应了就要做到，君子一言，驷马难追。",
+   "ejemplo_zhT": "你答應了就要做到，君子一言，駟馬難追。",
+   "ejemplo_es": "Si lo prometiste, cumplilo: lo prometido es deuda.",
+   "hueco_es": "lo prometido es deuda",
+   "alternativas_es": [
+    "la palabra dada se cumple"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_43",
+   "tema": 6,
+   "zh": "眼见为实，耳听为虚",
+   "zhT": "眼見為實，耳聽為虛",
+   "py": "yǎn jiàn wèi shí ， ěr tīng wèi xū",
+   "nivel": "aprox",
+   "literal": "lo que ven los ojos es real; lo que oyen los oídos, dudoso",
+   "significado": "creé en lo que ves más que en lo que te cuentan",
+   "origen": null,
+   "equivalente": "ver para creer",
+   "ejemplo_zh": "别相信网上的传言，眼见为实，耳听为虚。",
+   "ejemplo_zhT": "別相信網上的傳言，眼見為實，耳聽為虛。",
+   "ejemplo_es": "No creas los rumores de internet: creé lo que ves, no lo que oís.",
+   "hueco_es": "creé lo que ves, no lo que oís",
+   "alternativas_es": [
+    "ver para creer"
+   ],
+   "revision": "pendiente",
+   "py_corr": "yǎn jiàn wéi shí ， ěr tīng wéi xū",
+   "ej_py_corr": "bié xiāng xìn wǎng shàng de chuán yán ， yǎn jiàn wéi shí ， ěr tīng wéi xū 。"
+  },
+  {
+   "id": "refran_44",
+   "tema": 6,
+   "zh": "言必信，行必果",
+   "zhT": "言必信，行必果",
+   "py": "yán bì xìn ， xíng bì guǒ",
+   "nivel": "aprox",
+   "literal": "lo que se dice, se cumple; lo que se hace, se termina",
+   "significado": "ser de palabra y terminar lo que se empieza",
+   "origen": "Es de las Analectas (13.20).",
+   "equivalente": null,
+   "ejemplo_zh": "他是一个言必信，行必果的人。",
+   "ejemplo_zhT": "他是一個言必信，行必果的人。",
+   "ejemplo_es": "Es una persona que cumple lo que dice y termina lo que empieza.",
+   "hueco_es": "cumple lo que dice y termina lo que empieza",
+   "alternativas_es": [
+    "es de palabra"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_45",
+   "tema": 6,
+   "zh": "心有余而力不足",
+   "zhT": "心有餘而力不足",
+   "py": "xīn yǒu yú ér lì bù zú",
+   "nivel": "aprox",
+   "literal": "sobran ganas pero falta fuerza",
+   "significado": "querer algo y no poder hacerlo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "我很想帮你，可是心有余而力不足。",
+   "ejemplo_zhT": "我很想幫你，可是心有餘而力不足。",
+   "ejemplo_es": "Quisiera ayudarte, pero me sobran ganas y me faltan fuerzas.",
+   "hueco_es": "me sobran ganas y me faltan fuerzas",
+   "alternativas_es": [
+    "quiero pero no puedo"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_46",
+   "tema": 6,
+   "zh": "情人眼里出西施",
+   "zhT": "情人眼裡出西施",
+   "py": "qíng rén yǎn lǐ chū xī shī",
+   "nivel": "aprox",
+   "literal": "en los ojos del enamorado aparece Xi Shi",
+   "significado": "el amor hace ver hermoso al otro",
+   "origen": null,
+   "equivalente": "el amor es ciego",
+   "ejemplo_zh": "他觉得女朋友是世界上最美的人，情人眼里出西施。",
+   "ejemplo_zhT": "他覺得女朋友是世界上最美的人，情人眼裡出西施。",
+   "ejemplo_es": "Él cree que su novia es la persona más linda del mundo: el amor es ciego.",
+   "hueco_es": "el amor es ciego",
+   "alternativas_es": [
+    "en los ojos del enamorado aparece Xi Shi"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "refran_47",
+   "tema": 6,
+   "zh": "事实胜于雄辩",
+   "zhT": "事實勝於雄辯",
+   "py": "shì shí shèng yú xióng biàn",
+   "nivel": "aprox",
+   "literal": "los hechos valen más que la elocuencia",
+   "significado": "los hechos pesan más que las palabras",
+   "origen": null,
+   "equivalente": "los hechos hablan por sí solos",
+   "ejemplo_zh": "你不用解释，事实胜于雄辩。",
+   "ejemplo_zhT": "你不用解釋，事實勝於雄辯。",
+   "ejemplo_es": "No hace falta que lo expliques: los hechos hablan por sí solos.",
+   "hueco_es": "los hechos hablan por sí solos",
+   "alternativas_es": [
+    "los hechos valen más que las palabras"
+   ],
+   "revision": "pendiente"
+  }
+ ]
+}

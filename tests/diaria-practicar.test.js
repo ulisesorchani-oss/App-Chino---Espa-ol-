@@ -12,33 +12,38 @@ for(const lang of ['es','zh']) for(const w of [320,360]) for(const th of ['light
  if(lang==='zh'){await p.evaluate(()=>setMode('cn-es'));await p.waitForTimeout(900);}
  const has=(id)=>p.evaluate(i=>{const e=document.getElementById(i);return !!(e&&e.offsetParent!==null&&!e.classList.contains('hidden'));},id);
  const tag=lang+'/'+w+'/'+th;const view=()=>p.evaluate(()=>{const v=[...document.querySelectorAll('section.view')].find(s=>!s.classList.contains('hidden')&&s.offsetParent!==null);return v?v.id:'?';});
- // --- Diaria: situación con escena → Practicar frases sueltas
- await p.evaluate(()=>{showView('aprender');document.getElementById('tab-daily').click();});await p.waitForTimeout(300);
- const dailyVisible=await has('btn-daily-toggle');ok(dailyVisible,tag+' Diaria visible');
- await p.click('#btn-daily-toggle');await p.waitForTimeout(200);
- await p.click('#daily-menu [data-module="En el colectivo"]');await p.waitForTimeout(500);
+ // --- v279: Diaria dentro de Lecciones — tarjeta «💬 Situación» (HSK 2) → Diálogo → Practicar frases sueltas
+ const abrirLecciones=async()=>{await p.evaluate(()=>{showView('aprender');document.getElementById('tab-lessons').click();});await p.waitForTimeout(300);
+   if(lang==='es'){await p.selectOption('#sel-lv-hsk','2');await p.waitForTimeout(200);}};
+ await abrirLecciones();
+ const dialogBtn='#situ-list .situ-btn[data-act="dialog"][data-module="En el colectivo"]';
+ const dailyVisible=await p.evaluate(sel=>{const e=document.querySelector(sel);return !!(e&&e.offsetParent!==null);},dialogBtn);ok(dailyVisible,tag+' tarjeta de situación visible en Lecciones');
+ ok(!(await p.$('#tab-daily')),tag+' sin pestaña Diaria');
+ if(lang==='es'){const mods=await p.$$eval('#situ-list .situ-card',cs=>cs.map(c=>c.dataset.module));ok(mods.join('|')==='Saludos|En el colectivo|En la clase de idioma',tag+' HSK 2: '+mods.join('|'));}
+ else{const n=await p.$$eval('#situ-list .situ-card',cs=>cs.length);ok(n===11,tag+' aprendo español: las 11 situaciones ('+n+')');}
+ await p.click(dialogBtn);await p.waitForTimeout(500);
  const scene=await p.evaluate(()=>!document.getElementById('daily-story-pop').classList.contains('hidden'));
  if(scene){await p.click('#btn-ds-continue').catch(()=>{});await p.waitForTimeout(300);await p.click('#btn-ds-practice');await p.waitForTimeout(600);}
- let st=await p.evaluate(()=>({mod:state.activeModule,box:!document.getElementById('daily-choice').classList.contains('hidden'),txt:document.getElementById('daily-choice').innerText.replace(/\n/g,' ')}));
- ok(scene,tag+' Diaria abre la escena');
+ let st=await p.evaluate(()=>({mod:state.activeModule}));
+ ok(scene,tag+' «📖 Diálogo» abre la escena');
  // el botón de la escena ES la acción: salta a Hoy con el módulo
- ok(await view()==='view-hoy'&&st.mod==='En el colectivo',tag+' Diaria (escena → Practicar frases sueltas) salta a Hoy: '+await view());
- // al volver a Diaria, la línea refleja la elección
- await p.evaluate(()=>{showView('aprender');document.getElementById('tab-daily').click();});await p.waitForTimeout(300);
+ ok(await view()==='view-hoy'&&st.mod==='En el colectivo',tag+' escena → Practicar frases sueltas salta a Repasar: '+await view());
+ // al volver a Lecciones, la línea refleja la elección
+ await abrirLecciones();
  st=await p.evaluate(()=>({mod:state.activeModule,box:!document.getElementById('daily-choice').classList.contains('hidden'),txt:document.getElementById('daily-choice').innerText.replace(/\n/g,' ')}));
- ok(st.box&&/En el colectivo/.test(st.txt),tag+' al volver a Diaria se ve «Elegiste»: '+st.txt);
+ ok(st.box&&/En el colectivo/.test(st.txt),tag+' al volver a Lecciones se ve «Elegiste»: '+st.txt);
  const box=await p.$('#daily-choice');
- if(lang==='es')crs.push([tag+' Diaria',await pixCr(p,await p.$('#daily-choice .choice-go')),await pixCr(p,await p.$('#daily-choice .choice-label'))]);
- const cut=await p.evaluate(()=>[...document.querySelectorAll('#daily-choice .choice-label, #daily-choice .choice-go')].some(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+0.5));
- ok(!cut,tag+' línea de Diaria sin cortes');
+ if(lang==='es')crs.push([tag+' Situación',await pixCr(p,await p.$('#daily-choice .choice-go')),await pixCr(p,await p.$('#daily-choice .choice-label'))]);
+ const cut=await p.evaluate(()=>[...document.querySelectorAll('#daily-choice .choice-label, #daily-choice .choice-go, #situ-list .situ-btn')].some(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+0.5));
+ ok(!cut,tag+' tarjetas y línea de situación sin cortes');
+ await (await p.$('#situ-section')).screenshot({path:OUT+`situ-${lang}-${w}-${th}.png`});
  await box.screenshot({path:OUT+`diaria-${lang}-${w}-${th}.png`});
  await p.click('#daily-choice .choice-go');await p.waitForTimeout(600);
  ok(await view()==='view-hoy'&&(await p.evaluate(()=>state.activeModule))==='En el colectivo',tag+' ▶ Ir a Repasar salta a Repasar (view-hoy) con el módulo');
- // --- Diaria: «todas» (sin escena)
- await p.evaluate(()=>{showView('aprender');document.getElementById('tab-daily').click();});await p.waitForTimeout(300);
- await p.click('#btn-daily-toggle');await p.waitForTimeout(200);await p.click('#daily-menu [data-module="todas"]');await p.waitForTimeout(600);
- st=await p.evaluate(()=>({mod:state.activeModule,box:!document.getElementById('daily-choice').classList.contains('hidden')}));
- ok(await view()==='view-aprender'&&st.mod==='todas'&&st.box,tag+' Diaria «Todas» sin salto');
+ // --- «🎯 Practicar» de otra situación va directo a Repasar
+ await abrirLecciones();
+ await p.click('#situ-list .situ-btn[data-act="practice"][data-module="Saludos"]');await p.waitForTimeout(600);
+ ok(await view()==='view-hoy'&&(await p.evaluate(()=>state.activeModule))==='Saludos',tag+' «🎯 Practicar» va a Repasar con Saludos');
  // --- Clásicos
  await p.evaluate(()=>{showView('aprender');});await p.waitForTimeout(200);
  if(await has('tab-classics')){

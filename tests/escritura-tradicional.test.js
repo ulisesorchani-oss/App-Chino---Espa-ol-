@@ -92,7 +92,7 @@ function check(name, r, want) {
     return { inSrs, cl, daily: scriptFor('hsk') };
   });
   ok(rest.inSrs === 'simp' && rest.cl === '论语' && rest.daily === 'simp', 'con Hoy en TOCFL: Repaso (SRS) = simp, menú de Clásicos = 论语, Diaria = simp (sin cambios)');
-  await p.evaluate(() => { showView('aprender'); }); await p.click('#tab-daily'); await p.click('#btn-daily-toggle'); await p.click('#daily-menu .cat-btn[data-module="En el subterráneo"]'); await p.waitForTimeout(400); await p.click('#btn-ds-continue').catch(() => { }); await p.waitForTimeout(300);
+  await p.evaluate(() => { showView('aprender'); }); await p.click('#tab-lessons'); await p.selectOption('#sel-lv-hsk', '3'); await p.click('#situ-list .situ-btn[data-act="dialog"][data-module="En el subterráneo"]'); /* v279: Diaria en Lecciones */ await p.waitForTimeout(400); await p.click('#btn-ds-continue').catch(() => { }); await p.waitForTimeout(300);
   const ds = await p.evaluate(() => { const t = document.getElementById('daily-story-body').textContent; return { simp: ['请','园','号','线'].every(c => t.includes(c)), trad: ['請','園','號','線'].some(c => t.includes(c)) }; });
   ok(ds.simp && !ds.trad, 'Diaria (escena del subte) en simplificado con Hoy en TOCFL');
   await p.click('#btn-daily-story-close').catch(() => { });

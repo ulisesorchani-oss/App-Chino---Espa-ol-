@@ -88,7 +88,7 @@ for (const f of appFiles) {
     for (const v of views) {
         await intenta(() => page.evaluate((v) => showView(v), v)); await sleep(350);
         if (v === 'aprender') {
-            for (const t of ['lessons', 'daily', 'exams', 'classics', 'personal']) { await intenta(() => page.click('#tab-' + t, { timeout: 2000 })); await sleep(300); }
+            for (const t of ['lessons', 'exams', 'classics', 'refranes', 'personal']) { await intenta(() => page.click('#tab-' + t, { timeout: 2000 })); await sleep(300); }
             await intenta(() => page.click('#tab-lessons', { timeout: 2000 })); await sleep(300);
         }
     }

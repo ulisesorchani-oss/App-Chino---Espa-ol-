@@ -46,6 +46,27 @@
  ],
  "entradas": [
   {
+   "id": "chengyu_31",
+   "tema": 1,
+   "zh": "左右为难",
+   "zhT": "左右為難",
+   "py": "zuǒ yòu wéi nán",
+   "nivel": "aprox",
+   "literal": "difícil por la izquierda y difícil por la derecha",
+   "significado": "estar en un dilema, sin poder elegir sin perder algo",
+   "origen": null,
+   "equivalente": "estar entre la espada y la pared",
+   "ejemplo_zh": "两份工作都很好，他不知道选哪一份，真是左右为难。",
+   "ejemplo_zhT": "兩份工作都很好，他不知道選哪一份，真是左右為難。",
+   "ejemplo_es": "Los dos empleos eran buenos y no sabía cuál elegir: estaba en un dilema.",
+   "hueco_es": "estaba en un dilema",
+   "alternativas_es": [
+    "estaba entre la espada y la pared",
+    "no sabía qué hacer"
+   ],
+   "revision": "pendiente"
+  },
+  {
    "id": "chengyu_21",
    "tema": 1,
    "zh": "塞翁失马",
@@ -152,6 +173,113 @@
    "revision": "pendiente"
   },
   {
+   "id": "chengyu_32",
+   "tema": 1,
+   "zh": "一帆风顺",
+   "zhT": "一帆風順",
+   "py": "yì fān fēng shùn",
+   "py_diccionario": "yī fān fēng shùn",
+   "nivel": "HSK 9",
+   "literal": "una vela y viento favorable",
+   "significado": "que todo marche sin tropiezos",
+   "origen": null,
+   "equivalente": "viento en popa",
+   "ejemplo_zh": "祝你们的新生意一帆风顺！",
+   "ejemplo_zhT": "祝你們的新生意一帆風順！",
+   "ejemplo_es": "¡Que el nuevo negocio les vaya viento en popa!",
+   "hueco_es": "viento en popa",
+   "alternativas_es": [
+    "sin ningún tropiezo",
+    "sobre ruedas"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_33",
+   "tema": 1,
+   "zh": "相依为命",
+   "zhT": "相依為命",
+   "py": "xiāng yī wéi mìng",
+   "nivel": "HSK 9",
+   "literal": "depender el uno del otro para vivir",
+   "significado": "vivir dos personas apoyándose del todo una en la otra",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "奶奶和孙子相依为命，生活很不容易。",
+   "ejemplo_zhT": "奶奶和孫子相依為命，生活很不容易。",
+   "ejemplo_es": "La abuela y su nieto dependen el uno del otro, y la vida no es fácil.",
+   "hueco_es": "dependen el uno del otro",
+   "alternativas_es": [
+    "se tienen solo el uno al otro",
+    "viven el uno para el otro"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_34",
+   "tema": 1,
+   "zh": "化险为夷",
+   "zhT": "化險為夷",
+   "py": "huà xiǎn wéi yí",
+   "nivel": "HSK 7",
+   "literal": "convertir el peligro en terreno llano",
+   "significado": "salir bien de una situación peligrosa",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他们遇到了危险，但最后化险为夷。",
+   "ejemplo_zhT": "他們遇到了危險，但最後化險為夷。",
+   "ejemplo_es": "Se vieron en peligro, pero al final salieron airosos.",
+   "hueco_es": "salieron airosos",
+   "alternativas_es": [
+    "salieron bien parados",
+    "lo superaron sin daño"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_35",
+   "tema": 1,
+   "zh": "走投无路",
+   "zhT": "走投無路",
+   "py": "zǒu tóu wú lù",
+   "nivel": "HSK 9",
+   "literal": "caminar y no tener camino",
+   "significado": "quedarse sin salida y sin ninguna opción",
+   "origen": null,
+   "equivalente": "estar contra las cuerdas",
+   "ejemplo_zh": "公司破产后，他走投无路，只好回老家。",
+   "ejemplo_zhT": "公司破產後，他走投無路，只好回老家。",
+   "ejemplo_es": "Tras la quiebra de la empresa, se quedó sin salida y tuvo que volver a su pueblo.",
+   "hueco_es": "se quedó sin salida",
+   "alternativas_es": [
+    "no tenía adónde ir",
+    "quedó contra las cuerdas"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_36",
+   "tema": 2,
+   "zh": "一见钟情",
+   "zhT": "一見鍾情",
+   "py": "yí jiàn zhōng qíng",
+   "py_diccionario": "yī jiàn zhōng qíng",
+   "nivel": "aprox",
+   "literal": "verse una vez y enamorarse",
+   "significado": "enamorarse de alguien nada más verlo",
+   "origen": null,
+   "equivalente": "amor a primera vista",
+   "ejemplo_zh": "他们在朋友的婚礼上一见钟情。",
+   "ejemplo_zhT": "他們在朋友的婚禮上一見鍾情。",
+   "ejemplo_es": "Se enamoraron a primera vista en la boda de un amigo.",
+   "hueco_es": "se enamoraron a primera vista",
+   "alternativas_es": [
+    "fue amor a primera vista",
+    "se enamoraron nada más verse"
+   ],
+   "revision": "pendiente"
+  },
+  {
    "id": "chengyu_04",
    "tema": 2,
    "zh": "大惊小怪",
@@ -233,6 +361,111 @@
    "alternativas_es": [
     "sin ganas de irse",
     "con pena de despedirse"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_37",
+   "tema": 2,
+   "zh": "目瞪口呆",
+   "zhT": "目瞪口呆",
+   "py": "mù dèng kǒu dāi",
+   "nivel": "HSK 8",
+   "literal": "ojos fijos y boca abierta",
+   "significado": "quedarse pasmado de asombro",
+   "origen": null,
+   "equivalente": "quedarse con la boca abierta",
+   "ejemplo_zh": "看到那么多礼物，孩子们都目瞪口呆。",
+   "ejemplo_zhT": "看到那麼多禮物，孩子們都目瞪口呆。",
+   "ejemplo_es": "Al ver tantos regalos, los niños se quedaron con la boca abierta.",
+   "hueco_es": "con la boca abierta",
+   "alternativas_es": [
+    "pasmados",
+    "boquiabiertos"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_38",
+   "tema": 2,
+   "zh": "喜出望外",
+   "zhT": "喜出望外",
+   "py": "xǐ chū wàng wài",
+   "nivel": "HSK 9",
+   "literal": "la alegría sale más allá de lo esperado",
+   "significado": "alegrarse al recibir algo mejor de lo que se esperaba",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "收到录取通知书，她喜出望外。",
+   "ejemplo_zhT": "收到錄取通知書，她喜出望外。",
+   "ejemplo_es": "Al recibir la carta de admisión, se llevó una alegría inesperada.",
+   "hueco_es": "una alegría inesperada",
+   "alternativas_es": [
+    "una alegría desbordante",
+    "una sorpresa enorme y feliz"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_39",
+   "tema": 2,
+   "zh": "哭笑不得",
+   "zhT": "哭笑不得",
+   "py": "kū xiào bù dé",
+   "nivel": "HSK 8",
+   "literal": "no poder ni llorar ni reír",
+   "significado": "no saber si reír o llorar ante algo absurdo",
+   "origen": null,
+   "equivalente": "no saber si reír o llorar",
+   "ejemplo_zh": "妹妹把盐当成糖放进了咖啡里，大家都哭笑不得。",
+   "ejemplo_zhT": "妹妹把鹽當成糖放進了咖啡裡，大家都哭笑不得。",
+   "ejemplo_es": "La hermana menor puso sal en el café creyendo que era azúcar, y nadie sabía si reír o llorar.",
+   "hueco_es": "si reír o llorar",
+   "alternativas_es": [
+    "si había que reír o llorar",
+    "si reírse o llorar"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_40",
+   "tema": 2,
+   "zh": "恼羞成怒",
+   "zhT": "惱羞成怒",
+   "py": "nǎo xiū chéng nù",
+   "nivel": "HSK 8",
+   "literal": "la vergüenza se vuelve rabia",
+   "significado": "enfurecerse de pura vergüenza al ser descubierto en una falta",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "被大家发现了错误，他恼羞成怒，大声吵了起来。",
+   "ejemplo_zhT": "被大家發現了錯誤，他惱羞成怒，大聲吵了起來。",
+   "ejemplo_es": "Cuando todos notaron su error, se enfureció de pura vergüenza y empezó a gritar.",
+   "hueco_es": "se enfureció de pura vergüenza",
+   "alternativas_es": [
+    "se enojó por la vergüenza",
+    "montó en cólera de vergüenza"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_41",
+   "tema": 3,
+   "zh": "三心二意",
+   "zhT": "三心二意",
+   "py": "sān xīn èr yì",
+   "nivel": "aprox",
+   "literal": "tres corazones y dos ideas",
+   "significado": "no tener la mente puesta en una sola cosa; ser indeciso o poco constante",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "他做事三心二意，所以什么都做不好。",
+   "ejemplo_zhT": "他做事三心二意，所以什麼都做不好。",
+   "ejemplo_es": "Trabaja sin poner el corazón en nada, y por eso nada le sale bien.",
+   "hueco_es": "sin poner el corazón",
+   "alternativas_es": [
+    "con la cabeza en otra parte",
+    "con poca convicción"
    ],
    "revision": "pendiente"
   },
@@ -344,6 +577,113 @@
    "revision": "pendiente"
   },
   {
+   "id": "chengyu_42",
+   "tema": 3,
+   "zh": "持之以恒",
+   "zhT": "持之以恆",
+   "py": "chí zhī yǐ héng",
+   "nivel": "HSK 7",
+   "literal": "sostenerlo con constancia",
+   "significado": "perseverar con constancia hasta lograrlo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "学外语只要持之以恒，一定会进步。",
+   "ejemplo_zhT": "學外語只要持之以恆，一定會進步。",
+   "ejemplo_es": "Para aprender un idioma solo hay que ser constante: seguro vas a mejorar.",
+   "hueco_es": "ser constante",
+   "alternativas_es": [
+    "perseverar",
+    "insistir con constancia"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_43",
+   "tema": 3,
+   "zh": "举一反三",
+   "zhT": "舉一反三",
+   "py": "jǔ yī fǎn sān",
+   "nivel": "HSK 8",
+   "literal": "levantar una y volver con tres",
+   "significado": "deducir varias cosas a partir de una sola",
+   "origen": "Viene de los Analectas (Lunyu, capítulo «Shu er»): Confucio dice que, si al mostrarle una esquina el alumno no deduce las otras tres, no repite la lección.",
+   "origen_nota": "Capítulo «Shu er» del Lunyu: de memoria, a confirmar contra la edición original.",
+   "equivalente": "a partir de una cosa, entender muchas",
+   "ejemplo_zh": "这位老师教得好，学生们都能举一反三。",
+   "ejemplo_zhT": "這位老師教得好，學生們都能舉一反三。",
+   "ejemplo_es": "La profesora enseña tan bien que los alumnos deducen mucho a partir de un ejemplo.",
+   "hueco_es": "a partir de un ejemplo",
+   "alternativas_es": [
+    "generalizan a partir de un caso",
+    "pasan de un ejemplo a muchos"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_44",
+   "tema": 3,
+   "zh": "精益求精",
+   "zhT": "精益求精",
+   "py": "jīng yì qiú jīng",
+   "nivel": "HSK 8",
+   "literal": "lo bueno, buscar lo mejor",
+   "significado": "esforzarse por perfeccionar lo que ya está bien",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "这位师傅的木工活已经很好了，可他还是精益求精。",
+   "ejemplo_zhT": "這位師傅的木工活已經很好了，可他還是精益求精。",
+   "ejemplo_es": "El carpintero ya trabajaba muy bien, pero aun así seguía buscando la perfección.",
+   "hueco_es": "seguía buscando la perfección",
+   "alternativas_es": [
+    "seguía perfeccionándose",
+    "buscaba mejorar aún más"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_45",
+   "tema": 3,
+   "zh": "愚公移山",
+   "zhT": "愚公移山",
+   "py": "yú gōng yí shān",
+   "nivel": "HSK 9",
+   "literal": "el viejo necio mueve la montaña",
+   "significado": "con perseverancia se logra lo que parece imposible",
+   "origen": "Viene del Liezi (capítulo «Tang wen»): un anciano quiere allanar dos montañas que le tapan la casa y dice que sus hijos y nietos seguirán la tarea; conmovidos por su constancia, los dioses terminan por mover las montañas.",
+   "origen_nota": "Capítulo «Tang wen» del Liezi: de memoria, a confirmar contra la edición original.",
+   "equivalente": null,
+   "ejemplo_zh": "他每天跑步，像愚公移山一样，慢慢地瘦了二十斤。",
+   "ejemplo_zhT": "他每天跑步，像愚公移山一樣，慢慢地瘦了二十斤。",
+   "ejemplo_es": "Corre todos los días como quien mueve montañas y, de a poco, bajó diez kilos.",
+   "hueco_es": "como quien mueve montañas",
+   "alternativas_es": [
+    "con la tenacidad de quien mueve montañas",
+    "con perseverancia infinita"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_46",
+   "tema": 4,
+   "zh": "自作自受",
+   "zhT": "自作自受",
+   "py": "zì zuò zì shòu",
+   "nivel": "aprox",
+   "literal": "uno lo hace, uno lo sufre",
+   "significado": "sufrir uno mismo las consecuencias de lo que hizo",
+   "origen": null,
+   "equivalente": "quien siembra vientos recoge tempestades",
+   "ejemplo_zh": "他总是熬夜，现在生病了，真是自作自受。",
+   "ejemplo_zhT": "他總是熬夜，現在生病了，真是自作自受。",
+   "ejemplo_es": "Siempre se acuesta tarde y ahora está enfermo: se lo buscó.",
+   "hueco_es": "se lo buscó",
+   "alternativas_es": [
+    "lo tiene bien merecido",
+    "quien siembra vientos recoge tempestades"
+   ],
+   "revision": "pendiente"
+  },
+  {
    "id": "chengyu_23",
    "tema": 4,
    "zh": "缘木求鱼",
@@ -427,6 +767,113 @@
    "alternativas_es": [
     "con pies de plomo",
     "con mucho cuidado"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_47",
+   "tema": 4,
+   "zh": "守株待兔",
+   "zhT": "守株待兔",
+   "py": "shǒu zhū dài tù",
+   "nivel": "HSK 9",
+   "literal": "guardar el tocón esperando una liebre",
+   "significado": "esperar a que la suerte se repita en vez de esforzarse",
+   "origen": "Viene del Hanfeizi (capítulo «Wudu»): un labrador ve cómo una liebre choca contra un tocón y muere; deja el arado y se queda junto al tocón esperando otra, y todo el reino se ríe de él.",
+   "equivalente": "esperar sentado a que caiga del cielo",
+   "ejemplo_zh": "不去找工作，只在家里等机会，那就是守株待兔。",
+   "ejemplo_zhT": "不去找工作，只在家裡等機會，那就是守株待兔。",
+   "ejemplo_es": "No buscar trabajo y quedarse en casa es esperar la suerte sentado.",
+   "hueco_es": "esperar la suerte sentado",
+   "alternativas_es": [
+    "esperar un golpe de suerte",
+    "esperar a que la suerte caiga del cielo"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_48",
+   "tema": 4,
+   "zh": "刻舟求剑",
+   "zhT": "刻舟求劍",
+   "py": "kè zhōu qiú jiàn",
+   "nivel": "HSK 8",
+   "literal": "marcar el barco para buscar la espada",
+   "significado": "aferrarse a lo que ya cambió y actuar con rigidez",
+   "origen": "Viene del Lüshi chunqiu (capítulo «Cha jin»): a un hombre se le cae la espada al río desde la barca, hace una marca en el borde y, cuando la barca llega, se zambulle donde está la marca: la barca avanzó, la espada no.",
+   "equivalente": null,
+   "ejemplo_zh": "世界变化这么快，还用老办法，就是刻舟求剑。",
+   "ejemplo_zhT": "世界變化這麼快，還用老辦法，就是刻舟求劍。",
+   "ejemplo_es": "Con un mundo que cambia tan rápido, seguir con los métodos viejos es aferrarse a lo pasado.",
+   "hueco_es": "aferrarse a lo pasado",
+   "alternativas_es": [
+    "empeñarse en lo que ya cambió",
+    "no ver que todo cambió"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_49",
+   "tema": 4,
+   "zh": "画蛇添足",
+   "zhT": "畫蛇添足",
+   "py": "huà shé tiān zú",
+   "nivel": "HSK 7",
+   "literal": "dibujar la serpiente y añadirle patas",
+   "significado": "echar a perder algo por agregarle de más",
+   "origen": "Viene de un relato de los Zhanguo ce (Registro de los Reinos Combatientes): en una apuesta para ver quién dibujaba antes una serpiente, el primero en terminar le pintó patas por sobrarle tiempo y perdió el premio.",
+   "origen_nota": "Solo vi el título en el índice del libro; el relato y el capítulo (Qi ce) son de memoria: a confirmar contra la obra original.",
+   "equivalente": "pasarse de rosca",
+   "ejemplo_zh": "这篇文章已经很好了，再加一段就是画蛇添足。",
+   "ejemplo_zhT": "這篇文章已經很好了，再加一段就是畫蛇添足。",
+   "ejemplo_es": "El artículo ya está muy bien: ponerle un párrafo más sería pasarse de rosca.",
+   "hueco_es": "pasarse de rosca",
+   "alternativas_es": [
+    "añadir de más",
+    "echarlo a perder por agregar"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_50",
+   "tema": 4,
+   "zh": "亡羊补牢",
+   "zhT": "亡羊補牢",
+   "py": "wáng yáng bǔ láo",
+   "nivel": "HSK 9",
+   "literal": "perdida la oveja, arreglar el corral",
+   "significado": "tomar medidas aunque sea tarde para evitar males mayores",
+   "origen": "Viene de los Zhanguo ce (Registro de los Reinos Combatientes): un consejero le dice al rey de Chu que, aunque ya se hayan perdido ovejas, todavía no es tarde para arreglar el corral.",
+   "origen_nota": "Solo vi el título en el índice del libro; el capítulo (Chu ce) y la cita son de memoria: a confirmar contra la obra original.",
+   "equivalente": "más vale tarde que nunca",
+   "ejemplo_zh": "出了事故以后，公司马上检查所有机器，这是亡羊补牢。",
+   "ejemplo_zhT": "出了事故以後，公司馬上檢查所有機器，這是亡羊補牢。",
+   "ejemplo_es": "Después del accidente, la empresa revisó enseguida todas las máquinas: más vale tarde que nunca.",
+   "hueco_es": "más vale tarde que nunca",
+   "alternativas_es": [
+    "tomar medidas aunque sea tarde",
+    "reparar el corral tras perder la oveja"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_51",
+   "tema": 5,
+   "zh": "开门见山",
+   "zhT": "開門見山",
+   "py": "kāi mén jiàn shān",
+   "nivel": "aprox",
+   "literal": "abrir la puerta y ver la montaña",
+   "significado": "ir directo al grano, sin rodeos",
+   "origen": null,
+   "equivalente": "ir al grano",
+   "ejemplo_zh": "我开门见山，直接说：这个方案我不同意。",
+   "ejemplo_zhT": "我開門見山，直接說：這個方案我不同意。",
+   "ejemplo_es": "Voy a ir directo al grano: no estoy de acuerdo con este plan.",
+   "hueco_es": "ir directo al grano",
+   "alternativas_es": [
+    "ir al grano",
+    "hablar sin rodeos"
    ],
    "revision": "pendiente"
   },
@@ -537,6 +984,111 @@
     "con total seriedad",
     "con cara seria",
     "muy serio"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_52",
+   "tema": 5,
+   "zh": "自相矛盾",
+   "zhT": "自相矛盾",
+   "py": "zì xiāng máo dùn",
+   "nivel": "HSK 9",
+   "literal": "la lanza y el escudo se contradicen",
+   "significado": "decir o hacer cosas que se contradicen entre sí",
+   "origen": "Viene del Hanfeizi (capítulo «Nanshi»): un vendedor de lanzas y escudos alaba su escudo como imposible de perforar y su lanza como capaz de perforarlo todo; alguien le pregunta qué pasaría con su lanza contra su escudo, y no puede responder.",
+   "equivalente": null,
+   "ejemplo_zh": "他一会儿说要去，一会儿说不去，说话自相矛盾。",
+   "ejemplo_zhT": "他一會兒說要去，一會兒說不去，說話自相矛盾。",
+   "ejemplo_es": "Dice que va y enseguida que no va: se contradice a sí mismo.",
+   "hueco_es": "se contradice a sí mismo",
+   "alternativas_es": [
+    "es contradictorio",
+    "se contradice"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_53",
+   "tema": 5,
+   "zh": "异口同声",
+   "zhT": "異口同聲",
+   "py": "yì kǒu tóng shēng",
+   "nivel": "HSK 9",
+   "literal": "bocas distintas, una misma voz",
+   "significado": "decir todos lo mismo al mismo tiempo",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "老师问谁想去公园，学生们异口同声地说想去。",
+   "ejemplo_zhT": "老師問誰想去公園，學生們異口同聲地說想去。",
+   "ejemplo_es": "La maestra preguntó quién quería ir al parque y los alumnos respondieron a coro que sí.",
+   "hueco_es": "a coro",
+   "alternativas_es": [
+    "todos a la vez",
+    "al unísono"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_54",
+   "tema": 5,
+   "zh": "众所周知",
+   "zhT": "眾所周知",
+   "py": "zhòng suǒ zhōu zhī",
+   "nivel": "HSK 9",
+   "literal": "lo que todos saben",
+   "significado": "como es de conocimiento general",
+   "origen": null,
+   "equivalente": "como todo el mundo sabe",
+   "ejemplo_zh": "众所周知，多喝水对身体好。",
+   "ejemplo_zhT": "眾所周知，多喝水對身體好。",
+   "ejemplo_es": "Como todo el mundo sabe, beber mucha agua es bueno para la salud.",
+   "hueco_es": "Como todo el mundo sabe",
+   "alternativas_es": [
+    "Como es sabido",
+    "Como se sabe"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_55",
+   "tema": 5,
+   "zh": "滔滔不绝",
+   "zhT": "滔滔不絕",
+   "py": "tāo tāo bù jué",
+   "nivel": "HSK 9",
+   "literal": "como las olas, sin cortarse",
+   "significado": "hablar sin parar y con fluidez",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "一说起足球，他就滔滔不绝。",
+   "ejemplo_zhT": "一說起足球，他就滔滔不絕。",
+   "ejemplo_es": "En cuanto se habla de fútbol, él no para de hablar.",
+   "hueco_es": "no para de hablar",
+   "alternativas_es": [
+    "habla sin parar",
+    "habla sin cesar"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_56",
+   "tema": 6,
+   "zh": "人山人海",
+   "zhT": "人山人海",
+   "py": "rén shān rén hǎi",
+   "nivel": "aprox",
+   "literal": "montañas de gente, mares de gente",
+   "significado": "una multitud enorme",
+   "origen": null,
+   "equivalente": "un mar de gente",
+   "ejemplo_zh": "节日那天，广场上人山人海。",
+   "ejemplo_zhT": "節日那天，廣場上人山人海。",
+   "ejemplo_es": "En la plaza, el día de la fiesta, había un mar de gente.",
+   "hueco_es": "un mar de gente",
+   "alternativas_es": [
+    "una multitud enorme",
+    "muchísima gente"
    ],
    "revision": "pendiente"
   },
@@ -687,6 +1239,90 @@
    "alternativas_es": [
     "con voracidad",
     "como un lobo hambriento"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_57",
+   "tema": 6,
+   "zh": "鹤立鸡群",
+   "zhT": "鶴立雞群",
+   "py": "hè lì jī qún",
+   "nivel": "HSK 7",
+   "literal": "una grulla entre las gallinas",
+   "significado": "destacar claramente entre los demás",
+   "origen": null,
+   "equivalente": "destacar entre la multitud",
+   "ejemplo_zh": "他个子很高，站在孩子们中间，真是鹤立鸡群。",
+   "ejemplo_zhT": "他個子很高，站在孩子們中間，真是鶴立雞群。",
+   "ejemplo_es": "Es tan alto que, entre los niños, destaca sobre todos.",
+   "hueco_es": "destaca sobre todos",
+   "alternativas_es": [
+    "sobresale",
+    "se hace notar entre todos"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_58",
+   "tema": 6,
+   "zh": "津津有味",
+   "zhT": "津津有味",
+   "py": "jīn jīn yǒu wèi",
+   "nivel": "HSK 8",
+   "literal": "con sabor y con gusto",
+   "significado": "hacer algo con mucho gusto e interés",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "她吃得津津有味，一碗饭很快就没了。",
+   "ejemplo_zhT": "她吃得津津有味，一碗飯很快就沒了。",
+   "ejemplo_es": "Comía con muchísimo gusto, y el plato de arroz se acabó enseguida.",
+   "hueco_es": "con muchísimo gusto",
+   "alternativas_es": [
+    "con mucho gusto",
+    "disfrutando cada bocado"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_59",
+   "tema": 6,
+   "zh": "络绎不绝",
+   "zhT": "絡繹不絕",
+   "py": "luò yì bù jué",
+   "nivel": "HSK 8",
+   "literal": "uno tras otro, sin cortarse",
+   "significado": "gente que llega sin parar, uno detrás de otro",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "节日期间，来参观的游客络绎不绝。",
+   "ejemplo_zhT": "節日期間，來參觀的遊客絡繹不絕。",
+   "ejemplo_es": "Durante la fiesta, los turistas llegaban uno tras otro, sin parar.",
+   "hueco_es": "uno tras otro",
+   "alternativas_es": [
+    "en un flujo constante",
+    "sin interrupción"
+   ],
+   "revision": "pendiente"
+  },
+  {
+   "id": "chengyu_60",
+   "tema": 6,
+   "zh": "风和日丽",
+   "zhT": "風和日麗",
+   "py": "fēng hé rì lì",
+   "nivel": "HSK 7",
+   "literal": "viento suave y sol brillante",
+   "significado": "un día de tiempo agradable, soleado y templado",
+   "origen": null,
+   "equivalente": null,
+   "ejemplo_zh": "今天风和日丽，我们去公园野餐吧。",
+   "ejemplo_zhT": "今天風和日麗，我們去公園野餐吧。",
+   "ejemplo_es": "Hoy hace un día espléndido: vamos a hacer un picnic al parque.",
+   "hueco_es": "un día espléndido",
+   "alternativas_es": [
+    "un día soleado y agradable",
+    "buen tiempo"
    ],
    "revision": "pendiente"
   }

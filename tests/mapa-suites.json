@@ -3,6 +3,7 @@
  "base": [
   "tools/check-undef",
   "tools/check-chengyu",
+  "tools/check-refranes",
   "tools/check-datong",
   "tools/check-familia",
   "tools/check-ninos",
@@ -124,6 +125,23 @@
    ]
   },
   {
+   "n": "refranes (frases largas)",
+   "archivos": [
+    "refranes-largas.js",
+    "tools/refranes/**",
+    "tools/build-refranes.js",
+    "tools/check-refranes.js",
+    "docs/revision-refranes.md"
+   ],
+   "suites": [
+    "refranes-largas",
+    "clasico-chengyu",
+    "tools/check-refranes",
+    "tools/test-classics-cq",
+    "hoja-modulos"
+   ]
+  },
+  {
    "n": "datong",
    "archivos": [
     "classics-datong.js",
@@ -146,6 +164,7 @@
    ],
    "suites": [
     "clasico-chengyu",
+    "refranes-largas",
     "clasico-datong",
     "tools/check-chengyu",
     "tools/check-datong",
