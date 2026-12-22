@@ -9,6 +9,7 @@ Este archivo reúne los avisos de atribución y de licencia de lo de terceros qu
 - **Proyecto:** [nar-ran/hsk-vocab-es](https://github.com/nar-ran/hsk-vocab-es)
 - **Qué se tomó, según el manifiesto del repositorio** (`data/MANIFIESTO.json`, campo `licencias`): las glosas en español de HSK 1–3 («traducciones ES: HSK1-3 vía nar-ran/hsk-vocab-es (MIT)») y la confirmación del hanzi y del pinyin de HSK 1–3 («hanzi/pinyin: HSK1-3 confirmado contra GF0025-2021 vía nar-ran/hsk-vocab-es»).
 - **Dónde está en este repositorio:** `data-embedded.js` (`EMBEDDED_MODULE_DATA` de HSK 1, HSK 2 y HSK 3: 497, 747 y 949 palabras) y `data/hsk1.json` a `data/hsk3.json` (esa carpeta no se publica con la web).
+- **Correcciones posteriores, según el manifiesto:** el campo `licencias` de `data/MANIFIESTO.json` declara «con unas 70 glosas y alternativas corregidas a mano (dic 2026; ver PR de glosas HSK 1–3)». Esas correcciones están en `data-embedded.js`; `data/hsk1.json` a `data/hsk3.json` no cambiaron. El texto de la licencia MIT de nar-ran se conserva completo más abajo.
 - **No cubre HSK 4–9:** el manifiesto no los atribuye a ese proyecto.
 - **Texto de la licencia (MIT)**, tal como lo proporcionó quien mantiene este repositorio:
 
