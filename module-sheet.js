@@ -3,8 +3,8 @@
 // ============================================================
 // El distintivo de la tarjeta de Hoy (#mod-btn: bandera, nombre, ▾ y
 // contador) abre una hoja con los módulos del modo activo:
-//   · aprendo chino (es-cn): HSK, TOCFL, Diaria y Clásicos;
-//   · aprendo español (cn-es): DELE, Diaria y Clásicos.
+//   · aprendo chino (es-cn): HSK, TOCFL, Situaciones y Clásicos;
+//   · aprendo español (cn-es): DELE, Situaciones y Clásicos.
 // Elegir carga el módulo con setModule(mod, { stay: true }) — sin saltar
 // de vista — y cierra la hoja. nav.js la registra: Atrás = ✕.
 // Si el botón no entra en una línea, cede primero el contador (nunca la
@@ -70,12 +70,12 @@
             items.push({ group: '🌍 成人' }, { code: 'A1–C2', n: '即将推出', dis: true });
             S.push({ id: 'dele', title: '🇪🇸 DELE', exam: true, items });
         }
-        // Diaria: mismos nombres e íconos que el menú de la pestaña Diaria
-        const daily = Array.from(document.querySelectorAll('#daily-menu [data-module]')).map(b => ({
-            mod: b.dataset.module,
-            code: b.dataset.module === 'todas' ? T('📖 Todas', '📖 全部') : b.textContent.trim()
-        }));
-        S.push({ id: 'daily', title: T('📚 Diaria', '📚 日常'), items: daily });
+        // v279: situaciones cotidianas (antes la pestaña 📚 Diaria, hoy tarjetas en
+        // Lecciones): «Todas» primero y después las 11, por nivel (daily-stories.js)
+        const sits = (typeof dailySituations === 'function') ? dailySituations() : [];
+        const daily = [{ mod: 'todas', code: T('📖 Todas', '📖 全部') }]
+            .concat(sits.map(s => ({ mod: s.mod, code: s.emoji + ' ' + s.mod })));
+        S.push({ id: 'daily', title: T('💬 Situaciones', '💬 日常情景'), items: daily });
         S.push({
             id: 'classics', title: T('📜 Clásicos', '📜 经典'),
             items: CLASSICS_MODULES.map(m => {

@@ -60,8 +60,9 @@ const IDS = ['nav-aprender', 'nav-hoy', 'nav-entrenar', 'nav-yo'], VISTAS = ['ap
         ok(true, '[' + modo + '] cada botón de la barra tiene como nombre accesible su texto (Playwright getByRole)');
         ok(r.vEntrenar === E.vistaEntrenar && r.vYo === E.vistaYo && r.sub === E.sub, '[' + modo + '] títulos de vista «' + r.vEntrenar + '» / «' + r.vYo + '» y subtítulo de Ajustes «' + r.sub + '»');
         ok(r.h2 === E.h2 && r.h2i18n === 'navHoy', '[' + modo + '] el h2 oculto de la vista Repasar dice «' + r.h2 + '» y sigue el idioma (data-i18n=navHoy)');
-        const hintOk = modo === 'es-cn' ? r.hint.length === 2 && r.hint.every((t) => t.includes('Ir a Repasar') && !t.includes('Hoy')) : r.hint.length === 2 && r.hint.every((t) => t.includes('再点 ▶ 去“复习”') && !t.includes('今天'));
-        ok(hintOk, '[' + modo + '] avisos de Diaria y Clásicos: ' + JSON.stringify(r.hint));
+        // v279: Diaria pasó a Lecciones (tarjetas 💬 Situación): queda solo el aviso de Clásicos
+        const hintOk = modo === 'es-cn' ? r.hint.length === 1 && r.hint.every((t) => t.includes('Ir a Repasar') && !t.includes('Hoy')) : r.hint.length === 1 && r.hint.every((t) => t.includes('再点 ▶ 去“复习”') && !t.includes('今天'));
+        ok(hintOk, '[' + modo + '] aviso de Clásicos: ' + JSON.stringify(r.hint));
         // (la caja de elección que no está a la vista conserva el texto fijo de index.html hasta que se elige algo: se repinta entonces con uiT('choiceGo'); por eso se acepta cualquiera de los dos nuevos y ningún texto viejo)
         const NUEVO = ['▶ Ir a Repasar', '▶ 去“复习”'];
         const goOk = r.go.length >= 2 && r.go.every((t) => NUEVO.includes(t)) && r.go.some((t) => t === (modo === 'es-cn' ? NUEVO[0] : NUEVO[1]));

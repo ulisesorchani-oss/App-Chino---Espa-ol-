@@ -28,7 +28,7 @@
 // Es un script clásico (sin import/export): se carga después de
 // app.js/reader.js/dict.js/audio-tts.js (los usa en tiempo de
 // ejecución) y expone openDailyStory/closeDailyStory como globales —
-// app.js los llama desde el wiring de los ítems de #daily-menu.
+// v279: se abren desde las tarjetas «💬 Situación» de Lecciones (situInit, al final).
 // ============================================================
 
 const DAILY_STORIES = {
@@ -154,6 +154,29 @@ const DAILY_STORIES = {
         ]
     }
 };
+
+// v279: Diaria dentro de Lecciones. La pestaña 📚 Diaria se fue: cada
+// situación es una tarjeta «💬 Situación» en Aprender → 📖 Lecciones, en el
+// nivel HSK que le corresponde. El nivel es APROXIMADO: sale del vocabulario
+// del diálogo y de sus frases (el nivel HSK de las palabras que cubren el 90 %
+// del texto, con las listas data/hsk1..9). Algunas frases sueltas quedan por
+// encima: la situación va donde cae la mayor parte. HSK 1, 6 y 7-9 y los
+// niveles TOCFL no tienen situaciones; «Todas» y las frases sin situación
+// siguen en la hoja de módulos de Repasar («Situaciones · todas»).
+// Los nombres de los módulos NO cambian: el repaso, las estadísticas y el
+// último módulo elegido se conservan.
+const DAILY_SITUATION_HSK = {
+    "Saludos": 2, "En el colectivo": 2, "En la clase de idioma": 2,
+    "Supermercado": 3, "En el subterráneo": 3, "En el shopping": 3, "En el gimnasio": 3,
+    "En un restaurante": 4, "En el cine": 4, "Barrio chino": 4,
+    "Migraciones": 5
+};
+// Situaciones en orden de nivel (y, dentro del nivel, en el orden de DAILY_STORIES).
+function dailySituations() {
+    return Object.keys(DAILY_STORIES)
+        .map((mod, i) => ({ mod: mod, i: i, hsk: DAILY_SITUATION_HSK[mod] || 0, emoji: DAILY_STORIES[mod].emoji || '💬' }))
+        .sort((a, b) => (a.hsk - b.hsk) || (a.i - b.i));
+}
 
 let dsPlayer = null; // Audio en curso (una sola voz a la vez)
 let dsUtt = null;     // voz del sistema EN CURSO de la Diaria (la de reserva); null si no habla ninguna propia
@@ -377,4 +400,63 @@ function closeDailyStory() {
             });
         }
     });
+})();
+
+// ── v279: tarjetas «💬 Situación» en Aprender → 📖 Lecciones ──
+// Aprendo chino: solo las del nivel HSK elegido (data-level de #lesson-list).
+// Aprendo español (#panel-lessons.dele-only, sin selector de nivel): las 11,
+// ordenadas por nivel. «📖 Diálogo» abre la escena de siempre (openDailyStory);
+// «🎯 Practicar» carga el módulo y va a Repasar (setModule), como el botón de
+// la escena.
+(function situInit() {
+    const zhUI = () => typeof state !== 'undefined' && state && state.mode === 'cn-es';
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const nFrases = (mod) => {
+        const all = (typeof EMBEDDED_MODULE_DATA !== 'undefined' && EMBEDDED_MODULE_DATA.todas) || [];
+        return all.filter(s => s.module === mod).length;
+    };
+    function render() {
+        const sec = document.getElementById('situ-section');
+        const list = document.getElementById('situ-list');
+        const ll = document.getElementById('lesson-list');
+        const panel = document.getElementById('panel-lessons');
+        if (!sec || !list) return;
+        const zh = zhUI();
+        const allLevels = !!(panel && panel.classList.contains('dele-only'));
+        const lvl = ll ? String(ll.dataset.level || '1') : '1';
+        const items = dailySituations().filter(s => allLevels || String(s.hsk) === lvl);
+        sec.classList.toggle('hidden', !items.length);
+        list.innerHTML = items.map(s => {
+            const n = nFrases(s.mod), lines = DAILY_STORIES[s.mod].lines.length;
+            return '<div class="lesson-card situ-card" data-module="' + esc(s.mod) + '">' +
+                '<div class="lc-top"><span class="lc-emoji" aria-hidden="true">' + s.emoji + '</span>' +
+                '<span class="lc-hsk">' + esc(zh ? '情景 · HSK ' + s.hsk + '（约）' : 'Situación · HSK ' + s.hsk + ' (aprox.)') + '</span></div>' +
+                '<div class="lc-titles"><span class="lc-es">' + esc(s.mod) + '</span></div>' +
+                '<div class="lc-meta">' + esc(zh ? lines + ' 句对话 · ' + n + ' 个练习句' : lines + ' líneas de diálogo · ' + n + ' frases') + '</div>' +
+                '<div class="lc-actions">' +
+                '<button type="button" class="lq-btn lc-read situ-btn" data-act="dialog" data-module="' + esc(s.mod) + '">' + (zh ? '📖 对话' : '📖 Diálogo') + '</button>' +
+                '<button type="button" class="lq-btn lc-practice situ-btn" data-act="practice" data-module="' + esc(s.mod) + '">' + (zh ? '🎯 练习' : '🎯 Practicar') + '</button>' +
+                '</div></div>';
+        }).join('');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const list = document.getElementById('situ-list');
+        if (!list) return;
+        list.addEventListener('click', (e) => {
+            const b = e.target.closest('.situ-btn');
+            if (!b) return;
+            const mod = b.dataset.module;
+            if (b.dataset.act === 'dialog') { if (openDailyStory(mod)) return; }
+            if (typeof setModule === 'function') setModule(mod);
+        });
+        const ll = document.getElementById('lesson-list');
+        const panel = document.getElementById('panel-lessons');
+        const mo = new MutationObserver(render);
+        if (ll) mo.observe(ll, { attributes: true, attributeFilter: ['data-level'] });
+        if (panel) mo.observe(panel, { attributes: true, attributeFilter: ['class'] });
+        render();
+        window.addEventListener('load', render);
+    });
+    window.SITU_RENDER = render; // pruebas y cambio de idioma
 })();

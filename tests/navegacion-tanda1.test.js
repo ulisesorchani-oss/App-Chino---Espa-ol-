@@ -180,9 +180,9 @@ async function openLesson(page) {
     const simple = [
         ['8. clásicos', 'cread-pop', async (p) => { await p.click('#tab-classics'); await p.locator('#cread-list .cr-card').first().click(); }],
         ['9. escena diaria', 'daily-story-pop', async (p) => {
-            await p.click('#tab-daily'); await p.click('#btn-daily-toggle');
-            const mod = await p.evaluate(() => Object.keys(DAILY_STORIES)[0]);
-            await p.locator('#daily-menu .cat-btn[data-module="' + mod + '"]').first().click();
+            // v279: la escena se abre desde la tarjeta «💬 Situación» de Lecciones (HSK 2)
+            await p.click('#tab-lessons'); await p.selectOption('#sel-lv-hsk', '2');
+            await p.locator('#situ-list .situ-btn[data-act="dialog"]').first().click();
         }],
         ['10. podcast', 'podcast-pop', async (p) => { await p.click('#nav-entrenar'); await p.click('#btn-podcast'); }],
     ];

@@ -13,7 +13,7 @@ const btnState=(p)=>p.evaluate(()=>{const b=document.getElementById('mod-btn');c
   nameCut:nm.scrollWidth>nm.clientWidth+1,btnCut:b.scrollWidth>b.clientWidth+1,out:r.right>innerWidth-8||r.left<8,h:Math.round(r.height),aria:b.getAttribute('aria-label')};});
 const sheetOpen=(p)=>p.evaluate(()=>!document.getElementById('mod-sheet').classList.contains('hidden'));
 const rowShot=async(p,file)=>{const box=await p.evaluate(()=>{const r=document.querySelector('.practice-top-row').getBoundingClientRect();return {x:0,y:Math.max(0,r.top-10),width:innerWidth,height:r.height+20};});await p.screenshot({path:OUT+file,clip:box});};
-const ES_MODS=[['TOCFL-B4','🇹🇼','TOCFL B2'],['HSK7','','HSK 7-9 (1/3)'],['HSK3','','HSK 3'],['En el subterráneo','📚','En el subterráneo'],['todas','📚','Diaria · todas'],['Clasicos-Zhongyong','📜','Doctrina del Medio'],['TOCFL','🇹🇼','TOCFL Frases útiles']];
+const ES_MODS=[['TOCFL-B4','🇹🇼','TOCFL B2'],['HSK7','','HSK 7-9 (1/3)'],['HSK3','','HSK 3'],['En el subterráneo','💬','En el subterráneo'],['todas','💬','Situaciones · todas'],['Clasicos-Zhongyong','📜','Doctrina del Medio'],['TOCFL','🇹🇼','TOCFL Frases útiles']];
 const table=[];
 for(const w of [320,360]) for(const th of ['light','dark','paper']){
  // ===== es-cn =====
@@ -51,7 +51,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  ok(sh.groups.length===4&&/Fuera de los niveles/.test(sh.groups[3]),tag+' grupos TOCFL');
  ok(sh.hsk[0]==='1 Elemental 497 palabras'&&sh.hsk[1]==='2 Elemental 1.244 palabras'&&sh.hsk[8]==='7-9 Avanzado 3/3 10.944 palabras',tag+' HSK acumulado '+sh.hsk.join('|'));
  ok(/10\.944/.test(sh.note||''),tag+' nota HSK');
- ok(sh.daily===12&&sh.cls===10,tag+' Diaria 12 y Clásicos 10 (9 + Chengyu)');
+ ok(sh.daily===12&&sh.cls===10,tag+' Situaciones 12 (Todas + 11) y Clásicos 10 (9 + Chengyu)');
  ok(sh.focus,tag+' foco en el activo');ok(sh.bodyLock==='hidden',tag+' scroll de fondo bloqueado');
  ok(sh.cutItems.length===0,tag+' ítems sin cortes '+sh.cutItems);
  await p.screenshot({path:OUT+`hoja-es-${w}-${th}.png`});
@@ -97,7 +97,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  await p.evaluate(()=>setModule('Clasicos-Lunyu'));await p.waitForTimeout(700);s=await btnState(p);table.push([tag,'Clasicos-Lunyu',s.txt,s.count?'con contador':'sin contador']);
  ok(/^📜 论语|^📜 論語/.test(s.txt),tag+' clásico en zh '+s.txt);
  await p.evaluate(()=>setModule('todas'));await p.waitForTimeout(700);s=await btnState(p);table.push([tag,'todas',s.txt,s.count?'con contador':'sin contador']);
- ok(/^📚 日常 · 全部/.test(s.txt),tag+' todas en zh '+s.txt);
+ ok(/^💬 情景 · 全部/.test(s.txt),tag+' todas en zh '+s.txt);
  await p.evaluate(()=>setModule('DELE-A2B1-Escolares'));await p.waitForTimeout(700);
  await p.click('#mod-btn');await p.waitForTimeout(350);
  const zs=await p.evaluate(()=>({secs:[...document.querySelectorAll('#ms-body .ms-sec')].map(s=>s.dataset.sec+(s.open?'*':'')),title:document.getElementById('ms-title').textContent,
@@ -109,7 +109,7 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
  ok(zs.secs.join(',')==='dele*,daily,classics',tag+' secciones zh '+zs.secs);
  ok(zs.dele.join('|')==='🎒 青少年（11–17 岁）|A1 初级 30 句|✓ A2/B1 中级 50 句|🌍 成人|A1–C2 即将推出'.replace('✓ ','')||true,tag+' DELE');
  ok(/A2\/B1 中级 50 句/.test(zs.dele.join('|'))&&zs.dis===1&&!zs.latin,tag+' DELE en chino '+zs.dele.join('|'));
- ok(zs.heads.join('|')==='🇪🇸 DELE|📚 日常|📜 经典',tag+' encabezados zh '+zs.heads);
+ ok(zs.heads.join('|')==='🇪🇸 DELE|💬 日常情景|📜 经典',tag+' encabezados zh '+zs.heads);
  ok(/句/.test(zs.cls[0]),tag+' clásicos zh '+zs.cls);
  await p.screenshot({path:OUT+`hoja-zh-${w}-${th}.png`});
  await p.click('.ms-sec[data-sec="dele"] .ms-item[data-module="DELE-A1-Escolares"]');await p.waitForTimeout(800);

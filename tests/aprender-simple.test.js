@@ -62,6 +62,11 @@ const expected = (p, v) => p.evaluate((v) => GRADED_LESSONS.filter(l => {
     ok((await p.evaluate(() => history.length)) === h0, T + 'elegir niveles no agrega entradas al historial');
     await p.selectOption('#sel-lv-hsk', '3'); await p.selectOption('#sel-lv-tocfl', 'tocfl:B1'); await p.selectOption('#sel-lv-hsk', '2');
     s = await state(p); ok(s.lv === '2' && s.h === '2' && s.t === '' && s.hOn && !s.tOn, T + 'HSK 3 → TOCFL B1 → HSK 2');
+    // v279: Diaria dentro de Lecciones — tarjetas «💬 Situación» del nivel elegido
+    const situ = await p.evaluate(() => ({ vis: !document.getElementById('situ-section').classList.contains('hidden'),
+      mods: [...document.querySelectorAll('#situ-list .situ-card')].map(c => c.dataset.module) }));
+    ok(situ.vis && situ.mods.join('|') === 'Saludos|En el colectivo|En la clase de idioma', T + 'HSK 2: 3 situaciones ' + situ.mods.join('|'));
+    ok(!(await p.$('#tab-daily')) && !(await p.$('#panel-daily')), T + 'sin pestaña Diaria');
     await p.selectOption('#sel-lv-tocfl', 'tocfl:A2'); await p.waitForTimeout(80);
     if (theme === 'light' || true) { await p.evaluate(() => { document.getElementById('lesson-levels').scrollIntoView({ block: 'start' }); window.scrollBy(0, -150); }); await p.waitForTimeout(150); await p.screenshot({ path: OUT + '/es-' + theme + '-tocfl.png' }); }
     // abrir y cerrar con ✕
@@ -80,7 +85,7 @@ const expected = (p, v) => p.evaluate((v) => GRADED_LESSONS.filter(l => {
     s = await state(p); ok(s.lv === 'tocfl:A2' && s.t === 'tocfl:A2' && s.tOn && s.h === '', T + 'recarga: recuerda TOCFL A2 (ac_lesson_level)');
     // hints
     const hints = await p.$$eval('.aprender-hoy-hint', xs => xs.map(x => x.textContent));
-    ok(hints.length === 2 && hints[0].includes('Ir a Repasar') && hints.every(t => !t.includes('en Hoy')), T + 'avisos en Diaria y Clásicos con «Ir a Repasar» (R3: Exámenes sin selector)');
+    ok(hints.length === 1 && hints[0].includes('Ir a Repasar') && hints.every(t => !t.includes('en Hoy')), T + 'aviso en Clásicos con «Ir a Repasar» (v279: Diaria pasó a Lecciones; R3: Exámenes sin selector)');
     await p.click('#tab-exams'); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(150);
     await p.screenshot({ path: OUT + '/es-' + theme + '-examenes.png' });
     // test de colocación: abre y cierra igual
@@ -123,7 +128,7 @@ const expected = (p, v) => p.evaluate((v) => GRADED_LESSONS.filter(l => {
     ok((await z.textContent('[data-i18n="viewAprenderSub"]')) === '选择要学什么。', Z + 'subtítulo zh');
     ok(!(await z.$eval('#lesson-levels', e => getComputedStyle(e).display !== 'none')), Z + 'botones HSK/TOCFL ocultos (DELE)');
     const zh = await z.$$eval('.aprender-hoy-hint', xs => xs.map(x => x.textContent));
-    ok(zh.length === 2 && zh.every(t => t.includes('“复习”') && !t.includes('今天')), Z + 'avisos zh con “复习”');
+    ok(zh.length === 1 && zh.every(t => t.includes('“复习”') && !t.includes('今天')), Z + 'aviso zh con “复习”');
     const d0 = await z.$$eval('#dele-list .lesson-card', x => x.length);
     // R15: DELE ya no tiene chips de nivel: un único <select id="dele-level-sel"> (Todos + A1…C2)
     await z.selectOption('#dele-level-sel', 'A1'); await z.waitForTimeout(150);
