@@ -45,14 +45,14 @@ const TEMAS = [
     { n: 3, emoji: '🤔', es: 'Aprender y esforzarse', zh: '学习与努力', zhT: '學習與努力' }, { n: 4, emoji: '⚠️', es: 'Advertencias', zh: '警示', zhT: '警示' },
     { n: 5, emoji: '🗣️', es: 'Hablar y opinar', zh: '说话与看法', zhT: '說話與看法' }, { n: 6, emoji: '👀', es: 'Describir personas y cosas', zh: '描写人与事', zhT: '描寫人與事' }
 ];
-// reparto aprobado: tema → [chengyu en el orden del lector con su id]. Los ids son los de siempre (chengyu_01…30 de main): el progreso guardado sigue valiendo.
+// reparto aprobado: tema → [chengyu en el orden del lector con su id]. Los ids 01…30 son los de siempre (el progreso guardado sigue valiendo); 31…60 son la tanda 2 (un chengyu básico al principio de cada tema).
 const REPARTO = [
-    [['塞翁失马', 21], ['顺其自然', 18], ['雪上加霜', 28], ['力不从心', 11], ['如愿以偿', 15]],
-    [['大惊小怪', 4], ['不翼而飞', 8], ['迫不及待', 12], ['依依不舍', 19]],
-    [['囫囵吞枣', 24], ['废寝忘食', 7], ['全心全意', 14], ['轻而易举', 13], ['星火燎原', 26]],
-    [['缘木求鱼', 23], ['亦步亦趋', 27], ['对牛弹琴', 22], ['小心翼翼', 17]],
-    [['胡说八道', 10], ['一针见血', 29], ['不以为然', 5], ['理直气壮', 16], ['一本正经', 9]],
-    [['独一无二', 1], ['与众不同', 20], ['彬彬有礼', 6], ['沉鱼落雁', 25], ['乱七八糟', 3], ['成千上万', 2], ['狼吞虎咽', 30]]
+    [['左右为难', 31], ['塞翁失马', 21], ['顺其自然', 18], ['雪上加霜', 28], ['力不从心', 11], ['如愿以偿', 15], ['一帆风顺', 32], ['相依为命', 33], ['化险为夷', 34], ['走投无路', 35]],
+    [['一见钟情', 36], ['大惊小怪', 4], ['不翼而飞', 8], ['迫不及待', 12], ['依依不舍', 19], ['目瞪口呆', 37], ['喜出望外', 38], ['哭笑不得', 39], ['恼羞成怒', 40]],
+    [['三心二意', 41], ['囫囵吞枣', 24], ['废寝忘食', 7], ['全心全意', 14], ['轻而易举', 13], ['星火燎原', 26], ['持之以恒', 42], ['举一反三', 43], ['精益求精', 44], ['愚公移山', 45]],
+    [['自作自受', 46], ['缘木求鱼', 23], ['亦步亦趋', 27], ['对牛弹琴', 22], ['小心翼翼', 17], ['守株待兔', 47], ['刻舟求剑', 48], ['画蛇添足', 49], ['亡羊补牢', 50]],
+    [['开门见山', 51], ['胡说八道', 10], ['一针见血', 29], ['不以为然', 5], ['理直气壮', 16], ['一本正经', 9], ['自相矛盾', 52], ['异口同声', 53], ['众所周知', 54], ['滔滔不绝', 55]],
+    [['人山人海', 56], ['独一无二', 1], ['与众不同', 20], ['彬彬有礼', 6], ['沉鱼落雁', 25], ['乱七八糟', 3], ['成千上万', 2], ['狼吞虎咽', 30], ['鹤立鸡群', 57], ['津津有味', 58], ['络绎不绝', 59], ['风和日丽', 60]]
 ];
 const N = REPARTO.flat().length;   // total de chengyu = los de la tabla (agregar uno = una línea en REPARTO, con su id y su tema)
 const idDe = (num) => 'chengyu_' + String(num).padStart(2, '0');
@@ -137,7 +137,7 @@ const malDic = E.filter(e => {
 ok(!malDic.length, 'py_diccionario solo difiere de lo que se muestra en el cambio de tono de 一 / 不' + (malDic.length ? ': ' + malDic.join(' ') : ''));
 const D = (zh) => E.find(e => e.zh === zh);
 ok(D('不翼而飞').py === 'bú yì ér fēi' && D('不翼而飞').py_diccionario === 'bù yì ér fēi' && D('一本正经').py === 'yì běn zhèng jīng' && D('一本正经').py_diccionario === 'yī běn zhèng jīng' &&
-    md.includes('bù yì ér fēi') && md.includes('yī běn zhèng jīng') && E.filter(e => e.py_diccionario).length === 3 &&
+    md.includes('bù yì ér fēi') && md.includes('yī běn zhèng jīng') && E.filter(e => e.py_diccionario).length === 5 &&
     D('一针见血').pyShown === 'yì zhēn jiàn xiě' && D('一针见血').py_diccionario === 'yī zhēn jiàn xiě' && md.includes('yī zhēn jiàn xiě'),
     'pinyin decidido: se guarda lo de pinyinFor (bú yì ér fēi, yì běn zhèng jīng) y la hoja anota la forma de diccionario (bù yì ér fēi, yī běn zhèng jīng)');
 
@@ -184,7 +184,7 @@ const rdr = rd('classics-reader.js');
 ok(/'nivel aproximado'/.test(rdr) && /Nivel aproximado · no oficial/.test(rdr) && E.filter(e => e.nivel === 'aprox').length === FI.filter(f => f.nivel === 'aprox').length, 'la ficha muestra «nivel aproximado» cuando nivel = aprox (' + FI.filter(f => f.nivel === 'aprox').length + ' fichas)');
 ok(FI.filter(f => f.origen).length >= 1 && FI.every(f => f.origen === null || f.origen.length > 20), 'origen opcional: solo donde se pudo dar (' + E.filter(e => e.origen).map(e => e.zh).join(' ') + ')');
 // origen: la ficha lo muestra SOLO donde se pudo dar con seguridad; lo que se duda va a la hoja («Origen: a confirmar»), no a la ficha
-const CON_ORIGEN = ['彬彬有礼', '小心翼翼', '塞翁失马', '对牛弹琴', '缘木求鱼', '沉鱼落雁', '星火燎原', '亦步亦趋']; // lista INDEPENDIENTE del build
+const CON_ORIGEN = ['彬彬有礼', '小心翼翼', '塞翁失马', '对牛弹琴', '缘木求鱼', '沉鱼落雁', '星火燎原', '亦步亦趋', '举一反三', '愚公移山', '守株待兔', '刻舟求剑', '画蛇添足', '亡羊补牢', '自相矛盾']; // lista INDEPENDIENTE del build
 ok(JSON.stringify(E.filter(e => e.origen).map(e => e.zh).sort()) === JSON.stringify(CON_ORIGEN.slice().sort()) && FI.every((f, i) => (f.origen || null) === (E[i].origen || null)), 'origen en la ficha solo en ' + CON_ORIGEN.length + ' chengyu: ' + CON_ORIGEN.join(' '));
 ok(D('囫囵吞枣').origen === null && /白珽/.test(D('囫囵吞枣').origen_nota) && /No estoy seguro/.test(D('囫囵吞枣').origen_nota) && ['雪上加霜', '一针见血', '狼吞虎咽'].every(z => !D(z).origen && !D(z).origen_nota),
     '囫囵吞枣: sin origen en la ficha y con la duda anotada; 雪上加霜, 一针见血 y 狼吞虎咽 no llevan origen ni nota');
