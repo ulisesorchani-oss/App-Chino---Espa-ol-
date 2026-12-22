@@ -13,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Huayu Diario">
-    <link rel="stylesheet" href="style.css?v=20261216a">
+    <link rel="stylesheet" href="style.css?v=20261222b">
 </head>
 <body>
     <!-- v10 UX: skip link — primer elemento focusable del body -->
@@ -222,7 +222,6 @@
             <nav class="module-tabs" id="module-tabs" role="tablist" aria-label="Selectores de contenido">
                 <button class="mtab active" id="tab-lessons" role="tab" aria-selected="true" aria-controls="panel-lessons" data-tab="lessons" type="button" data-i18n="tabLessons">📖 Lecciones</button>
                 <button class="mtab" id="tab-exams" role="tab" aria-selected="false" aria-controls="panel-exams" data-tab="exams" type="button" data-i18n="tabExams">🎓 Exámenes</button>
-                <button class="mtab" id="tab-daily" role="tab" aria-selected="false" aria-controls="panel-daily" data-tab="daily" type="button" data-i18n="tabDaily">📚 Diaria</button>
                 <button class="mtab" id="tab-classics" role="tab" aria-selected="false" aria-controls="panel-classics" data-tab="classics" type="button" data-i18n="tabClassics">📜 Clásicos</button>
                 <button class="mtab" id="tab-personal" role="tab" aria-selected="false" aria-controls="panel-personal" data-tab="personal" type="button">📌 Personales</button>
             </nav>
@@ -267,6 +266,18 @@
                     <div class="lesson-list" id="lesson-list" data-level="1"></div>
                     <!-- fichas de familia (lessons-familia.js + familia-ui.js): solo con un nivel TOCFL que las tenga -->
                     <div class="lesson-list fam-list hidden" id="fam-list"></div>
+                    <!-- v279: Diaria dentro de Lecciones. Tarjetas «💬 Situación» del nivel elegido
+                         (daily-stories.js, situInit): «📖 Diálogo» abre la escena de siempre y
+                         «🎯 Practicar» va a Repasar con el módulo de esa situación. -->
+                    <section class="situ-section hidden" id="situ-section" aria-labelledby="situ-title">
+                        <h4 id="situ-title" class="situ-title" data-i18n="situTitle">💬 Situaciones cotidianas</h4>
+                        <p class="lessons-intro situ-intro" data-i18n="situIntro">Un diálogo corto de la vida diaria y sus frases con hueco para practicar en Repasar. Nivel aproximado.</p>
+                        <div class="lesson-list situ-list" id="situ-list"></div>
+                        <div class="choice-confirm hidden" id="daily-choice" role="status" aria-live="polite">
+                            <span class="choice-label"></span>
+                            <button type="button" class="choice-go">▶ Ir a Repasar</button>
+                        </div>
+                    </section>
                 </div>
 
                 <!-- Panel Exámenes -->
@@ -293,43 +304,6 @@
                         <p class="lessons-intro rd-intro">Textos para leer y estudiar con calma: traen más palabras fuera de nivel (con asterisco en el glosario). Van aparte de las lecturas tipo examen.</p>
                         <div id="reading-study" class="rd-list"></div>
                     </section>
-                </div>
-
-                <!-- Panel Diaria -->
-                <div class="tab-panel section-daily hidden" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
-                    <h3 class="section-title" data-i18n="dailyTitle">📚 PRÁCTICA DIARIA</h3>
-                    <p class="lessons-intro" data-i18n="dailyIntro">Elegí una situación cotidiana: primero leés un diálogo corto para entender el contexto, después practicás sus frases sueltas con hueco ___. "Todas" mezcla las oraciones de todas las situaciones.</p>
-                    <p class="aprender-hoy-hint" data-i18n="hoyHintDaily">↪ Elegí una situación y tocá ▶ Ir a Repasar.</p>
-                    <div class="category-filter daily-filter">
-                        <div class="daily-dropdown" id="daily-dropdown">
-                            <button id="btn-daily-toggle" class="daily-main-btn" type="button"
-                                    aria-haspopup="menu" aria-expanded="false" aria-controls="daily-menu"
-                                    title="Elegí una categoría de práctica diaria">
-                                <span aria-hidden="true">📚</span> <span id="daily-current">Práctica Diaria</span>
-                                <span class="daily-caret" aria-hidden="true">▾</span>
-                            </button>
-                            <ul id="daily-menu" class="daily-menu hidden" role="menu" aria-labelledby="btn-daily-toggle">
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="todas">📖 Todas</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="Saludos">👋 Saludos</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="Supermercado">🛒 Supermercado</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="Migraciones">🛂 Migraciones</button></li>
-                                <li role="separator" class="daily-menu-sep" aria-hidden="true"></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En un restaurante">🍜 En un restaurante</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En el colectivo">🚌 En el colectivo</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En el subterráneo">🚇 En el subterráneo</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En la clase de idioma">🏫 En la clase de idioma</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En el shopping">🛍️ En el shopping</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En el cine">🎬 En el cine</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="En el gimnasio">🏋️ En el gimnasio</button></li>
-                                <li role="none"><button type="button" class="cat-btn" role="menuitem" data-module="Barrio chino">🏮 Barrio chino</button></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- v9.7x: elegir NO salta a Hoy; queda la elección a la vista y el salto es explícito -->
-                    <div class="choice-confirm hidden" id="daily-choice" role="status" aria-live="polite">
-                        <span class="choice-label"></span>
-                        <button type="button" class="choice-go">▶ Ir a Repasar</button>
-                    </div>
                 </div>
 
                 <!-- Panel Clásicos -->
@@ -944,8 +918,8 @@
     <script src="data-embedded.js?v=20261217b"></script>
     <script src="classics-chengyu.js?v=20261221a"></script>
     <script src="feature-tips.js?v=20261009b"></script>
-    <script src="app.js?v=20261217a"></script>
-    <script src="module-sheet.js?v=20261015b"></script>
+    <script src="app.js?v=20261222a"></script>
+    <script src="module-sheet.js?v=20261222a"></script>
     <script src="exam-items.js?v=20261217c"></script>
     <script src="exam-practice.js?v=20261217c"></script>
     <script src="redaccion-consignas.js?v=20261215a"></script>
@@ -970,7 +944,7 @@
     <script src="readings-ui.js?v=20261029a"></script>
     <script src="placement-test.js?v=20261015a"></script>
     <script src="minimal-pairs.js?v=20261015a"></script>
-    <script src="daily-stories.js?v=20261121a"></script>
+    <script src="daily-stories.js?v=20261222a"></script>
     <script src="podcast.js?v=20261118a"></script>
     <script src="free-talk.js?v=20261122a"></script>
     <script src="personal-lessons.js?v=20261201a"></script>
