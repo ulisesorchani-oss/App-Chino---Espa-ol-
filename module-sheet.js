@@ -3,8 +3,8 @@
 // ============================================================
 // El distintivo de la tarjeta de Hoy (#mod-btn: bandera, nombre, ▾ y
 // contador) abre una hoja con los módulos del modo activo:
-//   · aprendo chino (es-cn): HSK, TOCFL, Situaciones y Clásicos;
-//   · aprendo español (cn-es): DELE, Situaciones y Clásicos.
+//   · aprendo chino (es-cn): HSK, TOCFL, Situaciones, Clásicos y Refranes;
+//   · aprendo español (cn-es): DELE, Situaciones, Clásicos y Refranes.
 // Elegir carga el módulo con setModule(mod, { stay: true }) — sin saltar
 // de vista — y cierra la hoja. nav.js la registra: Atrás = ✕.
 // Si el botón no entra en una línea, cede primero el contador (nunca la
@@ -79,6 +79,17 @@
         S.push({
             id: 'classics', title: T('📜 Clásicos', '📜 经典'),
             items: CLASSICS_MODULES.map(m => {
+                const ci = CLASSICS_INFO[m];
+                const zh = scriptFor(m) === 'trad' ? ci.zhT : ci.zh;
+                return isZh()
+                    ? { mod: m, code: zh, sub: ci.es, n: count(m) + ' 句' }
+                    : { mod: m, code: ci.es, sub: zh, subZh: true, n: count(m) + ' frases' };
+            })
+        });
+        // v280: 🧩 Refranes — los chengyu (y, más adelante, las frases largas)
+        S.push({
+            id: 'refranes', title: T('🧩 Refranes', '🧩 成语俗语'),
+            items: REFRANES_MODULES.map(m => {
                 const ci = CLASSICS_INFO[m];
                 const zh = scriptFor(m) === 'trad' ? ci.zhT : ci.zh;
                 return isZh()

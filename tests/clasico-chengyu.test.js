@@ -1,7 +1,8 @@
-// tests/clasico-chengyu.test.js — el módulo «成语 Chengyu» de Aprender → 📜 Clásicos (classics-chengyu.js + classics-reader.js + app.js).
+// tests/clasico-chengyu.test.js — el módulo «成语 Chengyu» de Aprender → 🧩 Refranes (v280; antes en Clásicos) (classics-chengyu.js + classics-reader.js + app.js).
 // Los valores esperados salen de tools/chengyu/fuente.json (no del archivo generado): lo que se ve tiene que ser lo que dice la fuente.
-//   · menú de Clásicos: «成语 Chengyu» al final (成語 con 繁); elegirlo deja «Elegiste…» y «▶ Practicar en Hoy» lleva a sus 60 tarjetas (6 temas)
-//   · lista de Clásicos: tarjeta 🧩 con su propio rótulo; las otras no cambian (mismo rótulo y «N bloques · M líneas»)
+//   · pestaña 🧩 Refranes: tarjeta «成语 Chengyu» (成語 con 繁); «🎯 Practicar los chengyu» deja «Elegiste…» y «▶ Ir a Repasar» lleva a sus 60 tarjetas (6 temas);
+//     el menú de Clásicos queda con los 9 de antes
+//   · lista de Clásicos: 10 tarjetas sin Chengyu, con su rótulo de siempre; la tarjeta 🧩 está en #refranes-list
 //   · lector: un bloque por TEMA (6: 10+9+10+9+10+12 líneas), título «emoji 中文 · español», una ficha por chengyu (cerrada al abrir): nivel o «nivel aproximado», literal, significado,
 //     origen y equivalente solo si hay, y un ejemplo con 🔊; pinyin ON/OFF con el pinyin GUARDADO (el de pinyinFor); 简/繁
 //   · los otros clásicos no dibujan ninguna ficha (regresión de 大學)
@@ -55,25 +56,27 @@ const GOLD = {
         return { ctx, p, errs, tts };
     }
     async function abrirLector(p, mod = K) {
-        await p.evaluate(() => showView('aprender')); await p.click('#tab-classics'); await p.waitForTimeout(250);
-        await p.click('#cread-list .cr-card[data-mod="' + mod + '"]'); await p.waitForTimeout(350);
+        await p.evaluate(() => showView('aprender')); await p.click(mod === K ? '#tab-refranes' : '#tab-classics'); await p.waitForTimeout(250);
+        await p.click((mod === K ? '#refranes-list' : '#cread-list') + ' .cr-card[data-mod="' + mod + '"]'); await p.waitForTimeout(350);
     }
 
-    // 1) menú de Clásicos y elección
+    // 1) pestaña 🧩 Refranes y elección (v280); el menú de Clásicos queda con los 9 de antes
     for (const [sc, zh] of [['', '成语'], ['trad', '成語']]) {
         const { ctx, p, errs } = await pagina({ sc });
-        await p.evaluate(() => showView('aprender')); await p.click('#tab-classics'); await p.waitForTimeout(250);
-        const m = await p.evaluate(() => [...document.querySelectorAll('#classics-menu .classic-item')].map(i => ({ mod: i.dataset.module, zh: i.querySelector('.ci-zh').textContent, py: i.querySelector('.ci-py').textContent, es: i.querySelector('.ci-es').textContent })));
-        ok(m.length === 10 && m[9].mod === K && m[9].zh === zh && m[9].py === 'chéngyǔ' && m[9].es === 'Chengyu', 'menú (' + (sc || 'sin elegir') + '): «' + zh + ' chéngyǔ Chengyu» es el último de 10 ' + JSON.stringify(m[9]));
-        ok(m.slice(0, 9).every(x => x.mod !== K) && m[0].mod === 'Clasicos-Daxue' && m[8].mod === 'Clasicos-Jingangjing', 'menú (' + (sc || 'sin elegir') + '): los 9 de antes siguen en su orden');
+        await p.evaluate(() => showView('aprender')); await p.click('#tab-refranes'); await p.waitForTimeout(250);
+        const m = await p.evaluate(() => [...document.querySelectorAll('#classics-menu .classic-item')].map(i => i.dataset.module));
+        ok(m.length === 9 && !m.includes(K) && m[0] === 'Clasicos-Daxue' && m[8] === 'Clasicos-Jingangjing', 'menú de Clásicos (' + (sc || 'sin elegir') + '): los 9 de antes, sin Chengyu');
+        const c = await p.evaluate((K) => { const e = document.querySelector('#refranes-list .cr-card[data-mod="' + K + '"]'); return e ? { vis: e.offsetParent !== null, zh: e.querySelector('.cr-zh').textContent, n: document.querySelectorAll('#refranes-list .cr-card').length } : null; }, K);
+        ok(c && c.vis && c.zh === zh && c.n === 1, 'Refranes (' + (sc || 'sin elegir') + '): una tarjeta «' + zh + '» a la vista ' + JSON.stringify(c));
         if (!sc) {
-            await p.click('#btn-classics-toggle'); await p.click('#classics-menu [data-module="' + K + '"]'); await p.waitForTimeout(600);
-            const st = await p.evaluate(() => ({ mod: state.activeModule, box: !document.getElementById('classics-choice').classList.contains('hidden'), lbl: document.querySelector('#classics-choice .choice-label').textContent, cur: document.getElementById('classics-current').textContent, n: getFiltered().length }));
-            ok(st.mod === K && st.box && /Chengyu/.test(st.lbl) && st.cur === '成语 · Chengyu' && st.n === E.length, 'elegir el módulo: queda «Elegiste: …Chengyu…» a la vista, sin saltar, con ' + E.length + ' tarjetas ' + JSON.stringify(st));
-            await p.click('#classics-choice .choice-go'); await p.waitForTimeout(500);
+            await p.click('#panel-refranes .refr-practice'); await p.waitForTimeout(600);
+            const st = await p.evaluate(() => ({ mod: state.activeModule, box: !document.getElementById('refranes-choice').classList.contains('hidden'), lbl: document.querySelector('#refranes-choice .choice-label').textContent, cls: !document.getElementById('classics-choice').classList.contains('hidden'), view: !document.getElementById('view-aprender').classList.contains('hidden'), n: getFiltered().length }));
+            ok(st.mod === K && st.box && /Chengyu/.test(st.lbl) && !st.cls && st.view && st.n === E.length, '«🎯 Practicar los chengyu»: queda «Elegiste: …Chengyu…» en Refranes, sin saltar, con ' + E.length + ' tarjetas ' + JSON.stringify(st));
+            await p.click('#refranes-choice .choice-go'); await p.waitForTimeout(500);
             ok(await p.evaluate(() => !document.getElementById('view-hoy').classList.contains('hidden')), '«▶ Ir a Repasar» lleva a Repasar (view-hoy)');
+            ok(await p.evaluate(() => document.querySelector('#mod-btn .mb-flag').textContent) === '🧩', 'el botón del módulo en Repasar lleva 🧩');
         }
-        ok(!errs.length, 'menú sin errores JS ' + errs.join('/'));
+        ok(!errs.length, 'Refranes sin errores JS ' + errs.join('/'));
         await ctx.close();
     }
 
@@ -82,8 +85,10 @@ const GOLD = {
         const { ctx, p, errs } = await pagina();
         await p.evaluate(() => showView('aprender')); await p.click('#tab-classics'); await p.waitForTimeout(250);
         const cards = await p.evaluate(() => [...document.querySelectorAll('#cread-list .cr-card')].map(c => ({ mod: c.dataset.mod, emoji: c.querySelector('.cr-emoji').textContent, zh: c.querySelector('.cr-zh').textContent, badge: c.querySelector('.cr-badge').textContent, es: c.querySelector('.cr-es').textContent, meta: c.querySelector('.cr-meta').textContent })));
-        const c = cards[cards.length - 1];
-        ok(cards.length === 11 && c.mod === K && c.emoji === '🧩' && c.zh === '成语' && c.es === 'Chengyu' && c.badge === 'chengyu' && c.meta === '6 temas · ' + N + ' chengyu', 'tarjeta de la lista: 🧩 成语 Chengyu · chengyu · «6 temas · ' + N + ' chengyu» ' + JSON.stringify(c));
+        const rc = await p.evaluate(() => [...document.querySelectorAll('#refranes-list .cr-card')].map(c => ({ mod: c.dataset.mod, emoji: c.querySelector('.cr-emoji').textContent, zh: c.querySelector('.cr-zh').textContent, badge: c.querySelector('.cr-badge').textContent, es: c.querySelector('.cr-es').textContent, meta: c.querySelector('.cr-meta').textContent })));
+        ok(cards.length === 10 && !cards.some(x => x.mod === K), 'lista de Clásicos: 10 tarjetas, sin Chengyu (v280: pasó a Refranes)');
+        const c = rc[0];
+        ok(rc.length === 1 && c.mod === K && c.emoji === '🧩' && c.zh === '成语' && c.es === 'Chengyu' && c.badge === 'chengyu' && c.meta === '6 temas · ' + N + ' chengyu', 'tarjeta de la lista: 🧩 成语 Chengyu · chengyu · «6 temas · ' + N + ' chengyu» ' + JSON.stringify(c));
         const otras = cards.filter(x => x.mod !== K);
         ok(otras.length === 10 && otras.every(x => /^\d+ bloques · \d+ líneas$/.test(x.meta) && (x.badge === '✓ completo' || x.badge === 'selección')), 'las otras 10 tarjetas conservan su rótulo («N bloques · M líneas», «✓ completo» / «selección»)');
         ok(!errs.length, 'lista sin errores JS ' + errs.join('/'));

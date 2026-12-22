@@ -106,7 +106,11 @@ const DAILY_MODULES = ['todas', 'Saludos', 'Migraciones', 'Supermercado',
 const DAILY_INTERLEAVE_RATIO = 0.2;
 const CLASSICS_MODULES = ['Clasicos-Daxue', 'Clasicos-Lunyu', 'Clasicos-Zhongyong',
     'Clasicos-Mengzi', 'Clasicos-Sanzijing', 'Clasicos-Xiaojing',
-    'Clasicos-Daodejing', 'Clasicos-Xinjing', 'Clasicos-Jingangjing', 'Clasicos-Chengyu'];
+    'Clasicos-Daodejing', 'Clasicos-Xinjing', 'Clasicos-Jingangjing'];
+// v280: 🧩 Refranes — los chengyu salen de Clásicos a su propia pestaña. El id
+// del módulo sigue siendo 'Clasicos-Chengyu' (repaso y estadísticas intactos);
+// su entrada en CLASSICS_INFO queda para los nombres (zh/zhT/es).
+const REFRANES_MODULES = ['Clasicos-Chengyu'];
 
 // Datos de los 9 clásicos para el dropdown: nombres en simplificado (zh) y
 // tradicional (zhT) — el switch 简/繁 los actualiza en vivo (v7.0)
@@ -164,6 +168,7 @@ function moduleShort(mod) {
     const t = TOCFL_INFO[mod], d = DELE_INFO[mod], c = CLASSICS_INFO[mod];
     if (t) return { flag: '🇹🇼', name: 'TOCFL ' + t.badge };
     if (d) return { flag: '🇪🇸', name: 'DELE ' + d.badge };
+    if (c && REFRANES_MODULES.includes(mod)) return { flag: '🧩', name: state.mode === 'cn-es' ? (scriptFor(mod) === 'trad' ? c.zhT : c.zh) : c.es }; // v280: Refranes
     if (c) return { flag: '📜', name: state.mode === 'cn-es' ? (scriptFor(mod) === 'trad' ? c.zhT : c.zh) : c.es };
     const part = { HSK7: 1, HSK8: 2, HSK9: 3 }[mod];
     if (part) return { flag: '', name: 'HSK 7-9 (' + part + '/3)' };
@@ -735,11 +740,14 @@ const UI_STRINGS = {
     appSlogan: 'Vive el idioma, una frase al día - 日常華語',
     langSwitchBtn: '🇨🇳 Chino · cambiar a Español',
     langSwitchTitle: 'Ahora estás aprendiendo chino. Tocá para pasar a “Aprendo Español” (interfaz en chino)',
-    tabExams: '🎓 Exámenes', tabLessons: '📖 Lecciones', tabClassics: '📜 Clásicos',
+    tabExams: '🎓 Exámenes', tabLessons: '📖 Lecciones', tabClassics: '📜 Clásicos', tabRefranes: '🧩 Refranes',
     dailyCurrent: 'Situaciones', // v279: Diaria pasó a Lecciones (tarjetas 💬 Situación)
     situTitle: '💬 Situaciones cotidianas', situIntro: 'Un diálogo corto de la vida diaria y sus frases con hueco para practicar en Repasar. Nivel aproximado.',
     examsTitle: '🎓 EXÁMENES INTERNACIONALES',
     lessonsTitle: '📖 LECCIONES GRADUADAS', classicsTitle: '📜 CLÁSICOS ANTIGUOS',
+    refranesTitle: '🧩 REFRANES', refranesIntro: 'Expresiones fijas del chino: los chengyu, de cuatro caracteres, y frases más largas, de cinco caracteres o más. Abrí las fichas y después practicalas con huecos en Repasar.',
+    refranesChengyu: '成语 Chengyu', refranesLargas: '谚语 Frases largas', refranesLargasSoon: 'Próximamente: refranes de cinco caracteres o más, con su ficha y su práctica.',
+    refranesPractice: '🎯 Practicar los chengyu',
     srsIdle: 'Repaso inteligente', srsDue: 'Repaso del día', srsOk: 'Repaso · todo al día',
     inputPlaceholder: 'Escribí la palabra faltante...',
     btnCheck: 'Verificar', btnReveal: 'No la sé, mostrar respuesta', btnKnow: 'Fácil', btnRepeat: 'Otra vez', btnGood: 'Bien', btnPrev: '‹ Anterior',
@@ -824,11 +832,14 @@ const UI_STRINGS = {
     appSlogan: '每天一句，活学活用',
     langSwitchBtn: '🇪🇸 西班牙语 · 改学中文',
     langSwitchTitle: '你现在在学西班牙语。点击切换回“学中文”（界面为西班牙语）',
-    tabExams: '🎓 考试', tabLessons: '📖 课文', tabClassics: '📜 古文',
+    tabExams: '🎓 考试', tabLessons: '📖 课文', tabClassics: '📜 古文', tabRefranes: '🧩 成语俗语',
     dailyCurrent: '日常情景',
     situTitle: '💬 日常情景', situIntro: '日常生活的简短对话，以及可在“复习”里练习的填空句。级别仅供参考。',
     examsTitle: '🎓 国际考试',
     lessonsTitle: '📖 分级课文', classicsTitle: '📜 古代经典',
+    refranesTitle: '🧩 成语俗语', refranesIntro: '汉语的固定说法：四个字的成语，以及五个字以上的长句俗语。先看卡片，再到“复习”里做填空练习。',
+    refranesChengyu: '成语', refranesLargas: '谚语 · 长句', refranesLargasSoon: '即将推出：五个字以上的俗语，附卡片和练习。',
+    refranesPractice: '🎯 练习成语',
     srsIdle: '智能复习', srsDue: '今日复习', srsOk: '复习 · 全部完成',
     inputPlaceholder: '请输入缺少的词语…',
     btnCheck: '检查', btnReveal: '不会，显示答案', btnKnow: '简单', btnRepeat: '再来', btnGood: '记得', btnPrev: '‹ 上一句',
@@ -1373,7 +1384,7 @@ function setupModuleTabs() {
     // v9.0: + panel-lessons (Lecciones graduadas)
     // v9.7x: + panel-personal (Mis lecturas, personal-lessons.js)
     // v279: sin panel-daily (Diaria pasó a Lecciones); un 'daily' guardado en ac_tab cae en 'lessons'
-    const panels = { lessons: 'panel-lessons', exams: 'panel-exams', classics: 'panel-classics', personal: 'panel-personal' };
+    const panels = { lessons: 'panel-lessons', exams: 'panel-exams', classics: 'panel-classics', refranes: 'panel-refranes', personal: 'panel-personal' }; // v280: + Refranes
     const TAB_KEY = 'ac_tab';
     const activate = (name, save) => {
         if (!panels[name]) name = 'lessons';
@@ -1800,6 +1811,8 @@ function setupEventListeners() {
     });
     // v9.7x: «▶ Practicar en Hoy» — el salto explícito
     document.querySelectorAll('.choice-go').forEach(b => b.addEventListener('click', () => showView('hoy')));
+    // v280: 🧩 Refranes — «Practicar los chengyu» elige el módulo sin saltar (como Clásicos): queda «Elegiste» + «▶ Ir a Repasar»
+    document.querySelectorAll('.refr-practice').forEach(b => b.addEventListener('click', () => setModule(b.dataset.module, { stay: true })));
     // (Los clásicos van por dropdown: sus ítems .cat-btn ya quedaron conectados arriba)
     initDailyDropdown();
     initClassicsDropdown();
@@ -1898,7 +1911,8 @@ function setModule(mod, opts) {
 // módulo activo si es de ese panel (se repinta con setModule y al cambiar de idioma).
 function updateChoiceConfirm() {
     const mod = state.activeModule;
-    [['daily-choice', DAILY_MODULES.includes(mod)], ['classics-choice', !!CLASSICS_INFO[mod]]].forEach(([id, mine]) => {
+    [['daily-choice', DAILY_MODULES.includes(mod)], ['classics-choice', !!CLASSICS_INFO[mod] && !REFRANES_MODULES.includes(mod)],
+     ['refranes-choice', REFRANES_MODULES.includes(mod)]].forEach(([id, mine]) => {
         const box = document.getElementById(id);
         if (!box) return;
         box.classList.toggle('hidden', !mine);
@@ -1987,7 +2001,7 @@ function initDailyDropdown() {
 function updateClassicsBtnLabel() {
     const lbl = document.getElementById('classics-current');
     if (!lbl) return;
-    const info = CLASSICS_INFO[state.activeModule];
+    const info = CLASSICS_MODULES.includes(state.activeModule) ? CLASSICS_INFO[state.activeModule] : null; // v280: Chengyu ya no es de este menú
     if (info) {
         const zh = (scriptFor('hsk') === 'trad') ? info.zhT : info.zh; // Clásicos: "HSK y el resto"
         lbl.textContent = zh + ' · ' + info.es;
