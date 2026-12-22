@@ -112,6 +112,6 @@ const TEMAS = F.temas;
     }
 
     await b.close();
-    console.log('refranes-largas: ' + n + ' comprobaciones · ' + fails + ' fallas');
+    console.log('comprobaciones ' + n + ' · FAILS ' + fails);
     process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

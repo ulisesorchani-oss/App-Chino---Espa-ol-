@@ -272,9 +272,9 @@ window.CLASSIC_FICHA["Clasicos-Refranes"] = [
   "origen": "Se asocia con una leyenda del poeta Li Bai: de chico vio a una anciana que limaba una barra de hierro para hacer una aguja y decidió volver a estudiar.",
   "equivalente": null,
   "ej": {
-   "zh": "练书法很难，可是只要功夫深，铁杵磨成针。",
-   "zhT": "練書法很難，可是只要功夫深，鐵杵磨成針。",
-   "py": "liàn shū fǎ hěn nán ， kě shì zhǐ yào gōng fu shēn ， tiě chǔ mó chéng zhēn 。",
+   "zh": "练书法很难，但只要功夫深，铁杵磨成针。",
+   "zhT": "練書法很難，但只要功夫深，鐵杵磨成針。",
+   "py": "liàn shū fǎ hěn nán ， dàn zhǐ yào gōng fu shēn ， tiě chǔ mó chéng zhēn 。",
    "es": "La caligrafía es difícil, pero con constancia, el hierro se vuelve aguja."
   },
   "tema": 1,
@@ -1031,13 +1031,13 @@ if (typeof EMBEDDED_MODULE_DATA !== "undefined") EMBEDDED_MODULE_DATA["Clasicos-
    "con esfuerzo todo se logra",
    "la constancia lo logra todo"
   ],
-  "chinese_simp_full": "练书法很难，可是只要功夫深，铁杵磨成针。",
-  "chinese_simp_cloze": "练书法很难，可是___。",
+  "chinese_simp_full": "练书法很难，但只要功夫深，铁杵磨成针。",
+  "chinese_simp_cloze": "练书法很难，但___。",
   "chinese_simp_answer": "只要功夫深，铁杵磨成针",
-  "chinese_trad_full": "練書法很難，可是只要功夫深，鐵杵磨成針。",
-  "chinese_trad_cloze": "練書法很難，可是___。",
+  "chinese_trad_full": "練書法很難，但只要功夫深，鐵杵磨成針。",
+  "chinese_trad_cloze": "練書法很難，但___。",
   "chinese_trad_answer": "只要功夫深，鐵杵磨成針",
-  "pinyin": "liàn shū fǎ hěn nán ， kě shì zhǐ yào gōng fu shēn ， tiě chǔ mó chéng zhēn 。",
+  "pinyin": "liàn shū fǎ hěn nán ， dàn zhǐ yào gōng fu shēn ， tiě chǔ mó chéng zhēn 。",
   "id": "refran_02"
  },
  {
