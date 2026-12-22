@@ -69,7 +69,7 @@ const GOLD = {
         const c = await p.evaluate((K) => { const e = document.querySelector('#refranes-list .cr-card[data-mod="' + K + '"]'); return e ? { vis: e.offsetParent !== null, zh: e.querySelector('.cr-zh').textContent, n: document.querySelectorAll('#refranes-list .cr-card').length } : null; }, K);
         ok(c && c.vis && c.zh === zh && c.n === 1, 'Refranes (' + (sc || 'sin elegir') + '): una tarjeta «' + zh + '» a la vista ' + JSON.stringify(c));
         if (!sc) {
-            await p.click('#panel-refranes .refr-practice'); await p.waitForTimeout(600);
+            await p.click('#panel-refranes .refr-practice[data-module="' + K + '"]'); await p.waitForTimeout(600);
             const st = await p.evaluate(() => ({ mod: state.activeModule, box: !document.getElementById('refranes-choice').classList.contains('hidden'), lbl: document.querySelector('#refranes-choice .choice-label').textContent, cls: !document.getElementById('classics-choice').classList.contains('hidden'), view: !document.getElementById('view-aprender').classList.contains('hidden'), n: getFiltered().length }));
             ok(st.mod === K && st.box && /Chengyu/.test(st.lbl) && !st.cls && st.view && st.n === E.length, '«🎯 Practicar los chengyu»: queda «Elegiste: …Chengyu…» en Refranes, sin saltar, con ' + E.length + ' tarjetas ' + JSON.stringify(st));
             await p.click('#refranes-choice .choice-go'); await p.waitForTimeout(500);
