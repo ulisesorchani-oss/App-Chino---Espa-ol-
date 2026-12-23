@@ -381,5 +381,1087 @@
    ],
    "busqueda": "WebSearch (modo estándar), frase entre comillas, 2026-10-29 y 2026-10-30"
   }
+ },
+ {
+  "id": "rx-h5-langdu",
+  "nivel": 5,
+  "genero": "expositivo",
+  "emoji": "📖",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "朗读有什么用？",
+   "es": "¿Para qué sirve leer en voz alta?"
+  },
+  "parrafos": [
+   {
+    "zh": "很多学校都有朗读的传统：早上第一节课以前，教室里常常传出学生们读课文的声音。可是现在，也有人认为，朗读不过是一种形式。默读速度更快，效率更高，没有必要浪费时间大声读。",
+    "es": "Muchas escuelas tienen la tradición de leer en voz alta: antes de la primera hora de la mañana, de las aulas suele salir el sonido de los alumnos leyendo sus textos. Pero hoy también hay quien piensa que leer en voz alta no es más que una formalidad: leer en silencio es más rápido y más eficiente, y no hace falta perder tiempo leyendo en voz alta."
+   },
+   {
+    "zh": "其实，朗读和默读的作用并不一样。默读时，我们主要用眼睛；朗读时，眼睛、嘴巴和耳朵要同时工作。有研究发现，人们对大声读过的内容，往往记得更清楚。对学习外语的人来说，朗读还能帮助他们发现自己的发音问题，培养语感。",
+    "es": "En realidad, leer en voz alta y leer en silencio no cumplen la misma función. Cuando leemos en silencio usamos sobre todo los ojos; cuando leemos en voz alta, los ojos, la boca y los oídos tienen que trabajar a la vez. Hay estudios que muestran que la gente suele recordar mejor lo que leyó en voz alta. Para quien aprende un idioma extranjero, leer en voz alta también ayuda a descubrir sus propios problemas de pronunciación y a desarrollar la intuición del idioma."
+   },
+   {
+    "zh": "当然，朗读也要讲究方法。首先，要先理解课文的意思，不能只是把字一个一个地读出来；其次，速度不要太快，该停的地方要停一下，还要注意语气；最后，可以把自己的声音录下来，听一听哪里读得不好。",
+    "es": "Claro que leer en voz alta también requiere cuidar el método. Primero, hay que entender el sentido del texto; no alcanza con pronunciar los caracteres uno por uno. Segundo, no hay que ir demasiado rápido: hay que hacer una pausa donde corresponde y prestar atención a la entonación. Por último, uno puede grabarse y escuchar dónde no leyó bien."
+   },
+   {
+    "zh": "总之，朗读并不是浪费时间。只要方法正确，每天花十分钟大声读一读，就会有明显的收获。",
+    "es": "En resumen, leer en voz alta no es perder el tiempo. Mientras el método sea el correcto, leer en voz alta diez minutos por día da frutos claros."
+   }
+  ],
+  "glosario": [
+   {
+    "zh": "朗读",
+    "categoria": "verbo",
+    "es": "leer en voz alta"
+   },
+   {
+    "zh": "传统",
+    "categoria": "sustantivo",
+    "es": "la tradición"
+   },
+   {
+    "zh": "不过是",
+    "categoria": "expresión",
+    "es": "no ser más que"
+   },
+   {
+    "zh": "形式",
+    "categoria": "sustantivo",
+    "es": "la forma, la formalidad"
+   },
+   {
+    "zh": "默读",
+    "categoria": "verbo",
+    "es": "leer en silencio"
+   },
+   {
+    "zh": "效率",
+    "categoria": "sustantivo",
+    "es": "la eficiencia"
+   },
+   {
+    "zh": "嘴巴",
+    "categoria": "sustantivo",
+    "es": "la boca"
+   },
+   {
+    "zh": "发音",
+    "categoria": "sustantivo",
+    "es": "la pronunciación"
+   },
+   {
+    "zh": "语感",
+    "categoria": "sustantivo",
+    "es": "la intuición del idioma"
+   },
+   {
+    "zh": "讲究",
+    "categoria": "verbo",
+    "es": "cuidar, darle importancia a"
+   },
+   {
+    "zh": "语气",
+    "categoria": "sustantivo",
+    "es": "el tono, la entonación"
+   },
+   {
+    "zh": "收获",
+    "categoria": "sustantivo",
+    "es": "el fruto, el resultado"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "idea",
+    "qZh": "这篇文章主要想说明什么？",
+    "es": "¿Qué quiere mostrar principalmente el texto?",
+    "optsZh": [
+     "朗读有用，但是要用对方法",
+     "默读比朗读更有效率",
+     "学外语只要多听就可以了",
+     "早上第一节课最适合学习"
+    ],
+    "opts": [
+     "Que leer en voz alta sirve, si se usa bien el método",
+     "Que leer en silencio es más eficiente que en voz alta",
+     "Que para aprender idiomas alcanza con escuchar mucho",
+     "Que la primera hora de la mañana es la mejor para estudiar"
+    ],
+    "why": "El texto termina diciendo «朗读并不是浪费时间。只要方法正确…就会有明显的收获», y en el medio explica el método.",
+    "whyNot": [
+     "Esa es la opinión de algunos («也有人认为»), y el texto la discute: «其实…并不一样».",
+     "El texto no dice que alcance con escuchar: habla de leer en voz alta.",
+     "La primera hora aparece solo como ejemplo de la tradición; el texto no la compara con otras horas."
+    ]
+   },
+   {
+    "tipo": "detalle",
+    "qZh": "根据文章，朗读和默读有什么不同？",
+    "es": "Según el texto, ¿en qué se diferencian leer en voz alta y en silencio?",
+    "optsZh": [
+     "朗读时眼睛、嘴巴和耳朵同时工作",
+     "朗读的速度比默读快得多",
+     "默读时要特别注意语气",
+     "默读能帮助人发现发音问题"
+    ],
+    "opts": [
+     "En voz alta trabajan a la vez ojos, boca y oídos",
+     "Leer en voz alta es mucho más rápido que en silencio",
+     "En silencio hay que cuidar mucho el tono",
+     "Leer en silencio ayuda a descubrir problemas de pronunciación"
+    ],
+    "why": "El texto dice: «朗读时，眼睛、嘴巴和耳朵要同时工作».",
+    "whyNot": [
+     "Es al revés: «默读速度更快».",
+     "El tono es parte del método para leer en voz alta, no en silencio.",
+     "Descubrir problemas de pronunciación es una ventaja de leer en voz alta."
+    ]
+   },
+   {
+    "tipo": "inferencia",
+    "qZh": "一个学生朗读时把字一个一个地读出来，可是不知道课文在说什么。根据文章，他的问题是什么？",
+    "es": "Un alumno lee en voz alta pronunciando los caracteres uno por uno, pero no sabe de qué trata el texto. Según el artículo, ¿cuál es su problema?",
+    "optsZh": [
+     "他没有先理解课文的意思",
+     "他读得太慢，停的地方太多",
+     "他没有把声音录下来再听",
+     "他每天读的时间太短"
+    ],
+    "opts": [
+     "No entendió primero el sentido del texto",
+     "Lee demasiado despacio y con muchas pausas",
+     "No se grabó para escucharse después",
+     "Lee muy poco tiempo todos los días"
+    ],
+    "why": "El primer paso del método es «要先理解课文的意思，不能只是把字一个一个地读出来».",
+    "whyNot": [
+     "El texto pide no leer demasiado rápido; no dice que leer despacio sea el problema.",
+     "Grabarse es el último paso, pero no explica por qué no entiende el texto.",
+     "El problema no es el tiempo: aunque lea más, sin entender el texto sigue igual."
+    ]
+   },
+   {
+    "tipo": "vocabulario",
+    "qZh": "文章说“朗读也要讲究方法”，“讲究”在这里是什么意思？",
+    "es": "El texto dice «leer en voz alta también requiere 讲究 el método»; ¿qué significa 讲究 ahí?",
+    "optsZh": [
+     "重视，认真对待",
+     "随便，不在乎",
+     "讨论，交换意见",
+     "批评，指出问题"
+    ],
+    "opts": [
+     "Darle importancia y hacerlo con cuidado",
+     "Hacerlo de cualquier manera, sin que importe",
+     "Discutirlo e intercambiar opiniones",
+     "Criticarlo y señalar sus problemas"
+    ],
+    "why": "En «朗读也要讲究方法» el texto pasa enseguida a explicar el método paso por paso: 讲究 es «cuidar, darle importancia a».",
+    "whyNot": [
+     "Es lo contrario: el texto pide cuidar el método.",
+     "El texto no propone discutir el método con nadie.",
+     "No se critica el método: se explica cómo seguirlo."
+    ]
+   },
+   {
+    "tipo": "vf",
+    "qZh": "文章认为，朗读的时候速度越快越好。",
+    "es": "El texto dice que, al leer en voz alta, cuanto más rápido, mejor.",
+    "vf": false,
+    "why": "El texto dice lo contrario: «速度不要太快»."
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "教室里常常传出学生们读课文的声音",
+     "resp": "传出"
+    },
+    {
+     "frase": "默读速度更快，效率更高",
+     "resp": "效率"
+    },
+    {
+     "frase": "眼睛、嘴巴和耳朵要同时工作",
+     "resp": "同时"
+    },
+    {
+     "frase": "往往记得更清楚",
+     "resp": "往往"
+    },
+    {
+     "frase": "还要注意语气",
+     "resp": "注意"
+    },
+    {
+     "frase": "就会有明显的收获",
+     "resp": "收获"
+    }
+   ],
+   "sobrantes": [
+    "损失",
+    "偶尔"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "朗读还能帮助他们＿＿自己的发音问题。",
+    "opts": [
+     "发现",
+     "发明",
+     "发展"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "发现 es «descubrir, darse cuenta de» algo que ya existe, como un problema. 发明 es «inventar» algo nuevo y 发展 es «desarrollar(se)»; ninguno va con 问题 en este sentido."
+   },
+   {
+    "frase": "＿＿方法正确，每天花十分钟大声读一读，就会有明显的收获。",
+    "opts": [
+     "只要",
+     "只有",
+     "不管"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "只要…就… es «con tal de que…, entonces…»: una condición suficiente. 只有 va con 才 («solo si…, recién entonces…») y 不管 va con 都 o 也 («no importa…»). Con 就, solo 只要."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "首先，要先理解课文的意思；其次，速度不要太快；最后，可以把自己的声音录下来。",
+     "es": "首先 / 其次 / 最后 ordenan los pasos de una explicación. Sirven también para armar una redacción."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "培养语感",
+     "es": "desarrollar la intuición del idioma"
+    },
+    {
+     "zh": "讲究方法",
+     "es": "cuidar el método"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rx-h5-gracias",
+  "nivel": 5,
+  "genero": "carta",
+  "emoji": "✉️",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "给王老师的一封信",
+   "es": "Carta a la maestra Wang"
+  },
+  "parrafos": [
+   {
+    "zh": "尊敬的王老师：",
+    "es": "Estimada maestra Wang:"
+   },
+   {
+    "zh": "您好！我是三年级二班刘小乐的妈妈。小乐上学期刚转到您的班上，那时候他性格内向，不爱说话，上课从来不敢举手回答问题。我和他爸爸都很着急，担心他交不到朋友。",
+    "es": "¡Hola! Soy la mamá de Liu Xiaole, de 3.º B. Xiaole se pasó a su grado recién el cuatrimestre pasado. En ese momento era introvertido, no le gustaba hablar y en clase nunca se animaba a levantar la mano para responder. Su papá y yo estábamos muy preocupados: temíamos que no hiciera amigos."
+   },
+   {
+    "zh": "没想到，这个学期他变化很大。前几天吃晚饭的时候，他主动告诉我们，他在班上当了图书管理员，每天负责借书还书，还交了两个好朋友。",
+    "es": "Para nuestra sorpresa, este cuatrimestre cambió muchísimo. Hace unos días, durante la cena, nos contó por iniciativa propia que lo nombraron encargado de la biblioteca del grado, que todos los días se ocupa de prestar y recibir libros, y que hizo dos buenos amigos."
+   },
+   {
+    "zh": "后来我才知道，是您发现小乐喜欢看书，就特意请他帮忙管理班里的图书角。您还常常鼓励他：“说错了也没关系，你的想法很有意思。”慢慢地，他上课也开始举手了。",
+    "es": "Después me enteré de que fue usted quien notó que a Xiaole le gustaba leer y, a propósito, le pidió que la ayudara a cuidar el rincón de libros del grado. Además lo alienta seguido: «No importa si te equivocás; tus ideas son muy interesantes». De a poco, empezó a levantar la mano en clase."
+   },
+   {
+    "zh": "作为家长，我真的很感谢您的耐心和用心。您不只是教给孩子知识，还让他找到了自信。祝您工作顺利，身体健康！",
+    "es": "Como madre, le agradezco de verdad su paciencia y su dedicación. Usted no solo le enseña conocimientos: también lo ayudó a encontrar confianza en sí mismo. ¡Le deseo mucho éxito en su trabajo y buena salud!"
+   },
+   {
+    "zh": "刘小乐的妈妈　十二月十日",
+    "es": "La mamá de Liu Xiaole, 10 de diciembre"
+   }
+  ],
+  "nombres": [
+   "刘小乐",
+   "小乐",
+   "王老师"
+  ],
+  "glosario": [
+   {
+    "zh": "尊敬",
+    "categoria": "adjetivo",
+    "es": "estimado/a (al empezar una carta)"
+   },
+   {
+    "zh": "性格",
+    "categoria": "sustantivo",
+    "es": "el carácter, la personalidad"
+   },
+   {
+    "zh": "内向",
+    "categoria": "adjetivo",
+    "es": "introvertido"
+   },
+   {
+    "zh": "举手",
+    "categoria": "verbo",
+    "es": "levantar la mano"
+   },
+   {
+    "zh": "主动",
+    "categoria": "adverbio",
+    "es": "por iniciativa propia"
+   },
+   {
+    "zh": "管理员",
+    "categoria": "sustantivo",
+    "es": "el encargado"
+   },
+   {
+    "zh": "负责",
+    "categoria": "verbo",
+    "es": "estar a cargo de, ocuparse de"
+   },
+   {
+    "zh": "特意",
+    "categoria": "adverbio",
+    "es": "a propósito, especialmente"
+   },
+   {
+    "zh": "图书角",
+    "categoria": "sustantivo",
+    "es": "el rincón de libros"
+   },
+   {
+    "zh": "作为",
+    "categoria": "preposición",
+    "es": "como, en calidad de"
+   },
+   {
+    "zh": "耐心",
+    "categoria": "sustantivo",
+    "es": "la paciencia"
+   },
+   {
+    "zh": "用心",
+    "categoria": "sustantivo",
+    "es": "la dedicación, el esmero"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "detalle",
+    "qZh": "小乐刚转到王老师班上的时候是什么样子？",
+    "es": "¿Cómo era Xiaole cuando recién se pasó al grado de la maestra Wang?",
+    "optsZh": [
+     "不爱说话，上课不敢举手",
+     "很喜欢在课上回答问题",
+     "常常和班上的同学打架",
+     "已经交了很多好朋友"
+    ],
+    "opts": [
+     "No hablaba mucho y no se animaba a levantar la mano",
+     "Le encantaba responder todas las preguntas en clase",
+     "Se peleaba muy seguido con los compañeros de grado",
+     "Ya tenía muchos buenos amigos en el grado nuevo"
+    ],
+    "why": "La carta dice: «他性格内向，不爱说话，上课从来不敢举手回答问题».",
+    "whyNot": [
+     "Es lo contrario: nunca se animaba a responder.",
+     "La carta no habla de peleas.",
+     "Los padres temían justamente que no hiciera amigos; los dos amigos llegan este cuatrimestre."
+    ]
+   },
+   {
+    "tipo": "detalle",
+    "qZh": "王老师为什么请小乐管理图书角？",
+    "es": "¿Por qué la maestra Wang le pidió a Xiaole que cuidara el rincón de libros?",
+    "optsZh": [
+     "因为她发现小乐喜欢看书",
+     "因为班里没有别的同学愿意做",
+     "因为小乐的妈妈请她这样做",
+     "因为小乐的成绩是全班最好的"
+    ],
+    "opts": [
+     "Porque notó que a Xiaole le gustaba leer",
+     "Porque ningún otro alumno quería hacerlo",
+     "Porque la mamá de Xiaole se lo pidió",
+     "Porque Xiaole tenía las mejores notas del grado"
+    ],
+    "why": "La carta dice: «是您发现小乐喜欢看书，就特意请他帮忙管理班里的图书角».",
+    "whyNot": [
+     "La carta no dice nada de los otros alumnos.",
+     "La mamá se enteró después: «后来我才知道».",
+     "La carta no habla de sus notas."
+    ]
+   },
+   {
+    "tipo": "inferencia",
+    "qZh": "这封信最主要的目的是什么？",
+    "es": "¿Cuál es el propósito principal de la carta?",
+    "optsZh": [
+     "感谢老师对孩子的帮助",
+     "请老师多给孩子留作业",
+     "告诉老师孩子要转学",
+     "问老师孩子的考试成绩"
+    ],
+    "opts": [
+     "Agradecer la ayuda de la maestra",
+     "Pedirle que le dé más tarea al chico",
+     "Avisarle que el chico se cambia de escuela",
+     "Preguntarle por las notas de los exámenes"
+    ],
+    "why": "Al final la mamá escribe: «我真的很感谢您的耐心和用心».",
+    "whyNot": [
+     "La carta no pide más tarea.",
+     "El cambio de grado ya ocurrió el cuatrimestre pasado; no anuncia otro.",
+     "La carta no pregunta por notas."
+    ]
+   },
+   {
+    "tipo": "vocabulario",
+    "qZh": "信里说“就特意请他帮忙”，“特意”是什么意思？",
+    "es": "La carta dice «a propósito (特意) le pidió que la ayudara»; ¿qué significa 特意?",
+    "optsZh": [
+     "专门为了这件事",
+     "不小心地",
+     "跟平时一样",
+     "很快地"
+    ],
+    "opts": [
+     "Especialmente, con ese propósito",
+     "Sin querer, de casualidad, por descuido",
+     "Como de costumbre",
+     "Muy rápidamente"
+    ],
+    "why": "En «就特意请他帮忙» la maestra eligió a Xiaole con una intención: que tuviera una tarea que le gustara. 特意 es «a propósito, especialmente».",
+    "whyNot": [
+     "Es lo contrario: lo hizo con intención.",
+     "No era algo de costumbre: fue una decisión pensada para Xiaole.",
+     "El texto no habla de rapidez."
+    ]
+   },
+   {
+    "tipo": "vf",
+    "qZh": "现在小乐上课还是不敢举手。",
+    "es": "Ahora Xiaole todavía no se anima a levantar la mano en clase.",
+    "vf": false,
+    "why": "La carta dice: «慢慢地，他上课也开始举手了»."
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "那时候他性格内向",
+     "resp": "性格"
+    },
+    {
+     "frase": "我和他爸爸都很着急",
+     "resp": "着急"
+    },
+    {
+     "frase": "他主动告诉我们",
+     "resp": "主动"
+    },
+    {
+     "frase": "每天负责借书还书",
+     "resp": "负责"
+    },
+    {
+     "frase": "您还常常鼓励他",
+     "resp": "鼓励"
+    },
+    {
+     "frase": "我真的很感谢您的耐心和用心",
+     "resp": "耐心"
+    }
+   ],
+   "sobrantes": [
+    "批评",
+    "放心"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "上课＿＿不敢举手回答问题。",
+    "opts": [
+     "从来",
+     "从前",
+     "后来"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "从来 + 不 es «nunca»: así era siempre en ese momento. 从前 es «antes, en otros tiempos» y va al principio de la oración, no entre 上课 y 不敢; 后来 es «después», y la carta cuenta que después sí empezó a levantar la mano."
+   },
+   {
+    "frase": "＿＿家长，我真的很感谢您的耐心和用心。",
+    "opts": [
+     "作为",
+     "成为",
+     "认为"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "作为 es «como, en calidad de»: presenta el papel desde el que habla. 成为 es «llegar a ser» y 认为 es «opinar»; ninguno abre la frase así."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "您不只是教给孩子知识，还让他找到了自信。",
+     "es": "不只是……，还……: «no solo…, sino también…». La segunda parte suele ser la más importante."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "举手回答问题",
+     "es": "levantar la mano para responder"
+    },
+    {
+     "zh": "交朋友",
+     "es": "hacerse amigos"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rx-h5-evaluar",
+  "nivel": 5,
+  "genero": "artículo",
+  "emoji": "📊",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "只看分数够吗？",
+   "es": "¿Alcanza con mirar las notas?"
+  },
+  "parrafos": [
+   {
+    "zh": "一提到评价学生，很多人首先想到的就是考试分数。分数清楚、简单，便于比较，所以很长时间以来，不少学校和家长都把它当作判断学生学得好不好的主要标准。",
+    "es": "Cuando se habla de evaluar a los alumnos, lo primero que mucha gente piensa es en las notas de los exámenes. Las notas son claras y simples, y facilitan la comparación; por eso, durante mucho tiempo, muchas escuelas y familias las tomaron como el criterio principal para juzgar si un alumno aprende bien o no."
+   },
+   {
+    "zh": "然而，只看分数的评价方式是比较片面的。一次考试只能反映学生在某一个方面、某一天的情况，很难看出他们的合作能力、解决问题的能力和学习态度。有的学生考试成绩一般，但是在小组活动中很会组织大家，提出的想法也很有创意。",
+    "es": "Sin embargo, evaluar solo con las notas es bastante parcial. Un examen solo refleja cómo está el alumno en un aspecto y en un día determinados; es difícil ver con él su capacidad de colaborar, de resolver problemas y su actitud frente al estudio. Hay alumnos con notas regulares que, en las actividades en grupo, saben organizar muy bien a los demás y proponen ideas muy creativas."
+   },
+   {
+    "zh": "因此，近年来，越来越多的学校开始倡导综合评价。除了考试以外，老师还会参考学生的课堂表现、作业和小组报告等，从不同的角度了解学生。这样做，能让每个学生都有机会发挥自己的长处。",
+    "es": "Por eso, en los últimos años, cada vez más escuelas promueven la evaluación integral. Además de los exámenes, los docentes tienen en cuenta la participación en clase, las tareas, los informes grupales, etc., para conocer a los alumnos desde distintos ángulos. Así, cada alumno tiene la oportunidad de mostrar sus puntos fuertes."
+   },
+   {
+    "zh": "当然，综合评价也有它的困难，比如老师的工作量会增加，评价的标准也不容易统一。不过，从长远来看，它更有利于学生全面发展。",
+    "es": "Claro que la evaluación integral también tiene sus dificultades: por ejemplo, aumenta el trabajo de los docentes y no es fácil unificar los criterios. Aun así, a largo plazo favorece más el desarrollo integral de los alumnos."
+   }
+  ],
+  "glosario": [
+   {
+    "zh": "评价",
+    "categoria": "verbo",
+    "es": "evaluar; la evaluación"
+   },
+   {
+    "zh": "分数",
+    "categoria": "sustantivo",
+    "es": "la nota, el puntaje"
+   },
+   {
+    "zh": "便于",
+    "categoria": "verbo",
+    "es": "facilitar, ser práctico para"
+   },
+   {
+    "zh": "当作",
+    "categoria": "verbo",
+    "es": "tomar como, considerar"
+   },
+   {
+    "zh": "片面",
+    "categoria": "adjetivo",
+    "es": "parcial, unilateral"
+   },
+   {
+    "zh": "反映",
+    "categoria": "verbo",
+    "es": "reflejar"
+   },
+   {
+    "zh": "创意",
+    "categoria": "sustantivo",
+    "es": "la creatividad, una idea original"
+   },
+   {
+    "zh": "倡导",
+    "categoria": "verbo",
+    "es": "promover, impulsar"
+   },
+   {
+    "zh": "综合",
+    "categoria": "adjetivo",
+    "es": "integral, global"
+   },
+   {
+    "zh": "发挥",
+    "categoria": "verbo",
+    "es": "desplegar, aprovechar (un talento)"
+   },
+   {
+    "zh": "统一",
+    "categoria": "verbo",
+    "es": "unificar"
+   },
+   {
+    "zh": "从长远来看",
+    "categoria": "expresión",
+    "es": "a largo plazo"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "idea",
+    "qZh": "作者对“只看分数”的评价方式有什么看法？",
+    "es": "¿Qué opina el autor de evaluar «solo con las notas»?",
+    "optsZh": [
+     "认为它比较片面",
+     "认为它是最公平的方式",
+     "认为应该完全不要考试",
+     "认为家长不应该关心分数"
+    ],
+    "opts": [
+     "Le parece bastante parcial",
+     "Le parece la forma más justa de todas",
+     "Cree que hay que eliminar los exámenes por completo",
+     "Cree que a las familias no deberían importarles las notas"
+    ],
+    "why": "El texto dice: «只看分数的评价方式是比较片面的».",
+    "whyNot": [
+     "El texto dice que las notas son claras y fáciles de comparar, pero no que sean lo más justo.",
+     "La evaluación integral sigue usando exámenes: «除了考试以外».",
+     "El texto no les dice a las familias qué deben pensar de las notas."
+    ]
+   },
+   {
+    "tipo": "detalle",
+    "qZh": "根据文章，综合评价时老师不会参考下面哪一项？",
+    "es": "Según el texto, ¿qué de lo siguiente NO tienen en cuenta los docentes en la evaluación integral?",
+    "optsZh": [
+     "学生家里的经济情况",
+     "学生上课时的表现",
+     "学生交的作业",
+     "学生的小组报告"
+    ],
+    "opts": [
+     "La situación económica de la familia",
+     "Cómo participa el alumno durante la clase",
+     "Las tareas que entrega el alumno a lo largo del año",
+     "Los informes que prepara con su grupo"
+    ],
+    "why": "El texto enumera lo que se tiene en cuenta: «老师还会参考学生的课堂表现、作业和小组报告等»; la situación económica no aparece.",
+    "whyNot": [
+     "La participación en clase (课堂表现) sí está en la lista.",
+     "Las tareas (作业) sí están en la lista.",
+     "Los informes grupales (小组报告) sí están en la lista."
+    ]
+   },
+   {
+    "tipo": "inferencia",
+    "qZh": "文章提到那位“考试成绩一般”的学生，是想说明什么？",
+    "es": "¿Qué quiere mostrar el texto con el alumno de «notas regulares»?",
+    "optsZh": [
+     "分数不能完全反映一个学生的能力",
+     "成绩一般的学生不适合参加小组活动",
+     "只要会组织活动，就不需要考试",
+     "这个学生以后的成绩一定会提高"
+    ],
+    "opts": [
+     "Que las notas no reflejan del todo las capacidades de un alumno",
+     "Que los alumnos con notas regulares no sirven para trabajar en grupo",
+     "Que si uno sabe organizar actividades, no necesita exámenes",
+     "Que las notas de ese alumno seguro van a mejorar en el futuro"
+    ],
+    "why": "El ejemplo viene justo después de decir que un examen no muestra la capacidad de colaborar: «有的学生考试成绩一般，但是在小组活动中很会组织大家».",
+    "whyNot": [
+     "Es al revés: ese alumno se destaca en el trabajo en grupo.",
+     "El texto no propone dejar los exámenes.",
+     "El texto no dice nada de sus notas futuras."
+    ]
+   },
+   {
+    "tipo": "vocabulario",
+    "qZh": "“倡导综合评价”中的“倡导”是什么意思？",
+    "es": "En «倡导 la evaluación integral», ¿qué significa 倡导?",
+    "optsZh": [
+     "提出并鼓励大家去做",
+     "反对并且停止做",
+     "怀疑是不是正确",
+     "完全不了解"
+    ],
+    "opts": [
+     "Proponer algo y animar a hacerlo",
+     "Oponerse a algo y dejar de hacerlo",
+     "Dudar de que sea correcto",
+     "No saber nada de eso"
+    ],
+    "why": "En «越来越多的学校开始倡导综合评价» las escuelas impulsan la evaluación integral: 倡导 es «promover, impulsar».",
+    "whyNot": [
+     "Es lo contrario: las escuelas la promueven.",
+     "El texto no dice que las escuelas duden.",
+     "Las escuelas la conocen y la ponen en práctica."
+    ]
+   },
+   {
+    "tipo": "vf",
+    "qZh": "文章认为综合评价完全没有缺点。",
+    "es": "El texto dice que la evaluación integral no tiene ninguna desventaja.",
+    "vf": false,
+    "why": "El texto dice: «综合评价也有它的困难», y da dos ejemplos."
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "分数清楚、简单，便于比较",
+     "resp": "便于"
+    },
+    {
+     "frase": "只看分数的评价方式是比较片面的",
+     "resp": "片面"
+    },
+    {
+     "frase": "一次考试只能反映学生在某一个方面",
+     "resp": "反映"
+    },
+    {
+     "frase": "越来越多的学校开始倡导综合评价",
+     "resp": "倡导"
+    },
+    {
+     "frase": "能让每个学生都有机会发挥自己的长处",
+     "resp": "发挥"
+    },
+    {
+     "frase": "评价的标准也不容易统一",
+     "resp": "统一"
+    }
+   ],
+   "sobrantes": [
+    "公平",
+    "改变"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "＿＿，只看分数的评价方式是比较片面的。",
+    "opts": [
+     "然而",
+     "因此",
+     "于是"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "然而 («sin embargo») marca un contraste con el párrafo anterior, que presentaba las ventajas de las notas. 因此 y 于是 introducen una consecuencia, y acá no hay consecuencia sino una objeción."
+   },
+   {
+    "frase": "一次考试只能＿＿学生在某一个方面、某一天的情况。",
+    "opts": [
+     "反映",
+     "反应",
+     "反对"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "反映 es «reflejar, mostrar» una situación. 反应 es «reaccionar; la reacción» y 反对 es «oponerse». Suenan parecido, pero solo 反映 va con 情况."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "除了考试以外，老师还会参考学生的课堂表现。",
+     "es": "除了…以外，还…: «además de…, también…». Suma algo nuevo a lo que ya se nombró."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "发挥长处",
+     "es": "aprovechar los puntos fuertes"
+    },
+    {
+     "zh": "全面发展",
+     "es": "el desarrollo integral"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rx-h5-maestra",
+  "nivel": 5,
+  "genero": "narración",
+  "emoji": "🧑‍🏫",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "第一年教汉语",
+   "es": "El primer año enseñando chino"
+  },
+  "parrafos": [
+   {
+    "zh": "去年九月，马丽大学毕业以后，来到一所双语学校教汉语。她原来以为，只要自己汉语好，就能当好老师。可是第一节课她就发现，事情没有她想的那么简单。",
+    "es": "En septiembre del año pasado, después de recibirse en la universidad, Ma Li empezó a enseñar chino en una escuela bilingüe. Antes creía que, con tal de hablar bien chino, iba a ser una buena docente. Pero ya en la primera clase se dio cuenta de que las cosas no eran tan simples como pensaba."
+   },
+   {
+    "zh": "她的学生只有八九岁，坐不了多久就开始说话、玩东西。她在黑板上写了很多字，认真地讲语法，可是孩子们根本不感兴趣。下课以后，她一个人坐在教室里，心里很难过，甚至想放弃。",
+    "es": "Sus alumnos tenían apenas ocho o nueve años: no aguantaban mucho rato sentados y enseguida se ponían a hablar o a jugar con cosas. Ella escribía muchos caracteres en el pizarrón y explicaba la gramática con cuidado, pero a los chicos no les interesaba para nada. Al terminar la clase se quedaba sola en el aula, muy triste, e incluso pensó en dejarlo."
+   },
+   {
+    "zh": "一位有经验的老师知道以后，邀请她去听自己的课。马丽发现，那位老师很少长时间地讲，而是用唱歌、做游戏、讲故事的方式，让孩子们在活动中学习。每个活动都不长，但是目标很清楚。",
+    "es": "Una docente con experiencia se enteró y la invitó a observar sus clases. Ma Li vio que esa docente casi nunca hablaba mucho tiempo seguido: hacía que los chicos aprendieran con actividades como cantar, jugar y contar cuentos. Ninguna actividad era larga, pero todas tenían un objetivo claro."
+   },
+   {
+    "zh": "从那以后，马丽开始改变自己的教学方法。她把每节课分成几个小活动，还根据孩子们的兴趣选择课文的题材。慢慢地，课堂变得热闹起来，孩子们也越来越喜欢汉语了。",
+    "es": "Desde entonces, Ma Li empezó a cambiar su método de enseñanza. Dividió cada clase en varias actividades cortas y además elegía los temas de los textos según los intereses de los chicos. De a poco, la clase se fue animando y a los chicos les fue gustando cada vez más el chino."
+   },
+   {
+    "zh": "一年过去了，马丽说：“会说汉语和会教汉语，完全是两回事。好老师不只要有知识，还要了解学生。”",
+    "es": "Pasó un año, y Ma Li dice: «Saber hablar chino y saber enseñarlo son dos cosas completamente distintas. Un buen docente no solo tiene que saber: también tiene que conocer a sus alumnos»."
+   }
+  ],
+  "nombres": [
+   "马丽"
+  ],
+  "glosario": [
+   {
+    "zh": "双语学校",
+    "categoria": "sustantivo",
+    "es": "la escuela bilingüe"
+   },
+   {
+    "zh": "以为",
+    "categoria": "verbo",
+    "es": "creer (algo que resulta no ser así)"
+   },
+   {
+    "zh": "黑板",
+    "categoria": "sustantivo",
+    "es": "el pizarrón"
+   },
+   {
+    "zh": "语法",
+    "categoria": "sustantivo",
+    "es": "la gramática"
+   },
+   {
+    "zh": "根本",
+    "categoria": "adverbio",
+    "es": "(con negación) para nada, en absoluto"
+   },
+   {
+    "zh": "甚至",
+    "categoria": "adverbio",
+    "es": "incluso"
+   },
+   {
+    "zh": "放弃",
+    "categoria": "verbo",
+    "es": "dejar, abandonar"
+   },
+   {
+    "zh": "邀请",
+    "categoria": "verbo",
+    "es": "invitar"
+   },
+   {
+    "zh": "目标",
+    "categoria": "sustantivo",
+    "es": "el objetivo"
+   },
+   {
+    "zh": "教学方法",
+    "categoria": "sustantivo",
+    "es": "el método de enseñanza"
+   },
+   {
+    "zh": "题材",
+    "categoria": "sustantivo",
+    "es": "el tema (de un texto)"
+   },
+   {
+    "zh": "两回事",
+    "categoria": "expresión",
+    "es": "dos cosas distintas"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "detalle",
+    "qZh": "马丽第一节课以后为什么很难过？",
+    "es": "¿Por qué Ma Li estaba triste después de su primera clase?",
+    "optsZh": [
+     "孩子们对她的课不感兴趣",
+     "学生的汉语比她还好",
+     "学校的老师批评了她",
+     "教室里没有黑板"
+    ],
+    "opts": [
+     "A los chicos no les interesaba su clase",
+     "Los alumnos hablaban chino mejor que ella",
+     "Otra docente de la escuela la criticó",
+     "El aula no tenía pizarrón"
+    ],
+    "why": "El texto dice: «孩子们根本不感兴趣», y después «心里很难过».",
+    "whyNot": [
+     "El texto no compara el chino de los alumnos con el de ella.",
+     "La docente con experiencia la invitó a sus clases; no la criticó.",
+     "Sí había pizarrón: «她在黑板上写了很多字»."
+    ]
+   },
+   {
+    "tipo": "detalle",
+    "qZh": "那位有经验的老师是怎么上课的？",
+    "es": "¿Cómo daba clase la docente con experiencia?",
+    "optsZh": [
+     "用唱歌、做游戏等活动让孩子们学习",
+     "在黑板上写很多字，认真讲语法",
+     "让学生自己看书，很少说话",
+     "每节课都只做一个很长的活动"
+    ],
+    "opts": [
+     "Hacía que aprendieran con canciones, juegos y otras actividades",
+     "Escribía mucho en el pizarrón y explicaba la gramática con detalle",
+     "Dejaba que los chicos leyeran solos y casi no hablaba",
+     "Hacía una sola actividad muy larga en cada clase"
+    ],
+    "why": "El texto dice: «用唱歌、做游戏、讲故事的方式，让孩子们在活动中学习».",
+    "whyNot": [
+     "Eso es lo que hacía Ma Li en su primera clase.",
+     "El texto no dice que los chicos leyeran solos.",
+     "Es al revés: «每个活动都不长»."
+    ]
+   },
+   {
+    "tipo": "inferencia",
+    "qZh": "马丽最后说的话，主要是什么意思？",
+    "es": "¿Qué quiere decir principalmente Ma Li con sus palabras del final?",
+    "optsZh": [
+     "会说一种语言，不一定会教这种语言",
+     "汉语老师一定要会唱歌",
+     "只要了解学生，就不需要知识",
+     "教小孩子比教大人容易"
+    ],
+    "opts": [
+     "Hablar un idioma no garantiza saber enseñarlo",
+     "Un docente de chino tiene que saber cantar",
+     "Si uno conoce a los alumnos, no necesita saber",
+     "Enseñar a chicos es más fácil que a adultos"
+    ],
+    "why": "Dice: «会说汉语和会教汉语，完全是两回事».",
+    "whyNot": [
+     "Cantar es solo una de las actividades; no es lo que quiere decir.",
+     "Dice que hacen falta las dos cosas: «不只要有知识，还要了解学生».",
+     "No compara a chicos con adultos; su primer año fue difícil."
+    ]
+   },
+   {
+    "tipo": "vocabulario",
+    "qZh": "“根据孩子们的兴趣选择课文的题材”，“题材”是什么意思？",
+    "es": "En «elegía el 题材 de los textos según los intereses de los chicos», ¿qué significa 题材?",
+    "optsZh": [
+     "文章的话题和内容",
+     "课文有多长",
+     "书的价格",
+     "字的大小"
+    ],
+    "opts": [
+     "El tema de un texto",
+     "Cuántas páginas y renglones tiene el texto",
+     "El precio de los libros de la clase",
+     "El tamaño de las letras impresas"
+    ],
+    "why": "En «根据孩子们的兴趣选择课文的题材» lo que cambia según los intereses es de qué tratan los textos: 题材 es «el tema».",
+    "whyNot": [
+     "El largo no depende de los intereses; el texto habla de qué tratan.",
+     "El precio no tiene que ver con los intereses de los chicos.",
+     "El tamaño de las letras no aparece en el texto."
+    ]
+   },
+   {
+    "tipo": "vf",
+    "qZh": "马丽一开始认为，汉语好就能当好老师。",
+    "es": "Al principio Ma Li pensaba que, si hablaba bien chino, iba a ser una buena docente.",
+    "vf": true,
+    "why": "El texto dice: «只要自己汉语好，就能当好老师»; eso era lo que ella creía al principio (她原来以为)."
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "她原来以为",
+     "resp": "以为"
+    },
+    {
+     "frase": "坐不了多久就开始说话",
+     "resp": "多久"
+    },
+    {
+     "frase": "甚至想放弃",
+     "resp": "放弃"
+    },
+    {
+     "frase": "邀请她去听自己的课",
+     "resp": "邀请"
+    },
+    {
+     "frase": "但是目标很清楚",
+     "resp": "目标"
+    },
+    {
+     "frase": "课堂变得热闹起来",
+     "resp": "热闹"
+    }
+   ],
+   "sobrantes": [
+    "坚持",
+    "安静"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "从那以后，马丽开始＿＿自己的教学方法。",
+    "opts": [
+     "改变",
+     "改正",
+     "改善",
+     "变化"
+    ],
+    "ok": [
+     0,
+     2
+    ],
+    "why": "改变 («cambiar») y 改善 («mejorar») llevan como objeto un método. 改正 es «corregir» y se usa con errores (改正错误); 变化 es «cambiar(se), el cambio» y no lleva objeto."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "会说汉语和会教汉语，完全是两回事。",
+     "es": "A 和 B 是两回事: «A y B son cosas distintas». Sirve para contrastar dos ideas en una redacción."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "改变教学方法",
+     "es": "cambiar el método de enseñanza"
+    },
+    {
+     "zh": "选择题材",
+     "es": "elegir el tema"
+    }
+   ]
+  }
  }
 ]
