@@ -110,7 +110,7 @@ const expected = (p, v) => p.evaluate((v) => GRADED_LESSONS.filter(l => {
     await p.evaluate(() => showView('entrenar')); await p.click('#btn-podcast'); await p.waitForTimeout(400);
     const pd = await p.evaluate(() => ({ open: !document.getElementById('podcast-pop').classList.contains('hidden'), n: GRADED_LESSONS.length }));
     await p.click('#pd-close'); await p.waitForTimeout(200);
-    ok(pd.open && pd.n === 41, T + 'Podcast abre con las 41 lecciones');
+    ok(pd.open && pd.n === 46, T + 'Podcast abre con las 46 lecciones');
     ok(p._errs.length === 0, T + 'sin errores JS ' + p._errs.join(' / '));
     await ctx.close();
 

@@ -1,7 +1,8 @@
 // ═══════════════════════════════════════════════════════════════════
 // lessons-extra.js — v1.0 (2026-09-10) · MINI-DRAMAS HSK EXTRA
 // -------------------------------------------------------------------
-// +2 lecciones por nivel HSK 1..6 (12 en total), dificultad creciente:
+// +2 lecciones por nivel HSK 1..6 (12 en total), dificultad creciente
+// (v284: +5 sobre escuela y educación, 2 de HSK 4 y 3 de HSK 5; chino pendiente de revisión nativa):
 // dentro de cada nivel, la «A» es más corta/simple y la «B» más larga
 // y con gramática más exigente. Mismo contrato de app.js v9.x:
 //   { id, hsk, emoji, titleZh, titleZhT, titleEs, blurb,
@@ -1537,6 +1538,459 @@
                 { z: '辛酸泪', t: '辛酸淚', p: 'xīnsuān lèi', e: 'Lágrimas amargas' },
                 { z: '欢喜泪', t: '歡喜淚', p: 'huānxǐ lèi', e: 'Lágrimas de alegría' },
                 { z: '无情话', t: '無情話', p: 'wúqíng huà', e: 'Palabras sin sentimiento' } ] }
+        ]
+    },
+    // ─────────────────────────────────────────────────────────────
+    // HSK 4 · escuela y educación (v284) — 家长会 · chino pendiente de revisión nativa
+    // ─────────────────────────────────────────────────────────────
+    {
+        id: 'h4-jiazhanghui',
+        hsk: 4,
+        emoji: '👨‍👩‍👧',
+        titleZh: '家长会',
+        titleZhT: '家長會',
+        titleEs: 'La reunión de padres',
+        blurb: 'Una reunión de padres, un celular a medianoche y un plan nuevo para Xiaoyu y su mamá.',
+        keywords: [
+            { zh: '家长会', zhT: '家長會', es: 'la reunión de padres' },
+            { zh: '提高', zhT: '提高', es: 'mejorar, subir' },
+            { zh: '精神', zhT: '精神', es: 'la energía, el ánimo' },
+            { zh: '不好意思', zhT: '不好意思', es: 'sentir vergüenza' },
+            { zh: '建议', zhT: '建議', es: 'sugerir' },
+            { zh: '检查', zhT: '檢查', es: 'revisar' }
+        ],
+        lines: [
+            { zh: '星期五下午，学校开家长会。', zhT: '星期五下午，學校開家長會。', es: 'El viernes a la tarde, la escuela hace una reunión de padres.' },
+            { zh: '小雨的妈妈下班以后，马上赶到了学校。', zhT: '小雨的媽媽下班以後，馬上趕到了學校。', es: 'La mamá de Xiaoyu sale del trabajo y va enseguida a la escuela.' },
+            { zh: '教室里坐满了家长，大家都在等老师。', zhT: '教室裡坐滿了家長，大家都在等老師。', es: 'El aula está llena de padres; todos esperan a la maestra.' },
+            { zh: '陈老师先介绍了这个学期的学习情况。', zhT: '陳老師先介紹了這個學期的學習情況。', es: 'Primero, la maestra Chen cuenta cómo va el cuatrimestre.' },
+            { zh: '她说，班上大部分同学的成绩都提高了。', zhT: '她說，班上大部分同學的成績都提高了。', es: 'Dice que la mayoría del grado mejoró sus notas.' },
+            { zh: '然后，她请家长们注意孩子的睡觉时间。', zhT: '然後，她請家長們注意孩子的睡覺時間。', es: 'Después, les pide a los padres que presten atención a las horas de sueño de los chicos.' },
+            { zh: '「有的孩子晚上玩手机，第二天上课总是没精神。」', zhT: '「有的孩子晚上玩手機，第二天上課總是沒精神。」', es: '«Algunos chicos usan el celular de noche y al día siguiente están siempre sin energía en clase.»' },
+            { zh: '小雨的妈妈听了，有点儿不好意思。', zhT: '小雨的媽媽聽了，有點兒不好意思。', es: 'Al oírlo, la mamá de Xiaoyu se siente un poco avergonzada.' },
+            { zh: '会后，她找陈老师聊了聊小雨的情况。', zhT: '會後，她找陳老師聊了聊小雨的情況。', es: 'Después de la reunión, busca a la maestra Chen para hablar de Xiaoyu.' },
+            { zh: '陈老师说：「小雨很热情，也愿意帮助同学。」', zhT: '陳老師說：「小雨很熱情，也願意幫助同學。」', es: 'La maestra Chen dice: «Xiaoyu es muy entusiasta y le gusta ayudar a sus compañeros.»' },
+            { zh: '「不过，她写作业的时候不太认真，经常出错。」', zhT: '「不過，她寫作業的時候不太認真，經常出錯。」', es: '«Pero cuando hace la tarea no pone mucho cuidado y se equivoca seguido.»' },
+            { zh: '妈妈问：「那我在家里应该怎么做呢？」', zhT: '媽媽問：「那我在家裡應該怎麼做呢？」', es: 'La mamá pregunta: «¿Y qué debería hacer yo en casa?»' },
+            { zh: '陈老师建议，每天检查一下她的作业，但是不要替她做。', zhT: '陳老師建議，每天檢查一下她的作業，但是不要替她做。', es: 'La maestra Chen le sugiere revisar su tarea todos los días, pero sin hacérsela.' },
+            { zh: '回家的路上，妈妈一直在想老师的话。', zhT: '回家的路上，媽媽一直在想老師的話。', es: 'En el camino a casa, la mamá no deja de pensar en las palabras de la maestra.' },
+            { zh: '晚上，她和小雨一起定了一个新的计划：十点以前睡觉，手机放在客厅。', zhT: '晚上，她和小雨一起定了一個新的計劃：十點以前睡覺，手機放在客廳。', es: 'Esa noche, ella y Xiaoyu arman un plan nuevo: dormir antes de las diez y dejar el celular en el living.' }
+        ],
+        quiz: [
+            { zh: '星期五下午，学校开___。', zhT: '星期五下午，學校開___。', es: 'El viernes a la tarde, la escuela hace una reunión de padres.',
+              opts: [
+                { z: '家长会', t: '家長會', p: 'jiāzhǎnghuì', e: 'Reunión de padres' },
+                { z: '运动会', t: '運動會', p: 'yùndònghuì', e: 'Jornada deportiva' },
+                { z: '生日会', t: '生日會', p: 'shēngrìhuì', e: 'Fiesta de cumpleaños' } ] },
+            { zh: '小雨的妈妈下班以后，马上___到了学校。', zhT: '小雨的媽媽下班以後，馬上___到了學校。', es: 'La mamá de Xiaoyu sale del trabajo y va enseguida a la escuela.',
+              opts: [
+                { z: '赶', t: '趕', p: 'gǎn', e: 'Ir apurado' },
+                { z: '送', t: '送', p: 'sòng', e: 'Llevar a alguien' },
+                { z: '搬', t: '搬', p: 'bān', e: 'Mudar, cargar' } ] },
+            { zh: '教室里坐___了家长，大家都在等老师。', zhT: '教室裡坐___了家長，大家都在等老師。', es: 'El aula está llena de padres; todos esperan a la maestra.',
+              opts: [
+                { z: '满', t: '滿', p: 'mǎn', e: 'Lleno' },
+                { z: '少', t: '少', p: 'shǎo', e: 'Poco' },
+                { z: '空', t: '空', p: 'kōng', e: 'Vacío' } ] },
+            { zh: '陈老师先___了这个学期的学习情况。', zhT: '陳老師先___了這個學期的學習情況。', es: 'Primero, la maestra Chen cuenta cómo va el cuatrimestre.',
+              opts: [
+                { z: '介绍', t: '介紹', p: 'jièshào', e: 'Presentar, contar' },
+                { z: '邀请', t: '邀請', p: 'yāoqǐng', e: 'Invitar' },
+                { z: '打扰', t: '打擾', p: 'dǎrǎo', e: 'Molestar' } ] },
+            { zh: '她说，班上大部分同学的成绩都___了。', zhT: '她說，班上大部分同學的成績都___了。', es: 'Dice que la mayoría del grado mejoró sus notas.',
+              opts: [
+                { z: '提高', t: '提高', p: 'tígāo', e: 'Mejorar, subir' },
+                { z: '降低', t: '降低', p: 'jiàngdī', e: 'Bajar' },
+                { z: '减少', t: '減少', p: 'jiǎnshǎo', e: 'Disminuir' } ] },
+            { zh: '然后，她请家长们___孩子的睡觉时间。', zhT: '然後，她請家長們___孩子的睡覺時間。', es: 'Después, les pide a los padres que presten atención a las horas de sueño de los chicos.',
+              opts: [
+                { z: '注意', t: '注意', p: 'zhùyì', e: 'Prestar atención' },
+                { z: '忘记', t: '忘記', p: 'wàngjì', e: 'Olvidar' },
+                { z: '打扰', t: '打擾', p: 'dǎrǎo', e: 'Molestar' } ] },
+            { zh: '「有的孩子晚上玩手机，第二天上课总是没___。」', zhT: '「有的孩子晚上玩手機，第二天上課總是沒___。」', es: '«Algunos chicos usan el celular de noche y al día siguiente están siempre sin energía en clase.»',
+              opts: [
+                { z: '精神', t: '精神', p: 'jīngshen', e: 'Energía, ánimo' },
+                { z: '意思', t: '意思', p: 'yìsi', e: 'Sentido' },
+                { z: '关系', t: '關係', p: 'guānxi', e: 'Relación' } ] },
+            { zh: '小雨的妈妈听了，有点儿___。', zhT: '小雨的媽媽聽了，有點兒___。', es: 'Al oírlo, la mamá de Xiaoyu se siente un poco avergonzada.',
+              opts: [
+                { z: '不好意思', t: '不好意思', p: 'bùhǎoyìsi', e: 'Sentir vergüenza' },
+                { z: '了不起', t: '了不起', p: 'liǎobuqǐ', e: 'Extraordinario' },
+                { z: '无所谓', t: '無所謂', p: 'wúsuǒwèi', e: 'Dar igual' } ] },
+            { zh: '陈老师___，每天检查一下她的作业，但是不要替她做。', zhT: '陳老師___，每天檢查一下她的作業，但是不要替她做。', es: 'La maestra Chen le sugiere revisar su tarea todos los días, pero sin hacérsela.',
+              opts: [
+                { z: '建议', t: '建議', p: 'jiànyì', e: 'Sugerir' },
+                { z: '抱怨', t: '抱怨', p: 'bàoyuàn', e: 'Quejarse' },
+                { z: '反对', t: '反對', p: 'fǎnduì', e: 'Oponerse' } ] },
+            { zh: '晚上，她和小雨一起___了一个新的计划：十点以前睡觉，手机放在客厅。', zhT: '晚上，她和小雨一起___了一個新的計劃：十點以前睡覺，手機放在客廳。', es: 'Esa noche, ella y Xiaoyu arman un plan nuevo: dormir antes de las diez y dejar el celular en el living.',
+              opts: [
+                { z: '定', t: '定', p: 'dìng', e: 'Fijar, decidir' },
+                { z: '坐', t: '坐', p: 'zuò', e: 'Sentarse' },
+                { z: '借', t: '借', p: 'jiè', e: 'Pedir prestado' } ] }
+        ]
+    },
+    // ─────────────────────────────────────────────────────────────
+    // HSK 4 · escuela y educación (v284) — 小组作业 · chino pendiente de revisión nativa
+    // ─────────────────────────────────────────────────────────────
+    {
+        id: 'h4-xiaozu',
+        hsk: 4,
+        emoji: '🧑‍🤝‍🧑',
+        titleZh: '小组作业',
+        titleZhT: '小組作業',
+        titleEs: 'El trabajo en grupo',
+        blurb: 'Dos ciudades, tres compañeros y una discusión que termina en el mejor informe de la clase.',
+        keywords: [
+            { zh: '讨论', zhT: '討論', es: 'discutir, debatir' },
+            { zh: '理由', zhT: '理由', es: 'la razón, el motivo' },
+            { zh: '资料', zhT: '資料', es: 'los materiales, la información' },
+            { zh: '分工', zhT: '分工', es: 'repartirse el trabajo' },
+            { zh: '负责', zhT: '負責', es: 'ocuparse de, estar a cargo de' },
+            { zh: '合作', zhT: '合作', es: 'colaborar; el trabajo en equipo' },
+            { zh: '意见', zhT: '意見', es: 'la opinión' }
+        ],
+        lines: [
+            { zh: '王老师给大家留了一个小组作业：介绍一个中国城市。', zhT: '王老師給大家留了一個小組作業：介紹一個中國城市。', es: 'El profesor Wang les dejó un trabajo en grupo: presentar una ciudad china.' },
+            { zh: '李明、张红和大卫分在了一个小组。', zhT: '李明、張紅和大衛分在了一個小組。', es: 'Li Ming, Zhang Hong y David quedaron en el mismo grupo.' },
+            { zh: '李明想介绍北京，张红却想介绍西安。', zhT: '李明想介紹北京，張紅卻想介紹西安。', es: 'Li Ming quería presentar Pekín, pero Zhang Hong quería presentar Xi\'an.' },
+            { zh: '两个人谁也不让谁，讨论了半天也没有结果。', zhT: '兩個人誰也不讓誰，討論了半天也沒有結果。', es: 'Ninguno de los dos cedía, y discutieron un buen rato sin llegar a nada.' },
+            { zh: '大卫说：「别吵了，我们先听听对方的理由吧。」', zhT: '大衛說：「別吵了，我們先聽聽對方的理由吧。」', es: 'David dijo: «No se peleen; primero escuchemos las razones del otro.»' },
+            { zh: '张红说，西安的历史很长，有很多有名的古迹。', zhT: '張紅說，西安的歷史很長，有很多有名的古蹟。', es: 'Zhang Hong dijo que Xi\'an tiene una historia muy larga y muchos sitios antiguos famosos.' },
+            { zh: '李明说，北京的资料多，做起来比较容易。', zhT: '李明說，北京的資料多，做起來比較容易。', es: 'Li Ming dijo que sobre Pekín hay mucha información y que el trabajo sería más fácil.' },
+            { zh: '大卫想了想，说：「那我们可以比较一下这两个城市。」', zhT: '大衛想了想，說：「那我們可以比較一下這兩個城市。」', es: 'David lo pensó un momento y dijo: «Entonces podemos comparar las dos ciudades.»' },
+            { zh: '大家都觉得这个办法不错。', zhT: '大家都覺得這個辦法不錯。', es: 'A todos les pareció una buena idea.' },
+            { zh: '他们决定分工：李明负责北京，张红负责西安，大卫负责做比较。', zhT: '他們決定分工：李明負責北京，張紅負責西安，大衛負責做比較。', es: 'Decidieron repartirse el trabajo: Li Ming se ocupa de Pekín, Zhang Hong de Xi\'an y David de la comparación.' },
+            { zh: '一个星期以后，他们在班上做了报告。', zhT: '一個星期以後，他們在班上做了報告。', es: 'Una semana después, presentaron el informe en clase.' },
+            { zh: '报告结束的时候，同学们都鼓起掌来。', zhT: '報告結束的時候，同學們都鼓起掌來。', es: 'Cuando terminaron, todos los compañeros aplaudieron.' },
+            { zh: '王老师表扬他们说：「你们的合作非常成功。」', zhT: '王老師表揚他們說：「你們的合作非常成功。」', es: 'El profesor Wang los felicitó: «Su trabajo en equipo salió muy bien.»' },
+            { zh: '下课后，李明对张红说：「刚才是我太着急了，对不起。」', zhT: '下課後，李明對張紅說：「剛才是我太著急了，對不起。」', es: 'Después de clase, Li Ming le dijo a Zhang Hong: «Recién me apuré demasiado, perdón.»' },
+            { zh: '张红笑着说：「没关系，意见不同也很正常。」', zhT: '張紅笑著說：「沒關係，意見不同也很正常。」', es: 'Zhang Hong le dijo sonriendo: «No pasa nada; es normal tener opiniones distintas.»' }
+        ],
+        quiz: [
+            { zh: '王老师给大家留了一个小组___：介绍一个中国城市。', zhT: '王老師給大家留了一個小組___：介紹一個中國城市。', es: 'El profesor Wang les dejó un trabajo en grupo: presentar una ciudad china.',
+              opts: [
+                { z: '作业', t: '作業', p: 'zuòyè', e: 'Tarea, trabajo' },
+                { z: '比赛', t: '比賽', p: 'bǐsài', e: 'Concurso' },
+                { z: '聚会', t: '聚會', p: 'jùhuì', e: 'Reunión, fiesta' } ] },
+            { zh: '两个人谁也不让谁，___了半天也没有结果。', zhT: '兩個人誰也不讓誰，___了半天也沒有結果。', es: 'Ninguno de los dos cedía, y discutieron un buen rato sin llegar a nada.',
+              opts: [
+                { z: '讨论', t: '討論', p: 'tǎolùn', e: 'Discutir, debatir' },
+                { z: '休息', t: '休息', p: 'xiūxi', e: 'Descansar' },
+                { z: '准备', t: '準備', p: 'zhǔnbèi', e: 'Preparar' } ] },
+            { zh: '大卫说：「别吵了，我们先听听对方的___吧。」', zhT: '大衛說：「別吵了，我們先聽聽對方的___吧。」', es: 'David dijo: «No se peleen; primero escuchemos las razones del otro.»',
+              opts: [
+                { z: '理由', t: '理由', p: 'lǐyóu', e: 'Razón, motivo' },
+                { z: '礼物', t: '禮物', p: 'lǐwù', e: 'Regalo' },
+                { z: '航班', t: '航班', p: 'hángbān', e: 'Vuelo' } ] },
+            { zh: '张红说，西安的历史很长，有很多有名的___。', zhT: '張紅說，西安的歷史很長，有很多有名的___。', es: 'Zhang Hong dijo que Xi\'an tiene una historia muy larga y muchos sitios antiguos famosos.',
+              opts: [
+                { z: '古迹', t: '古蹟', p: 'gǔjì', e: 'Sitio antiguo, ruinas' },
+                { z: '超市', t: '超市', p: 'chāoshì', e: 'Supermercado' },
+                { z: '工厂', t: '工廠', p: 'gōngchǎng', e: 'Fábrica' } ] },
+            { zh: '李明说，北京的___多，做起来比较容易。', zhT: '李明說，北京的___多，做起來比較容易。', es: 'Li Ming dijo que sobre Pekín hay mucha información y que el trabajo sería más fácil.',
+              opts: [
+                { z: '资料', t: '資料', p: 'zīliào', e: 'Materiales, información' },
+                { z: '垃圾', t: '垃圾', p: 'lājī', e: 'Basura' },
+                { z: '空气', t: '空氣', p: 'kōngqì', e: 'Aire' } ] },
+            { zh: '大卫想了想，说：「那我们可以___一下这两个城市。」', zhT: '大衛想了想，說：「那我們可以___一下這兩個城市。」', es: 'David lo pensó un momento y dijo: «Entonces podemos comparar las dos ciudades.»',
+              opts: [
+                { z: '比较', t: '比較', p: 'bǐjiào', e: 'Comparar' },
+                { z: '打扫', t: '打掃', p: 'dǎsǎo', e: 'Limpiar' },
+                { z: '修理', t: '修理', p: 'xiūlǐ', e: 'Arreglar' } ] },
+            { zh: '他们决定___：李明负责北京，张红负责西安，大卫负责做比较。', zhT: '他們決定___：李明負責北京，張紅負責西安，大衛負責做比較。', es: 'Decidieron repartirse el trabajo: Li Ming se ocupa de Pekín, Zhang Hong de Xi\'an y David de la comparación.',
+              opts: [
+                { z: '分工', t: '分工', p: 'fēngōng', e: 'Repartirse el trabajo' },
+                { z: '放假', t: '放假', p: 'fàngjià', e: 'Tener vacaciones' },
+                { z: '搬家', t: '搬家', p: 'bānjiā', e: 'Mudarse' } ] },
+            { zh: '一个星期以后，他们在班上做了___。', zhT: '一個星期以後，他們在班上做了___。', es: 'Una semana después, presentaron el informe en clase.',
+              opts: [
+                { z: '报告', t: '報告', p: 'bàogào', e: 'Informe, presentación' },
+                { z: '实验', t: '實驗', p: 'shíyàn', e: 'Experimento' },
+                { z: '手术', t: '手術', p: 'shǒushù', e: 'Operación' } ] },
+            { zh: '王老师表扬他们说：「你们的___非常成功。」', zhT: '王老師表揚他們說：「你們的___非常成功。」', es: 'El profesor Wang los felicitó: «Su trabajo en equipo salió muy bien.»',
+              opts: [
+                { z: '合作', t: '合作', p: 'hézuò', e: 'Trabajo en equipo' },
+                { z: '竞争', t: '競爭', p: 'jìngzhēng', e: 'Competencia' },
+                { z: '误会', t: '誤會', p: 'wùhuì', e: 'Malentendido' } ] },
+            { zh: '张红笑着说：「没关系，___不同也很正常。」', zhT: '張紅笑著說：「沒關係，___不同也很正常。」', es: 'Zhang Hong le dijo sonriendo: «No pasa nada; es normal tener opiniones distintas.»',
+              opts: [
+                { z: '意见', t: '意見', p: 'yìjiàn', e: 'Opinión' },
+                { z: '护照', t: '護照', p: 'hùzhào', e: 'Pasaporte' },
+                { z: '房间', t: '房間', p: 'fángjiān', e: 'Habitación' } ] }
+        ]
+    },
+    // ─────────────────────────────────────────────────────────────
+    // HSK 5 · escuela y educación (v284) — 一节公开课 · chino pendiente de revisión nativa
+    // ─────────────────────────────────────────────────────────────
+    {
+        id: 'h5-gongkaike',
+        hsk: 5,
+        emoji: '🏫',
+        titleZh: '一节公开课',
+        titleZhT: '一節公開課',
+        titleEs: 'Una clase abierta',
+        blurb: 'Un plan de clase perfecto, alumnos que no responden y la lección que aprende la propia maestra.',
+        keywords: [
+            { zh: '教案', zhT: '教案', es: 'el plan de clase' },
+            { zh: '反复', zhT: '反覆', es: 'una y otra vez' },
+            { zh: '调整', zhT: '調整', es: 'ajustar' },
+            { zh: '气氛', zhT: '氣氛', es: 'el ambiente' },
+            { zh: '活跃', zhT: '活躍', es: 'animado' },
+            { zh: '否定', zhT: '否定', es: 'rechazar, decir que no' },
+            { zh: '评课', zhT: '評課', es: 'comentar una clase (entre docentes)' },
+            { zh: '环节', zhT: '環節', es: 'la parte, la etapa (de una clase)' }
+        ],
+        lines: [
+            { zh: '下个星期，林老师要上一节公开课，学校里的很多老师都会来听。', zhT: '下個星期，林老師要上一節公開課，學校裡的很多老師都會來聽。', es: 'La semana que viene, la maestra Lin va a dar una clase abierta, y muchos docentes de la escuela van a ir a observarla.' },
+            { zh: '为了这节课，她提前两个星期就开始准备教案了。', zhT: '為了這節課，她提前兩個星期就開始準備教案了。', es: 'Para esa clase, empezó a preparar el plan con dos semanas de anticipación.' },
+            { zh: '她反复修改了好几次，连每个问题要花几分钟都写得清清楚楚。', zhT: '她反覆修改了好幾次，連每個問題要花幾分鐘都寫得清清楚楚。', es: 'Lo corrigió una y otra vez, y anotó con todo detalle hasta cuántos minutos le llevaría cada pregunta.' },
+            { zh: '可是试讲的时候，她发现学生的反应和她想的完全不一样。', zhT: '可是試講的時候，她發現學生的反應和她想的完全不一樣。', es: 'Pero en el ensayo descubrió que los alumnos reaccionaban de una manera totalmente distinta de la que había imaginado.' },
+            { zh: '她设计的问题太难了，学生们你看我，我看你，谁也回答不出来。', zhT: '她設計的問題太難了，學生們你看我，我看你，誰也回答不出來。', es: 'Las preguntas que había armado eran demasiado difíciles: los alumnos se miraban entre ellos y nadie podía responder.' },
+            { zh: '有经验的赵老师提醒她：「教案只是一个计划，课堂上要根据学生的情况随时调整。」', zhT: '有經驗的趙老師提醒她：「教案只是一個計劃，課堂上要根據學生的情況隨時調整。」', es: 'El maestro Zhao, que tiene experiencia, le recordó: «El plan de clase es solo un plan; en el aula hay que ajustarlo en todo momento según cómo estén los alumnos.»' },
+            { zh: '林老师觉得很有道理，就把问题改得简单了一些，还加了一个小组讨论。', zhT: '林老師覺得很有道理，就把問題改得簡單了一些，還加了一個小組討論。', es: 'A la maestra Lin le pareció muy razonable: simplificó un poco las preguntas y agregó una discusión en grupos.' },
+            { zh: '公开课那天，教室后面坐满了听课的老师。', zhT: '公開課那天，教室後面坐滿了聽課的老師。', es: 'El día de la clase abierta, el fondo del aula estaba lleno de docentes observando.' },
+            { zh: '一开始，林老师有点儿紧张，说话的速度比平时快。', zhT: '一開始，林老師有點兒緊張，說話的速度比平時快。', es: 'Al principio, la maestra Lin estaba un poco nerviosa y hablaba más rápido que de costumbre.' },
+            { zh: '不过，到了小组讨论的时候，学生们都很积极，课堂气氛一下子活跃起来了。', zhT: '不過，到了小組討論的時候，學生們都很積極，課堂氣氛一下子活躍起來了。', es: 'Pero cuando llegó la discusión en grupos, los alumnos participaron con muchas ganas y el ambiente de la clase se animó de golpe.' },
+            { zh: '有一个学生的回答出乎大家的意料，林老师并没有马上否定他，而是请他说说自己的理由。', zhT: '有一個學生的回答出乎大家的意料，林老師並沒有馬上否定他，而是請他說說自己的理由。', es: 'Un alumno dio una respuesta que nadie esperaba; la maestra Lin no la descartó enseguida, sino que le pidió que explicara sus razones.' },
+            { zh: '下课以后，老师们一起评课。', zhT: '下課以後，老師們一起評課。', es: 'Después de la clase, los docentes la comentaron juntos.' },
+            { zh: '大家认为，这节课最大的优点是给了学生表达自己想法的机会。', zhT: '大家認為，這節課最大的優點是給了學生表達自己想法的機會。', es: 'Todos coincidieron en que el mayor acierto de la clase fue darles a los alumnos la oportunidad de expresar sus ideas.' },
+            { zh: '也有老师指出，有些环节的时间安排得太紧了。', zhT: '也有老師指出，有些環節的時間安排得太緊了。', es: 'Algunos docentes también señalaron que ciertas partes tenían el tiempo demasiado justo.' },
+            { zh: '林老师认真地把这些意见都记了下来。', zhT: '林老師認真地把這些意見都記了下來。', es: 'La maestra Lin anotó con cuidado todas esas opiniones.' },
+            { zh: '她说：「准备一节课不难，难的是在课堂上听懂学生。」', zhT: '她說：「準備一節課不難，難的是在課堂上聽懂學生。」', es: 'Dijo: «Preparar una clase no es difícil; lo difícil es entender a los alumnos en el aula.»' }
+        ],
+        quiz: [
+            { zh: '为了这节课，她提前两个星期就开始准备___了。', zhT: '為了這節課，她提前兩個星期就開始準備___了。', es: 'Para esa clase, empezó a preparar el plan con dos semanas de anticipación.',
+              opts: [
+                { z: '教案', t: '教案', p: 'jiào\'àn', e: 'Plan de clase' },
+                { z: '行李', t: '行李', p: 'xíngli', e: 'Equipaje' },
+                { z: '晚饭', t: '晚飯', p: 'wǎnfàn', e: 'Cena' } ] },
+            { zh: '她___修改了好几次，连每个问题要花几分钟都写得清清楚楚。', zhT: '她___修改了好幾次，連每個問題要花幾分鐘都寫得清清楚楚。', es: 'Lo corrigió una y otra vez, y anotó con todo detalle hasta cuántos minutos le llevaría cada pregunta.',
+              opts: [
+                { z: '反复', t: '反覆', p: 'fǎnfù', e: 'Una y otra vez' },
+                { z: '偶尔', t: '偶爾', p: 'ǒu\'ěr', e: 'De vez en cuando' },
+                { z: '从来', t: '從來', p: 'cónglái', e: 'Nunca (con negación)' } ] },
+            { zh: '可是试讲的时候，她发现学生的___和她想的完全不一样。', zhT: '可是試講的時候，她發現學生的___和她想的完全不一樣。', es: 'Pero en el ensayo descubrió que los alumnos reaccionaban de una manera totalmente distinta de la que había imaginado.',
+              opts: [
+                { z: '反应', t: '反應', p: 'fǎnyìng', e: 'Reacción' },
+                { z: '反映', t: '反映', p: 'fǎnyìng', e: 'Reflejar' },
+                { z: '反对', t: '反對', p: 'fǎnduì', e: 'Oponerse' } ] },
+            { zh: '有经验的赵老师提醒她：「教案只是一个计划，课堂上要根据学生的情况随时___。」', zhT: '有經驗的趙老師提醒她：「教案只是一個計劃，課堂上要根據學生的情況隨時___。」', es: 'El maestro Zhao, que tiene experiencia, le recordó: «El plan de clase es solo un plan; en el aula hay que ajustarlo en todo momento según cómo estén los alumnos.»',
+              opts: [
+                { z: '调整', t: '調整', p: 'tiáozhěng', e: 'Ajustar' },
+                { z: '放弃', t: '放棄', p: 'fàngqì', e: 'Abandonar' },
+                { z: '打扰', t: '打擾', p: 'dǎrǎo', e: 'Molestar' } ] },
+            { zh: '林老师觉得很有___，就把问题改得简单了一些，还加了一个小组讨论。', zhT: '林老師覺得很有___，就把問題改得簡單了一些，還加了一個小組討論。', es: 'A la maestra Lin le pareció muy razonable: simplificó un poco las preguntas y agregó una discusión en grupos.',
+              opts: [
+                { z: '道理', t: '道理', p: 'dàolǐ', e: 'Razón, sentido' },
+                { z: '礼貌', t: '禮貌', p: 'lǐmào', e: 'Cortesía' },
+                { z: '味道', t: '味道', p: 'wèidào', e: 'Sabor' } ] },
+            { zh: '一开始，林老师有点儿紧张，说话的___比平时快。', zhT: '一開始，林老師有點兒緊張，說話的___比平時快。', es: 'Al principio, la maestra Lin estaba un poco nerviosa y hablaba más rápido que de costumbre.',
+              opts: [
+                { z: '速度', t: '速度', p: 'sùdù', e: 'Velocidad' },
+                { z: '温度', t: '溫度', p: 'wēndù', e: 'Temperatura' },
+                { z: '态度', t: '態度', p: 'tàidù', e: 'Actitud' } ] },
+            { zh: '不过，到了小组讨论的时候，学生们都很___，课堂气氛一下子活跃起来了。', zhT: '不過，到了小組討論的時候，學生們都很___，課堂氣氛一下子活躍起來了。', es: 'Pero cuando llegó la discusión en grupos, los alumnos participaron con muchas ganas y el ambiente de la clase se animó de golpe.',
+              opts: [
+                { z: '积极', t: '積極', p: 'jījí', e: 'Activo, con ganas' },
+                { z: '消极', t: '消極', p: 'xiāojí', e: 'Pasivo, desganado' },
+                { z: '粗心', t: '粗心', p: 'cūxīn', e: 'Descuidado' } ] },
+            { zh: '有一个学生的回答出乎大家的意料，林老师并没有马上___他，而是请他说说自己的理由。', zhT: '有一個學生的回答出乎大家的意料，林老師並沒有馬上___他，而是請他說說自己的理由。', es: 'Un alumno dio una respuesta que nadie esperaba; la maestra Lin no la descartó enseguida, sino que le pidió que explicara sus razones.',
+              opts: [
+                { z: '否定', t: '否定', p: 'fǒudìng', e: 'Rechazar, negar' },
+                { z: '表扬', t: '表揚', p: 'biǎoyáng', e: 'Elogiar' },
+                { z: '邀请', t: '邀請', p: 'yāoqǐng', e: 'Invitar' } ] },
+            { zh: '大家认为，这节课最大的___是给了学生表达自己想法的机会。', zhT: '大家認為，這節課最大的___是給了學生表達自己想法的機會。', es: 'Todos coincidieron en que el mayor acierto de la clase fue darles a los alumnos la oportunidad de expresar sus ideas.',
+              opts: [
+                { z: '优点', t: '優點', p: 'yōudiǎn', e: 'Virtud, punto fuerte' },
+                { z: '缺点', t: '缺點', p: 'quēdiǎn', e: 'Defecto' },
+                { z: '价格', t: '價格', p: 'jiàgé', e: 'Precio' } ] },
+            { zh: '也有老师___，有些环节的时间安排得太紧了。', zhT: '也有老師___，有些環節的時間安排得太緊了。', es: 'Algunos docentes también señalaron que ciertas partes tenían el tiempo demasiado justo.',
+              opts: [
+                { z: '指出', t: '指出', p: 'zhǐchū', e: 'Señalar' },
+                { z: '出发', t: '出發', p: 'chūfā', e: 'Salir de viaje' },
+                { z: '出现', t: '出現', p: 'chūxiàn', e: 'Aparecer' } ] }
+        ]
+    },
+    // ─────────────────────────────────────────────────────────────
+    // HSK 5 · escuela y educación (v284) — 网课还是面授？ · chino pendiente de revisión nativa
+    // ─────────────────────────────────────────────────────────────
+    {
+        id: 'h5-wangke',
+        hsk: 5,
+        emoji: '💻',
+        titleZh: '网课还是面授？',
+        titleZhT: '網課還是面授？',
+        titleEs: '¿Clases virtuales o presenciales?',
+        blurb: 'Un pequeño debate en clase: dos bandos, buenos argumentos y una conclusión que sirve para cualquier redacción.',
+        keywords: [
+            { zh: '辩论', zhT: '辯論', es: 'el debate' },
+            { zh: '面授', zhT: '面授', es: 'la clase presencial' },
+            { zh: '节省', zhT: '節省', es: 'ahorrar' },
+            { zh: '反驳', zhT: '反駁', es: 'rebatir' },
+            { zh: '及时', zhT: '及時', es: 'a tiempo, oportunamente' },
+            { zh: '在于', zhT: '在於', es: 'depender de, consistir en' },
+            { zh: '自律', zhT: '自律', es: 'la autodisciplina' },
+            { zh: '总结', zhT: '總結', es: 'la conclusión, el resumen' }
+        ],
+        lines: [
+            { zh: '今天的汉语课上，老师组织了一场小辩论：网课好还是面授好？', zhT: '今天的漢語課上，老師組織了一場小辯論：網課好還是面授好？', es: 'En la clase de chino de hoy, la profesora organizó un pequeño debate: ¿qué es mejor, las clases virtuales o las presenciales?' },
+            { zh: '支持网课的一方先发言。', zhT: '支持網課的一方先發言。', es: 'Primero habló el grupo a favor de las clases virtuales.' },
+            { zh: '玛丽说：「上网课不用花时间在路上，可以节省很多时间。」', zhT: '瑪麗說：「上網課不用花時間在路上，可以節省很多時間。」', es: 'Mary dijo: «Con las clases virtuales no se pierde tiempo viajando; se ahorra mucho tiempo.»' },
+            { zh: '卡洛斯补充说：「而且课程可以录下来，没听懂的地方能反复看。」', zhT: '卡洛斯補充說：「而且課程可以錄下來，沒聽懂的地方能反覆看。」', es: 'Carlos agregó: «Además, las clases se pueden grabar, y lo que no entendiste lo podés mirar una y otra vez.»' },
+            { zh: '支持面授的一方马上反驳。', zhT: '支持面授的一方馬上反駁。', es: 'El grupo a favor de las clases presenciales respondió enseguida.' },
+            { zh: '安娜说：「在教室里，老师能看到每个学生的表情，及时发现问题。」', zhT: '安娜說：「在教室裡，老師能看到每個學生的表情，及時發現問題。」', es: 'Ana dijo: «En el aula, el docente puede ver la cara de cada alumno y darse cuenta de los problemas a tiempo.»' },
+            { zh: '她接着说：「上网课的时候，很多人一边听课一边看手机，很难集中注意力。」', zhT: '她接著說：「上網課的時候，很多人一邊聽課一邊看手機，很難集中注意力。」', es: 'Siguió: «En las clases virtuales mucha gente mira el celular mientras escucha y le cuesta concentrarse.»' },
+            { zh: '卡洛斯不同意：「能不能集中注意力，关键在于自己，不在于上课的方式。」', zhT: '卡洛斯不同意：「能不能集中注意力，關鍵在於自己，不在於上課的方式。」', es: 'Carlos no estuvo de acuerdo: «Concentrarse o no depende de uno, no de la forma de dar la clase.»' },
+            { zh: '安娜回答：「话虽如此，可是对小孩子来说，自律并不容易。」', zhT: '安娜回答：「話雖如此，可是對小孩子來說，自律並不容易。」', es: 'Ana respondió: «Puede ser, pero para los chicos chicos la autodisciplina no es nada fácil.»' },
+            { zh: '大家越说越激动，教室里一下子热闹起来。', zhT: '大家越說越激動，教室裡一下子熱鬧起來。', es: 'Cuanto más hablaban, más se entusiasmaban, y el aula se llenó de ruido de golpe.' },
+            { zh: '最后，老师请大家安静下来，做了总结。', zhT: '最後，老師請大家安靜下來，做了總結。', es: 'Al final, la profesora les pidió que se calmaran e hizo un resumen.' },
+            { zh: '她说：「两种方式各有优点和缺点，不能简单地说哪种更好。」', zhT: '她說：「兩種方式各有優點和缺點，不能簡單地說哪種更好。」', es: 'Dijo: «Las dos formas tienen ventajas y desventajas; no se puede decir así nomás cuál es mejor.»' },
+            { zh: '「关键是要根据学习的目标和学生的特点来选择。」', zhT: '「關鍵是要根據學習的目標和學生的特點來選擇。」', es: '«Lo importante es elegir según el objetivo del aprendizaje y las características de los alumnos.»' },
+            { zh: '「比如，练习口语最好面对面，复习语法可以在网上进行。」', zhT: '「比如，練習口語最好面對面，複習語法可以在網上進行。」', es: '«Por ejemplo, para practicar la expresión oral lo mejor es cara a cara; repasar gramática se puede hacer en línea.»' },
+            { zh: '下课的时候，玛丽笑着说：「今天这节课，我们练的不只是汉语，还有怎么讲道理。」', zhT: '下課的時候，瑪麗笑著說：「今天這節課，我們練的不只是漢語，還有怎麼講道理。」', es: 'Al terminar la clase, Mary dijo riendo: «Hoy no practicamos solo chino: también cómo argumentar.»' }
+        ],
+        quiz: [
+            { zh: '今天的汉语课上，老师组织了一场小___：网课好还是面授好？', zhT: '今天的漢語課上，老師組織了一場小___：網課好還是面授好？', es: 'En la clase de chino de hoy, la profesora organizó un pequeño debate: ¿qué es mejor, las clases virtuales o las presenciales?',
+              opts: [
+                { z: '辩论', t: '辯論', p: 'biànlùn', e: 'Debate' },
+                { z: '聚会', t: '聚會', p: 'jùhuì', e: 'Fiesta, reunión' },
+                { z: '旅行', t: '旅行', p: 'lǚxíng', e: 'Viaje' } ] },
+            { zh: '玛丽说：「上网课不用花时间在路上，可以___很多时间。」', zhT: '瑪麗說：「上網課不用花時間在路上，可以___很多時間。」', es: 'Mary dijo: «Con las clases virtuales no se pierde tiempo viajando; se ahorra mucho tiempo.»',
+              opts: [
+                { z: '节省', t: '節省', p: 'jiéshěng', e: 'Ahorrar' },
+                { z: '浪费', t: '浪費', p: 'làngfèi', e: 'Desperdiciar' },
+                { z: '花', t: '花', p: 'huā', e: 'Gastar' } ] },
+            { zh: '卡洛斯___说：「而且课程可以录下来，没听懂的地方能反复看。」', zhT: '卡洛斯___說：「而且課程可以錄下來，沒聽懂的地方能反覆看。」', es: 'Carlos agregó: «Además, las clases se pueden grabar, y lo que no entendiste lo podés mirar una y otra vez.»',
+              opts: [
+                { z: '补充', t: '補充', p: 'bǔchōng', e: 'Agregar, completar' },
+                { z: '批评', t: '批評', p: 'pīpíng', e: 'Criticar' },
+                { z: '抱怨', t: '抱怨', p: 'bàoyuàn', e: 'Quejarse' } ] },
+            { zh: '支持面授的一方马上___。', zhT: '支持面授的一方馬上___。', es: 'El grupo a favor de las clases presenciales respondió enseguida.',
+              opts: [
+                { z: '反驳', t: '反駁', p: 'fǎnbó', e: 'Rebatir' },
+                { z: '同意', t: '同意', p: 'tóngyì', e: 'Estar de acuerdo' },
+                { z: '离开', t: '離開', p: 'líkāi', e: 'Irse' } ] },
+            { zh: '安娜说：「在教室里，老师能看到每个学生的表情，___发现问题。」', zhT: '安娜說：「在教室裡，老師能看到每個學生的表情，___發現問題。」', es: 'Ana dijo: «En el aula, el docente puede ver la cara de cada alumno y darse cuenta de los problemas a tiempo.»',
+              opts: [
+                { z: '及时', t: '及時', p: 'jíshí', e: 'A tiempo, oportunamente' },
+                { z: '按时', t: '按時', p: 'ànshí', e: 'A la hora fijada' },
+                { z: '准时', t: '準時', p: 'zhǔnshí', e: 'Puntualmente' } ] },
+            { zh: '她接着说：「上网课的时候，很多人一边听课一边看手机，很难___注意力。」', zhT: '她接著說：「上網課的時候，很多人一邊聽課一邊看手機，很難___注意力。」', es: 'Siguió: «En las clases virtuales mucha gente mira el celular mientras escucha y le cuesta concentrarse.»',
+              opts: [
+                { z: '集中', t: '集中', p: 'jízhōng', e: 'Concentrar' },
+                { z: '分散', t: '分散', p: 'fēnsàn', e: 'Dispersar' },
+                { z: '吸引', t: '吸引', p: 'xīyǐn', e: 'Atraer' } ] },
+            { zh: '卡洛斯不同意：「能不能集中注意力，关键___自己，不在于上课的方式。」', zhT: '卡洛斯不同意：「能不能集中注意力，關鍵___自己，不在於上課的方式。」', es: 'Carlos no estuvo de acuerdo: «Concentrarse o no depende de uno, no de la forma de dar la clase.»',
+              opts: [
+                { z: '在于', t: '在於', p: 'zàiyú', e: 'Depender de' },
+                { z: '由于', t: '由於', p: 'yóuyú', e: 'Debido a' },
+                { z: '对于', t: '對於', p: 'duìyú', e: 'En cuanto a' } ] },
+            { zh: '安娜回答：「话虽如此，可是对小孩子来说，___并不容易。」', zhT: '安娜回答：「話雖如此，可是對小孩子來說，___並不容易。」', es: 'Ana respondió: «Puede ser, pero para los chicos chicos la autodisciplina no es nada fácil.»',
+              opts: [
+                { z: '自律', t: '自律', p: 'zìlǜ', e: 'Autodisciplina' },
+                { z: '自由', t: '自由', p: 'zìyóu', e: 'Libertad' },
+                { z: '自然', t: '自然', p: 'zìrán', e: 'Naturaleza' } ] },
+            { zh: '最后，老师请大家安静下来，做了___。', zhT: '最後，老師請大家安靜下來，做了___。', es: 'Al final, la profesora les pidió que se calmaran e hizo un resumen.',
+              opts: [
+                { z: '总结', t: '總結', p: 'zǒngjié', e: 'Resumen, conclusión' },
+                { z: '作业', t: '作業', p: 'zuòyè', e: 'Tarea' },
+                { z: '实验', t: '實驗', p: 'shíyàn', e: 'Experimento' } ] },
+            { zh: '「关键是要根据学习的目标和学生的___来选择。」', zhT: '「關鍵是要根據學習的目標和學生的___來選擇。」', es: '«Lo importante es elegir según el objetivo del aprendizaje y las características de los alumnos.»',
+              opts: [
+                { z: '特点', t: '特點', p: 'tèdiǎn', e: 'Característica' },
+                { z: '生日', t: '生日', p: 'shēngrì', e: 'Cumpleaños' },
+                { z: '地址', t: '地址', p: 'dìzhǐ', e: 'Dirección' } ] }
+        ]
+    },
+    // ─────────────────────────────────────────────────────────────
+    // HSK 5 · escuela y educación (v284) — 毕业典礼上的发言 · chino pendiente de revisión nativa
+    // ─────────────────────────────────────────────────────────────
+    {
+        id: 'h5-biye',
+        hsk: 5,
+        emoji: '🎓',
+        titleZh: '毕业典礼上的发言',
+        titleZhT: '畢業典禮上的發言',
+        titleEs: 'El discurso de graduación',
+        blurb: 'Cuatro años en un solo discurso: los primeros días perdidos, las noches de estudio y el agradecimiento a los docentes.',
+        keywords: [
+            { zh: '典礼', zhT: '典禮', es: 'la ceremonia' },
+            { zh: '代表', zhT: '代表', es: 'el representante' },
+            { zh: '好奇', zhT: '好奇', es: 'la curiosidad' },
+            { zh: '独立', zhT: '獨立', es: 'independiente' },
+            { zh: '挫折', zhT: '挫折', es: 'el revés, el fracaso' },
+            { zh: '坚强', zhT: '堅強', es: 'fuerte (de carácter)' },
+            { zh: '坚持', zhT: '堅持', es: 'perseverar' },
+            { zh: '热烈', zhT: '熱烈', es: 'caluroso, entusiasta' }
+        ],
+        lines: [
+            { zh: '六月底，大学举行了毕业典礼。', zhT: '六月底，大學舉行了畢業典禮。', es: 'A fines de junio, la universidad hizo la ceremonia de graduación.' },
+            { zh: '作为学生代表，周明要在典礼上发言。', zhT: '作為學生代表，周明要在典禮上發言。', es: 'Como representante de los alumnos, Zhou Ming tenía que hablar en la ceremonia.' },
+            { zh: '他站在台上，看着台下的老师和同学，心里有很多话想说。', zhT: '他站在臺上，看著臺下的老師和同學，心裡有很多話想說。', es: 'Parado en el escenario, miraba a los docentes y compañeros que estaban abajo, y tenía muchas cosas para decir.' },
+            { zh: '「四年前，我们带着好奇和不安走进了这个校园。」', zhT: '「四年前，我們帶著好奇和不安走進了這個校園。」', es: '«Hace cuatro años entramos a esta universidad con curiosidad y con miedo.»' },
+            { zh: '「那时候，我们连图书馆在哪儿都不知道，常常迷路。」', zhT: '「那時候，我們連圖書館在哪兒都不知道，常常迷路。」', es: '«En ese entonces no sabíamos ni dónde estaba la biblioteca, y nos perdíamos seguido.»' },
+            { zh: '「这四年里，我们在课堂上学到了知识，也在生活中学会了独立。」', zhT: '「這四年裡，我們在課堂上學到了知識，也在生活中學會了獨立。」', es: '«En estos cuatro años aprendimos conocimientos en el aula y también aprendimos a ser independientes en la vida.»' },
+            { zh: '「我们一起熬过夜，复习过考试，也一起为比赛的胜利欢呼过。」', zhT: '「我們一起熬過夜，複習過考試，也一起為比賽的勝利歡呼過。」', es: '«Juntos pasamos noches sin dormir, estudiamos para exámenes y también festejamos victorias en competencias.»' },
+            { zh: '「当然，我们也遇到过失败和挫折，但正是这些经历让我们变得更坚强。」', zhT: '「當然，我們也遇到過失敗和挫折，但正是這些經歷讓我們變得更堅強。」', es: '«Claro que también tuvimos fracasos y reveses, pero justamente esas experiencias nos hicieron más fuertes.»' },
+            { zh: '「在这里，我要特别感谢我们的老师。」', zhT: '「在這裡，我要特別感謝我們的老師。」', es: '«Acá quiero agradecer especialmente a nuestros docentes.»' },
+            { zh: '「是你们耐心地回答我们的每一个问题，在我们想放弃的时候鼓励我们坚持下去。」', zhT: '「是你們耐心地回答我們的每一個問題，在我們想放棄的時候鼓勵我們堅持下去。」', es: '«Ustedes respondieron con paciencia cada una de nuestras preguntas y, cuando queríamos abandonar, nos animaron a seguir.»' },
+            { zh: '「明天，我们就要走向不同的城市，开始不同的生活。」', zhT: '「明天，我們就要走向不同的城市，開始不同的生活。」', es: '«Mañana vamos a ir a ciudades distintas y a empezar vidas distintas.»' },
+            { zh: '「有人会继续读研究生，有人会参加工作，有人会去国外留学。」', zhT: '「有人會繼續讀研究生，有人會參加工作，有人會去國外留學。」', es: '«Algunos van a seguir con un posgrado, otros van a empezar a trabajar y otros se van a estudiar al exterior.»' },
+            { zh: '「不管将来走到哪里，希望我们都不忘记在这里学到的东西。」', zhT: '「不管將來走到哪裡，希望我們都不忘記在這裡學到的東西。」', es: '«Vayamos adonde vayamos, ojalá no olvidemos lo que aprendimos acá.»' },
+            { zh: '说到这里，台下响起了热烈的掌声。', zhT: '說到這裡，臺下響起了熱烈的掌聲。', es: 'Cuando dijo eso, desde abajo sonó un aplauso caluroso.' },
+            { zh: '很多同学的眼睛都红了。', zhT: '很多同學的眼睛都紅了。', es: 'Muchos compañeros tenían los ojos rojos.' }
+        ],
+        quiz: [
+            { zh: '六月底，大学举行了毕业___。', zhT: '六月底，大學舉行了畢業___。', es: 'A fines de junio, la universidad hizo la ceremonia de graduación.',
+              opts: [
+                { z: '典礼', t: '典禮', p: 'diǎnlǐ', e: 'Ceremonia' },
+                { z: '考试', t: '考試', p: 'kǎoshì', e: 'Examen' },
+                { z: '旅行', t: '旅行', p: 'lǚxíng', e: 'Viaje' } ] },
+            { zh: '作为学生___，周明要在典礼上发言。', zhT: '作為學生___，周明要在典禮上發言。', es: 'Como representante de los alumnos, Zhou Ming tenía que hablar en la ceremonia.',
+              opts: [
+                { z: '代表', t: '代表', p: 'dàibiǎo', e: 'Representante' },
+                { z: '家长', t: '家長', p: 'jiāzhǎng', e: 'Padre o madre' },
+                { z: '司机', t: '司機', p: 'sījī', e: 'Chofer' } ] },
+            { zh: '「四年前，我们带着___和不安走进了这个校园。」', zhT: '「四年前，我們帶著___和不安走進了這個校園。」', es: '«Hace cuatro años entramos a esta universidad con curiosidad y con miedo.»',
+              opts: [
+                { z: '好奇', t: '好奇', p: 'hàoqí', e: 'Curiosidad' },
+                { z: '后悔', t: '後悔', p: 'hòuhuǐ', e: 'Arrepentimiento' },
+                { z: '羡慕', t: '羨慕', p: 'xiànmù', e: 'Envidia (sana)' } ] },
+            { zh: '「那时候，我们连图书馆在哪儿都不知道，常常___。」', zhT: '「那時候，我們連圖書館在哪兒都不知道，常常___。」', es: '«En ese entonces no sabíamos ni dónde estaba la biblioteca, y nos perdíamos seguido.»',
+              opts: [
+                { z: '迷路', t: '迷路', p: 'mílù', e: 'Perderse' },
+                { z: '发烧', t: '發燒', p: 'fāshāo', e: 'Tener fiebre' },
+                { z: '加班', t: '加班', p: 'jiābān', e: 'Hacer horas extra' } ] },
+            { zh: '「这四年里，我们在课堂上学到了知识，也在生活中学会了___。」', zhT: '「這四年裡，我們在課堂上學到了知識，也在生活中學會了___。」', es: '«En estos cuatro años aprendimos conocimientos en el aula y también aprendimos a ser independientes en la vida.»',
+              opts: [
+                { z: '独立', t: '獨立', p: 'dúlì', e: 'Independiente' },
+                { z: '抱怨', t: '抱怨', p: 'bàoyuàn', e: 'Quejarse' },
+                { z: '浪费', t: '浪費', p: 'làngfèi', e: 'Desperdiciar' } ] },
+            { zh: '「当然，我们也遇到过失败和___，但正是这些经历让我们变得更坚强。」', zhT: '「當然，我們也遇到過失敗和___，但正是這些經歷讓我們變得更堅強。」', es: '«Claro que también tuvimos fracasos y reveses, pero justamente esas experiencias nos hicieron más fuertes.»',
+              opts: [
+                { z: '挫折', t: '挫折', p: 'cuòzhé', e: 'Revés, fracaso' },
+                { z: '成功', t: '成功', p: 'chénggōng', e: 'Éxito' },
+                { z: '礼物', t: '禮物', p: 'lǐwù', e: 'Regalo' } ] },
+            { zh: '「是你们耐心地回答我们的每一个问题，在我们想放弃的时候鼓励我们___下去。」', zhT: '「是你們耐心地回答我們的每一個問題，在我們想放棄的時候鼓勵我們___下去。」', es: '«Ustedes respondieron con paciencia cada una de nuestras preguntas y, cuando queríamos abandonar, nos animaron a seguir.»',
+              opts: [
+                { z: '坚持', t: '堅持', p: 'jiānchí', e: 'Perseverar' },
+                { z: '放弃', t: '放棄', p: 'fàngqì', e: 'Abandonar' },
+                { z: '停止', t: '停止', p: 'tíngzhǐ', e: 'Detenerse' } ] },
+            { zh: '「有人会继续读___，有人会参加工作，有人会去国外留学。」', zhT: '「有人會繼續讀___，有人會參加工作，有人會去國外留學。」', es: '«Algunos van a seguir con un posgrado, otros van a empezar a trabajar y otros se van a estudiar al exterior.»',
+              opts: [
+                { z: '研究生', t: '研究生', p: 'yánjiūshēng', e: 'Posgrado' },
+                { z: '小学', t: '小學', p: 'xiǎoxué', e: 'Primaria' },
+                { z: '幼儿园', t: '幼兒園', p: 'yòu\'éryuán', e: 'Jardín de infantes' } ] },
+            { zh: '「不管将来走到哪里，希望我们都不___在这里学到的东西。」', zhT: '「不管將來走到哪裡，希望我們都不___在這裡學到的東西。」', es: '«Vayamos adonde vayamos, ojalá no olvidemos lo que aprendimos acá.»',
+              opts: [
+                { z: '忘记', t: '忘記', p: 'wàngjì', e: 'Olvidar' },
+                { z: '记得', t: '記得', p: 'jìde', e: 'Recordar' },
+                { z: '讨论', t: '討論', p: 'tǎolùn', e: 'Discutir' } ] },
+            { zh: '说到这里，台下响起了___的掌声。', zhT: '說到這裡，臺下響起了___的掌聲。', es: 'Cuando dijo eso, desde abajo sonó un aplauso caluroso.',
+              opts: [
+                { z: '热烈', t: '熱烈', p: 'rèliè', e: 'Caluroso, entusiasta' },
+                { z: '安静', t: '安靜', p: 'ānjìng', e: 'Silencioso' },
+                { z: '寒冷', t: '寒冷', p: 'hánlěng', e: 'Frío' } ] }
         ]
     }
 
