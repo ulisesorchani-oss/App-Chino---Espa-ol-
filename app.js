@@ -91,7 +91,9 @@ const MODULE_LABELS = {
     'Clasicos-Xinjing': 'Sutra del Corazón 心经',
     'Clasicos-Jingangjing': 'Sutra del Diamante 金刚经',
     'Clasicos-Chengyu': 'Chengyu 成语', // módulo de chengyu (classics-chengyu.js); sin ruta en DATA_SOURCES: viaja embebido
-    'Clasicos-Refranes': 'Frases largas 谚语' // v281: frases largas de 🧩 Refranes (refranes-largas.js); viaja embebido
+    'Clasicos-Refranes': 'Frases largas 谚语', // v281: frases largas de 🧩 Refranes (refranes-largas.js); viaja embebido
+    'Frases-HSK4': 'Frases de ejemplo · HSK 4', // v285: ✍️ Frases de ejemplo (frases-hsk45.js); viaja embebido
+    'Frases-HSK5': 'Frases de ejemplo · HSK 5'
 };
 
 // Módulos diarios (filtran el lote de práctica) y módulos clásicos
@@ -175,6 +177,7 @@ function moduleShort(mod) {
     const part = { HSK7: 1, HSK8: 2, HSK9: 3 }[mod];
     if (part) return { flag: '', name: 'HSK 7-9 (' + part + '/3)' };
     if (/^HSK\d$/.test(mod)) return { flag: '', name: 'HSK ' + mod.slice(3) };
+    if (/^Frases-HSK\d$/.test(mod)) return { flag: '✍️', name: 'Frases HSK ' + mod.slice(-1) }; // v285: ✍️ Frases de ejemplo
     // v279: 💬 = situaciones cotidianas (antes 📚 Diaria)
     if (mod === 'todas') return { flag: '💬', name: uiT('modAllDaily') };
     return { flag: '💬', name: MODULE_LABELS[mod] || mod };

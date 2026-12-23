@@ -1,0 +1,1295 @@
+{
+ "_nota": "Frases de ejemplo HSK 5: una oración por palabra del nivel, con la palabra entre [corchetes] en el chino y su equivalente entre [corchetes] en el español (el hueco de la práctica). Solo simplificado + español: el tradicional y el pinyin los agrega tools/build-frases.js. Redacción propia; chino pendiente de revisión nativa. Español rioplatense, con voseo.",
+ "frases": [
+  {
+   "id": "fr5_001",
+   "palabra": "安慰",
+   "zh": "她考得不好，我们都去[安慰]她。",
+   "es": "Le fue mal en el examen y todos fuimos a [consolarla].",
+   "alternativas": [
+    "darle ánimo"
+   ]
+  },
+  {
+   "id": "fr5_002",
+   "palabra": "拜访",
+   "zh": "周末我们去[拜访]了以前的老师。",
+   "es": "El fin de semana fuimos a [visitar] a nuestro antiguo profesor.",
+   "alternativas": [
+    "ver"
+   ]
+  },
+  {
+   "id": "fr5_003",
+   "palabra": "扮演",
+   "zh": "在这部电影里，他[扮演]一位中学老师。",
+   "es": "En esta película [interpreta] a un profesor de secundaria.",
+   "alternativas": [
+    "hace de"
+   ]
+  },
+  {
+   "id": "fr5_004",
+   "palabra": "保养",
+   "zh": "这辆车[保养]得很好，看起来像新的。",
+   "es": "Este auto está muy bien [mantenido]: parece nuevo.",
+   "alternativas": [
+    "cuidado"
+   ]
+  },
+  {
+   "id": "fr5_005",
+   "palabra": "报答",
+   "zh": "我要努力学习，[报答]父母。",
+   "es": "Voy a estudiar mucho para [devolverles] a mis padres lo que me dieron.",
+   "alternativas": [
+    "retribuir"
+   ]
+  },
+  {
+   "id": "fr5_006",
+   "palabra": "悲伤",
+   "zh": "听到这个消息，大家都很[悲伤]。",
+   "es": "Al oír la noticia, todos se pusieron muy [tristes].",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_007",
+   "palabra": "被动",
+   "zh": "上课的时候，不要[被动]地听，要多提问题。",
+   "es": "En clase no hay que escuchar de forma [pasiva]: hay que hacer preguntas.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_008",
+   "palabra": "本人",
+   "zh": "报名的时候需要[本人]签字。",
+   "es": "Para inscribirse hace falta la firma de la [persona interesada].",
+   "alternativas": [
+    "propia persona"
+   ]
+  },
+  {
+   "id": "fr5_009",
+   "palabra": "比方",
+   "zh": "[比方]说，你可以每天写一篇日记。",
+   "es": "[Por ejemplo], podés escribir una entrada de diario todos los días.",
+   "alternativas": [
+    "Por caso"
+   ]
+  },
+  {
+   "id": "fr5_010",
+   "palabra": "必需",
+   "zh": "水是生活[必需]的东西。",
+   "es": "El agua es algo [imprescindible] para vivir.",
+   "alternativas": [
+    "necesario"
+   ]
+  },
+  {
+   "id": "fr5_011",
+   "palabra": "便于",
+   "zh": "把生词写在本子上，[便于]复习。",
+   "es": "Escribir las palabras nuevas en un cuaderno [facilita] el repaso.",
+   "alternativas": [
+    "hace más fácil"
+   ]
+  },
+  {
+   "id": "fr5_012",
+   "palabra": "不顾",
+   "zh": "他[不顾]大家的反对，坚持自己的想法。",
+   "es": "[Sin hacer caso de] la oposición de todos, mantuvo su idea.",
+   "alternativas": [
+    "Pese a"
+   ]
+  },
+  {
+   "id": "fr5_013",
+   "palabra": "不利",
+   "zh": "长时间看手机对眼睛[不利]。",
+   "es": "Mirar el celular mucho tiempo es [perjudicial] para los ojos.",
+   "alternativas": [
+    "malo"
+   ]
+  },
+  {
+   "id": "fr5_014",
+   "palabra": "不耐烦",
+   "zh": "等了一个小时，他有点儿[不耐烦]了。",
+   "es": "Después de esperar una hora, se puso un poco [impaciente].",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_015",
+   "palabra": "不幸",
+   "zh": "[不幸]的是，他在比赛前受伤了。",
+   "es": "[Lamentablemente], se lastimó antes del partido.",
+   "alternativas": [
+    "Por desgracia"
+   ]
+  },
+  {
+   "id": "fr5_016",
+   "palabra": "不足",
+   "zh": "每个人都有自己的[不足]。",
+   "es": "Todos tenemos nuestras [falencias].",
+   "alternativas": [
+    "debilidades"
+   ]
+  },
+  {
+   "id": "fr5_017",
+   "palabra": "不免",
+   "zh": "第一次离开家，[不免]有点儿想家。",
+   "es": "La primera vez que uno se va de casa, [es inevitable] extrañar un poco.",
+   "alternativas": [
+    "es lógico"
+   ]
+  },
+  {
+   "id": "fr5_018",
+   "palabra": "不止",
+   "zh": "这个问题，老师讲了[不止]一次。",
+   "es": "Este tema, el profesor lo explicó [más de] una vez.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_019",
+   "palabra": "差距",
+   "zh": "城市和农村的教育还有很大的[差距]。",
+   "es": "Todavía hay una gran [diferencia] entre la educación de la ciudad y la del campo.",
+   "alternativas": [
+    "brecha"
+   ]
+  },
+  {
+   "id": "fr5_020",
+   "palabra": "尝试",
+   "zh": "你可以[尝试]用不同的方法记生词。",
+   "es": "Podés [probar] distintos métodos para recordar las palabras nuevas.",
+   "alternativas": [
+    "intentar"
+   ]
+  },
+  {
+   "id": "fr5_021",
+   "palabra": "倡导",
+   "zh": "学校[倡导]大家多读书。",
+   "es": "La escuela [promueve] que todos lean más.",
+   "alternativas": [
+    "impulsa"
+   ]
+  },
+  {
+   "id": "fr5_022",
+   "palabra": "超越",
+   "zh": "他一直在努力，想[超越]自己。",
+   "es": "Siempre se esfuerza: quiere [superarse] a sí mismo.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_023",
+   "palabra": "成效",
+   "zh": "这个方法用了一个月，已经有了[成效]。",
+   "es": "Hace un mes que uso este método y ya dio [resultados].",
+   "alternativas": [
+    "frutos"
+   ]
+  },
+  {
+   "id": "fr5_024",
+   "palabra": "冲动",
+   "zh": "别太[冲动]，先想清楚了再做决定。",
+   "es": "No seas tan [impulsivo]: pensalo bien antes de decidir.",
+   "alternativas": [
+    "arrebatado"
+   ]
+  },
+  {
+   "id": "fr5_025",
+   "palabra": "冲突",
+   "zh": "他们两个人的意见有[冲突]。",
+   "es": "Las opiniones de los dos están en [conflicto].",
+   "alternativas": [
+    "choque"
+   ]
+  },
+  {
+   "id": "fr5_026",
+   "palabra": "充足",
+   "zh": "考试前一天要保证[充足]的睡眠。",
+   "es": "El día antes del examen hay que dormir lo [suficiente].",
+   "alternativas": [
+    "bastante"
+   ]
+  },
+  {
+   "id": "fr5_027",
+   "palabra": "出于",
+   "zh": "他这样做是[出于]对学生的关心。",
+   "es": "Lo hizo [por] preocupación por sus alumnos.",
+   "alternativas": [
+    "movido por"
+   ]
+  },
+  {
+   "id": "fr5_028",
+   "palabra": "处罚",
+   "zh": "上课玩手机的学生会受到[处罚]。",
+   "es": "Los alumnos que usan el celular en clase reciben una [sanción].",
+   "alternativas": [
+    "castigo"
+   ]
+  },
+  {
+   "id": "fr5_029",
+   "palabra": "传达",
+   "zh": "班长把老师的话[传达]给了大家。",
+   "es": "El delegado les [transmitió] a todos lo que dijo el profesor.",
+   "alternativas": [
+    "comunicó"
+   ]
+  },
+  {
+   "id": "fr5_030",
+   "palabra": "传递",
+   "zh": "一个微笑就能[传递]很多感情。",
+   "es": "Una sonrisa puede [transmitir] muchos sentimientos.",
+   "alternativas": [
+    "expresar"
+   ]
+  },
+  {
+   "id": "fr5_031",
+   "palabra": "答复",
+   "zh": "我们会在三天以内给您[答复]。",
+   "es": "Le vamos a dar una [respuesta] dentro de los próximos tres días.",
+   "alternativas": [
+    "contestación"
+   ]
+  },
+  {
+   "id": "fr5_032",
+   "palabra": "打扮",
+   "zh": "她今天[打扮]得很漂亮。",
+   "es": "Hoy se [arregló] muy linda.",
+   "alternativas": [
+    "vistió"
+   ]
+  },
+  {
+   "id": "fr5_033",
+   "palabra": "打击",
+   "zh": "这次失败对他的[打击]很大。",
+   "es": "Este fracaso fue un gran [golpe] para él.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_034",
+   "palabra": "大胆",
+   "zh": "上课的时候，要[大胆]地说汉语。",
+   "es": "En clase hay que animarse a hablar chino [sin miedo].",
+   "alternativas": [
+    "con audacia"
+   ]
+  },
+  {
+   "id": "fr5_035",
+   "palabra": "大致",
+   "zh": "我[大致]看了一下，没有什么大问题。",
+   "es": "Lo miré [por arriba] y no hay grandes problemas.",
+   "alternativas": [
+    "más o menos"
+   ]
+  },
+  {
+   "id": "fr5_036",
+   "palabra": "代价",
+   "zh": "为了成功，他付出了很大的[代价]。",
+   "es": "Para tener éxito, pagó un gran [precio].",
+   "alternativas": [
+    "costo"
+   ]
+  },
+  {
+   "id": "fr5_037",
+   "palabra": "当代",
+   "zh": "这本书介绍了[当代]中国的教育。",
+   "es": "Este libro presenta la educación de la China [contemporánea].",
+   "alternativas": [
+    "actual"
+   ]
+  },
+  {
+   "id": "fr5_038",
+   "palabra": "当前",
+   "zh": "[当前]最重要的是准备考试。",
+   "es": "[Por ahora], lo más importante es preparar el examen.",
+   "alternativas": [
+    "En este momento"
+   ]
+  },
+  {
+   "id": "fr5_039",
+   "palabra": "到来",
+   "zh": "新年的[到来]让大家都很高兴。",
+   "es": "La [llegada] del Año Nuevo pone contentos a todos.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_040",
+   "palabra": "等候",
+   "zh": "请在门外[等候]，马上就叫您的名字。",
+   "es": "Por favor, [espere] afuera; enseguida lo llaman.",
+   "alternativas": [
+    "aguarde"
+   ]
+  },
+  {
+   "id": "fr5_041",
+   "palabra": "等级",
+   "zh": "这个考试分为六个[等级]。",
+   "es": "Este examen se divide en seis [niveles].",
+   "alternativas": [
+    "grados"
+   ]
+  },
+  {
+   "id": "fr5_042",
+   "palabra": "动机",
+   "zh": "学习的[动机]很重要。",
+   "es": "La [motivación] para estudiar es muy importante.",
+   "alternativas": [
+    "el motivo"
+   ]
+  },
+  {
+   "id": "fr5_043",
+   "palabra": "动手",
+   "zh": "光看书不够，还要自己[动手]做。",
+   "es": "No alcanza con leer: también hay que [ponerse a] hacerlo uno mismo.",
+   "alternativas": [
+    "meter mano"
+   ]
+  },
+  {
+   "id": "fr5_044",
+   "palabra": "发觉",
+   "zh": "我[发觉]他最近不太高兴。",
+   "es": "[Noté] que últimamente no está muy contento.",
+   "alternativas": [
+    "Me di cuenta de"
+   ]
+  },
+  {
+   "id": "fr5_045",
+   "palabra": "返回",
+   "zh": "下课以后，请大家[返回]教室拿东西。",
+   "es": "Después de clase, [vuelvan] al aula a buscar sus cosas.",
+   "alternativas": [
+    "regresen"
+   ]
+  },
+  {
+   "id": "fr5_046",
+   "palabra": "分类",
+   "zh": "垃圾要[分类]，不能放在一起。",
+   "es": "La basura hay que [separarla]; no se puede tirar toda junta.",
+   "alternativas": [
+    "clasificarla"
+   ]
+  },
+  {
+   "id": "fr5_047",
+   "palabra": "分享",
+   "zh": "她喜欢和大家[分享]学习的经验。",
+   "es": "Le gusta [compartir] con todos su experiencia de estudio.",
+   "alternativas": [
+    "contar"
+   ]
+  },
+  {
+   "id": "fr5_048",
+   "palabra": "丰收",
+   "zh": "今年是一个[丰收]年。",
+   "es": "Este año fue de [cosecha abundante].",
+   "alternativas": [
+    "buena cosecha"
+   ]
+  },
+  {
+   "id": "fr5_049",
+   "palabra": "辅助",
+   "zh": "老师用图片来[辅助]教学。",
+   "es": "El profesor usa imágenes para [apoyar] la enseñanza.",
+   "alternativas": [
+    "ayudar"
+   ]
+  },
+  {
+   "id": "fr5_050",
+   "palabra": "改革",
+   "zh": "这几年教育[改革]的变化很大。",
+   "es": "En estos años la [reforma] educativa trajo grandes cambios.",
+   "alternativas": [
+    "transformación"
+   ]
+  },
+  {
+   "id": "fr5_051",
+   "palabra": "干脆",
+   "zh": "你这么喜欢汉语，[干脆]去中国留学吧。",
+   "es": "Si te gusta tanto el chino, [directamente] andá a estudiar a China.",
+   "alternativas": [
+    "de una vez"
+   ]
+  },
+  {
+   "id": "fr5_052",
+   "palabra": "干预",
+   "zh": "父母不要过多地[干预]孩子的选择。",
+   "es": "Los padres no deberían [intervenir] demasiado en las decisiones de sus hijos.",
+   "alternativas": [
+    "meterse"
+   ]
+  },
+  {
+   "id": "fr5_053",
+   "palabra": "公认",
+   "zh": "她是大家[公认]的好老师。",
+   "es": "Es una buena docente [reconocida] por todos.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_054",
+   "palabra": "共享",
+   "zh": "我们可以在网上[共享]学习资料。",
+   "es": "Podemos [compartir] materiales de estudio en internet.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_055",
+   "palabra": "古老",
+   "zh": "这是一座[古老]的城市。",
+   "es": "Es una ciudad [antigua].",
+   "alternativas": [
+    "vieja"
+   ]
+  },
+  {
+   "id": "fr5_056",
+   "palabra": "关怀",
+   "zh": "老师的[关怀]让他感到很温暖。",
+   "es": "El [cariño] del profesor lo hizo sentir muy contenido.",
+   "alternativas": [
+    "cuidado"
+   ]
+  },
+  {
+   "id": "fr5_057",
+   "palabra": "关键",
+   "zh": "学好外语的[关键]是多听多说。",
+   "es": "La [clave] para aprender bien un idioma es escuchar y hablar mucho.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_058",
+   "palabra": "光荣",
+   "zh": "能代表学校参加比赛，我觉得很[光荣]。",
+   "es": "Me siento muy [orgulloso] de representar a la escuela en el concurso.",
+   "alternativas": [
+    "honrado"
+   ]
+  },
+  {
+   "id": "fr5_059",
+   "palabra": "广泛",
+   "zh": "这本书的内容很[广泛]。",
+   "es": "El contenido de este libro es muy [amplio].",
+   "alternativas": [
+    "variado"
+   ]
+  },
+  {
+   "id": "fr5_060",
+   "palabra": "规划",
+   "zh": "大学生要早点儿[规划]自己的未来。",
+   "es": "Los universitarios tienen que [planificar] su futuro con tiempo.",
+   "alternativas": [
+    "planear"
+   ]
+  },
+  {
+   "id": "fr5_061",
+   "palabra": "号召",
+   "zh": "学校[号召]大家节约用水。",
+   "es": "La escuela [convoca] a todos a ahorrar agua.",
+   "alternativas": [
+    "llama"
+   ]
+  },
+  {
+   "id": "fr5_062",
+   "palabra": "恢复",
+   "zh": "休息了几天，他的身体[恢复]了。",
+   "es": "Después de descansar unos días, se [recuperó].",
+   "alternativas": [
+    "repuso"
+   ]
+  },
+  {
+   "id": "fr5_063",
+   "palabra": "回报",
+   "zh": "你的努力一定会得到[回报]。",
+   "es": "Tu esfuerzo seguro va a tener su [recompensa].",
+   "alternativas": [
+    "premio"
+   ]
+  },
+  {
+   "id": "fr5_064",
+   "palabra": "回避",
+   "zh": "遇到问题不要[回避]，要想办法解决。",
+   "es": "Ante un problema no hay que [evitarlo]: hay que buscar cómo resolverlo.",
+   "alternativas": [
+    "esquivarlo"
+   ]
+  },
+  {
+   "id": "fr5_065",
+   "palabra": "回顾",
+   "zh": "我们一起来[回顾]一下这个学期学过的内容。",
+   "es": "Vamos a [repasar] juntos lo que vimos este cuatrimestre.",
+   "alternativas": [
+    "revisar"
+   ]
+  },
+  {
+   "id": "fr5_066",
+   "palabra": "回忆",
+   "zh": "这张照片让我[回忆]起了大学生活。",
+   "es": "Esta foto me hizo [recordar] la vida universitaria.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_067",
+   "palabra": "活力",
+   "zh": "孩子们都充满了[活力]。",
+   "es": "Los chicos están llenos de [energía].",
+   "alternativas": [
+    "vitalidad"
+   ]
+  },
+  {
+   "id": "fr5_068",
+   "palabra": "活泼",
+   "zh": "她是一个[活泼]的女孩，很爱说话。",
+   "es": "Es una chica muy [alegre] y le encanta hablar.",
+   "alternativas": [
+    "vivaz"
+   ]
+  },
+  {
+   "id": "fr5_069",
+   "palabra": "坚定",
+   "zh": "他的态度很[坚定]，谁也改变不了。",
+   "es": "Su postura es muy [firme]: nadie la puede cambiar.",
+   "alternativas": [
+    "decidida"
+   ]
+  },
+  {
+   "id": "fr5_070",
+   "palabra": "艰苦",
+   "zh": "那时候的生活很[艰苦]。",
+   "es": "En esa época la vida era muy [dura].",
+   "alternativas": [
+    "difícil"
+   ]
+  },
+  {
+   "id": "fr5_071",
+   "palabra": "艰难",
+   "zh": "这是一个很[艰难]的决定。",
+   "es": "Es una decisión muy [difícil].",
+   "alternativas": [
+    "dura"
+   ]
+  },
+  {
+   "id": "fr5_072",
+   "palabra": "减轻",
+   "zh": "学校想办法[减轻]学生的负担。",
+   "es": "La escuela busca la forma de [aliviar] la carga de los alumnos.",
+   "alternativas": [
+    "reducir"
+   ]
+  },
+  {
+   "id": "fr5_073",
+   "palabra": "间接",
+   "zh": "这个问题和他有[间接]的关系。",
+   "es": "Este problema tiene una relación [indirecta] con él.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_074",
+   "palabra": "交代",
+   "zh": "老师[交代]的作业，我都做完了。",
+   "es": "Ya terminé toda la tarea que [encargó] el profesor.",
+   "alternativas": [
+    "dio"
+   ]
+  },
+  {
+   "id": "fr5_075",
+   "palabra": "接触",
+   "zh": "多[接触]中国人，汉语会进步得更快。",
+   "es": "Si [tenés contacto] con más chinos, tu chino va a avanzar más rápido.",
+   "alternativas": [
+    "tratás"
+   ]
+  },
+  {
+   "id": "fr5_076",
+   "palabra": "尽可能",
+   "zh": "请[尽可能]用汉语回答问题。",
+   "es": "Por favor, respondan en chino [en la medida de lo posible].",
+   "alternativas": [
+    "lo más posible"
+   ]
+  },
+  {
+   "id": "fr5_077",
+   "palabra": "近来",
+   "zh": "[近来]天气变化很大，要注意身体。",
+   "es": "[Últimamente] el clima cambia mucho; hay que cuidarse.",
+   "alternativas": [
+    "Estos días"
+   ]
+  },
+  {
+   "id": "fr5_078",
+   "palabra": "竞赛",
+   "zh": "她参加了全国汉语[竞赛]，得了第一名。",
+   "es": "Participó en el [concurso] nacional de chino y salió primera.",
+   "alternativas": [
+    "certamen"
+   ]
+  },
+  {
+   "id": "fr5_079",
+   "palabra": "举动",
+   "zh": "他的这个[举动]让大家都很感动。",
+   "es": "Este [gesto] suyo emocionó a todos.",
+   "alternativas": [
+    "acto"
+   ]
+  },
+  {
+   "id": "fr5_080",
+   "palabra": "决不",
+   "zh": "我[决不]放弃自己的理想。",
+   "es": "[Nunca jamás] voy a abandonar mis ideales.",
+   "alternativas": [
+    "De ninguna manera"
+   ]
+  },
+  {
+   "id": "fr5_081",
+   "palabra": "绝望",
+   "zh": "不管多难，都不要[绝望]。",
+   "es": "Por más difícil que sea, no hay que [desesperarse].",
+   "alternativas": [
+    "perder la esperanza"
+   ]
+  },
+  {
+   "id": "fr5_082",
+   "palabra": "考核",
+   "zh": "每个学期结束的时候，学校都要[考核]老师的工作。",
+   "es": "Al final de cada cuatrimestre, la escuela [evalúa] el trabajo de los docentes.",
+   "alternativas": [
+    "califica"
+   ]
+  },
+  {
+   "id": "fr5_083",
+   "palabra": "渴望",
+   "zh": "他[渴望]去中国看看。",
+   "es": "[Anhela] ir a conocer China.",
+   "alternativas": [
+    "Desea mucho"
+   ]
+  },
+  {
+   "id": "fr5_084",
+   "palabra": "课题",
+   "zh": "这是我们今年的研究[课题]。",
+   "es": "Es nuestro [tema] de investigación de este año.",
+   "alternativas": [
+    "proyecto"
+   ]
+  },
+  {
+   "id": "fr5_085",
+   "palabra": "控制",
+   "zh": "考试的时候要[控制]好时间。",
+   "es": "En el examen hay que [manejar] bien el tiempo.",
+   "alternativas": [
+    "controlar"
+   ]
+  },
+  {
+   "id": "fr5_086",
+   "palabra": "困扰",
+   "zh": "这个问题[困扰]了我很久。",
+   "es": "Este problema me [preocupó] durante mucho tiempo.",
+   "alternativas": [
+    "inquietó"
+   ]
+  },
+  {
+   "id": "fr5_087",
+   "palabra": "朗读",
+   "zh": "每天早上，她都要[朗读]一篇课文。",
+   "es": "Todas las mañanas [lee en voz alta] un texto.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_088",
+   "palabra": "立场",
+   "zh": "每个人的[立场]不同，看法也不同。",
+   "es": "Cada uno tiene una [postura] distinta y, por eso, opiniones distintas.",
+   "alternativas": [
+    "posición"
+   ]
+  },
+  {
+   "id": "fr5_089",
+   "palabra": "例外",
+   "zh": "大家都要交作业，谁也不能[例外]。",
+   "es": "Todos tienen que entregar la tarea; nadie es una [excepción].",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_090",
+   "palabra": "联想",
+   "zh": "看到这张图片，你会[联想]到什么？",
+   "es": "Al ver esta imagen, ¿con qué la [asociás]?",
+   "alternativas": [
+    "relacionás"
+   ]
+  },
+  {
+   "id": "fr5_091",
+   "palabra": "逻辑",
+   "zh": "这篇文章的[逻辑]很清楚。",
+   "es": "La [lógica] de este texto es muy clara.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_092",
+   "palabra": "落实",
+   "zh": "这个计划要一步一步[落实]。",
+   "es": "Este plan hay que [llevarlo a cabo] paso a paso.",
+   "alternativas": [
+    "implementarlo"
+   ]
+  },
+  {
+   "id": "fr5_093",
+   "palabra": "漫长",
+   "zh": "冬天的晚上很[漫长]。",
+   "es": "Las noches de invierno son muy [largas].",
+   "alternativas": [
+    "interminables"
+   ]
+  },
+  {
+   "id": "fr5_094",
+   "palabra": "敏感",
+   "zh": "这个孩子很[敏感]，说话要注意。",
+   "es": "Este chico es muy [sensible]: hay que cuidar lo que se le dice.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_095",
+   "palabra": "命令",
+   "zh": "这不是建议，是[命令]。",
+   "es": "No es una sugerencia: es una [orden].",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_096",
+   "palabra": "模范",
+   "zh": "她是学校里的[模范]老师。",
+   "es": "Es una docente [modelo] de la escuela.",
+   "alternativas": [
+    "ejemplar"
+   ]
+  },
+  {
+   "id": "fr5_097",
+   "palabra": "目光",
+   "zh": "老师用鼓励的[目光]看着他。",
+   "es": "La profesora lo miró con una [mirada] de aliento.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_098",
+   "palabra": "偶像",
+   "zh": "很多年轻人都有自己的[偶像]。",
+   "es": "Muchos jóvenes tienen su propio [ídolo].",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_099",
+   "palabra": "排除",
+   "zh": "我们要先[排除]不可能的答案。",
+   "es": "Primero hay que [descartar] las respuestas imposibles.",
+   "alternativas": [
+    "eliminar"
+   ]
+  },
+  {
+   "id": "fr5_100",
+   "palabra": "频繁",
+   "zh": "他最近[频繁]地请假，老师很担心。",
+   "es": "Últimamente pide permiso para faltar con [frecuencia] y el profesor está preocupado.",
+   "alternativas": [
+    "seguido"
+   ]
+  },
+  {
+   "id": "fr5_101",
+   "palabra": "评论",
+   "zh": "这篇文章下面有很多[评论]。",
+   "es": "Este artículo tiene muchos [comentarios] abajo.",
+   "alternativas": [
+    "opiniones"
+   ]
+  },
+  {
+   "id": "fr5_102",
+   "palabra": "启发",
+   "zh": "老师的话给了我很大的[启发]。",
+   "es": "Las palabras del profesor me dieron mucha [inspiración].",
+   "alternativas": [
+    "me hicieron pensar"
+   ]
+  },
+  {
+   "id": "fr5_103",
+   "palabra": "起码",
+   "zh": "每天[起码]要学十个生词。",
+   "es": "Hay que aprender [como mínimo] diez palabras nuevas por día.",
+   "alternativas": [
+    "por lo menos"
+   ]
+  },
+  {
+   "id": "fr5_104",
+   "palabra": "强迫",
+   "zh": "不要[强迫]孩子做他不喜欢的事。",
+   "es": "No hay que [obligar] a los chicos a hacer lo que no les gusta.",
+   "alternativas": [
+    "forzar"
+   ]
+  },
+  {
+   "id": "fr5_105",
+   "palabra": "勤奋",
+   "zh": "他很[勤奋]，每天都学习到很晚。",
+   "es": "Es muy [aplicado]: todos los días estudia hasta tarde.",
+   "alternativas": [
+    "trabajador"
+   ]
+  },
+  {
+   "id": "fr5_106",
+   "palabra": "清理",
+   "zh": "下课以后，同学们一起[清理]教室。",
+   "es": "Después de clase, los compañeros [limpian] juntos el aula.",
+   "alternativas": [
+    "ordenan"
+   ]
+  },
+  {
+   "id": "fr5_107",
+   "palabra": "情形",
+   "zh": "你把当时的[情形]说一说。",
+   "es": "Contá cómo fue la [situación] en ese momento.",
+   "alternativas": [
+    "escena"
+   ]
+  },
+  {
+   "id": "fr5_108",
+   "palabra": "群体",
+   "zh": "学生是一个很特别的[群体]。",
+   "es": "Los estudiantes son un [grupo] muy especial.",
+   "alternativas": [
+    "colectivo"
+   ]
+  },
+  {
+   "id": "fr5_109",
+   "palabra": "忍受",
+   "zh": "这么大的声音，我真的[忍受]不了。",
+   "es": "Con este ruido tan fuerte, de verdad no lo [aguanto].",
+   "alternativas": [
+    "soporto"
+   ]
+  },
+  {
+   "id": "fr5_110",
+   "palabra": "认定",
+   "zh": "他[认定]这件事是自己的错。",
+   "es": "Está [convencido] de que eso fue culpa suya.",
+   "alternativas": [
+    "seguro"
+   ]
+  },
+  {
+   "id": "fr5_111",
+   "palabra": "仍旧",
+   "zh": "十年过去了，她[仍旧]住在那个小城。",
+   "es": "Pasaron diez años y [sigue] viviendo en esa ciudad chica.",
+   "alternativas": [
+    "todavía"
+   ]
+  },
+  {
+   "id": "fr5_112",
+   "palabra": "稍微",
+   "zh": "请你说得[稍微]慢一点儿。",
+   "es": "Por favor, hablá [un poco] más despacio.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_113",
+   "palabra": "舍得",
+   "zh": "这么好的机会，你[舍得]放弃吗？",
+   "es": "¿Te [animás a] dejar pasar una oportunidad tan buena?",
+   "alternativas": [
+    "sos capaz de"
+   ]
+  },
+  {
+   "id": "fr5_114",
+   "palabra": "设想",
+   "zh": "这只是一个[设想]，还需要讨论。",
+   "es": "Es solo una [idea], todavía hay que discutirla.",
+   "alternativas": [
+    "hipótesis"
+   ]
+  },
+  {
+   "id": "fr5_115",
+   "palabra": "时常",
+   "zh": "她[时常]给住在国外的朋友写信。",
+   "es": "[A menudo] les escribe cartas a sus amigos que viven en el exterior.",
+   "alternativas": [
+    "Seguido"
+   ]
+  },
+  {
+   "id": "fr5_116",
+   "palabra": "时机",
+   "zh": "现在还不是说这件事的好[时机]。",
+   "es": "Todavía no es el [momento] para hablar de eso.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_117",
+   "palabra": "实惠",
+   "zh": "这家饭馆的菜又好吃又[实惠]。",
+   "es": "La comida de este restaurante es rica y [económica].",
+   "alternativas": [
+    "barata"
+   ]
+  },
+  {
+   "id": "fr5_118",
+   "palabra": "试图",
+   "zh": "他[试图]用简单的话解释这个问题。",
+   "es": "[Intentó] explicar el tema con palabras simples.",
+   "alternativas": [
+    "Trató de"
+   ]
+  },
+  {
+   "id": "fr5_119",
+   "palabra": "示范",
+   "zh": "老师先[示范]了一遍，然后让我们自己做。",
+   "es": "El profesor primero [mostró cómo se hacía] y después nos dejó hacerlo solos.",
+   "alternativas": [
+    "hizo una demostración"
+   ]
+  },
+  {
+   "id": "fr5_120",
+   "palabra": "视为",
+   "zh": "在中国，老师被[视为]很重要的人。",
+   "es": "En China, los docentes son [considerados] personas muy importantes.",
+   "alternativas": [
+    "vistos como"
+   ]
+  },
+  {
+   "id": "fr5_121",
+   "palabra": "收集",
+   "zh": "我们要先[收集]资料，再写报告。",
+   "es": "Primero tenemos que [reunir] información y después escribir el informe.",
+   "alternativas": [
+    "recopilar"
+   ]
+  },
+  {
+   "id": "fr5_122",
+   "palabra": "手段",
+   "zh": "考试只是一种[手段]，不是目的。",
+   "es": "El examen es solo un [medio], no un fin.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_123",
+   "palabra": "损失",
+   "zh": "这次大雨给农民带来了很大的[损失]。",
+   "es": "Esta lluvia les causó grandes [pérdidas] a los campesinos.",
+   "alternativas": [
+    "daños"
+   ]
+  },
+  {
+   "id": "fr5_124",
+   "palabra": "搜索",
+   "zh": "不知道的词，可以上网[搜索]一下。",
+   "es": "Las palabras que no sabés las podés [buscar] en internet.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_125",
+   "palabra": "特定",
+   "zh": "这些词一般在[特定]的情况下使用。",
+   "es": "Estas palabras suelen usarse en situaciones [específicas].",
+   "alternativas": [
+    "determinadas"
+   ]
+  },
+  {
+   "id": "fr5_126",
+   "palabra": "提倡",
+   "zh": "我们[提倡]用汉语和同学交流。",
+   "es": "[Promovemos] que hablen en chino con los compañeros.",
+   "alternativas": [
+    "Fomentamos"
+   ]
+  },
+  {
+   "id": "fr5_127",
+   "palabra": "提示",
+   "zh": "如果不会，可以看一下[提示]。",
+   "es": "Si no sabés, podés mirar la [pista].",
+   "alternativas": [
+    "ayuda"
+   ]
+  },
+  {
+   "id": "fr5_128",
+   "palabra": "题材",
+   "zh": "这部电影的[题材]很新。",
+   "es": "El [tema] de esta película es muy novedoso.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_129",
+   "palabra": "体力",
+   "zh": "爬山需要很好的[体力]。",
+   "es": "Para subir una montaña hace falta buen [estado físico].",
+   "alternativas": [
+    "resistencia"
+   ]
+  },
+  {
+   "id": "fr5_130",
+   "palabra": "天才",
+   "zh": "他不是[天才]，他的成绩是努力的结果。",
+   "es": "No es un [genio]: sus notas son fruto del esfuerzo.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_131",
+   "palabra": "调节",
+   "zh": "听音乐可以[调节]心情。",
+   "es": "Escuchar música puede [regular] el ánimo.",
+   "alternativas": [
+    "mejorar"
+   ]
+  },
+  {
+   "id": "fr5_132",
+   "palabra": "突破",
+   "zh": "这次考试，他的成绩有了很大的[突破]。",
+   "es": "En este examen, sus notas dieron un gran [salto].",
+   "alternativas": [
+    "avance"
+   ]
+  },
+  {
+   "id": "fr5_133",
+   "palabra": "推行",
+   "zh": "学校开始[推行]新的教学方法。",
+   "es": "La escuela empezó a [implementar] un nuevo método de enseñanza.",
+   "alternativas": [
+    "aplicar"
+   ]
+  },
+  {
+   "id": "fr5_134",
+   "palabra": "为难",
+   "zh": "这件事让他很[为难]。",
+   "es": "Esto lo puso en una situación [incómoda].",
+   "alternativas": [
+    "difícil"
+   ]
+  },
+  {
+   "id": "fr5_135",
+   "palabra": "违反",
+   "zh": "上课玩手机[违反]了学校的规定。",
+   "es": "Usar el celular en clase [viola] las normas de la escuela.",
+   "alternativas": [
+    "va contra"
+   ]
+  },
+  {
+   "id": "fr5_136",
+   "palabra": "围绕",
+   "zh": "今天的讨论[围绕]着教育问题。",
+   "es": "La discusión de hoy [gira en torno a] temas de educación.",
+   "alternativas": [
+    "trata sobre"
+   ]
+  },
+  {
+   "id": "fr5_137",
+   "palabra": "唯一",
+   "zh": "这是我[唯一]的机会。",
+   "es": "Es mi [única] oportunidad.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_138",
+   "palabra": "温和",
+   "zh": "她说话很[温和]，学生都很喜欢她。",
+   "es": "Habla con mucha [suavidad] y los alumnos la quieren mucho.",
+   "alternativas": [
+    "calma"
+   ]
+  },
+  {
+   "id": "fr5_139",
+   "palabra": "污染",
+   "zh": "保护环境，减少[污染]。",
+   "es": "Proteger el medio ambiente y reducir la [contaminación].",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_140",
+   "palabra": "文艺",
+   "zh": "学校每年都有一场[文艺]演出。",
+   "es": "Todos los años la escuela hace una función [artística].",
+   "alternativas": [
+    "cultural"
+   ]
+  },
+  {
+   "id": "fr5_141",
+   "palabra": "宿舍",
+   "zh": "我们[宿舍]住了四个人。",
+   "es": "En nuestro [dormitorio] viven cuatro personas.",
+   "alternativas": [
+    "cuarto"
+   ]
+  },
+  {
+   "id": "fr5_142",
+   "palabra": "硕士",
+   "zh": "她正在读教育学[硕士]。",
+   "es": "Está haciendo una [maestría] en Educación.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_143",
+   "palabra": "书法",
+   "zh": "他从小就开始学[书法]。",
+   "es": "Empezó a aprender [caligrafía] de chico.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_144",
+   "palabra": "偷偷",
+   "zh": "上课的时候，他[偷偷]看了一下手机。",
+   "es": "En clase miró el celular [a escondidas].",
+   "alternativas": [
+    "disimuladamente"
+   ]
+  },
+  {
+   "id": "fr5_145",
+   "palabra": "停留",
+   "zh": "我们在上海[停留]了两天。",
+   "es": "En Shanghái nos [quedamos] dos días.",
+   "alternativas": [
+    "estuvimos"
+   ]
+  },
+  {
+   "id": "fr5_146",
+   "palabra": "提起",
+   "zh": "一[提起]小时候的老师，她就很高兴。",
+   "es": "Cada vez que [menciona] a su maestra de la infancia, se pone muy contenta.",
+   "alternativas": [
+    "habla de"
+   ]
+  },
+  {
+   "id": "fr5_147",
+   "palabra": "为止",
+   "zh": "到现在[为止]，我已经学了两千个汉字。",
+   "es": "[Hasta] ahora ya aprendí dos mil caracteres.",
+   "alternativas": []
+  },
+  {
+   "id": "fr5_148",
+   "palabra": "失误",
+   "zh": "这次比赛，他有一个小[失误]。",
+   "es": "En este concurso tuvo un pequeño [error].",
+   "alternativas": [
+    "desliz"
+   ]
+  },
+  {
+   "id": "fr5_149",
+   "palabra": "时光",
+   "zh": "大学的[时光]过得特别快。",
+   "es": "El [tiempo] en la universidad pasa rapidísimo.",
+   "alternativas": [
+    "los años"
+   ]
+  },
+  {
+   "id": "fr5_150",
+   "palabra": "诗歌",
+   "zh": "她很喜欢读中国古代的[诗歌]。",
+   "es": "Le encanta leer [poesía] china antigua.",
+   "alternativas": [
+    "poemas"
+   ]
+  }
+ ]
+}

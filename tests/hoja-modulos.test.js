@@ -41,11 +41,12 @@ for(const w of [320,360]) for(const th of ['light','dark','paper']){
    groups:[...document.querySelectorAll('.ms-sec[data-sec="tocfl"] .ms-group')].map(e=>e.textContent),
    hsk:[...document.querySelectorAll('.ms-sec[data-sec="hsk"] .ms-item')].map(e=>[...e.children].map(c=>c.textContent).join(' ')),
    note:(document.querySelector('.ms-sec[data-sec="hsk"] .ms-note')||{}).textContent,
-   daily:document.querySelectorAll('.ms-sec[data-sec="daily"] .ms-item').length,cls:document.querySelectorAll('.ms-sec[data-sec="classics"] .ms-item').length,refr:[...document.querySelectorAll('.ms-sec[data-sec="refranes"] .ms-item')].map(e=>e.dataset.module),
+   daily:document.querySelectorAll('.ms-sec[data-sec="daily"] .ms-item').length,cls:document.querySelectorAll('.ms-sec[data-sec="classics"] .ms-item').length,refr:[...document.querySelectorAll('.ms-sec[data-sec="refranes"] .ms-item')].map(e=>e.dataset.module),fr:[...document.querySelectorAll('.ms-sec[data-sec="frases"] .ms-item')].map(e=>e.dataset.module+' '+[...e.children].map(c=>c.textContent).join(' ')),
    focus:document.activeElement&&document.activeElement.classList.contains('on'),bodyLock:document.body.style.overflow,
    cutItems:[...document.querySelectorAll('.ms-sec[open] .ms-item')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)}));
  ok(sh.title==='¿Qué practicás?',tag+' título '+sh.title);
- ok(sh.secs.join(',')==='hsk,tocfl*,daily,classics,refranes',tag+' secciones es '+sh.secs);
+ ok(sh.secs.join(',')==='hsk,tocfl*,frases,daily,classics,refranes',tag+' secciones es (v285: + ✍️ Frases de ejemplo) '+sh.secs);
+ ok(sh.fr.join('|')==='Frases-HSK4 HSK 4 Intermedio 150 frases|Frases-HSK5 HSK 5 Intermedio 150 frases',tag+' Frases de ejemplo: HSK 4 y HSK 5 con 150 frases cada uno '+sh.fr.join('|'));
  ok(sh.on.length===1&&/B2 高階 2\.194 palabras/.test(sh.on[0])&&sh.cur==='B2',tag+' activo marcado '+sh.on+' / '+sh.cur);
  ok(sh.tocfl.join('|')==='Prep 準備 392 palabras|A1 入門 344 palabras|A2 基礎 483 palabras|B1 進階 1.091 palabras|B2 高階 2.194 palabras|C 流利精通 2.776 palabras|Frases útiles 常用語 20 frases',tag+' TOCFL R1 '+sh.tocfl.join('|'));
  ok(sh.groups.length===4&&/Fuera de los niveles/.test(sh.groups[3]),tag+' grupos TOCFL');
