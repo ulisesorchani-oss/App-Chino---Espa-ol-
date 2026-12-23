@@ -1,5 +1,5 @@
 // Podcast con la voz del sistema: el DIVISOR EN FRASES (podcastFrases, podcast.js). La lección se lee por frases de <= 150 caracteres (como el Lector) para poder avanzar/pausar por frase y
-// no depender de un solo enunciado enorme. Se prueba con las 41 lecciones de GRADED_LESSONS (en simplificado y, donde existe, en tradicional) y con casos límite:
+// no depender de un solo enunciado enorme. Se prueba con las 46 lecciones de GRADED_LESSONS (en simplificado y, donde existe, en tradicional) y con casos límite:
 //   · TODA frase tiene entre 1 y 150 caracteres (se cuentan puntos de código, no unidades UTF-16)
 //   · no se pierde ni se inventa texto (sin contar espacios ni saltos de línea) y el orden se conserva
 //   · casos límite: oración larga sin puntuación, solo comas, solo signos, vacío/undefined, caracteres fuera del plano básico, una línea de 5000 caracteres
@@ -42,7 +42,7 @@ const ok = (c, m) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fa
         return { lecciones: L.length, casos, frases, masLarga, malas, perdidas, vacias, lim };
     });
 
-    ok(r.lecciones === 41, 'hay 41 lecciones en GRADED_LESSONS (' + r.lecciones + ')');
+    ok(r.lecciones === 46, 'hay 46 lecciones en GRADED_LESSONS (' + r.lecciones + ')');
     ok(r.malas.length === 0, 'TODA frase tiene <= 150 caracteres (' + r.casos + ' textos, ' + r.frases + ' frases, la más larga de ' + r.masLarga + ')' + (r.malas.length ? ' → ' + r.malas.slice(0, 5).join(', ') : ''));
     ok(r.vacias.length === 0, 'ninguna frase queda vacía' + (r.vacias.length ? ' → ' + r.vacias.slice(0, 5).join(', ') : ''));
     ok(r.perdidas.length === 0, 'no se pierde ni se inventa texto (sin contar espacios) en ningún texto' + (r.perdidas.length ? ' → ' + r.perdidas.slice(0, 5).join(', ') : ''));
