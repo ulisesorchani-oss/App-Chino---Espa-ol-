@@ -137,7 +137,8 @@ const V1 = ['rd-h5-celular', 'rd-h5-carta', 'rd-h5-sueno', 'rd-h5-libros'];
   // ---------- b. Entrenar con el texto sintético ----------
   for (const sc of ['simp', 'trad']) {
     const { ctx, p, errs } = await page(360, { ac_script_hsk: sc }, true);
-    await p.evaluate(() => { LECTURAS.splice(LECTURAS.findIndex(r => r.id === 'syn-sin'), 1); }); // solo el que trae preguntas en chino (si no, Entrenar elige al azar entre los dos)
+    await p.evaluate(() => { LECTURAS.splice(LECTURAS.findIndex(r => r.id === 'syn-sin'), 1); // solo el que trae preguntas en chino (si no, Entrenar elige al azar entre los dos)
+      for (let i = LECTURAS.length - 1; i >= 0; i--) { const r = LECTURAS[i]; if (r.origen === 'v2' && r.nivelKey === 'HSK5' && !/^syn-/.test(r.id)) LECTURAS.splice(i, 1); } }); // y sin los v2 reales de HSK 5: Entrenar sale con el sintético
     const g = await p.evaluate(() => { const keep = window.READINGS; window.READINGS = []; const S = ExamDebug.build('HSK5'); window.READINGS = keep;
       return { id: S.rd.id, rt: S.items.filter(i => i.type === 'rtext').map(i => ({ qzh: i.qzh, zh: i.opts.map(o => o.zh).sort(), ok: i.opts.filter(o => o.ok).length, nota: i.rd.nota })) }; });
     ok(g.rt.length >= 2 && g.rt.slice(0, 2).every(x => x.qzh && x.zh.every(Boolean) && x.ok === 1), 'b. Entrenar/' + sc + ' el texto v2 trae pregunta y opciones en chino ' + JSON.stringify(g));
