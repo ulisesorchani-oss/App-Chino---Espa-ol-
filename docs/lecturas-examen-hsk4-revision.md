@@ -22,10 +22,10 @@ GENERADA por `tools/build-readings-examen.js` (no editar a mano). Nivel aproxima
 | 春聯 | 春联 | **no está** | — | **no** * |
 | 毛筆 | 毛笔 | HSK 5 | Pincel chino | **no** * |
 | 氣氛 | 气氛 | HSK 6 | Ambiente | **no** * |
-| 現成 | 现成 | HSK 9 | Hecho | **no** * |
+| 現成 | 现成 | HSK 9 | Ya hecho; listo para usar | **no** * |
 | 橫批 | 横批 | **no está** | — | **no** * |
 | 婚禮 | 婚礼 | HSK 4 | Boda | sí |
-| 晚點 | 晚点 | HSK 4 | Tarde | sí |
+| 晚點 | 晚点 | HSK 4 | Retrasado (transporte) | sí |
 | 堵車 | 堵车 | HSK 4 | Tráfico | sí |
 | 座位 | 座位 | HSK 2 | Asiento | sí |
 | 省 | 省 | HSK 2 | Provincia | sí |
@@ -472,5 +472,350 @@ Palabras del banco: 节日 · 包 · 准备 · 负责 · 开心 · 热闹 · 节
 - Nota: **谁吃到了，新的一年就会很顺利。** — 谁…就…: acá 谁 no pregunta «¿quién?»; significa «el que…, ese…».
 - Colocación: **包饺子** (包餃子) — armar dumplings (envolverlos)
 - Colocación: **放鞭炮** (放鞭炮) — tirar petardos
+
+---
+
+## 6. 🎓 申请奖学金 / 申請獎學金 — La beca
+
+`rx-h4-beca` · narración · HSK 4 · tipo: `examen` · revision: pendiente
+
+### Tabla de control
+
+| Control | Resultado |
+|---|---|
+| Largo | 173 hanzi (rango HSK 4: 120–200) |
+| Nivel por palabras (HSK 3.0 (GF0025-2021), HSK 1–4) | 100.0 % (mínimo 90 %) · 112 palabras |
+| Palabras fuera de nivel en el texto | ninguna — 0 de 5 permitidas |
+| Chino | pendiente de revisión |
+| Nombres propios (no cuentan) | 小王 |
+| Coincidencias con palabra de nivel más alto, revisadas (cuentan como dentro) | — |
+| Declaradas fuera de nivel a mano (el cálculo las da como dentro; cuentan como fuera) | — |
+| Glosario | 12 palabras, 0 con * |
+
+### Texto
+
+| 简体 | 繁體 (s2tw) | Español |
+|---|---|---|
+| 小王是大学二年级的学生。上个月，学校发了通知，说成绩优秀的学生可以申请奖学金。他的成绩不错，可是他觉得自己不一定能拿到，所以一直没有报名。 | 小王是大學二年級的學生。上個月，學校發了通知，說成績優秀的學生可以申請獎學金。他的成績不錯，可是他覺得自己不一定能拿到，所以一直沒有報名。 | Xiao Wang está en segundo año de la universidad. El mes pasado, la universidad publicó un aviso: los alumnos con notas sobresalientes podían postularse para una beca. Sus notas eran buenas, pero pensaba que no necesariamente la iba a conseguir, así que no se anotaba. |
+| 他的老师知道以后，对他说：“机会不是等来的。你平时那么努力，为什么不试一试呢？”小王听了老师的话，第二天就交了申请表。 | 他的老師知道以後，對他說：“機會不是等來的。你平時那麼努力，為什麼不試一試呢？”小王聽了老師的話，第二天就交了申請表。 | Cuando su profesor se enteró, le dijo: «Las oportunidades no llegan solas esperando. Vos siempre te esforzás tanto, ¿por qué no probás?». Xiao Wang le hizo caso y al día siguiente entregó el formulario. |
+| 两个星期以后，他收到了学校的通知书。打开一看，他激动得说不出话来：他真的拿到了奖学金！他马上给妈妈打电话，妈妈笑着说：“你看，不试怎么知道呢？” | 兩個星期以後，他收到了學校的通知書。打開一看，他激動得說不出話來：他真的拿到了獎學金！他馬上給媽媽打電話，媽媽笑著說：“你看，不試怎麼知道呢？” | Dos semanas después, recibió una carta de la universidad. La abrió y, de la emoción, no le salían las palabras: ¡de verdad había conseguido la beca! Enseguida llamó a su mamá, que le dijo riendo: «¿Viste? Si no probás, ¿cómo vas a saber?». |
+
+### Comprensión (✅ = correcta)
+
+1. **¿Por qué Xiao Wang no se anotaba al principio?** _(detalle)_
+   - A) ✅ Creía que no iba a conseguir la beca. — El texto dice: «他觉得自己不一定能拿到，所以一直没有报名» (pensaba que no necesariamente la iba a conseguir, así que no se anotaba).
+   - B) Sus notas no alcanzaban para postularse. — El texto dice lo contrario: «他的成绩不错» (sus notas eran buenas).
+   - C) No sabía que la universidad daba becas. — Sí lo sabía: la universidad había publicado un aviso.
+   - D) Su mamá no quería que se postulara. — La mamá aparece recién al final y se alegra por él; no se opone.
+
+2. **¿Qué idea transmite la historia?** _(idea)_
+   - A) ✅ Hay que intentarlo aunque uno no esté seguro. — El profesor dice «机会不是等来的» y la mamá, al final, «不试怎么知道呢».
+   - B) Las becas son solo para los mejores de la clase. — El texto no compara a Xiao Wang con los demás: dice que podían postularse los alumnos con buenas notas.
+   - C) Conviene esperar a que el profesor lo anote a uno. — Es lo contrario: el profesor le dice que las oportunidades no llegan esperando.
+   - D) Es mejor no contarle a la familia hasta tener el resultado. — Llama a su mamá enseguida, y ella ya sabía que se había postulado.
+
+_(En pantalla el orden de las opciones se baraja; acá la correcta va primera.)_
+
+### Banco de palabras
+
+| # | Frase con hueco | Respuesta |
+|---|---|---|
+| 1 | 说成绩＿＿的学生可以申请奖学金 | **优秀** |
+| 2 | 所以一直没有＿＿ | **报名** |
+| 3 | 你平时那么＿＿ | **努力** |
+| 4 | 第二天就交了＿＿ | **申请表** |
+| 5 | 他收到了学校的＿＿ | **通知书** |
+| 6 | 他＿＿得说不出话来 | **激动** |
+
+Palabras del banco: 优秀 · 报名 · 努力 · 申请表 · 通知书 · 激动 · 失望 · 毕业 (sobrantes: 失望 · 毕业)
+
+### Palabras parecidas
+
+1. 成绩＿＿的学生可以申请奖学金。  →  ✅ 优秀 · ❌ 优点 · ❌ 优美
+   - 优秀 es un adjetivo para personas y resultados («sobresaliente»); 优点 es un sustantivo («una virtud, un punto fuerte») y 优美 se usa para la belleza (un paisaje, una música). Solo 优秀 califica las notas.
+2. 两个星期以后，他＿＿了学校的通知书。  →  ✅ 收到 · ❌ 受到 · ❌ 接受
+   - 收到 es «recibir» algo que llega (una carta, un mensaje); 受到 va con cosas abstractas (受到欢迎, 受到影响) y 接受 es «aceptar» algo que se ofrece. Una carta se 收到.
+
+### Glosario (* = fuera de nivel)
+
+| 简体 | 繁體 | Categoría | Español | Nivel en la lista |
+|---|---|---|---|---|
+| 通知 | 通知 | sustantivo | el aviso | HSK 2 |
+| 优秀 | 優秀 | adjetivo | sobresaliente, excelente | HSK 4 |
+| 申请 | 申請 | verbo | postularse, solicitar | HSK 4 |
+| 奖学金 | 獎學金 | sustantivo | la beca | HSK 4 |
+| 不一定 | 不一定 | expresión | no necesariamente | HSK 2 |
+| 报名 | 報名 | verbo | anotarse, inscribirse | HSK 2 |
+| 机会 | 機會 | sustantivo | la oportunidad | HSK 2 |
+| 平时 | 平時 | sustantivo | normalmente, en general | HSK 2 |
+| 申请表 | 申請表 | sustantivo | el formulario de solicitud | no está (se arma con palabras del nivel) |
+| 通知书 | 通知書 | sustantivo | la carta de notificación | HSK 4 |
+| 激动 | 激動 | adjetivo | emocionado | HSK 4 |
+| 说不出话来 | 說不出話來 | expresión | no poder hablar (de la emoción) | no está (se arma con palabras del nivel) |
+
+### Capa 2 (opcional)
+
+- Nota: **他激动得说不出话来。** — Adjetivo + 得 + resultado: el 得 dice hasta qué punto: «estaba tan emocionado que no le salían las palabras».
+- Colocación: **申请奖学金** (申請獎學金) — postularse para una beca
+- Colocación: **交申请表** (交申請表) — entregar el formulario
+
+---
+
+## 7. 📝 错题本 / 錯題本 — El cuaderno de errores
+
+`rx-h4-errores` · cotidiano · HSK 4 · tipo: `examen` · revision: pendiente
+
+### Tabla de control
+
+| Control | Resultado |
+|---|---|
+| Largo | 153 hanzi (rango HSK 4: 120–200) |
+| Nivel por palabras (HSK 3.0 (GF0025-2021), HSK 1–4) | 98.1 % (mínimo 90 %) · 104 palabras |
+| Palabras fuera de nivel en el texto | 聪明* (HSK 5) · 明明* (HSK 5) — 2 de 5 permitidas |
+| Chino | pendiente de revisión |
+| Nombres propios (no cuentan) | 小明 · 张老师 |
+| Coincidencias con palabra de nivel más alto, revisadas (cuentan como dentro) | — |
+| Declaradas fuera de nivel a mano (el cálculo las da como dentro; cuentan como fuera) | — |
+| Glosario | 12 palabras, 2 con * |
+
+### Texto
+
+| 简体 | 繁體 (s2tw) | Español |
+|---|---|---|
+| 小明很聪明，可是做题的时候常常很粗心。上次数学考试，他明明会做，却把好几个答案写错了，只考了七十分。 | 小明很聰明，可是做題的時候常常很粗心。上次數學考試，他明明會做，卻把好幾個答案寫錯了，只考了七十分。 | Xiao Ming es muy inteligente, pero cuando resuelve ejercicios suele ser descuidado. En el último examen de matemática, aunque sabía resolverlo, escribió mal varias respuestas y solo sacó setenta puntos. |
+| 张老师没有批评他，而是给了他一个小本子，让他把每次写错的题抄在本子上，再写清楚错在哪里，怎么改正。 | 張老師沒有批評他，而是給了他一個小本子，讓他把每次寫錯的題抄在本子上，再寫清楚錯在哪裡，怎麼改正。 | El maestro Zhang no lo retó, sino que le dio un cuadernito y le pidió que copiara en él cada ejercicio que hacía mal, y que escribiera con claridad dónde estaba el error y cómo corregirlo. |
+| 一开始，小明觉得这样太麻烦了。可是一个学期下来，本子上的错题越来越少。期末考试的时候，他考了九十五分。张老师在全班同学面前表扬了他，小明高兴极了。 | 一開始，小明覺得這樣太麻煩了。可是一個學期下來，本子上的錯題越來越少。期末考試的時候，他考了九十五分。張老師在全班同學面前表揚了他，小明高興極了。 | Al principio, a Xiao Ming le pareció demasiado engorroso. Pero, a lo largo del cuatrimestre, cada vez había menos errores en el cuaderno. En el examen final sacó noventa y cinco. El maestro Zhang lo felicitó delante de todo el grado y Xiao Ming se puso contentísimo. |
+
+### Comprensión (✅ = correcta)
+
+1. **¿Qué hizo el maestro Zhang después del examen de matemática?** _(detalle)_
+   - A) ✅ Le dio un cuaderno para anotar sus errores. — El texto dice: «张老师没有批评他，而是给了他一个小本子».
+   - B) Lo retó delante de todos sus compañeros. — Es lo contrario: «没有批评他» (no lo retó). Delante de todos lo felicita al final.
+   - C) Le pidió que repitiera el examen de matemática. — El texto no habla de repetir el examen: le pide copiar los ejercicios que hizo mal.
+   - D) Llamó a sus padres para contarles la nota. — Los padres no aparecen en el texto.
+
+2. **¿Por qué mejoró la nota de Xiao Ming?** _(inferencia)_
+   - A) ✅ Porque anotaba y corregía sus errores. — Copiaba cada error y escribía «错在哪里，怎么改正»; por eso «本子上的错题越来越少».
+   - B) Porque el maestro le tomó exámenes más fáciles. — El texto no dice que los exámenes cambiaran.
+   - C) Porque estudió más horas que sus compañeros. — El texto no habla de cuántas horas estudiaba.
+   - D) Porque copiaba las respuestas de otro alumno. — Copiaba sus propios ejercicios en el cuaderno, no respuestas de otros.
+
+_(En pantalla el orden de las opciones se baraja; acá la correcta va primera.)_
+
+### Banco de palabras
+
+| # | Frase con hueco | Respuesta |
+|---|---|---|
+| 1 | 做题的时候常常很＿＿ | **粗心** |
+| 2 | 却把好几个＿＿写错了 | **答案** |
+| 3 | 张老师没有＿＿他 | **批评** |
+| 4 | 让他把每次写错的题＿＿在本子上 | **抄** |
+| 5 | 怎么＿＿ | **改正** |
+| 6 | 张老师在全班同学面前＿＿了他 | **表扬** |
+
+Palabras del banco: 粗心 · 答案 · 批评 · 抄 · 改正 · 表扬 · 认真 · 帮助 (sobrantes: 认真 · 帮助)
+
+### Palabras parecidas
+
+1. 张老师没有批评他，＿＿给了他一个小本子。  →  ✅ 而是 · ❌ 或者 · ❌ 还是
+   - 没有…而是… es «no…, sino…»: niega una cosa y dice la que sí pasó. 或者 es «o» en afirmaciones y 还是 es «o» en preguntas; ninguna de las dos corrige lo anterior.
+2. 他明明会做，＿＿把好几个答案写错了。  →  ✅ 却 · ❌ 就 · ❌ 才
+   - 明明…却… marca algo que va contra lo esperado: «sabía hacerlo y, sin embargo, se equivocó». 就 y 才 hablan de tiempo o de condición, no de contraste.
+
+### Glosario (* = fuera de nivel)
+
+| 简体 | 繁體 | Categoría | Español | Nivel en la lista |
+|---|---|---|---|---|
+| 聪明* | 聰明* | adjetivo | inteligente | HSK 5 |
+| 粗心 | 粗心 | adjetivo | descuidado, distraído | HSK 4 |
+| 明明* | 明明* | adverbio | a todas luces, aunque claramente | HSK 5 |
+| 却 | 卻 | adverbio | sin embargo | HSK 4 |
+| 答案 | 答案 | sustantivo | la respuesta | HSK 4 |
+| 批评 | 批評 | verbo | criticar, retar | HSK 3 |
+| 没有…而是… | 沒有…而是… | estructura | no…, sino… | no está (se arma con palabras del nivel) |
+| 本子 | 本子 | sustantivo | el cuaderno | HSK 1 |
+| 抄 | 抄 | verbo | copiar (a mano) | HSK 4 |
+| 改正 | 改正 | verbo | corregir | HSK 4 |
+| 期末考试 | 期末考試 | sustantivo | el examen final | no está (se arma con palabras del nivel) |
+| 表扬 | 表揚 | verbo | elogiar, felicitar en público | HSK 4 |
+
+### Capa 2 (opcional)
+
+- Nota: **他明明会做，却把好几个答案写错了。** — 明明…却…: «aunque claramente…, igual…». Sirve para mostrar una contradicción.
+- Colocación: **写错答案** (寫錯答案) — escribir mal una respuesta
+- Colocación: **改正错误** (改正錯誤) — corregir un error
+
+---
+
+## 8. 🎤 第一次演讲 / 第一次演講 — El primer discurso
+
+`rx-h4-discurso` · narración · HSK 4 · tipo: `examen` · revision: pendiente
+
+### Tabla de control
+
+| Control | Resultado |
+|---|---|
+| Largo | 175 hanzi (rango HSK 4: 120–200) |
+| Nivel por palabras (HSK 3.0 (GF0025-2021), HSK 1–4) | 98.3 % (mínimo 90 %) · 115 palabras |
+| Palabras fuera de nivel en el texto | 上台* (HSK 6) · 抖* (HSK 7) — 2 de 5 permitidas |
+| Chino | pendiente de revisión |
+| Nombres propios (no cuentan) | 李老师 · 安娜 |
+| Coincidencias con palabra de nivel más alto, revisadas (cuentan como dentro) | 都会 |
+| Declaradas fuera de nivel a mano (el cálculo las da como dentro; cuentan como fuera) | — |
+| Glosario | 12 palabras, 2 con * |
+
+### Texto
+
+| 简体 | 繁體 (s2tw) | Español |
+|---|---|---|
+| 学校要举行汉语演讲比赛，李老师希望安娜参加。安娜的汉语说得很好，可是她一站在大家面前就紧张，所以开始的时候不想报名。 | 學校要舉行漢語演講比賽，李老師希望安娜參加。安娜的漢語說得很好，可是她一站在大家面前就緊張，所以開始的時候不想報名。 | La escuela iba a organizar un concurso de oratoria en chino y la maestra Li quería que Ana participara. Ana hablaba muy bien chino, pero en cuanto se paraba frente a todos se ponía nerviosa, así que al principio no quería anotarse. |
+| 李老师对她说：“紧张是很正常的，每个人都会紧张。你多练习几次，就会有自信了。”于是，安娜每天晚上都对着镜子练习，还请朋友听她讲，给她提意见。 | 李老師對她說：“緊張是很正常的，每個人都會緊張。你多練習幾次，就會有自信了。”於是，安娜每天晚上都對著鏡子練習，還請朋友聽她講，給她提意見。 | La maestra Li le dijo: «Ponerse nerviosa es muy normal; a todo el mundo le pasa. Si practicás varias veces, vas a tener confianza». Entonces Ana practicaba todas las noches frente al espejo y además les pedía a sus amigos que la escucharan y le dieran sugerencias. |
+| 比赛那天，安娜上台的时候，手还是有点儿抖。可是她看到李老师在下面对她笑，就慢慢地放松了。最后，她获得了第二名。她说，这次比赛让她有了很大的勇气。 | 比賽那天，安娜上臺的時候，手還是有點兒抖。可是她看到李老師在下面對她笑，就慢慢地放鬆了。最後，她獲得了第二名。她說，這次比賽讓她有了很大的勇氣。 | El día del concurso, cuando Ana subió al escenario, igual le temblaban un poco las manos. Pero vio que la maestra Li le sonreía desde abajo y se fue relajando. Al final, salió segunda. Dice que el concurso le dio mucho coraje. |
+
+### Comprensión (✅ = correcta)
+
+1. **¿Por qué Ana al principio no quería anotarse?** _(detalle)_
+   - A) ✅ Se ponía nerviosa delante de la gente. — El texto dice: «她一站在大家面前就紧张，所以开始的时候不想报名».
+   - B) Su chino todavía no era bastante bueno. — El texto dice que «安娜的汉语说得很好».
+   - C) No tenía tiempo para practicar. — Practicaba todas las noches: tiempo tenía.
+   - D) La maestra Li no quería que participara. — Es al revés: «李老师希望安娜参加».
+
+2. **¿Qué la ayudó a relajarse el día del concurso?** _(detalle)_
+   - A) ✅ Ver que la maestra Li le sonreía. — El texto dice: «她看到李老师在下面对她笑，就慢慢地放松了».
+   - B) Saber que iba a ganar un premio. — No sabía el resultado: el premio llega al final.
+   - C) Leer el discurso en un papel. — El texto no dice que leyera de un papel.
+   - D) Que una amiga subiera con ella al escenario. — Las amigas la escuchaban cuando practicaba, no en el concurso.
+
+_(En pantalla el orden de las opciones se baraja; acá la correcta va primera.)_
+
+### Banco de palabras
+
+| # | Frase con hueco | Respuesta |
+|---|---|---|
+| 1 | 学校要＿＿汉语演讲比赛 | **举行** |
+| 2 | 紧张是很＿＿的 | **正常** |
+| 3 | 就会有＿＿了 | **自信** |
+| 4 | 安娜每天晚上都对着＿＿练习 | **镜子** |
+| 5 | 就慢慢地＿＿了 | **放松** |
+| 6 | 这次比赛让她有了很大的＿＿ | **勇气** |
+
+Palabras del banco: 举行 · 正常 · 自信 · 镜子 · 放松 · 勇气 · 奇怪 · 照片 (sobrantes: 奇怪 · 照片)
+
+### Palabras parecidas
+
+1. 你多练习几次，就会有＿＿了。  →  ✅ 自信 · ❌ 相信 · ✅ 信心
+   - 自信 y 信心 son sustantivos («confianza», «seguridad en uno mismo») y van bien después de 有. 相信 es un verbo («creer») y no puede ser el objeto de 有.
+2. 安娜上台的时候，手＿＿有点儿抖。  →  ✅ 还是 · ❌ 或者 · ❌ 还有
+   - 还是 acá es «igual, todavía (a pesar de todo lo que practicó)». 或者 es «o» y 还有 es «además, también hay»: ninguno tiene ese sentido.
+
+### Glosario (* = fuera de nivel)
+
+| 简体 | 繁體 | Categoría | Español | Nivel en la lista |
+|---|---|---|---|---|
+| 举行 | 舉行 | verbo | organizar, realizar (un acto) | HSK 2 |
+| 演讲 | 演講 | sustantivo | el discurso, la oratoria | HSK 4 |
+| 一…就… | 一…就… | estructura | en cuanto…, enseguida… | no está (se arma con palabras del nivel) |
+| 紧张 | 緊張 | adjetivo | nervioso | HSK 3 |
+| 自信 | 自信 | sustantivo | la confianza en uno mismo | HSK 4 |
+| 于是 | 於是 | conector | entonces, así que | HSK 4 |
+| 镜子 | 鏡子 | sustantivo | el espejo | HSK 4 |
+| 提意见 | 提意見 | expresión | dar sugerencias, opinar | no está (se arma con palabras del nivel) |
+| 上台* | 上臺* | verbo | subir al escenario | HSK 6 |
+| 抖* | 抖* | verbo | temblar | HSK 7 |
+| 放松 | 放鬆 | verbo | relajarse | HSK 4 |
+| 勇气 | 勇氣 | sustantivo | el coraje, el valor | HSK 4 |
+
+### Capa 2 (opcional)
+
+- Nota: **她一站在大家面前就紧张。** — 一…就…: «en cuanto pasa una cosa, pasa la otra». Acá: apenas se para frente a todos, se pone nerviosa.
+- Colocación: **举行比赛** (舉行比賽) — organizar un concurso
+- Colocación: **提意见** (提意見) — dar sugerencias
+
+---
+
+## 9. 📢 暑假汉语培训班通知 / 暑假漢語培訓班通知 — Aviso: curso de chino en las vacaciones de verano
+
+`rx-h4-curso` · aviso · HSK 4 · tipo: `examen` · revision: pendiente
+
+### Tabla de control
+
+| Control | Resultado |
+|---|---|
+| Largo | 183 hanzi (rango HSK 4: 120–200) |
+| Nivel por palabras (HSK 3.0 (GF0025-2021), HSK 1–4) | 99.2 % (mínimo 90 %) · 124 palabras |
+| Palabras fuera de nivel en el texto | 将* (HSK 5) — 1 de 5 permitidas |
+| Chino | pendiente de revisión |
+| Nombres propios (no cuentan) | 王老师 |
+| Coincidencias con palabra de nivel más alto, revisadas (cuentan como dentro) | — |
+| Declaradas fuera de nivel a mano (el cálculo las da como dentro; cuentan como fuera) | — |
+| Glosario | 11 palabras, 1 con * |
+
+### Texto
+
+| 简体 | 繁體 (s2tw) | Español |
+|---|---|---|
+| 各位同学：为了帮助大家提高汉语水平，学校今年暑假将开一个汉语培训班。 | 各位同學：為了幫助大家提高漢語水平，學校今年暑假將開一個漢語培訓班。 | Estimados alumnos: para ayudarlos a mejorar su nivel de chino, este verano la escuela va a abrir un curso de chino. |
+| 培训班从七月十日开始，到八月五日结束，一共四个星期。每周一到周五上午上课，每天三个学时。上课地点在教学楼三层。 | 培訓班從七月十日開始，到八月五日結束，一共四個星期。每週一到週五上午上課，每天三個學時。上課地點在教學樓三層。 | El curso empieza el 10 de julio y termina el 5 de agosto: son cuatro semanas en total. Hay clases de lunes a viernes por la mañana, tres horas de clase por día. Las clases son en el tercer piso del edificio de aulas. |
+| 培训班分为初级和中级两个班。报名前，请先参加一个简单的测试，老师会根据测试的结果安排班级。 | 培訓班分為初級和中級兩個班。報名前，請先參加一個簡單的測試，老師會根據測試的結果安排班級。 | El curso se divide en dos grupos: nivel inicial y nivel intermedio. Antes de anotarse, hagan primero una prueba sencilla; los profesores van a asignar el grupo según el resultado. |
+| 想参加的同学，请在六月二十日以前到学院报名。每个班最多二十人，人满了就不能再报名了。如果有问题，可以给王老师打电话。 | 想參加的同學，請在六月二十日以前到學院報名。每個班最多二十人，人滿了就不能再報名了。如果有問題，可以給王老師打電話。 | Quienes quieran participar, anótense en la facultad antes del 20 de junio. Cada grupo tiene como máximo veinte personas; cuando un grupo se llena, ya no se puede anotar nadie más. Si tienen preguntas, pueden llamar al profesor Wang. |
+| 国际教育学院　六月一日 | 國際教育學院　六月一日 | Facultad de Educación Internacional, 1 de junio |
+
+### Comprensión (✅ = correcta)
+
+1. **¿Qué tienen que hacer los alumnos antes de anotarse?** _(detalle)_
+   - A) ✅ Hacer una prueba sencilla. — El aviso dice: «报名前，请先参加一个简单的测试».
+   - B) Llamar por teléfono al profesor Wang. — Llamar al profesor Wang es solo para quien tenga preguntas.
+   - C) Elegir entre el nivel inicial y el intermedio. — No eligen ellos: «老师会根据测试的结果安排班级».
+   - D) Ir a la oficina antes del 1 de junio. — El 1 de junio es la fecha del aviso; la inscripción es hasta el 20 de junio.
+
+2. **Un alumno quiere anotarse el 25 de junio. ¿Qué pasa?** _(inferencia)_
+   - A) ✅ Ya pasó la fecha para anotarse. — El aviso dice: «请在六月二十日以前到学院报名»; el 25 de junio ya es tarde.
+   - B) Puede anotarse si todavía hay lugar en el grupo. — El cupo importa antes del 20 de junio; después ya no se puede anotar.
+   - C) Tiene que anotarse por teléfono con el profesor. — La inscripción es en la facultad; el teléfono es para preguntas.
+   - D) Puede anotarse directamente el primer día de clase. — El aviso no ofrece anotarse el día de clase.
+
+_(En pantalla el orden de las opciones se baraja; acá la correcta va primera.)_
+
+### Banco de palabras
+
+| # | Frase con hueco | Respuesta |
+|---|---|---|
+| 1 | 为了帮助大家＿＿汉语水平 | **提高** |
+| 2 | 到八月五日＿＿ | **结束** |
+| 3 | 每天三个＿＿ | **学时** |
+| 4 | 培训班＿＿初级和中级两个班 | **分为** |
+| 5 | 老师会根据测试的结果＿＿班级 | **安排** |
+| 6 | 请在六月二十日以前到＿＿报名 | **学院** |
+
+Palabras del banco: 提高 · 结束 · 学时 · 分为 · 安排 · 学院 · 降低 · 教室 (sobrantes: 降低 · 教室)
+
+### Palabras parecidas
+
+1. 老师会＿＿测试的结果安排班级。  →  ✅ 根据 · ✅ 按照 · ❌ 依靠
+   - 根据 y 按照 significan «según, de acuerdo con» y los dos van bien con 结果. 依靠 es «depender de, apoyarse en» (una persona, una ayuda) y no sirve para decir con qué criterio se decide.
+2. 学校今年暑假＿＿开一个汉语培训班。  →  ✅ 将 · ❌ 刚 · ❌ 曾经
+   - 将 anuncia algo futuro, en estilo formal, como en un aviso. 刚 es «recién» y 曾经 es «alguna vez (en el pasado)»: los dos hablan del pasado.
+
+### Glosario (* = fuera de nivel)
+
+| 简体 | 繁體 | Categoría | Español | Nivel en la lista |
+|---|---|---|---|---|
+| 各位 | 各位 | expresión | estimados, todos ustedes (en avisos) | HSK 3 |
+| 暑假 | 暑假 | sustantivo | las vacaciones de verano | HSK 4 |
+| 将* | 將* | adverbio | (formal) va a | HSK 5 |
+| 培训班 | 培訓班 | sustantivo | el curso (de capacitación) | HSK 4 |
+| 学时 | 學時 | sustantivo | la hora de clase | HSK 4 |
+| 教学楼 | 教學樓 | sustantivo | el edificio de aulas | HSK 1 |
+| 分为 | 分為 | verbo | dividirse en | HSK 4 |
+| 初级 | 初級 | adjetivo | inicial (nivel) | HSK 3 |
+| 中级 | 中級 | adjetivo | intermedio (nivel) | HSK 2 |
+| 测试 | 測試 | sustantivo | la prueba | HSK 4 |
+| 班级 | 班級 | sustantivo | el grupo, la clase | HSK 3 |
+
+### Capa 2 (opcional)
+
+- Nota: **培训班分为初级和中级两个班。** — 分为…: «se divide en…». Es típico de avisos y textos formales.
+- Colocación: **提高水平** (提高水平) — mejorar el nivel
+- Colocación: **安排班级** (安排班級) — asignar el grupo
 
 ---

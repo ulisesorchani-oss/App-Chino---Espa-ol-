@@ -4,7 +4,7 @@
 //      ninguna pregunta usa 正确率 ni habla de «eficiencia»; la respuesta de la inferencia NO está escrita en el texto (aplica la regla a un examen difícil y a ordenar el cuarto);
 //      redacción cautelosa y sin institución ni año
 //   b. Exámenes (320/360 px, 简/繁): tarjeta en HSK 5 con la nota, preguntas en chino con «Ver en español», cadena comprensión → banco → parecidas → resumen
-//   c. Entrenar: HSK 5 pasa a 5 textos; el v2 sale con sus 5 preguntas en chino, el botón y la nota; los 4 v1 siguen saliendo
+//   c. Entrenar: HSK 5 tiene 9 textos (4 v1 y 5 v2); el v2 sale con sus 5 preguntas en chino, el botón y la nota; los 4 v1 siguen saliendo
 const { chromium, LAUNCH, APP_URL } = require('./lib/env');
 const { responderItem } = require('./lib/examen-responder');
 const NOTA = 'Texto original; los datos son ilustrativos';
@@ -65,7 +65,7 @@ const NOTA = 'Texto original; los datos son ilustrativos';
     const { ctx, p, errs } = await page(w, sc); const tag = w + '/' + sc;
     await p.evaluate(() => { showView('aprender'); document.getElementById('tab-exams').click(); }); await p.waitForTimeout(300);
     const card = await p.evaluate(() => { const c = document.querySelector('.rd-card[data-id="rx-h5-ruido"]'); return c ? { lv: c.closest('.rd-level').dataset.lv, label: c.querySelector('.rd-approx-label').textContent, titulo: c.querySelector('.lc-zh').textContent, meta: c.querySelector('.lc-meta').textContent, n: c.closest('.rd-level').querySelectorAll('.rd-card').length } : null; });
-    ok(card && card.lv === 'ex-HSK5' && card.n === 5 && card.label.includes(NOTA) && card.titulo === (sc === 'trad' ? '聲音會影響注意力嗎？' : '声音会影响注意力吗？') && /expositivo · 347 字 · 5 preguntas/.test(card.meta), 'b. ' + tag + ' tarjeta en HSK 5 (5 textos) con la nota ' + JSON.stringify(card));
+    ok(card && card.lv === 'ex-HSK5' && card.n === 9 && card.label.includes(NOTA) && card.titulo === (sc === 'trad' ? '聲音會影響注意力嗎？' : '声音会影响注意力吗？') && /expositivo · 347 字 · 5 preguntas/.test(card.meta), 'b. ' + tag + ' tarjeta en HSK 5 (9 textos: 4 v1 y 5 v2) con la nota ' + JSON.stringify(card));
     await p.click('.lc-read[data-id="rx-h5-ruido"]'); await p.waitForTimeout(300);
     ok(await p.evaluate((nota) => document.querySelector('#lesson-pop .rd-approx-label').textContent.includes(nota), NOTA), 'b. ' + tag + ' «Leer»: la nota se ve junto a «Nivel aproximado»');
     await p.evaluate(() => document.getElementById('lq-close').click()); await p.waitForTimeout(200);
@@ -105,9 +105,9 @@ const NOTA = 'Texto original; los datos son ilustrativos';
     const g = await p.evaluate(() => { const ids = {}; for (let i = 0; i < 300; i++) { const S = ExamDebug.build('HSK5'); ids[S.rd.id] = (ids[S.rd.id] || 0) + 1; }
       let v2 = null; for (let i = 0; i < 300 && !v2; i++) { const S = ExamDebug.build('HSK5'); if (S.rd.id === 'rx-h5-ruido') v2 = S; }
       return { ids: Object.keys(ids).sort(), v2: v2 && { n: v2.items.length, rt: v2.items.filter(i => i.type === 'rtext').map(i => ({ qzh: i.qzh, zh: i.opts.map(o => o.zh).every(Boolean), ok: i.opts.filter(o => o.ok).length, nota: i.rd.nota })) } }; });
-    ok(JSON.stringify(g.ids) === JSON.stringify(['rd-h5-carta', 'rd-h5-celular', 'rd-h5-libros', 'rd-h5-sueno', 'rx-h5-ruido']), 'c. Entrenar/' + sc + ' HSK 5 pasa de 4 a 5 textos y salen todos ' + JSON.stringify(g.ids));
+    ok(JSON.stringify(g.ids) === JSON.stringify(['rd-h5-carta', 'rd-h5-celular', 'rd-h5-libros', 'rd-h5-sueno', 'rx-h5-evaluar', 'rx-h5-gracias', 'rx-h5-langdu', 'rx-h5-maestra', 'rx-h5-ruido']), 'c. Entrenar/' + sc + ' HSK 5 tiene 9 textos (4 v1 y 5 v2) y salen todos ' + JSON.stringify(g.ids));
     ok(g.v2 && g.v2.n === 20 && g.v2.rt.length === 5 && g.v2.rt.every(x => x.qzh && x.zh && x.ok === 1 && x.nota === NOTA), 'c. Entrenar/' + sc + ' el v2: 20 ítems, 5 preguntas en chino (la última V/F con 对/错) y la nota ' + JSON.stringify(g.v2));
-    await p.evaluate(() => { for (const id of ['rd-h5-celular', 'rd-h5-carta', 'rd-h5-sueno', 'rd-h5-libros']) { const i = LECTURAS.findIndex(r => r.id === id); if (i >= 0) LECTURAS.splice(i, 1); } window.READINGS = []; });
+    await p.evaluate(() => { for (const id of ['rd-h5-celular', 'rd-h5-carta', 'rd-h5-sueno', 'rd-h5-libros', 'rx-h5-langdu', 'rx-h5-gracias', 'rx-h5-evaluar', 'rx-h5-maestra']) { const i = LECTURAS.findIndex(r => r.id === id); if (i >= 0) LECTURAS.splice(i, 1); } window.READINGS = []; });
     await p.click('#btn-exam-practice'); await p.waitForTimeout(300); await p.click('.ex-lv[data-k="HSK5"]'); await p.waitForTimeout(500);
     for (let k = 0; k < 20; k++) { const t = await p.evaluate(() => ExamDebug.state().items[ExamDebug.state().idx].type); if (t === 'rtext') break;
       await responderItem(p, 'right'); await p.click('#ex-next'); await p.waitForTimeout(40); } // v277: también hay «Ordenar» en el camino

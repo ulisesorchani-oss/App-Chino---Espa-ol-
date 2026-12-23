@@ -1000,5 +1000,815 @@
   "fueraManual": [
    "大年三十"
   ]
+ },
+ {
+  "id": "rx-h4-beca",
+  "nivel": 4,
+  "genero": "narración",
+  "emoji": "🎓",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "申请奖学金",
+   "es": "La beca"
+  },
+  "parrafos": [
+   {
+    "zh": "小王是大学二年级的学生。上个月，学校发了通知，说成绩优秀的学生可以申请奖学金。他的成绩不错，可是他觉得自己不一定能拿到，所以一直没有报名。",
+    "es": "Xiao Wang está en segundo año de la universidad. El mes pasado, la universidad publicó un aviso: los alumnos con notas sobresalientes podían postularse para una beca. Sus notas eran buenas, pero pensaba que no necesariamente la iba a conseguir, así que no se anotaba."
+   },
+   {
+    "zh": "他的老师知道以后，对他说：“机会不是等来的。你平时那么努力，为什么不试一试呢？”小王听了老师的话，第二天就交了申请表。",
+    "es": "Cuando su profesor se enteró, le dijo: «Las oportunidades no llegan solas esperando. Vos siempre te esforzás tanto, ¿por qué no probás?». Xiao Wang le hizo caso y al día siguiente entregó el formulario."
+   },
+   {
+    "zh": "两个星期以后，他收到了学校的通知书。打开一看，他激动得说不出话来：他真的拿到了奖学金！他马上给妈妈打电话，妈妈笑着说：“你看，不试怎么知道呢？”",
+    "es": "Dos semanas después, recibió una carta de la universidad. La abrió y, de la emoción, no le salían las palabras: ¡de verdad había conseguido la beca! Enseguida llamó a su mamá, que le dijo riendo: «¿Viste? Si no probás, ¿cómo vas a saber?»."
+   }
+  ],
+  "nombres": [
+   "小王"
+  ],
+  "glosario": [
+   {
+    "zh": "通知",
+    "categoria": "sustantivo",
+    "es": "el aviso"
+   },
+   {
+    "zh": "优秀",
+    "categoria": "adjetivo",
+    "es": "sobresaliente, excelente"
+   },
+   {
+    "zh": "申请",
+    "categoria": "verbo",
+    "es": "postularse, solicitar"
+   },
+   {
+    "zh": "奖学金",
+    "categoria": "sustantivo",
+    "es": "la beca"
+   },
+   {
+    "zh": "不一定",
+    "categoria": "expresión",
+    "es": "no necesariamente"
+   },
+   {
+    "zh": "报名",
+    "categoria": "verbo",
+    "es": "anotarse, inscribirse"
+   },
+   {
+    "zh": "机会",
+    "categoria": "sustantivo",
+    "es": "la oportunidad"
+   },
+   {
+    "zh": "平时",
+    "categoria": "sustantivo",
+    "es": "normalmente, en general"
+   },
+   {
+    "zh": "申请表",
+    "categoria": "sustantivo",
+    "es": "el formulario de solicitud"
+   },
+   {
+    "zh": "通知书",
+    "categoria": "sustantivo",
+    "es": "la carta de notificación"
+   },
+   {
+    "zh": "激动",
+    "categoria": "adjetivo",
+    "es": "emocionado"
+   },
+   {
+    "zh": "说不出话来",
+    "categoria": "expresión",
+    "es": "no poder hablar (de la emoción)"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "detalle",
+    "es": "¿Por qué Xiao Wang no se anotaba al principio?",
+    "opts": [
+     "Creía que no iba a conseguir la beca.",
+     "Sus notas no alcanzaban para postularse.",
+     "No sabía que la universidad daba becas.",
+     "Su mamá no quería que se postulara."
+    ],
+    "why": "El texto dice: «他觉得自己不一定能拿到，所以一直没有报名» (pensaba que no necesariamente la iba a conseguir, así que no se anotaba).",
+    "whyNot": [
+     "El texto dice lo contrario: «他的成绩不错» (sus notas eran buenas).",
+     "Sí lo sabía: la universidad había publicado un aviso.",
+     "La mamá aparece recién al final y se alegra por él; no se opone."
+    ]
+   },
+   {
+    "tipo": "idea",
+    "es": "¿Qué idea transmite la historia?",
+    "opts": [
+     "Hay que intentarlo aunque uno no esté seguro.",
+     "Las becas son solo para los mejores de la clase.",
+     "Conviene esperar a que el profesor lo anote a uno.",
+     "Es mejor no contarle a la familia hasta tener el resultado."
+    ],
+    "why": "El profesor dice «机会不是等来的» y la mamá, al final, «不试怎么知道呢».",
+    "whyNot": [
+     "El texto no compara a Xiao Wang con los demás: dice que podían postularse los alumnos con buenas notas.",
+     "Es lo contrario: el profesor le dice que las oportunidades no llegan esperando.",
+     "Llama a su mamá enseguida, y ella ya sabía que se había postulado."
+    ]
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "说成绩优秀的学生可以申请奖学金",
+     "resp": "优秀"
+    },
+    {
+     "frase": "所以一直没有报名",
+     "resp": "报名"
+    },
+    {
+     "frase": "你平时那么努力",
+     "resp": "努力"
+    },
+    {
+     "frase": "第二天就交了申请表",
+     "resp": "申请表"
+    },
+    {
+     "frase": "他收到了学校的通知书",
+     "resp": "通知书"
+    },
+    {
+     "frase": "他激动得说不出话来",
+     "resp": "激动"
+    }
+   ],
+   "sobrantes": [
+    "失望",
+    "毕业"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "成绩＿＿的学生可以申请奖学金。",
+    "opts": [
+     "优秀",
+     "优点",
+     "优美"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "优秀 es un adjetivo para personas y resultados («sobresaliente»); 优点 es un sustantivo («una virtud, un punto fuerte») y 优美 se usa para la belleza (un paisaje, una música). Solo 优秀 califica las notas."
+   },
+   {
+    "frase": "两个星期以后，他＿＿了学校的通知书。",
+    "opts": [
+     "收到",
+     "受到",
+     "接受"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "收到 es «recibir» algo que llega (una carta, un mensaje); 受到 va con cosas abstractas (受到欢迎, 受到影响) y 接受 es «aceptar» algo que se ofrece. Una carta se 收到."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "他激动得说不出话来。",
+     "es": "Adjetivo + 得 + resultado: el 得 dice hasta qué punto: «estaba tan emocionado que no le salían las palabras»."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "申请奖学金",
+     "es": "postularse para una beca"
+    },
+    {
+     "zh": "交申请表",
+     "es": "entregar el formulario"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rx-h4-errores",
+  "nivel": 4,
+  "genero": "cotidiano",
+  "emoji": "📝",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "错题本",
+   "es": "El cuaderno de errores"
+  },
+  "parrafos": [
+   {
+    "zh": "小明很聪明，可是做题的时候常常很粗心。上次数学考试，他明明会做，却把好几个答案写错了，只考了七十分。",
+    "es": "Xiao Ming es muy inteligente, pero cuando resuelve ejercicios suele ser descuidado. En el último examen de matemática, aunque sabía resolverlo, escribió mal varias respuestas y solo sacó setenta puntos."
+   },
+   {
+    "zh": "张老师没有批评他，而是给了他一个小本子，让他把每次写错的题抄在本子上，再写清楚错在哪里，怎么改正。",
+    "es": "El maestro Zhang no lo retó, sino que le dio un cuadernito y le pidió que copiara en él cada ejercicio que hacía mal, y que escribiera con claridad dónde estaba el error y cómo corregirlo."
+   },
+   {
+    "zh": "一开始，小明觉得这样太麻烦了。可是一个学期下来，本子上的错题越来越少。期末考试的时候，他考了九十五分。张老师在全班同学面前表扬了他，小明高兴极了。",
+    "es": "Al principio, a Xiao Ming le pareció demasiado engorroso. Pero, a lo largo del cuatrimestre, cada vez había menos errores en el cuaderno. En el examen final sacó noventa y cinco. El maestro Zhang lo felicitó delante de todo el grado y Xiao Ming se puso contentísimo."
+   }
+  ],
+  "nombres": [
+   "小明",
+   "张老师"
+  ],
+  "glosario": [
+   {
+    "zh": "聪明",
+    "categoria": "adjetivo",
+    "es": "inteligente"
+   },
+   {
+    "zh": "粗心",
+    "categoria": "adjetivo",
+    "es": "descuidado, distraído"
+   },
+   {
+    "zh": "明明",
+    "categoria": "adverbio",
+    "es": "a todas luces, aunque claramente"
+   },
+   {
+    "zh": "却",
+    "categoria": "adverbio",
+    "es": "sin embargo"
+   },
+   {
+    "zh": "答案",
+    "categoria": "sustantivo",
+    "es": "la respuesta"
+   },
+   {
+    "zh": "批评",
+    "categoria": "verbo",
+    "es": "criticar, retar"
+   },
+   {
+    "zh": "没有…而是…",
+    "categoria": "estructura",
+    "es": "no…, sino…"
+   },
+   {
+    "zh": "本子",
+    "categoria": "sustantivo",
+    "es": "el cuaderno"
+   },
+   {
+    "zh": "抄",
+    "categoria": "verbo",
+    "es": "copiar (a mano)"
+   },
+   {
+    "zh": "改正",
+    "categoria": "verbo",
+    "es": "corregir"
+   },
+   {
+    "zh": "期末考试",
+    "categoria": "sustantivo",
+    "es": "el examen final"
+   },
+   {
+    "zh": "表扬",
+    "categoria": "verbo",
+    "es": "elogiar, felicitar en público"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "detalle",
+    "es": "¿Qué hizo el maestro Zhang después del examen de matemática?",
+    "opts": [
+     "Le dio un cuaderno para anotar sus errores.",
+     "Lo retó delante de todos sus compañeros.",
+     "Le pidió que repitiera el examen de matemática.",
+     "Llamó a sus padres para contarles la nota."
+    ],
+    "why": "El texto dice: «张老师没有批评他，而是给了他一个小本子».",
+    "whyNot": [
+     "Es lo contrario: «没有批评他» (no lo retó). Delante de todos lo felicita al final.",
+     "El texto no habla de repetir el examen: le pide copiar los ejercicios que hizo mal.",
+     "Los padres no aparecen en el texto."
+    ]
+   },
+   {
+    "tipo": "inferencia",
+    "es": "¿Por qué mejoró la nota de Xiao Ming?",
+    "opts": [
+     "Porque anotaba y corregía sus errores.",
+     "Porque el maestro le tomó exámenes más fáciles.",
+     "Porque estudió más horas que sus compañeros.",
+     "Porque copiaba las respuestas de otro alumno."
+    ],
+    "why": "Copiaba cada error y escribía «错在哪里，怎么改正»; por eso «本子上的错题越来越少».",
+    "whyNot": [
+     "El texto no dice que los exámenes cambiaran.",
+     "El texto no habla de cuántas horas estudiaba.",
+     "Copiaba sus propios ejercicios en el cuaderno, no respuestas de otros."
+    ]
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "做题的时候常常很粗心",
+     "resp": "粗心"
+    },
+    {
+     "frase": "却把好几个答案写错了",
+     "resp": "答案"
+    },
+    {
+     "frase": "张老师没有批评他",
+     "resp": "批评"
+    },
+    {
+     "frase": "让他把每次写错的题抄在本子上",
+     "resp": "抄"
+    },
+    {
+     "frase": "怎么改正",
+     "resp": "改正"
+    },
+    {
+     "frase": "张老师在全班同学面前表扬了他",
+     "resp": "表扬"
+    }
+   ],
+   "sobrantes": [
+    "认真",
+    "帮助"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "张老师没有批评他，＿＿给了他一个小本子。",
+    "opts": [
+     "而是",
+     "或者",
+     "还是"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "没有…而是… es «no…, sino…»: niega una cosa y dice la que sí pasó. 或者 es «o» en afirmaciones y 还是 es «o» en preguntas; ninguna de las dos corrige lo anterior."
+   },
+   {
+    "frase": "他明明会做，＿＿把好几个答案写错了。",
+    "opts": [
+     "却",
+     "就",
+     "才"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "明明…却… marca algo que va contra lo esperado: «sabía hacerlo y, sin embargo, se equivocó». 就 y 才 hablan de tiempo o de condición, no de contraste."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "他明明会做，却把好几个答案写错了。",
+     "es": "明明…却…: «aunque claramente…, igual…». Sirve para mostrar una contradicción."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "写错答案",
+     "es": "escribir mal una respuesta"
+    },
+    {
+     "zh": "改正错误",
+     "es": "corregir un error"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rx-h4-discurso",
+  "nivel": 4,
+  "genero": "narración",
+  "emoji": "🎤",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "第一次演讲",
+   "es": "El primer discurso"
+  },
+  "parrafos": [
+   {
+    "zh": "学校要举行汉语演讲比赛，李老师希望安娜参加。安娜的汉语说得很好，可是她一站在大家面前就紧张，所以开始的时候不想报名。",
+    "es": "La escuela iba a organizar un concurso de oratoria en chino y la maestra Li quería que Ana participara. Ana hablaba muy bien chino, pero en cuanto se paraba frente a todos se ponía nerviosa, así que al principio no quería anotarse."
+   },
+   {
+    "zh": "李老师对她说：“紧张是很正常的，每个人都会紧张。你多练习几次，就会有自信了。”于是，安娜每天晚上都对着镜子练习，还请朋友听她讲，给她提意见。",
+    "es": "La maestra Li le dijo: «Ponerse nerviosa es muy normal; a todo el mundo le pasa. Si practicás varias veces, vas a tener confianza». Entonces Ana practicaba todas las noches frente al espejo y además les pedía a sus amigos que la escucharan y le dieran sugerencias."
+   },
+   {
+    "zh": "比赛那天，安娜上台的时候，手还是有点儿抖。可是她看到李老师在下面对她笑，就慢慢地放松了。最后，她获得了第二名。她说，这次比赛让她有了很大的勇气。",
+    "es": "El día del concurso, cuando Ana subió al escenario, igual le temblaban un poco las manos. Pero vio que la maestra Li le sonreía desde abajo y se fue relajando. Al final, salió segunda. Dice que el concurso le dio mucho coraje."
+   }
+  ],
+  "nombres": [
+   "李老师",
+   "安娜"
+  ],
+  "glosario": [
+   {
+    "zh": "举行",
+    "categoria": "verbo",
+    "es": "organizar, realizar (un acto)"
+   },
+   {
+    "zh": "演讲",
+    "categoria": "sustantivo",
+    "es": "el discurso, la oratoria"
+   },
+   {
+    "zh": "一…就…",
+    "categoria": "estructura",
+    "es": "en cuanto…, enseguida…"
+   },
+   {
+    "zh": "紧张",
+    "categoria": "adjetivo",
+    "es": "nervioso"
+   },
+   {
+    "zh": "自信",
+    "categoria": "sustantivo",
+    "es": "la confianza en uno mismo"
+   },
+   {
+    "zh": "于是",
+    "categoria": "conector",
+    "es": "entonces, así que"
+   },
+   {
+    "zh": "镜子",
+    "categoria": "sustantivo",
+    "es": "el espejo"
+   },
+   {
+    "zh": "提意见",
+    "categoria": "expresión",
+    "es": "dar sugerencias, opinar"
+   },
+   {
+    "zh": "上台",
+    "categoria": "verbo",
+    "es": "subir al escenario"
+   },
+   {
+    "zh": "抖",
+    "categoria": "verbo",
+    "es": "temblar"
+   },
+   {
+    "zh": "放松",
+    "categoria": "verbo",
+    "es": "relajarse"
+   },
+   {
+    "zh": "勇气",
+    "categoria": "sustantivo",
+    "es": "el coraje, el valor"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "detalle",
+    "es": "¿Por qué Ana al principio no quería anotarse?",
+    "opts": [
+     "Se ponía nerviosa delante de la gente.",
+     "Su chino todavía no era bastante bueno.",
+     "No tenía tiempo para practicar.",
+     "La maestra Li no quería que participara."
+    ],
+    "why": "El texto dice: «她一站在大家面前就紧张，所以开始的时候不想报名».",
+    "whyNot": [
+     "El texto dice que «安娜的汉语说得很好».",
+     "Practicaba todas las noches: tiempo tenía.",
+     "Es al revés: «李老师希望安娜参加»."
+    ]
+   },
+   {
+    "tipo": "detalle",
+    "es": "¿Qué la ayudó a relajarse el día del concurso?",
+    "opts": [
+     "Ver que la maestra Li le sonreía.",
+     "Saber que iba a ganar un premio.",
+     "Leer el discurso en un papel.",
+     "Que una amiga subiera con ella al escenario."
+    ],
+    "why": "El texto dice: «她看到李老师在下面对她笑，就慢慢地放松了».",
+    "whyNot": [
+     "No sabía el resultado: el premio llega al final.",
+     "El texto no dice que leyera de un papel.",
+     "Las amigas la escuchaban cuando practicaba, no en el concurso."
+    ]
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "学校要举行汉语演讲比赛",
+     "resp": "举行"
+    },
+    {
+     "frase": "紧张是很正常的",
+     "resp": "正常"
+    },
+    {
+     "frase": "就会有自信了",
+     "resp": "自信"
+    },
+    {
+     "frase": "安娜每天晚上都对着镜子练习",
+     "resp": "镜子"
+    },
+    {
+     "frase": "就慢慢地放松了",
+     "resp": "放松"
+    },
+    {
+     "frase": "这次比赛让她有了很大的勇气",
+     "resp": "勇气"
+    }
+   ],
+   "sobrantes": [
+    "奇怪",
+    "照片"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "你多练习几次，就会有＿＿了。",
+    "opts": [
+     "自信",
+     "相信",
+     "信心"
+    ],
+    "ok": [
+     0,
+     2
+    ],
+    "why": "自信 y 信心 son sustantivos («confianza», «seguridad en uno mismo») y van bien después de 有. 相信 es un verbo («creer») y no puede ser el objeto de 有."
+   },
+   {
+    "frase": "安娜上台的时候，手＿＿有点儿抖。",
+    "opts": [
+     "还是",
+     "或者",
+     "还有"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "还是 acá es «igual, todavía (a pesar de todo lo que practicó)». 或者 es «o» y 还有 es «además, también hay»: ninguno tiene ese sentido."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "她一站在大家面前就紧张。",
+     "es": "一…就…: «en cuanto pasa una cosa, pasa la otra». Acá: apenas se para frente a todos, se pone nerviosa."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "举行比赛",
+     "es": "organizar un concurso"
+    },
+    {
+     "zh": "提意见",
+     "es": "dar sugerencias"
+    }
+   ]
+  },
+  "dentro": [
+   "都会"
+  ]
+ },
+ {
+  "id": "rx-h4-curso",
+  "nivel": 4,
+  "genero": "aviso",
+  "emoji": "📢",
+  "revision": "pendiente",
+  "titulo": {
+   "zh": "暑假汉语培训班通知",
+   "es": "Aviso: curso de chino en las vacaciones de verano"
+  },
+  "parrafos": [
+   {
+    "zh": "各位同学：为了帮助大家提高汉语水平，学校今年暑假将开一个汉语培训班。",
+    "es": "Estimados alumnos: para ayudarlos a mejorar su nivel de chino, este verano la escuela va a abrir un curso de chino."
+   },
+   {
+    "zh": "培训班从七月十日开始，到八月五日结束，一共四个星期。每周一到周五上午上课，每天三个学时。上课地点在教学楼三层。",
+    "es": "El curso empieza el 10 de julio y termina el 5 de agosto: son cuatro semanas en total. Hay clases de lunes a viernes por la mañana, tres horas de clase por día. Las clases son en el tercer piso del edificio de aulas."
+   },
+   {
+    "zh": "培训班分为初级和中级两个班。报名前，请先参加一个简单的测试，老师会根据测试的结果安排班级。",
+    "es": "El curso se divide en dos grupos: nivel inicial y nivel intermedio. Antes de anotarse, hagan primero una prueba sencilla; los profesores van a asignar el grupo según el resultado."
+   },
+   {
+    "zh": "想参加的同学，请在六月二十日以前到学院报名。每个班最多二十人，人满了就不能再报名了。如果有问题，可以给王老师打电话。",
+    "es": "Quienes quieran participar, anótense en la facultad antes del 20 de junio. Cada grupo tiene como máximo veinte personas; cuando un grupo se llena, ya no se puede anotar nadie más. Si tienen preguntas, pueden llamar al profesor Wang."
+   },
+   {
+    "zh": "国际教育学院　六月一日",
+    "es": "Facultad de Educación Internacional, 1 de junio"
+   }
+  ],
+  "nombres": [
+   "王老师"
+  ],
+  "glosario": [
+   {
+    "zh": "各位",
+    "categoria": "expresión",
+    "es": "estimados, todos ustedes (en avisos)"
+   },
+   {
+    "zh": "暑假",
+    "categoria": "sustantivo",
+    "es": "las vacaciones de verano"
+   },
+   {
+    "zh": "将",
+    "categoria": "adverbio",
+    "es": "(formal) va a"
+   },
+   {
+    "zh": "培训班",
+    "categoria": "sustantivo",
+    "es": "el curso (de capacitación)"
+   },
+   {
+    "zh": "学时",
+    "categoria": "sustantivo",
+    "es": "la hora de clase"
+   },
+   {
+    "zh": "教学楼",
+    "categoria": "sustantivo",
+    "es": "el edificio de aulas"
+   },
+   {
+    "zh": "分为",
+    "categoria": "verbo",
+    "es": "dividirse en"
+   },
+   {
+    "zh": "初级",
+    "categoria": "adjetivo",
+    "es": "inicial (nivel)"
+   },
+   {
+    "zh": "中级",
+    "categoria": "adjetivo",
+    "es": "intermedio (nivel)"
+   },
+   {
+    "zh": "测试",
+    "categoria": "sustantivo",
+    "es": "la prueba"
+   },
+   {
+    "zh": "班级",
+    "categoria": "sustantivo",
+    "es": "el grupo, la clase"
+   }
+  ],
+  "comprension": [
+   {
+    "tipo": "detalle",
+    "es": "¿Qué tienen que hacer los alumnos antes de anotarse?",
+    "opts": [
+     "Hacer una prueba sencilla.",
+     "Llamar por teléfono al profesor Wang.",
+     "Elegir entre el nivel inicial y el intermedio.",
+     "Ir a la oficina antes del 1 de junio."
+    ],
+    "why": "El aviso dice: «报名前，请先参加一个简单的测试».",
+    "whyNot": [
+     "Llamar al profesor Wang es solo para quien tenga preguntas.",
+     "No eligen ellos: «老师会根据测试的结果安排班级».",
+     "El 1 de junio es la fecha del aviso; la inscripción es hasta el 20 de junio."
+    ]
+   },
+   {
+    "tipo": "inferencia",
+    "es": "Un alumno quiere anotarse el 25 de junio. ¿Qué pasa?",
+    "opts": [
+     "Ya pasó la fecha para anotarse.",
+     "Puede anotarse si todavía hay lugar en el grupo.",
+     "Tiene que anotarse por teléfono con el profesor.",
+     "Puede anotarse directamente el primer día de clase."
+    ],
+    "why": "El aviso dice: «请在六月二十日以前到学院报名»; el 25 de junio ya es tarde.",
+    "whyNot": [
+     "El cupo importa antes del 20 de junio; después ya no se puede anotar.",
+     "La inscripción es en la facultad; el teléfono es para preguntas.",
+     "El aviso no ofrece anotarse el día de clase."
+    ]
+   }
+  ],
+  "banco": {
+   "huecos": [
+    {
+     "frase": "为了帮助大家提高汉语水平",
+     "resp": "提高"
+    },
+    {
+     "frase": "到八月五日结束",
+     "resp": "结束"
+    },
+    {
+     "frase": "每天三个学时",
+     "resp": "学时"
+    },
+    {
+     "frase": "培训班分为初级和中级两个班",
+     "resp": "分为"
+    },
+    {
+     "frase": "老师会根据测试的结果安排班级",
+     "resp": "安排"
+    },
+    {
+     "frase": "请在六月二十日以前到学院报名",
+     "resp": "学院"
+    }
+   ],
+   "sobrantes": [
+    "降低",
+    "教室"
+   ]
+  },
+  "parecidas": [
+   {
+    "frase": "老师会＿＿测试的结果安排班级。",
+    "opts": [
+     "根据",
+     "按照",
+     "依靠"
+    ],
+    "ok": [
+     0,
+     1
+    ],
+    "why": "根据 y 按照 significan «según, de acuerdo con» y los dos van bien con 结果. 依靠 es «depender de, apoyarse en» (una persona, una ayuda) y no sirve para decir con qué criterio se decide."
+   },
+   {
+    "frase": "学校今年暑假＿＿开一个汉语培训班。",
+    "opts": [
+     "将",
+     "刚",
+     "曾经"
+    ],
+    "ok": [
+     0
+    ],
+    "why": "将 anuncia algo futuro, en estilo formal, como en un aviso. 刚 es «recién» y 曾经 es «alguna vez (en el pasado)»: los dos hablan del pasado."
+   }
+  ],
+  "capa2": {
+   "notas": [
+    {
+     "zh": "培训班分为初级和中级两个班。",
+     "es": "分为…: «se divide en…». Es típico de avisos y textos formales."
+    }
+   ],
+   "colocaciones": [
+    {
+     "zh": "提高水平",
+     "es": "mejorar el nivel"
+    },
+    {
+     "zh": "安排班级",
+     "es": "asignar el grupo"
+    }
+   ]
+  }
  }
 ]

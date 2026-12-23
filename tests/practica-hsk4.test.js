@@ -1,7 +1,7 @@
 // tests/practica-hsk4.test.js — Entrenar → Práctica tipo examen con HSK 4 (textos v2 de tipo «examen»)
 //   · el nivel aparece en la entrada (entre HSK 3 y HSK 5) y dice «lecturas»
 //   · generador: 20 ítems = (v277) 3 escuchar + 3 diálogos + 2 lecturas cortas + 3 «Ordenar» del banco (exam-items.js)
-//     + completar + las preguntas del texto (al final, contiguas, en orden); salen los 4 textos de examen y NUNCA el de
+//     + completar + las preguntas del texto (al final, contiguas, en orden); salen los 8 textos de examen y NUNCA el de
 //     estudio (rx-h4-chunlian)
 //   · la opción correcta de cada pregunta es la primera de los datos (comprension[].opts[0]); 4 opciones sin repetir;
 //     explicación `why` y `whyNot` en las incorrectas; el chino sigue la escritura (简/繁)
@@ -74,7 +74,7 @@ const OUT = shots('practica-hsk4'); require('fs').mkdirSync(OUT, { recursive: tr
         ok(g.consec && g.dupEs === 0, 'generador HSK4: las preguntas del texto van juntas al final y en orden; sin «escuchar» repetidas ' + JSON.stringify([g.consec, g.dupEs]));
         ok(Object.keys(g.sig).join() === 'cloze+dialogue+listen+order+reading+rtext' && Object.keys(g.banco).join() === '3/3/2/3', 'generador HSK4 (v277): 3 escuchar + 3 diálogos + 2 lecturas + 3 «Ordenar» + completar + texto ' + JSON.stringify([g.sig, g.banco]));
         const ids = Object.keys(g.reads).sort();
-        ok(JSON.stringify(ids) === JSON.stringify(['rx-h4-casa', 'rx-h4-encuesta', 'rx-h4-jiaozi', 'rx-h4-tren']), 'salen los 4 textos de examen y nunca el de estudio ' + JSON.stringify(g.reads));
+        ok(JSON.stringify(ids) === JSON.stringify(['rx-h4-beca', 'rx-h4-casa', 'rx-h4-curso', 'rx-h4-discurso', 'rx-h4-encuesta', 'rx-h4-errores', 'rx-h4-jiaozi', 'rx-h4-tren']), 'salen los 8 textos de examen y nunca el de estudio ' + JSON.stringify(g.reads));
         // escritura: el texto en tradicional lleva zhT
         const sc = await p.evaluate(() => { localStorage.setItem('ac_script_hsk', 'trad'); const S = ExamDebug.build('HSK4'); return { trad: S.trad, t: S.items.filter(i => i.type === 'rtext').every(i => i.trad === S.trad) }; });
         ok(sc.t, 'las preguntas del texto llevan la escritura de la sesión ' + JSON.stringify(sc));
@@ -92,22 +92,22 @@ const OUT = shots('practica-hsk4'); require('fs').mkdirSync(OUT, { recursive: tr
         ok(vf.length === 1 && vf[0] === 'Verdadero:0|Falso:1 / Verdadero:1|Falso:0', 'V/F: opciones fijas Verdadero/Falso, la correcta según vf, sin barajar ' + JSON.stringify(vf));
         // rotación: sale primero el texto que hace más tiempo que no aparece
         const rot = await p.evaluate(() => {
-            const ids = ['rx-h4-tren', 'rx-h4-encuesta', 'rx-h4-casa', 'rx-h4-jiaozi'], res = {};
+            const ids = ['rx-h4-tren', 'rx-h4-encuesta', 'rx-h4-casa', 'rx-h4-jiaozi', 'rx-h4-beca', 'rx-h4-errores', 'rx-h4-discurso', 'rx-h4-curso'], res = {};
             const set = (h) => localStorage.setItem('ac_exam_v1', JSON.stringify({ HSK4: h.map((id, i) => ({ t: i, s: 1, n: 20, sec: {}, rd: [{ id, s: 1, n: 2 }] })) }));
             const pickN = () => { const m = {}; for (let i = 0; i < 60; i++) { const id = ExamDebug.build('HSK4').rd.id; m[id] = 1; } return Object.keys(m).sort(); };
             localStorage.removeItem('ac_exam_v1'); res.vacio = pickN().length;
-            set([ids[0]]); res.uno = pickN(); set([ids[0], ids[1], ids[2]]); res.tres = pickN(); set(ids); res.cuatro = pickN();
+            set([ids[0]]); res.uno = pickN(); set(ids.slice(0, -1)); res.casi = pickN(); set(ids); res.todos = pickN();
             localStorage.removeItem('ac_exam_v1'); return { ids, res };
         });
         const I = rot.ids;
-        ok(rot.res.vacio === 4 && JSON.stringify(rot.res.uno) === JSON.stringify([I[1], I[2], I[3]].sort()) && JSON.stringify(rot.res.tres) === JSON.stringify([I[3]]) && JSON.stringify(rot.res.cuatro) === JSON.stringify([I[0]]),
+        ok(rot.res.vacio === I.length && JSON.stringify(rot.res.uno) === JSON.stringify(I.slice(1).sort()) && JSON.stringify(rot.res.casi) === JSON.stringify([I[I.length - 1]]) && JSON.stringify(rot.res.todos) === JSON.stringify([I[0]]),
             'rotación: sale el que hace más tiempo que no aparece ' + JSON.stringify(rot.res));
         // sin textos v2 cargados vuelve al reparto genérico
         const nor = await p.evaluate(() => { const keep = LECTURAS.slice(); LECTURAS.length = 0; const S = ExamDebug.build('HSK4'); const t = {}; S.items.forEach(it => t[it.type] = (t[it.type] || 0) + 1); keep.forEach(x => LECTURAS.push(x)); return { n: S.items.length, t }; });
         ok(nor.n === 20 && !nor.t.rtext && ['listen', 'dialogue', 'cloze', 'reading', 'order'].map(x => nor.t[x] || 0).join('/') === '5/3/6/3/3', 'sin textos queda el banco solo (5/3/6/3/3, como HSK 2) ' + JSON.stringify(nor));
         // los demás niveles no cambian
         const same = await p.evaluate(() => ['HSK3', 'HSK5', 'TOCFL-B3'].map(k => { let bad = 0; const v2 = new Set(); for (let i = 0; i < 80; i++) { const S = ExamDebug.build(k); if (S.items.length !== 20 || !S.items.some(it => it.type === 'rtext')) bad++; if (S.rd.origen === 'v2') v2.add(S.rd.id); if (S.rd.origen === 'v2' && k !== 'HSK5') bad++; } return [bad, [...v2]]; }));
-        ok(same.every(x => x[0] === 0) && JSON.stringify(same[1][1]) === '["rx-h5-ruido"]' && same[0][1].length === 0 && same[2][1].length === 0, 'HSK 3 y TOCFL B1 siguen solo con textos v1; HSK 5 suma el v2 «rx-h5-ruido» ' + JSON.stringify(same));
+        ok(same.every(x => x[0] === 0) && JSON.stringify(same[1][1].sort()) === '["rx-h5-evaluar","rx-h5-gracias","rx-h5-langdu","rx-h5-maestra","rx-h5-ruido"]' && same[0][1].length === 0 && same[2][1].length === 0, 'HSK 3 y TOCFL B1 siguen solo con textos v1; HSK 5 suma sus 5 textos v2 ' + JSON.stringify(same));
         ok(errs.length === 0, 'generador sin errores JS ' + errs);
         await ctx.close();
     }
