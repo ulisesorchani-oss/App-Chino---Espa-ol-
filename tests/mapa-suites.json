@@ -4,6 +4,7 @@
   "tools/check-undef",
   "tools/check-chengyu",
   "tools/check-refranes",
+  "tools/check-frases",
   "tools/check-datong",
   "tools/check-familia",
   "tools/check-ninos",
@@ -138,6 +139,19 @@
     "clasico-chengyu",
     "tools/check-refranes",
     "tools/test-classics-cq",
+    "hoja-modulos"
+   ]
+  },
+  {
+   "n": "frases de ejemplo (HSK 4 y 5)",
+   "archivos": [
+    "frases-hsk45.js",
+    "tools/frases/**",
+    "tools/build-frases.js",
+    "tools/check-frases.js"
+   ],
+   "suites": [
+    "tools/check-frases",
     "hoja-modulos"
    ]
   },

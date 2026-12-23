@@ -3,7 +3,7 @@
 // ============================================================
 // El distintivo de la tarjeta de Hoy (#mod-btn: bandera, nombre, ▾ y
 // contador) abre una hoja con los módulos del modo activo:
-//   · aprendo chino (es-cn): HSK, TOCFL, Situaciones, Clásicos y Refranes;
+//   · aprendo chino (es-cn): HSK, TOCFL, Frases de ejemplo, Situaciones, Clásicos y Refranes;
 //   · aprendo español (cn-es): DELE, Situaciones, Clásicos y Refranes.
 // Elegir carga el módulo con setModule(mod, { stay: true }) — sin saltar
 // de vista — y cierra la hoja. nav.js la registra: Atrás = ✕.
@@ -57,6 +57,13 @@
                 }));
             });
             S.push({ id: 'tocfl', title: '🇹🇼 TOCFL', exam: true, items });
+            // v285: ✍️ Frases de ejemplo (frases-hsk45.js): una oración con hueco por palabra de HSK 4 y 5
+            const fr = ['Frases-HSK4', 'Frases-HSK5'].filter(m => count(m));
+            if (fr.length) S.push({
+                id: 'frases', title: '✍️ Frases de ejemplo',
+                items: fr.map(m => ({ mod: m, code: 'HSK ' + m.slice(-1), sub: HSK_SUB[+m.slice(-1)], n: fmt(count(m)) + ' frases' })),
+                note: 'Una oración por palabra del nivel, para practicar cómo se usa.'
+            });
         } else {
             // R4: lecciones para chicos (pista «Niños» de las mini-dramas DELE): va a
             // Aprender → Lecciones con la pista ya elegida, no a Hoy (no es un módulo de tarjetas)
