@@ -17,6 +17,14 @@
 # Staging histórico: la app NO lee estos archivos (todo viaja embebido en el JS; ver data/README.md)
 /data/
 
+# Skills de agentes (Claude Code y Antigravity) y su configuración: la app no carga nada de esto
+/.agents/
+/.claude/
+/.scratch/
+/skills-lock.json
+/AGENTS.md
+/CLAUDE.md
+
 # Documentos de la raíz que no son parte de la app
 /GEMINI.md
 /README.md
